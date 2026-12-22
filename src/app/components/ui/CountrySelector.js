@@ -92,7 +92,7 @@ export default function CountrySelector() {
       </button>
 
       {isOpen && (
-        <div className="absolute bottom-full right-0 sm:left-0 sm:right-auto md:left-auto md:right-0 mb-2 w-48 bg-[#1e293b] border border-slate-700 rounded-xl shadow-xl overflow-hidden z-50">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 md:left-auto md:right-0 md:translate-x-0 mb-2 w-48 bg-[#1e293b] border border-slate-700 rounded-xl shadow-xl overflow-hidden z-50">
           <ul className="max-h-48 overflow-y-auto py-1">
             {COUNTRIES.map((country) => (
               <li key={country.code}>
