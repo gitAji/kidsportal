@@ -1,4 +1,5 @@
 import { postJson } from '@/app/utils/apiClient';
+import { GRADE_OPTIONS, gradeForAge, generatePassword } from '@/app/utils/childDefaults';
 import React, { useState, useEffect, useRef } from 'react';
 import { doc, getDoc, updateDoc, runTransaction } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
@@ -17,29 +18,6 @@ const avatars = [
   { id: 'smile', icon: <FaSmile />, color: 'from-yellow-400 to-amber-500' },
   { id: 'default', icon: <FaUserCircle />, color: 'from-indigo-400 to-cyan-500' },
 ];
-
-// Must match db.json's grade names exactly ("Preschool", "Grade 1".."Grade 10") — some
-// downstream lookups (e.g. dbData.grades.find(g => g.gradeName === grade))
-// require an exact match, so this used to be a free-text field a typo could
-// silently break (a child assigned "2nd" or "Grade2" saw an empty subject list).
-const GRADE_OPTIONS = ['Preschool', ...Array.from({ length: 10 }, (_, i) => `Grade ${i + 1}`)];
-
-// UK school-year convention: a child turning 6 starts Year 1 ("Grade 1"
-// here), age 7 -> Grade 2, etc. — age minus 5, up to Grade 10. Anyone
-// younger is Preschool.
-const gradeForAge = (ageValue) => {
-  const ageNum = parseInt(ageValue, 10);
-  if (isNaN(ageNum)) return '';
-  if (ageNum <= 5) return 'Preschool';
-  return `Grade ${Math.min(10, ageNum - 5)}`;
-};
-
-const generatePassword = () => {
-  const adjectives = ['Happy', 'Sunny', 'Brave', 'Clever', 'Fast'];
-  const nouns = ['Fox', 'Lion', 'Bear', 'Tiger', 'Panda'];
-  const number = Math.floor(Math.random() * 100);
-  return `${adjectives[Math.floor(Math.random() * adjectives.length)]}${nouns[Math.floor(Math.random() * nouns.length)]}${number}`;
-};
 
 const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   const db = getFirestore(app);
