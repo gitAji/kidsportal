@@ -3,11 +3,11 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 
-function speak(text) {
+function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-GB';
+  utterance.lang = lang || 'en-GB';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
   window.speechSynthesis.speak(utterance);
@@ -29,7 +29,7 @@ function shuffledIndices(n, seed) {
 // and the child taps the steps into the right sequence — teaching what
 // "sequencing" actually means by doing it, instead of reading a paragraph
 // that says "the order of steps matters".
-export default function SequenceOrderer({ scenarios, onComplete }) {
+export default function SequenceOrderer({ scenarios, lang, onComplete }) {
   const SCENARIOS = useMemo(() => (scenarios && scenarios.length > 0 ? scenarios : [
     { title: 'Making a Jam Sandwich', steps: ['Get two slices of bread', 'Spread the jam', 'Put the slices together', 'Take a bite!'] },
   ]), [scenarios]);
@@ -52,30 +52,30 @@ export default function SequenceOrderer({ scenarios, onComplete }) {
 
   const toggleHint = () => {
     setShowHint((v) => !v);
-    if (!showHint) speak(scenario.hint || 'Think about what happens first, then what comes next.');
+    if (!showHint) speak(scenario.hint || 'Think about what happens first, then what comes next.', lang);
   };
 
   const tapStep = useCallback((originalIdx) => {
     if (tapped.includes(originalIdx)) return;
     const nextTapped = [...tapped, originalIdx];
-    speak(scenario.steps[originalIdx]);
+    speak(scenario.steps[originalIdx], lang);
     setTapped(nextTapped);
     if (nextTapped.length === scenario.steps.length) {
       const isCorrect = nextTapped.every((v, i) => v === i);
       if (isCorrect) {
-        setTimeout(() => speak(`Well done! That's the right order: ${scenario.steps.join('. ')}.`), 900);
+        setTimeout(() => speak(`Well done! That's the right order: ${scenario.steps.join('. ')}.`, lang), 900);
       } else {
         setTimeout(() => {
           setShake(true);
-          speak("That's not quite the order — let's try again!");
+          speak("That's not quite the order — let's try again!", lang);
           setTimeout(() => { setShake(false); setTapped([]); }, 900);
         }, 500);
       }
     }
-  }, [tapped, scenario]);
+  }, [tapped, scenario, lang]);
 
   const next = () => { setIndex((i) => i + 1); setTapped([]); };
-  const replay = () => speak(`The right order is: ${scenario.steps.join('. ')}.`);
+  const replay = () => speak(`The right order is: ${scenario.steps.join('. ')}.`, lang);
 
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 flex flex-col items-center">
