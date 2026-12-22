@@ -201,8 +201,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         ];
         return (
             <LearnShell {...shell} footer={
-                <PlayButton tone={theme.solid} className="w-full" disabled={!plan.length} onClick={() => { unlockAudio(); setPos(0); }}>
-                    <FaPlay /> Start lesson
+                <PlayButton tone={theme.solid} className="w-full" onClick={() => { if (!plan.length) return finish(); unlockAudio(); setPos(0); }}>
+                    {/* A video-only lesson has no cards, so this button completes it. */}
+                    <FaPlay /> {plan.length ? 'Start lesson' : 'I have finished'}
                 </PlayButton>
             }>
                 <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-10 shadow-xl`}>
