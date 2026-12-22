@@ -2,7 +2,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
-import { speakUtterance } from '@/app/utils/speech';
+import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;

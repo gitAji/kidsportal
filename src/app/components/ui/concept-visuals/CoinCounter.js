@@ -3,7 +3,7 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp, FaRedo } from 'react-icons/fa';
 import MoneyPiece, { isNoteValue } from '@/app/components/ui/Money';
-import { speakUtterance } from '@/app/utils/speech';
+import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;

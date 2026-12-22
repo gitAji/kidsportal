@@ -3,38 +3,23 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import dbData from '../../../../data/db.json';
 import SkeletonLoader from '../../../../components/ui/SkeletonLoader';
-import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheckCircle, FaTrophy, FaLock, FaShieldAlt, FaMedal, FaChevronRight } from 'react-icons/fa';
+import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLock, FaPlay, FaRedo, FaBrain } from 'react-icons/fa';
+import { PlayButton } from '../../../../components/learn/ui';
+import { getSubjectTheme } from '../../../../components/learn/theme';
+import { cleanLabel } from '../../../../utils/lessonText';
 import { useChild } from '../../../../providers/ChildProvider';
 import { loadStats } from '../../../../utils/achievements';
 import MinimalBackButton from '../../../../components/child/MinimalBackButton';
 import AiPracticeModal from '../../../../components/child/AiPracticeModal';
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import { motion } from "framer-motion";
 
-// A map for bouncy pastel task colors
-const taskColorMap = {
-  "lesson": "bg-[#72E5A8] border-[#4CC287] border-white/50",
-  "quiz": "bg-[#72C6FF] border-[#40A5E5] border-white/50",
-  "exam": "bg-[#FF9B9B] border-[#FF7272] border-white/50",
-  "default": "bg-[#FFC972] border-[#E5A840] border-white/50",
+// Every level is the same three-step path: learn it, practise it, prove it.
+const STEPS = {
+  lesson: { icon: FaBookOpen, label: 'Learn', done: 'Mastered' },
+  quiz: { icon: FaQuestionCircle, label: 'Practise', done: 'Quiz whiz' },
+  exam: { icon: FaAward, label: 'Exam', done: 'Champion' },
 };
-
-const taskIconMap = {
-  "lesson": FaBookOpen,
-  "quiz": FaQuestionCircle,
-  "exam": FaAward,
-  "default": FaStar,
-};
-
-// Playful "did it" copy per task type, for the ribbon badge on a finished
-// card — matches the trophy-cabinet tone the rest of Learning Zone already
-// uses, instead of a bare checkmark.
-const doneBadgeMap = {
-  "lesson": { text: "Mastered!", icon: FaShieldAlt, color: "bg-emerald-500" },
-  "quiz": { text: "Quiz Whiz!", icon: FaMedal, color: "bg-blue-500" },
-  "exam": { text: "Champion!", icon: FaTrophy, color: "bg-amber-500" },
-  "default": { text: "Done!", icon: FaCheckCircle, color: "bg-emerald-500" },
-};
+const DEFAULT_STEP = { icon: FaStar, label: 'Activity', done: 'Done' };
 
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
@@ -47,19 +32,8 @@ export default function LevelTasksPage() {
   const router = useRouter();
   const params = useParams();
   const { subjectId, levelId } = params;
-  const [greeting, setGreeting] = useState(null);
   const [shakeTaskId, setShakeTaskId] = useState(null);
   const [showAiPractice, setShowAiPractice] = useState(false);
-
-  useEffect(() => {
-    if (childUser && levelData && !loading) {
-      const timer = setTimeout(() => {
-        setGreeting(`You're doing great! Ready for some ${subjectId} tasks in Level ${levelId}? 🦉`);
-      }, 1500);
-      const clearTimer = setTimeout(() => setGreeting(null), 8500);
-      return () => { clearTimeout(timer); clearTimeout(clearTimer); };
-    }
-  }, [childUser, levelData, loading, subjectId, levelId]);
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
   const refreshStats = useCallback(() => {
@@ -179,96 +153,53 @@ export default function LevelTasksPage() {
   );
   if (!levelData) return <div className="text-center p-10 font-bold text-2xl text-gray-600">Level not found.</div>;
 
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 30 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 12 } },
-    hover: { scale: 1.05, y: -5, transition: { type: "spring", stiffness: 300, damping: 20 } },
-    tap: { scale: 0.95 }
+  const theme = getSubjectTheme(subjectId);
+  const tasks = levelData.tasks || [];
+  const completedIds = childStats?.completedTasks_list || [];
+  const levelTitle = levelData.levelName?.includes(':') ? levelData.levelName.split(':')[1].trim() : levelData.levelName;
+
+  const openTask = (task, locked) => {
+    if (locked) {
+      setShakeTaskId(task.taskId);
+      setTimeout(() => setShakeTaskId(null), 500);
+      return;
+    }
+    router.push(`/learning-zone/subjects/${subjectId}/${levelId}/${task.taskId}`);
   };
 
   return (
-    <div className="flex flex-col p-2 sm:p-4 relative font-sans">
-      {/* Background Decor */}
-      <div className="absolute top-40 right-10 text-blue-200 opacity-30 text-8xl transform rotate-12"><FaQuestionCircle /></div>
-      <div className="absolute top-20 left-10 text-green-200 opacity-40 text-9xl transform -rotate-12"><FaBookOpen /></div>
-
+    <div className="max-w-xl mx-auto w-full px-1 pt-14 pb-24 font-learn">
       <MinimalBackButton />
 
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center z-10 relative mb-12"
-      >
-        <span className="inline-block bg-white px-6 py-1 rounded-full text-sm font-bold text-cyan-600 mb-4 shadow-sm uppercase tracking-wider">
-          {subjectId.toUpperCase()} • {levelData.levelName?.split(':')[0] || 'Level'}
-        </span>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 drop-shadow-sm leading-tight max-w-4xl mx-auto mb-4">
-          {levelData.levelName?.includes(':') ? levelData.levelName.split(':')[1].trim() : levelData.levelName}
-        </h1>
+      <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
+        <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
+        <p className="font-black uppercase tracking-widest text-xs text-white/80">{theme.label} · {levelData.levelName?.split(':')[0] || 'Level'}</p>
+        <h1 className="text-3xl font-black leading-tight mt-1">{levelTitle}</h1>
         {levelData.xpReward > 0 && !allTasksDone && (
-          <div className="inline-flex justify-center items-center gap-2 bg-yellow-100 text-yellow-700 font-bold px-4 py-1.5 rounded-full text-sm border-2 border-yellow-300 shadow-sm uppercase tracking-widest mt-2">
-            <FaStar className="text-yellow-500" />
-            Finish to earn {levelData.xpReward} XP
-          </div>
+          <p className="inline-flex items-center gap-2 mt-3 rounded-full bg-white/20 px-4 py-1 font-black text-sm">
+            <FaStar className="text-yellow-300" /> Finish to earn {levelData.xpReward} XP
+          </p>
         )}
-
-        {/* Journey Progress — same completedTasks data as the badges below,
-            just shown as one glanceable strip above the path. */}
-        {levelData.tasks?.length > 0 && !allTasksDone && (
-          <div className="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-full shadow-sm border border-slate-100 mt-4">
-            <span className="text-xs sm:text-sm font-bold text-slate-500 whitespace-nowrap">
-              Journey Progress: {completedTaskCount}/{levelData.tasks.length} Steps
-            </span>
-            <div className="flex gap-1.5">
-              {levelData.tasks.map((t) => {
-                const stepDone = childStats?.completedTasks_list?.includes(t.taskId);
-                return (
-                  <div
-                    key={t.taskId}
-                    className={`w-7 sm:w-9 h-2 sm:h-2.5 rounded-full transition-colors ${stepDone
-                      ? 'bg-gradient-to-r from-blue-500 to-cyan-400'
-                      : 'bg-slate-100 border border-dashed border-slate-300'
-                      }`}
-                  />
-                );
-              })}
+        {tasks.length > 0 && (
+          <div className="mt-4 flex items-center gap-3">
+            <div className="flex-1 h-3 rounded-full bg-black/20 overflow-hidden" role="progressbar" aria-label="Level progress" aria-valuemin={0} aria-valuemax={tasks.length} aria-valuenow={completedTaskCount}>
+              <motion.div className="h-full rounded-full bg-yellow-300" initial={false} animate={{ width: `${(completedTaskCount / tasks.length) * 100}%` }} />
             </div>
+            <span className="font-black text-sm tabular-nums">{completedTaskCount}/{tasks.length}</span>
           </div>
         )}
-      </motion.div>
+      </motion.header>
 
-      {/* Level Complete banner — shown when ALL tasks are done */}
       {allTasksDone && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: "spring", bounce: 0.4 }}
-          className="max-w-3xl mx-auto mb-10 z-20 relative"
-        >
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-[2rem] p-6 shadow-2xl border-b-8 border-green-700 flex flex-col sm:flex-row items-center gap-5 text-white">
-            <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 border-4 border-white/40">
-              <FaTrophy size={40} className="text-yellow-300 drop-shadow-md" />
-            </div>
-            <div className="text-center sm:text-left flex-grow">
-              <h2 className="text-2xl font-black drop-shadow">Level Complete! ✓</h2>
-              <p className="text-green-100 font-bold text-sm mt-1">All tasks finished — the next level is now unlocked!</p>
-            </div>
-            <div className="flex items-center gap-2 flex-shrink-0 flex-wrap justify-center">
-              <button
-                onClick={() => setShowAiPractice(true)}
-                className="bg-white/15 border-2 border-white/40 text-white font-black px-5 py-3 rounded-full text-sm hover:bg-white/25 hover:scale-105 transition-all shadow-lg flex items-center gap-2"
-              >
-                🧠 AI Practice Round
-              </button>
-              <button
-                onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}
-                className="bg-white text-green-700 font-black px-6 py-3 rounded-full text-base hover:bg-green-50 hover:scale-105 transition-all shadow-lg"
-              >
-                Next Level →
-              </button>
-            </div>
+        <motion.section initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
+          <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
+          <h2 className="text-2xl font-black text-emerald-900">Level complete!</h2>
+          <p className="font-bold text-emerald-700 mb-4">The next level is now unlocked.</p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <PlayButton onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}>Next level</PlayButton>
+            <PlayButton tone="plain" onClick={() => setShowAiPractice(true)}><FaBrain /> AI practice round</PlayButton>
           </div>
-        </motion.div>
+        </motion.section>
       )}
 
       {showAiPractice && (
@@ -281,137 +212,51 @@ export default function LevelTasksPage() {
         />
       )}
 
-      <motion.div
-        className="flex flex-wrap justify-center items-start gap-6 md:gap-8 w-full max-w-6xl mx-auto z-10 relative pb-20"
-        initial="hidden"
-        animate="visible"
-        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-      >
-        {levelData.tasks && levelData.tasks.length > 0 ? (
-          levelData.tasks
-            .map((task, index) => {
-              const Icon = taskIconMap[task.type?.toLowerCase()] || taskIconMap.default;
-              const taskColor = taskColorMap[task.type?.toLowerCase()] || taskColorMap.default;
-              const isDone = childStats?.completedTasks_list?.includes(task.taskId);
-              const isLocked = task.type?.toLowerCase() !== 'lesson' && !isLessonDone && !isDone;
-              const isNext = task.taskId === nextTaskId;
-              const doneBadge = doneBadgeMap[task.type?.toLowerCase()] || doneBadgeMap.default;
-              const nextTask = levelData.tasks[index + 1];
-              const nextIsLocked = nextTask && nextTask.type?.toLowerCase() !== 'lesson' && !isLessonDone
-                && !childStats?.completedTasks_list?.includes(nextTask.taskId);
+      {tasks.length === 0 && <p className="mt-6 text-center font-bold text-slate-500">No tasks found for this level yet.</p>}
 
-              return (
-                <React.Fragment key={task.taskId}>
-                <motion.div
-                  onClick={() => {
-                    if (isLocked) {
-                      setShakeTaskId(task.taskId);
-                      setTimeout(() => setShakeTaskId(null), 500);
-                      return;
-                    }
-                    router.push(`/learning-zone/subjects/${subjectId}/${levelId}/${task.taskId}`);
-                  }}
-                  className={`${taskColor} text-white rounded-[2.5rem] shadow-xl p-8 text-center flex flex-col items-center justify-center min-h-[240px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 w-full sm:w-[280px] transition-all ${isLocked ? 'opacity-60 saturate-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                  variants={cardVariants}
-                  whileHover={isLocked ? undefined : "hover"}
-                  whileTap={isLocked ? undefined : "tap"}
-                  animate={shakeTaskId === task.taskId ? { x: [0, -8, 8, -8, 8, 0] } : "visible"}
-                >
-                  {/* Decorative overlay for cards */}
-                  <div className="absolute -bottom-5 -right-5 text-white opacity-20 transform rotate-12 group-hover:-rotate-12 transition-transform duration-500 ease-in-out">
-                    <Icon size={100} />
-                  </div>
+      <ol className="mt-6">
+        {tasks.map((task, index) => {
+          const step = STEPS[task.type?.toLowerCase()] || DEFAULT_STEP;
+          const isDone = completedIds.includes(task.taskId);
+          const isLocked = task.type?.toLowerCase() !== 'lesson' && !isLessonDone && !isDone;
+          const isNext = task.taskId === nextTaskId;
+          const Icon = isLocked ? FaLock : isDone ? FaCheck : step.icon;
 
-                  {/* Step order badge, guides a kid on what to do first */}
-                  <div className="absolute top-4 left-4 z-40 w-8 h-8 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center font-black text-sm shadow-inner border border-white/30">
-                    {index + 1}
-                  </div>
+          return (
+            <motion.li key={task.taskId} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="flex gap-3">
+              <div className="flex flex-col items-center">
+                <span className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center text-xl border-b-[5px] ${isDone ? 'bg-emerald-600 text-white border-emerald-800' : isLocked ? 'bg-slate-200 text-slate-400 border-slate-300' : `${theme.solid} text-white border-black/25`} ${isNext ? 'ring-4 ring-amber-300' : ''}`}>
+                  <Icon aria-hidden="true" />
+                </span>
+                {index < tasks.length - 1 && <span className={`w-1.5 flex-1 my-1 rounded-full ${isDone ? 'bg-emerald-400' : 'bg-slate-200'}`} />}
+              </div>
 
-                  {/* Status ribbon: what finishing (or not finishing) this
-                      step actually means, instead of a bare checkmark */}
-                  {isDone ? (
-                    <motion.div
-                      initial={{ scale: 0, rotate: 0 }}
-                      animate={{ scale: 1, rotate: 6 }}
-                      className="absolute top-3 right-3 z-40"
-                    >
-                      <div className={`${doneBadge.color} text-white text-[10px] font-black uppercase tracking-wide pl-2.5 pr-3 py-1.5 rounded-xl shadow-lg border-2 border-white flex items-center gap-1.5 whitespace-nowrap`}>
-                        <doneBadge.icon className="text-xs" /> {doneBadge.text}
-                      </div>
-                    </motion.div>
-                  ) : isLocked ? (
-                    <div className="absolute top-3 right-3 z-40 -rotate-6">
-                      <div className="bg-slate-600 text-white text-[10px] font-black uppercase tracking-wide pl-2.5 pr-3 py-1.5 rounded-xl shadow-lg border-2 border-white flex items-center gap-1.5">
-                        <FaLock className="text-[10px]" /> Locked
-                      </div>
-                    </div>
-                  ) : isNext ? (
-                    <motion.div
-                      className="absolute top-3 right-3 z-40"
-                      animate={{ y: [0, -4, 0] }}
-                      transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-                    >
-                      <div className="bg-white text-blue-600 text-[10px] font-black uppercase tracking-wide pl-2.5 pr-3 py-1.5 rounded-xl shadow-lg border-2 border-blue-400 flex items-center gap-1.5 whitespace-nowrap">
-                        <FaStar className="text-amber-400 text-xs" /> Start Here!
-                      </div>
-                    </motion.div>
-                  ) : null}
-
-                  {isLocked ? (
-                    // Locked state replaces the usual icon/title/badge, centered
-                    // in the card, so it's unmistakable without hiding which
-                    // task (color/icon still show through faintly behind it).
-                    <div className="flex flex-col items-center justify-center gap-3 z-10">
-                      <div className="bg-white/25 p-4 rounded-full shadow-inner">
-                        <FaLock size={30} className="text-white" />
-                      </div>
-                      <h2 className="text-xl font-extrabold drop-shadow-md">Locked</h2>
-                      <p className="text-sm font-bold text-white/90 max-w-[14rem]">
-                        Finish the Lesson first! 📖
-                      </p>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="bg-white/20 p-4 rounded-full mb-4 shadow-inner group-hover:scale-110 transition-transform duration-300">
-                        <Icon size={36} className="text-white" />
-                      </div>
-
-                      <h2 className="text-2xl font-extrabold mb-2 drop-shadow-md z-10 leading-tight line-clamp-2">
-                        {task.taskName
-                          ?.replace(/^\[.*?\]\s*/i, "")
-                          .replace(/^(quizz|quiz|exam|lesson)\s*\d*[:\s-]*\s*/i, "")
-                          .trim()}
-                      </h2>
-
-                      <div className="mt-auto bg-black/20 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wide z-10 flex items-center gap-2">
-                        {task.type}
-                        {isDone && (
-                          <FaCheckCircle className="text-green-300" title="Completed!" />
-                        )}
-                      </div>
-                    </>
-                  )}
-                </motion.div>
-
-                {/* Path connector — only once there's a next card to connect
-                    to, and only where all 3 cards reliably fit on one row
-                    (lg+); below that, cards wrap and a floating connector
-                    would land on the wrong line. */}
-                {index < levelData.tasks.length - 1 && (
-                  <div className="hidden lg:flex items-center flex-shrink-0 -mx-1 mt-[88px]">
-                    <div className={`h-1 w-8 rounded-full ${nextIsLocked ? 'bg-slate-200' : 'bg-gradient-to-r from-sky-300 to-cyan-300'}`} />
-                    <FaChevronRight className={`text-base ${nextIsLocked ? 'text-slate-300' : 'text-cyan-400'}`} />
-                  </div>
+              <motion.button
+                type="button"
+                onClick={() => openTask(task, isLocked)}
+                aria-disabled={isLocked}
+                animate={shakeTaskId === task.taskId ? { x: [0, -8, 8, -8, 8, 0] } : { x: 0 }}
+                className={`flex-1 min-w-0 mb-4 text-left rounded-2xl border-2 border-b-[6px] p-4 flex items-center gap-3 transition-[border-width,background-color] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${isLocked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : `bg-white active:border-b-2 ${isNext ? theme.border : 'border-slate-200'} hover:bg-slate-50`}`}
+              >
+                <span className="flex-1 min-w-0">
+                  <span className={`block font-black uppercase tracking-widest text-[11px] ${isLocked ? 'text-slate-400' : theme.text}`}>
+                    Step {index + 1} · {step.label}{isDone ? ` · ${step.done}!` : ''}
+                  </span>
+                  <span className={`block font-black text-lg leading-snug break-words ${isLocked ? 'text-slate-400' : 'text-slate-800'}`}>
+                    {cleanLabel(task.taskName) || task.taskName}
+                  </span>
+                  {isLocked && <span className="block text-sm font-bold text-slate-400">Finish the lesson first</span>}
+                </span>
+                {!isLocked && (
+                  <span className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${isNext ? `${theme.solid} text-white` : `${theme.soft} ${theme.text}`}`}>
+                    {isDone ? <FaRedo /> : <FaPlay />}
+                  </span>
                 )}
-                </React.Fragment>
-              );
-            })
-        ) : (
-          <p className="text-center text-gray-600 font-bold text-xl bg-white p-8 rounded-2xl shadow-sm">
-            No tasks found for this level yet.
-          </p>
-        )}
-      </motion.div>
+              </motion.button>
+            </motion.li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
