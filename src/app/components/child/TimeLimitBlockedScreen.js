@@ -1,42 +1,49 @@
 "use client";
-import { useEffect, useState } from 'react';
-import { doc, onSnapshot, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '@/firebase/config';
+import { useCallback, useEffect, useState } from 'react';
 import { useChild } from '../../providers/ChildProvider';
 import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
+const POLL_MS = 10000;
+
 export default function TimeLimitBlockedScreen({ status }) {
   const { childUser, setChildUser } = useChild();
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const requestStatus = childUser?.timeExtensionRequest?.status || null;
+  const { id, parentUid } = childUser || {};
 
-  // Live-watch the child's own profile doc while this screen is up, so an
-  // approval from the parent's dashboard clears the block right away —
-  // no refresh needed.
-  useEffect(() => {
-    if (!childUser?.parentUid || !childUser?.id) return;
-    const ref = doc(db, 'users', childUser.parentUid, 'children', childUser.id);
-    const unsubscribe = onSnapshot(ref, (snap) => {
-      if (!snap.exists()) return;
-      const data = snap.data();
-      setChildUser((prev) => (prev ? { ...prev, timeExtensionRequest: data.timeExtensionRequest ?? null } : prev));
+  const callTimeRequest = useCallback(async (action) => {
+    const res = await fetch('/api/time-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ parentUid, childId: id, action }),
     });
-    return () => unsubscribe();
-  }, [childUser?.parentUid, childUser?.id, setChildUser]);
+    if (!res.ok) throw new Error(`Time request failed (${res.status})`);
+    const { status: next } = await res.json();
+    setChildUser((prev) => (prev ? { ...prev, timeExtensionRequest: next ? { status: next } : null } : prev));
+  }, [parentUid, id, setChildUser]);
+
+  // While a request is waiting, check for the parent's answer. Once it is
+  // cleared, LearningGate re-reads the bonus minutes and lifts the block.
+  useEffect(() => {
+    if (requestStatus !== 'pending') return;
+    const timer = setInterval(() => {
+      callTimeRequest('status').catch((err) => console.error(err));
+    }, POLL_MS);
+    return () => clearInterval(timer);
+  }, [requestStatus, callTimeRequest]);
 
   const handleRequestMoreTime = async () => {
-    if (!childUser?.parentUid || !childUser?.id || sending) return;
+    if (sending) return;
     setSending(true);
+    setFailed(false);
     try {
-      const ref = doc(db, 'users', childUser.parentUid, 'children', childUser.id);
-      await updateDoc(ref, {
-        timeExtensionRequest: { status: 'pending', requestedAt: serverTimestamp() },
-      });
-      setChildUser((prev) => (prev ? { ...prev, timeExtensionRequest: { status: 'pending' } } : prev));
+      await callTimeRequest('request');
     } catch (err) {
-      console.error('Failed to send time request', err);
+      console.error(err);
+      setFailed(true);
     } finally {
       setSending(false);
     }
@@ -76,6 +83,9 @@ export default function TimeLimitBlockedScreen({ status }) {
           >
             <FaPaperPlane /> {sending ? 'Sending...' : 'Ask For More Time'}
           </button>
+        )}
+        {failed && (
+          <p className="text-sm font-bold text-rose-500 mt-3">That didn&apos;t send. Please try again.</p>
         )}
           </>
         )}

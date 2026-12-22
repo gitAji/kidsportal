@@ -48,7 +48,11 @@ export function getTimeStatus({ timeLimits, timeUsage = {}, timeBonus = {} } = {
   const dailyLimitMinutes = dailyBaseLimit > 0 ? dailyBaseLimit + dailyBonus : 0;
 
   const weeklyUsedMinutes = weekKeys.reduce((sum, k) => sum + (timeUsage[k] || 0), 0);
-  const weeklyLimitMinutes = timeLimits?.weeklyMinutes || 0;
+  // Minutes a parent approved this week count toward the weekly cap too,
+  // otherwise approving a request leaves a weekly block in place.
+  const weeklyBaseLimit = timeLimits?.weeklyMinutes || 0;
+  const weeklyBonus = weekKeys.reduce((sum, k) => sum + (timeBonus[k] || 0), 0);
+  const weeklyLimitMinutes = weeklyBaseLimit > 0 ? weeklyBaseLimit + weeklyBonus : 0;
 
   const dailyExceeded = enabled && dailyLimitMinutes > 0 && dailyUsedMinutes >= dailyLimitMinutes;
   const weeklyExceeded = enabled && weeklyLimitMinutes > 0 && weeklyUsedMinutes >= weeklyLimitMinutes;
