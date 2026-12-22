@@ -103,7 +103,7 @@ export default function Header({
   };
 
   const navLink = (href) =>
-    `px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+    `px-2.5 xl:px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
       pathname === href
         ? "bg-sky-50 text-sky-600"
         : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -168,7 +168,7 @@ export default function Header({
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image src="/logo-horizontal.png" alt="WonderPupil" width={216} height={40} className="w-auto h-9 sm:h-10 object-contain" priority />
+            <Image src="/logo-horizontal.png" alt="WonderPupil" width={216} height={40} className="w-[min(10rem,35vw)] h-auto sm:w-auto sm:h-10 lg:h-7 xl:h-10 object-contain" priority />
           </Link>
 
           {/* Desktop links */}
@@ -264,13 +264,13 @@ export default function Header({
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <Link href="/child-login" className="hidden sm:flex items-center gap-1.5 text-teal-600 font-bold text-xs px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-100 transition-all">
+                <Link href="/child-login" className="hidden sm:flex items-center gap-1.5 whitespace-nowrap text-teal-600 font-bold text-xs px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-100 transition-all">
                   <FaGraduationCap /> Student Login
                 </Link>
-                <Link href="/login" className="hidden sm:block text-slate-600 font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-slate-100 transition-all">
+                <Link href="/login" className="hidden sm:block whitespace-nowrap text-slate-600 font-bold text-sm px-3 xl:px-4 py-2.5 rounded-xl hover:bg-slate-100 transition-all">
                   Parent Log In
                 </Link>
-                <Link href="/register" className="bg-gradient-to-r from-sky-500 to-indigo-500 text-white py-2.5 px-5 sm:px-7 rounded-xl font-bold text-sm shadow-md shadow-sky-200/60 hover:-translate-y-0.5 hover:shadow-sky-300/60 active:translate-y-0 transition-all">
+                <Link href="/register" className="bg-gradient-to-r from-sky-500 to-indigo-500 text-white py-2.5 px-3 sm:px-7 whitespace-nowrap rounded-xl font-bold text-sm shadow-md shadow-sky-200/60 hover:-translate-y-0.5 hover:shadow-sky-300/60 active:translate-y-0 transition-all">
                   Start Free →
                 </Link>
               </div>
