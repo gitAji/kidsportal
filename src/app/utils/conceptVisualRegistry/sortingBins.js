@@ -2,6 +2,7 @@ import SortingBins from '@/app/components/ui/concept-visuals/SortingBins';
 
 const MATERIALS = [{
   prompt: 'What is each object made of?',
+  hint: 'Look closely — does it feel hard and shiny like metal, bendy like plastic, soft like fabric, or does it come from a tree like wood?',
   bins: [
     { label: 'Wood', emoji: '🪵' }, { label: 'Plastic', emoji: '🧴' },
     { label: 'Metal', emoji: '🔧' }, { label: 'Fabric', emoji: '🧶' },
@@ -18,6 +19,7 @@ const MATERIALS = [{
 
 const ANIMAL_GROUPS = [{
   prompt: 'Sort each animal into its group',
+  hint: 'Mammals have fur and feed their babies milk. Birds have feathers and wings. Fish live in water and have scales.',
   bins: [
     { label: 'Mammals', emoji: '🐾' }, { label: 'Birds', emoji: '🪶' }, { label: 'Fish', emoji: '🐠' },
   ],

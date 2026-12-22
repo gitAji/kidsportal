@@ -1,7 +1,7 @@
 "use client";
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -37,11 +37,23 @@ export default function SequenceOrderer({ scenarios, onComplete }) {
   const [index, setIndex] = useState(0);
   const [tapped, setTapped] = useState([]);
   const [shake, setShake] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const scenario = SCENARIOS[index];
   const order = useMemo(() => shuffledIndices(scenario.steps.length, index + 3), [scenario, index]);
   const isLast = index === SCENARIOS.length - 1;
   const complete = tapped.length === scenario.steps.length;
   const correct = complete && tapped.every((v, i) => v === i);
+  // The next step in the right order is always position `tapped.length` —
+  // a hint glows just that one step, the actual next move, not the answer
+  // to the whole sequence.
+  const nextCorrectIdx = !complete ? tapped.length : -1;
+
+  useEffect(() => { setShowHint(false); }, [index, tapped.length]);
+
+  const toggleHint = () => {
+    setShowHint((v) => !v);
+    if (!showHint) speak(scenario.hint || 'Think about what happens first, then what comes next.');
+  };
 
   const tapStep = useCallback((originalIdx) => {
     if (tapped.includes(originalIdx)) return;
@@ -74,9 +86,19 @@ export default function SequenceOrderer({ scenarios, onComplete }) {
       </div>
 
       <h3 className="text-lg sm:text-xl font-black text-slate-700 text-center mb-1">{scenario.title}</h3>
-      <p className="text-sm font-bold text-slate-400 mb-4 text-center">
+      <p className="text-sm font-bold text-slate-400 mb-3 text-center">
         {correct ? "Great job — that's the right order!" : 'Tap the steps in the order they should happen'}
       </p>
+
+      {!complete && (
+        <button
+          type="button"
+          onClick={toggleHint}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black border-2 transition-all active:scale-95 mb-4 ${showHint ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-white border-amber-200 text-amber-500 hover:bg-amber-50'}`}
+        >
+          <FaLightbulb className="text-[10px]" /> Gentle Hint
+        </button>
+      )}
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -91,16 +113,21 @@ export default function SequenceOrderer({ scenarios, onComplete }) {
             const position = tapped.indexOf(originalIdx);
             const isTapped = position !== -1;
             const isWrongBatch = complete && !correct && isTapped;
+            const isHinted = showHint && !isTapped && originalIdx === nextCorrectIdx;
             return (
-              <button
+              <motion.button
                 key={originalIdx}
                 onClick={() => tapStep(originalIdx)}
                 disabled={isTapped}
+                animate={isHinted ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+                transition={isHinted ? { repeat: Infinity, duration: 1 } : undefined}
                 className={`flex items-center gap-3 px-4 py-3 rounded-2xl border-2 text-left font-bold text-sm sm:text-base transition-colors ${
                   isWrongBatch
                     ? 'bg-rose-50 border-rose-300 text-rose-600'
                     : isTapped
                     ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                    : isHinted
+                    ? 'bg-amber-50 border-amber-400'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50'
                 }`}
               >
@@ -108,7 +135,7 @@ export default function SequenceOrderer({ scenarios, onComplete }) {
                   {isTapped ? position + 1 : ''}
                 </span>
                 {scenario.steps[originalIdx]}
-              </button>
+              </motion.button>
             );
           })}
         </motion.div>

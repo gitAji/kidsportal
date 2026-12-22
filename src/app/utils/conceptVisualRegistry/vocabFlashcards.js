@@ -6,10 +6,10 @@ import VocabFlashcards from '@/app/components/ui/concept-visuals/VocabFlashcards
 const TA = 'ta-IN';
 
 const GREETINGS = [
-  { emoji: '🙏', word: 'வணக்கம்', meaning: 'Hello' },
-  { emoji: '🙏', word: 'நன்றி', meaning: 'Thank you' },
-  { emoji: '🤔', word: 'எப்படி இருக்கீங்க?', meaning: 'How are you?' },
-  { emoji: '😅', word: 'மன்னிக்கவும்', meaning: 'Sorry / excuse me' },
+  { emoji: '🙏', word: 'வணக்கம்', meaning: 'Hello', hint: 'You say this when you first see someone — hands together!' },
+  { emoji: '🙏', word: 'நன்றி', meaning: 'Thank you', hint: 'You say this when someone helps you or gives you something.' },
+  { emoji: '🤔', word: 'எப்படி இருக்கீங்க?', meaning: 'How are you?', hint: "You ask this to find out if someone's doing well." },
+  { emoji: '😅', word: 'மன்னிக்கவும்', meaning: 'Sorry / excuse me', hint: 'You say this when you make a mistake or bump into someone.' },
 ];
 
 const NUMBERS_1_10 = [
