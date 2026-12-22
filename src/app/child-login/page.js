@@ -63,7 +63,7 @@ function StudentLogin() {
       accent="teal"
       icon={<FaUserGraduate />}
       title="Student login"
-      subtitle="Type your name and password to start."
+      subtitle="Type your username and password to start."
       footer={<p>Forgot your password? Ask your parent. They can see it on their dashboard.</p>}
     >
       {error

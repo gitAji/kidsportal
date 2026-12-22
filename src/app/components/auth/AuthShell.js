@@ -50,7 +50,7 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <Link href="/" className="relative block h-11 w-36">
+        <Link href="/" className="relative block h-16 w-36">
           <Image src="/logo.png" alt="KidsPortal home" fill sizes="144px" className="object-contain object-left" priority />
         </Link>
         <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
