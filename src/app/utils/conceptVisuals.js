@@ -53,6 +53,11 @@ import punctuationPicker from './conceptVisualRegistry/punctuationPicker';
 import sentenceBuilder from './conceptVisualRegistry/sentenceBuilder';
 import vocabFlashcards from './conceptVisualRegistry/vocabFlashcards';
 import wasteSortingBins from './conceptVisualRegistry/wasteSortingBins';
+// lifeSkillsScenarios existed as a file with real entries but was never
+// imported/spread below — its 8 lessons were silently never wired to any
+// visual. Fixing that here while adding tamilScenarios for the same reason.
+import lifeSkillsScenarios from './conceptVisualRegistry/lifeSkillsScenarios';
+import tamilScenarios from './conceptVisualRegistry/tamilScenarios';
 
 const CONCEPT_VISUALS = {
   ...shapeExplorer,
@@ -88,6 +93,8 @@ const CONCEPT_VISUALS = {
   ...sentenceBuilder,
   ...vocabFlashcards,
   ...wasteSortingBins,
+  ...lifeSkillsScenarios,
+  ...tamilScenarios,
 };
 
 export function getConceptVisual(taskId) {
