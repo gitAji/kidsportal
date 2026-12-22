@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import { FaSeedling, FaCompass, FaRocket, FaGraduationCap } from "react-icons/fa";
 
-// The four learning bands from KidsPortal's curriculum framework — each a
+// The four learning bands from WonderPupil's curriculum framework — each a
 // "world" the child progresses through, mapped to real-world benchmarks
 // (Cambridge Primary/Lower Secondary stages, CSTA levels, UK KS1-3).
 const bands = [

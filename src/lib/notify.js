@@ -17,7 +17,7 @@ export async function notifyUser(uid, { title, message }) {
         adminDb.collection('notifications').add({
             userId: uid, title, message, read: false, timestamp: FieldValue.serverTimestamp(),
         }),
-        adminAuth.getUser(uid).then(({ email }) => sendMail({ to: email, subject: title, text: `${message}\n\n— KidsPortal` })),
+        adminAuth.getUser(uid).then(({ email }) => sendMail({ to: email, subject: title, text: `${message}\n\n— WonderPupil` })),
     ]));
 }
 
@@ -48,7 +48,7 @@ export async function notifyUpgrade(uid, plan, key) {
     const name = plan === 'ai_tutor_pack' ? 'the AI Tutor Pack' : plan === 'premium_yearly' ? 'Premium (yearly)' : 'Premium (monthly)';
     const email = await adminAuth.getUser(uid).then((u) => u.email).catch(() => uid);
     await Promise.all([
-        notifyUser(uid, { title: 'Your KidsPortal upgrade is active', message: `Thank you! Your account now has ${name}.` }),
+        notifyUser(uid, { title: 'Your WonderPupil upgrade is active', message: `Thank you! Your account now has ${name}.` }),
         notifyAdmins({ title: 'New upgrade', message: `${email} upgraded to ${name}.` }),
     ]);
 }

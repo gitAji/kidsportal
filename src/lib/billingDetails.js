@@ -1,5 +1,5 @@
 // How a family got what they have: card or other payment method, promo code,
-// free access given by KidsPortal, or free trial. Stripe is the source of truth,
+// free access given by WonderPupil, or free trial. Stripe is the source of truth,
 // so this also works for people who paid before these details were shown.
 import { getStripe } from '@/lib/stripe';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
@@ -93,7 +93,7 @@ export function familyBilling(user = {}, { subscriptions = [], invoices = [] } =
     if (access === 'paid') {
         if (promo?.free) how = `Promo code ${promo.label}`;
         else how = [method || 'Stripe', promo && `promo code ${promo.label}`].filter(Boolean).join(' + ');
-    } else if (access === 'granted') how = 'Free access given by KidsPortal';
+    } else if (access === 'granted') how = 'Free access given by WonderPupil';
     else if (access === 'trial') how = 'Free trial, nothing paid yet';
     else how = 'Not paying';
 

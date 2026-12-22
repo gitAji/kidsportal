@@ -36,8 +36,8 @@ const CONTACT_CHANNELS = [
     icon: <FaEnvelope />,
     color: "bg-blue-50 text-blue-600",
     label: "Email Us",
-    value: "support@kidsportal.com",
-    href: "mailto:support@kidsportal.com",
+    value: "support@wonderpupil.com",
+    href: "mailto:support@wonderpupil.com",
     desc: "We typically reply within one business day.",
   },
   {

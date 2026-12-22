@@ -38,7 +38,7 @@ const HowWeMakeLearningFunSection = () => {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest mb-6"
         >
           <HiSparkles className="w-3 h-3" />
-          <span>The KidsPortal Magic</span>
+          <span>The WonderPupil Magic</span>
         </motion.div>
         <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">
           How We Make <br className="md:hidden" />

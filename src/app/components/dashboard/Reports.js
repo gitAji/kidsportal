@@ -160,7 +160,7 @@ const Reports = ({ childData }) => {
 
     doc.line(196, 175, 256, 175);
     doc.text("Authorized Signature", 226, 182, { align: "center" });
-    doc.text("KidsPortal Team", 226, 170, { align: "center" });
+    doc.text("WonderPupil Team", 226, 170, { align: "center" });
 
     doc.save(`${childData.name}-${awardLevel}-Certificate.pdf`);
   };

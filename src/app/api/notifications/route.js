@@ -25,7 +25,7 @@ export const POST = async (req) => {
                 const isTeacher = !!user.email && (await adminDb.doc(`teachers/${user.email.toLowerCase()}`).get()).exists;
                 await Promise.all([
                     notifyUser(uid, {
-                        title: 'Welcome to KidsPortal',
+                        title: 'Welcome to WonderPupil',
                         message: isTeacher
                             ? 'We have your teacher application. We will review it before you can add content.'
                             : 'Thanks for signing up. Add a learner from your dashboard to get started.',

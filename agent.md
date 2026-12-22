@@ -1,4 +1,4 @@
-# KidsPortal Agent Status
+# WonderPupil Agent Status
 
 ## Recent Updates
 - **Child Login to Learning Zone Redirect**: Addressed navigation issues and secured redirect to the Learning Zone upon child login.

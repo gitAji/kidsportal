@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
               Terms of <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500">Service</span>
             </h1>
             <p className="text-slate-500 max-w-2xl mx-auto text-lg font-medium leading-relaxed">
-              Clear rules for a safe and inspiring community. By joining KidsPortal, you agree to follow these guidelines.
+              Clear rules for a safe and inspiring community. By joining WonderPupil, you agree to follow these guidelines.
             </p>
             <div className="mt-8 text-[10px] font-black text-slate-400 uppercase tracking-[3px]">
               Valid from: March 1, 2026 &middot; Last updated: October 31, 2026
@@ -58,7 +58,7 @@ export default function TermsOfServicePage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaFileContract} title="1. Your Agreement" color="bg-indigo-600" />
               <p className="text-slate-600 leading-relaxed text-lg">
-                By using our services, you agree to these Terms of Service and our <Link href="/privacy" className="text-indigo-600 font-bold hover:underline decoration-2 underline-offset-4">Privacy Policy</Link>. You must be at least 18 years old or have the express permission of a parent or guardian to manage an account on KidsPortal.
+                By using our services, you agree to these Terms of Service and our <Link href="/privacy" className="text-indigo-600 font-bold hover:underline decoration-2 underline-offset-4">Privacy Policy</Link>. You must be at least 18 years old or have the express permission of a parent or guardian to manage an account on WonderPupil.
               </p>
             </div>
 
@@ -128,7 +128,7 @@ export default function TermsOfServicePage() {
                 &quot;Every lesson is a treasure, every game is a masterpiece.&quot;
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                All content, characters, and educational materials are protected by international copyright laws and remain the exclusive property of KidsPortal. You may not copy, sell, or distribute our content without written consent.
+                All content, characters, and educational materials are protected by international copyright laws and remain the exclusive property of WonderPupil. You may not copy, sell, or distribute our content without written consent.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export default function TermsOfServicePage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaExternalLinkAlt} title="7. Third-Party Links" color="bg-cyan-600" />
               <p className="text-slate-600 leading-relaxed text-lg">
-                Our site may link out to third-party websites or services that are not owned or controlled by KidsPortal. Each of those sites has its own terms and conditions and its own privacy policy, which are separate from ours and are not something we write or control.
+                Our site may link out to third-party websites or services that are not owned or controlled by WonderPupil. Each of those sites has its own terms and conditions and its own privacy policy, which are separate from ours and are not something we write or control.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 If you choose to visit or use a linked third-party site, you do so at your own discretion and must follow that site&apos;s own terms and conditions. We are not responsible for the content, policies, or practices of any third-party site, and including a link does not mean we endorse it.
@@ -164,7 +164,7 @@ export default function TermsOfServicePage() {
                 <p className="text-indigo-200 mb-8 font-medium">
                   Have questions about our rules or your rights? Our support team is here to help clarify anything.
                 </p>
-                <a href="mailto:support@kidsportal.com" className="inline-flex items-center gap-3 px-10 py-4 bg-white text-slate-900 rounded-2xl font-black uppercase tracking-[2px] text-xs hover:bg-indigo-100 transition-all">
+                <a href="mailto:support@wonderpupil.com" className="inline-flex items-center gap-3 px-10 py-4 bg-white text-slate-900 rounded-2xl font-black uppercase tracking-[2px] text-xs hover:bg-indigo-100 transition-all">
                   Send to Support Team
                 </a>
               </div>

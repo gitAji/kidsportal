@@ -529,7 +529,7 @@ export default function SuperAdminDashboard() {
                     </div>
                     <div>
                         <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Platform</p>
-                        <p className="text-white font-bold">KidsPortal v2.0</p>
+                        <p className="text-white font-bold">WonderPupil v2.0</p>
                     </div>
                 </div>
                 <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-4">

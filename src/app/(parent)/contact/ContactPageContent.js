@@ -11,8 +11,8 @@ const channels = [
     color: "bg-blue-50 text-blue-600",
     hoverBorder: "hover:border-blue-100 hover:border-b-blue-500",
     label: "Email Us",
-    value: "support@kidsportal.com",
-    href: "mailto:support@kidsportal.com",
+    value: "support@wonderpupil.com",
+    href: "mailto:support@wonderpupil.com",
     desc: "Drop us a line anytime — we typically reply within one business day.",
   },
   {

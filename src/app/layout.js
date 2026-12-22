@@ -15,8 +15,8 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const DEFAULT_TITLE = "KidsPortal — Fun, Safe Learning for Grades 1-10";
-const DEFAULT_DESCRIPTION = "KidsPortal is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.";
+const DEFAULT_TITLE = "WonderPupil — Fun, Safe Learning for Grades 1-10";
+const DEFAULT_DESCRIPTION = "WonderPupil is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

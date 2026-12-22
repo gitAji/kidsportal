@@ -4,10 +4,10 @@ import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const metadata = {
   title: "Explore Our Subjects & Curriculum",
-  description: "Browse KidsPortal's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
+  description: "Browse WonderPupil's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
   openGraph: {
-    title: "Explore Our Subjects & Curriculum | KidsPortal",
-    description: "Browse KidsPortal's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
+    title: "Explore Our Subjects & Curriculum | WonderPupil",
+    description: "Browse WonderPupil's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
   },
 };
 
@@ -32,7 +32,7 @@ function buildCourseListJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "KidsPortal Curriculum",
+    name: "WonderPupil Curriculum",
     itemListElement: subjectNames.map((name, index) => ({
       "@type": "ListItem",
       position: index + 1,

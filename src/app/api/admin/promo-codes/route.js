@@ -77,7 +77,7 @@ export async function POST(request) {
         const couponParams = {
             percent_off: pct,
             duration,
-            name: `KidsPortal promo: ${code.trim().toUpperCase()}`,
+            name: `WonderPupil promo: ${code.trim().toUpperCase()}`,
         };
         if (duration === 'repeating') couponParams.duration_in_months = Number(durationInMonths);
 

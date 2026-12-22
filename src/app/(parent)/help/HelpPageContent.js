@@ -153,7 +153,7 @@ export default function HelpPage() {
       <section className="py-24 bg-slate-50/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">How KidsPortal Works</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">How WonderPupil Works</h2>
             <p className="text-slate-500 font-medium max-w-lg mx-auto">Discover how we make learning an adventure for your children in 4 simple steps.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
@@ -260,7 +260,7 @@ export default function HelpPage() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <a
-                  href="mailto:help@kidsportal.com"
+                  href="mailto:help@wonderpupil.com"
                   className="w-full sm:w-auto bg-white text-slate-900 px-12 py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 hover:bg-blue-50 transition-all shadow-xl"
                 >
                   <FaEnvelope className="text-blue-500" /> Ask a Teacher

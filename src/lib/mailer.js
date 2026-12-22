@@ -14,6 +14,6 @@ export async function sendMail({ to, subject, text, attachments }) {
         return false;
     }
     if (!to) return false;
-    await transport.sendMail({ from: `"KidsPortal" <${user}>`, to, subject, text, attachments });
+    await transport.sendMail({ from: `"WonderPupil" <${user}>`, to, subject, text, attachments });
     return true;
 }

@@ -475,7 +475,7 @@ function TeacherAdminPageContent() {
                         <h2 className="text-2xl font-black text-slate-900 mb-4">Which class?</h2>
                         {GRADES.length === 0 && (
                             <p className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 text-lg text-amber-900">
-                                You have no classes yet. Please ask the KidsPortal team to add your classes (use “Help &amp; Messages” in the menu).
+                                You have no classes yet. Please ask the WonderPupil team to add your classes (use “Help &amp; Messages” in the menu).
                             </p>
                         )}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FaShieldAlt, FaHeart, FaChalkboardTeacher } from "react-icons/fa";
 import CountrySelector from "../../ui/CountrySelector";
 
@@ -75,8 +76,10 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-2xl">🎓</span>
-              <span className="text-white font-black text-xl tracking-tight">KidsPortal</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1">
+                <Image src="/logo-mark.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+              </span>
+              <span className="text-white font-black text-xl tracking-tight">WonderPupil</span>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
               A safe, engaging, and ad-free learning platform built for kids aged 5–16.
@@ -106,7 +109,7 @@ export default function Footer() {
       <div className="border-t border-slate-800/60 py-5 px-4">
         <div className="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-4">
-            <span>© {year} KidsPortal. All rights reserved.</span>
+            <span>© {year} WonderPupil. All rights reserved.</span>
             <span className="hidden sm:flex items-center gap-1.5">
               Made with <FaHeart className="text-rose-400 text-[10px]" /> for curious minds
             </span>

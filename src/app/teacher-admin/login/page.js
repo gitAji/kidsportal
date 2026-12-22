@@ -154,7 +154,7 @@ function TeacherLoginPage() {
             accent="indigo"
             icon={<FaChalkboardTeacher />}
             title="Teacher log in"
-            subtitle={registering ? "Apply to teach on KidsPortal." : "Open your teacher dashboard."}
+            subtitle={registering ? "Apply to teach on WonderPupil." : "Open your teacher dashboard."}
             footer={<p>Need help? <Link href="/contact" className={accentLink("indigo")}>Contact support</Link></p>}
         >
             <div className="mb-5 flex gap-1 rounded-xl bg-slate-100 p-1">

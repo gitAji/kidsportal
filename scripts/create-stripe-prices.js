@@ -1,6 +1,6 @@
 // scripts/create-stripe-prices.js
 // Run once: STRIPE_SECRET_KEY=sk_... node scripts/create-stripe-prices.js
-// Creates KidsPortal Premium product + native prices in USD, EUR, GBP, NOK, SEK, DKK
+// Creates WonderPupil Premium product + native prices in USD, EUR, GBP, NOK, SEK, DKK
 // Then prints all price IDs to add to .env.local
 //
 // Uses whichever key you pass in — a sk_test_... key creates test-mode prices,
@@ -27,10 +27,10 @@ const PRICES = [
 ];
 
 async function main() {
-    console.log('Creating KidsPortal Premium product...');
+    console.log('Creating WonderPupil Premium product...');
 
     const product = await stripe.products.create({
-        name: 'KidsPortal Premium',
+        name: 'WonderPupil Premium',
         description: 'Full access to all grades, unlimited practice sessions & up to 10 child accounts.',
         metadata: { app: 'kidsportal' },
     });
@@ -74,10 +74,10 @@ async function main() {
         console.log(`NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID_${cur.toUpperCase()}=${results.yearly[cur]}`);
     }
 
-    console.log('\nCreating KidsPortal AI Tutor Pack add-on product...');
+    console.log('\nCreating WonderPupil AI Tutor Pack add-on product...');
 
     const aiTutorProduct = await stripe.products.create({
-        name: 'KidsPortal AI Tutor Pack',
+        name: 'WonderPupil AI Tutor Pack',
         description: 'Unlocks the AI Tutor Assistant on every lesson: simpler explanations, live examples, and challenge questions.',
         metadata: { app: 'kidsportal', addon: 'ai_tutor_pack' },
     });
