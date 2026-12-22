@@ -1,5 +1,5 @@
 import { getToken, passedLoginCheck } from '@/lib/session';
-import { getAccountStatus, requestApproval } from '@/lib/accountStatus';
+import { getAccountStatus } from '@/lib/accountStatus';
 import { safeErrorResponse } from '@/lib/apiError';
 
 // What a signed-in parent still has to do before the workspace opens. Answers
@@ -11,8 +11,7 @@ export async function GET(request) {
 
         if (!(await passedLoginCheck(token))) return Response.json({ state: 'code' });
 
-        const { state, user } = await getAccountStatus(token.uid);
-        if (state === 'pending') await requestApproval(user);
+        const { state } = await getAccountStatus(token.uid);
         return Response.json({ state });
     } catch (error) {
         return safeErrorResponse('Account status error:', error, 'Could not check your account.');

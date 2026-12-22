@@ -8,8 +8,7 @@ import { auth } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
 
-// Sign-up asks for as little as possible. The name is here because an admin
-// sees it when approving the account.
+// Sign-up asks for as little as possible; the child is added on the next screen.
 export default function RegisterPage() {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -27,8 +26,8 @@ export default function RegisterPage() {
     return () => { cancelled = true; };
   }, [router]);
 
-  // New accounts confirm their email and wait for approval on /account-status,
-  // which passes approved ones straight on to the set-up screen.
+  // Email sign-ups confirm their address on /account-status. Google accounts
+  // pass straight through to the set-up screen.
   const run = async (signUp) => {
     setError("");
     setLoading(true);
@@ -51,7 +50,7 @@ export default function RegisterPage() {
       accent="blue"
       icon={<FaRocket />}
       title="Create your free account"
-      subtitle="Takes a minute. We check each new account before it opens."
+      subtitle="Set up your child in about a minute."
       footer={<p>Already have an account? <Link href="/login" className={accentLink("blue")}>Parent log in</Link></p>}
     >
       {error === "TEACHER_PROHIBITED" ? (

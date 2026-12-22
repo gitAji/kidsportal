@@ -45,7 +45,7 @@ export default function OnboardingPage() {
         return;
       }
       try {
-        // Email verification, admin approval and the sign-in code come first.
+        // Email verification and the sign-in code come first.
         if ((await fetchAccountState()) !== "ok") {
           router.replace("/account-status?next=/onboarding");
           return;

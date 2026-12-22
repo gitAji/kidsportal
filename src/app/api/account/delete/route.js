@@ -59,6 +59,7 @@ export async function POST(request) {
 
         await deleteQueryResults(adminDb.collection('reportRequests').where('parentUid', '==', verifiedUid));
         await deleteQueryResults(adminDb.collection('notifications').where('userId', '==', verifiedUid));
+        // Left over from the former approval step; holds the parent's email.
         await adminDb.doc(`approvals/${verifiedUid}`).delete();
         await adminDb.doc(`loginChecks/${verifiedUid}`).delete();
         await userRef.delete();

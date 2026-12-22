@@ -23,7 +23,7 @@ export async function POST(request) {
         }
 
         if ((await getAccountStatus(verifiedUid)).state !== 'ok') {
-            return NextResponse.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
+            return NextResponse.json({ error: 'Please verify your email first.' }, { status: 403 });
         }
 
         const priceId = process.env.NEXT_PUBLIC_STRIPE_AI_TUTOR_PRICE_ID;

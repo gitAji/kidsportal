@@ -16,7 +16,7 @@ export async function POST(request) {
         if (!adminDb) return Response.json({ error: 'Internal Server Error' }, { status: 500 });
 
         if ((await getAccountStatus(parentUid)).state !== 'ok') {
-            return Response.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
+            return Response.json({ error: 'Please verify your email first.' }, { status: 403 });
         }
 
         const body = await request.json();

@@ -1,9 +1,8 @@
 "use client";
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { FaCheck, FaEnvelopeOpenText, FaHourglassHalf, FaKey, FaTimesCircle, FaSpinner } from 'react-icons/fa';
+import { FaCheck, FaEnvelopeOpenText, FaKey, FaSpinner } from 'react-icons/fa';
 import { auth } from '@/firebase/config';
 import { resendVerificationEmail } from '@/firebase/auth';
 import { fetchAccountState } from '@/app/utils/accountStatus';
@@ -11,11 +10,9 @@ import { postJson } from '@/app/utils/apiClient';
 import { safeRedirect } from '@/app/utils/safeRedirect';
 import AuthShell, { AuthButton, AuthNotice } from '@/app/components/auth/AuthShell';
 
-const STEPS = ['Verify email', 'Approval', 'Start learning'];
+const STEPS = ['Verify email', 'Start learning'];
 const VIEWS = {
     verify: { icon: <FaEnvelopeOpenText />, title: 'Check your inbox', step: 0 },
-    pending: { icon: <FaHourglassHalf />, title: 'Waiting for approval', step: 1 },
-    rejected: { icon: <FaTimesCircle />, title: 'Account not approved' },
     code: { icon: <FaKey />, title: 'Enter your sign-in code' },
 };
 const secondary = 'w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60';
@@ -52,8 +49,8 @@ function AccountStatus() {
     }), [router, check]);
 
     useEffect(() => {
-        if (state !== 'verify' && state !== 'pending') return;
-        const timer = setInterval(() => check().catch(() => { }), state === 'verify' ? 10000 : 30000);
+        if (state !== 'verify') return;
+        const timer = setInterval(() => check().catch(() => { }), 10000);
         return () => clearInterval(timer);
     }, [state, check]);
 
@@ -102,7 +99,7 @@ function AccountStatus() {
             {view && (
                 <div className="text-center">
                     {view.step !== undefined && (
-                        <ol className="mb-6 grid grid-cols-3 gap-2" aria-label="Sign-up progress">
+                        <ol className="mb-6 grid grid-cols-2 gap-2" aria-label="Sign-up progress">
                             {STEPS.map((label, i) => (
                                 <li key={label} aria-current={i === view.step ? 'step' : undefined} className="space-y-2">
                                     <span className={`flex h-1.5 rounded-full ${i <= view.step ? 'bg-blue-600' : 'bg-slate-200'}`} />
@@ -115,8 +112,6 @@ function AccountStatus() {
                     )}
                     <p className="mb-6 text-slate-600">
                         {state === 'verify' && <>We sent a link to <strong className="break-words">{email}</strong>. Open it, then come back here.</>}
-                        {state === 'pending' && <>Your email is confirmed. Our team is reviewing your account and will email <strong className="break-words">{email}</strong> when it is ready.</>}
-                        {state === 'rejected' && <>Please contact us if you think this is a mistake.</>}
                         {state === 'code' && <>You asked for a code at every sign-in. It was sent to your email.</>}
                     </p>
 
@@ -127,10 +122,6 @@ function AccountStatus() {
                                 <button className={secondary} disabled={busy} onClick={() => run(async () => { await resendVerificationEmail(); say('Sent again. Check your spam folder too.'); })}>Send the email again</button>
                             </>
                         )}
-                        {state === 'pending' && (
-                            <AuthButton type="button" disabled={busy} onClick={() => run(async () => { if ((await check()) === 'pending') say('Still waiting. We will email you.'); })}>Check again</AuthButton>
-                        )}
-                        {state === 'rejected' && <Link className={`${secondary} block`} href="/contact">Contact us</Link>}
                         {state === 'code' && (
                             <form onSubmit={submitCode} className="space-y-3">
                                 <label htmlFor="signin-code" className="sr-only">6-digit code</label>
