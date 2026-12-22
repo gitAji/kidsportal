@@ -17,10 +17,16 @@ import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "EducationalOrganization",
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
+  description: "KidsPortal is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: "support@kidsportal.com",
+  },
 };
 
 const WEBSITE_JSON_LD = {
