@@ -153,7 +153,7 @@ export default function BillingPage() {
     const isPaid = ["premium_monthly", "premium_yearly"].includes(sub?.plan);
     const isTrial = sub?.plan === "trial";
     const isActive = sub?.status === "active" || sub?.status === "trialing";
-    // Free access given by the KidsPortal team counts as premium, trial or not.
+    // Free access given by the WonderPupil team counts as premium, trial or not.
     const granted = billing?.access === "granted";
     const isExpired = sub?.status === "expired" && !granted;
     const promo = billing?.promo;
@@ -270,7 +270,7 @@ export default function BillingPage() {
                     <div className="p-6 space-y-4">
                         {granted && (
                             <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
-                                The KidsPortal team gave your family free premium access{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}. There is nothing to pay.
+                                The WonderPupil team gave your family free premium access{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}. There is nothing to pay.
                             </p>
                         )}
                         {promo && (

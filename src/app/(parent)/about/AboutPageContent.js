@@ -57,7 +57,7 @@ export default function AboutUsPage() {
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500">Pure Magic.</span>
                         </h1>
                         <p className="text-slate-500 max-w-2xl mx-auto text-xl font-medium leading-relaxed">
-                            KidsPortal was founded with a single, radical idea: that education should be as engaging as a child&apos;s favorite game.
+                            WonderPupil was founded with a single, radical idea: that education should be as engaging as a child&apos;s favorite game.
                         </p>
                     </motion.div>
                 </div>
@@ -100,7 +100,7 @@ export default function AboutUsPage() {
                                 In 2024, a team of educators and developers stood in front of a white board with one question: <span className="italic">&quot;Why does learning feel like a chore?&quot;</span>
                             </p>
                             <p className="text-slate-500 leading-relaxed mb-8">
-                                We noticed that children could memorize complex game mechanics in hours but struggled with basic grammar in weeks. We realized the problem wasn&apos;t the children—it was the format. KidsPortal was built to bridge that gap, using gamification, interactivity, and emotional storytelling to teach the national curriculum.
+                                We noticed that children could memorize complex game mechanics in hours but struggled with basic grammar in weeks. We realized the problem wasn&apos;t the children—it was the format. WonderPupil was built to bridge that gap, using gamification, interactivity, and emotional storytelling to teach the national curriculum.
                             </p>
                             <div className="flex items-center gap-6">
                                 <div className="flex -space-x-3">

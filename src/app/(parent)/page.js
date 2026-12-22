@@ -21,11 +21,11 @@ const ORGANIZATION_JSON_LD = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  description: "KidsPortal is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.",
+  description: "WonderPupil is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: "support@kidsportal.com",
+    email: "support@wonderpupil.com",
   },
 };
 
@@ -87,7 +87,7 @@ const FEATURES = [
 // rather than one large pull-quote, so several can be scanned at once.
 const REVIEWS = [
   {
-    quote: "My son used to struggle with math, but since joining KidsPortal, he asks to 'play math' every single day. The progress is night and day!",
+    quote: "My son used to struggle with math, but since joining WonderPupil, he asks to 'play math' every single day. The progress is night and day!",
     name: "Sarah Jenkins",
     role: "Parent of a 3rd Grader",
     initial: "S",

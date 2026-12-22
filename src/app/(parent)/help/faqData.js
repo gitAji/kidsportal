@@ -19,11 +19,11 @@ export const faqs = [
   {
     category: "getting-started",
     question: "Which devices are supported for learning?",
-    answer: "KidsPortal is built for the modern world. It works beautifully on tablets (iPad/Android), laptops, and desktop computers. Progress is saved automatically regardless of the device used."
+    answer: "WonderPupil is built for the modern world. It works beautifully on tablets (iPad/Android), laptops, and desktop computers. Progress is saved automatically regardless of the device used."
   },
   {
     category: "safety",
     question: "Is the learning environment secure?",
-    answer: "Yes, 100%. KidsPortal is a digital safe-haven. There are no ads, no external chat, and no tracking. We focus entirely on providing a pure, distracted-free learning experience."
+    answer: "Yes, 100%. WonderPupil is a digital safe-haven. There are no ads, no external chat, and no tracking. We focus entirely on providing a pure, distracted-free learning experience."
   }
 ];

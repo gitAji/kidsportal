@@ -78,11 +78,11 @@ export default function ParentSidebar() {
                             >
                                 <div className="p-2 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
                                     <Image
-                                        src="/logo.png"
-                                        alt="KidsPortal"
-                                        width={40}
-                                        height={40}
-                                        className="w-auto h-10 object-contain"
+                                        src="/logo-horizontal.png"
+                                        alt="WonderPupil"
+                                        width={173}
+                                        height={32}
+                                        className="w-auto h-8 object-contain"
                                         priority
                                     />
                                 </div>
@@ -90,11 +90,11 @@ export default function ParentSidebar() {
                         ) : (
                             <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center group-hover:bg-blue-50 transition-all overflow-hidden p-1">
                                 <Image
-                                    src="/logo.png"
-                                    alt="K"
+                                    src="/logo-mark.png"
+                                    alt="WonderPupil"
                                     width={40}
                                     height={40}
-                                    className="w-full h-full object-contain scale-150"
+                                    className="w-full h-full object-contain"
                                 />
                             </div>
                         )}

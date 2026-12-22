@@ -86,7 +86,7 @@ export default function CookieConsentBanner() {
           <FaCookieBite />
         </div>
         <p className="text-slate-600 text-xs sm:text-sm leading-relaxed flex-grow">
-          We use a small amount of analytics to understand how KidsPortal is used and keep improving it. We only turn this
+          We use a small amount of analytics to understand how WonderPupil is used and keep improving it. We only turn this
           on with your consent &mdash; see our{" "}
           <Link href="/privacy" className="text-sky-600 font-bold hover:underline">
             Privacy Policy

@@ -12,7 +12,7 @@ export const POST = async (req) => {
     try {
         const body = await req.json();
         // Hidden field people never see; form-filling bots do.
-        if (body.website) return Response.json({ reference: 'KP-000000' });
+        if (body.website) return Response.json({ reference: 'WP-000000' });
 
         const name = cleanText(body.name, 'name');
         const email = cleanText(body.email, 'email')?.toLowerCase();

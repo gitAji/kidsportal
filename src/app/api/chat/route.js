@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({
 const model = "gemini-2.5-flash-lite";
 
 const siText1 = {
-  text: `KidsPortal is an online learning platform designed for children...
+  text: `WonderPupil is an online learning platform designed for children...
 CRITICAL RULE: DO NOT use any markdown formatting, asterisks, or special characters like ** in your response. Keep it as pure plain text so it can be read out loud clearly by a voice synthesizer.`,
 };
 

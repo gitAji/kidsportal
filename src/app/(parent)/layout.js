@@ -52,7 +52,7 @@ export default function ParentLayout({ children }) {
   if (loadingAuth && isWorkspace) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-slate-50">
-        <PageLoader message="Loading KidsPortal..." variant="pro" />
+        <PageLoader message="Loading WonderPupil..." variant="pro" />
       </div>
     );
   }

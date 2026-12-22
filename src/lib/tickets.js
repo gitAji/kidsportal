@@ -19,7 +19,7 @@ export function cleanText(value, field) {
     return text && text.length <= LIMITS[field] ? text : null;
 }
 
-const ref = (ticket) => `KP-${ticket.id.slice(0, 6).toUpperCase()}`;
+const ref = (ticket) => `WP-${ticket.id.slice(0, 6).toUpperCase()}`;
 const tickets = () => adminDb.collection('tickets');
 const logEntry = (ticketRef, by, action, detail = '') =>
     ticketRef.collection('log').add({ by, action, detail, at: FieldValue.serverTimestamp() });
@@ -71,7 +71,7 @@ export async function createTicket({ uid = null, name, email, subject, message, 
     const number = ref(doc);
 
     if (startedByAdmin) {
-        await notifyUser(uid, { title: `Message from KidsPortal: ${subject}`, message: `${message}\n\nSign in to KidsPortal and open your messages to reply.` });
+        await notifyUser(uid, { title: `Message from WonderPupil: ${subject}`, message: `${message}\n\nSign in to WonderPupil and open your messages to reply.` });
     } else {
         await Promise.all([
             notifyAdmins({ title: `New ${type === 'contact' ? 'contact message' : 'support ticket'} ${number}`, message: `${name} <${email}>\n${subject}\n\n${message}` }),
@@ -86,7 +86,7 @@ export async function replyToTicket(doc, { message, admin = null }) {
     const ticket = doc.data();
     const by = admin || ticket.email;
     await doc.ref.update({
-        responses: FieldValue.arrayUnion({ by: admin ? 'KidsPortal team' : ticket.name, fromAdmin: !!admin, message, timestamp: new Date().toISOString() }),
+        responses: FieldValue.arrayUnion({ by: admin ? 'WonderPupil team' : ticket.name, fromAdmin: !!admin, message, timestamp: new Date().toISOString() }),
         status: admin ? 'in_progress' : 'open',
         unreadForUser: !!admin,
         unreadForAdmin: !admin,
@@ -97,10 +97,10 @@ export async function replyToTicket(doc, { message, admin = null }) {
     if (!admin) {
         await notifyAdmins({ title: `Reply on ticket ${number}`, message: `${ticket.name} <${ticket.email}>\n${ticket.subject}\n\n${message}` });
     } else if (ticket.parentUid) {
-        await notifyUser(ticket.parentUid, { title: `Reply to your ticket ${number}`, message: `${message}\n\nSign in to KidsPortal and open your messages to answer.` });
+        await notifyUser(ticket.parentUid, { title: `Reply to your ticket ${number}`, message: `${message}\n\nSign in to WonderPupil and open your messages to answer.` });
     } else {
         // A guest has no account or dashboard, so email is the only way back.
-        const sent = await sendMail({ to: ticket.email, subject: `Re: ${ticket.subject} (${number})`, text: `Hello ${ticket.name},\n\n${message}\n\n— KidsPortal` })
+        const sent = await sendMail({ to: ticket.email, subject: `Re: ${ticket.subject} (${number})`, text: `Hello ${ticket.name},\n\n${message}\n\n— WonderPupil` })
             .catch((err) => { console.error('Reply email failed:', err.message); return false; });
         await logEntry(doc.ref, 'system', sent ? 'Reply emailed' : 'Reply NOT emailed', ticket.email);
         return { emailed: sent };

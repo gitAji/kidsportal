@@ -22,7 +22,7 @@ function Bubble({ mine, who, at, text }) {
   );
 }
 
-// Tickets and messages between a signed-in user and the KidsPortal team.
+// Tickets and messages between a signed-in user and the WonderPupil team.
 // Used by parents (Support) and teachers (Help).
 export default function SupportCenter({ defaultName = '' }) {
   const [tickets, setTickets] = useState(null);
@@ -86,8 +86,8 @@ export default function SupportCenter({ defaultName = '' }) {
           <h2 className="text-xl font-black text-slate-800">{current.subject}</h2>
           <p className="text-sm text-slate-500 mb-4">{current.reference} · {STATUS[current.status]?.[0]}</p>
           <div className="flex flex-col gap-3 mb-5">
-            <Bubble mine={current.type !== 'message'} who={current.type === 'message' ? 'KidsPortal team' : 'You'} at={current.createdAt} text={current.message} />
-            {current.responses.map((r, i) => <Bubble key={i} mine={!r.fromAdmin} who={r.fromAdmin ? 'KidsPortal team' : 'You'} at={r.at} text={r.message} />)}
+            <Bubble mine={current.type !== 'message'} who={current.type === 'message' ? 'WonderPupil team' : 'You'} at={current.createdAt} text={current.message} />
+            {current.responses.map((r, i) => <Bubble key={i} mine={!r.fromAdmin} who={r.fromAdmin ? 'WonderPupil team' : 'You'} at={r.at} text={r.message} />)}
           </div>
           <form onSubmit={(e) => { e.preventDefault(); run({ action: 'reply', id: current.id, message: reply }, () => setReply('')); }}>
             <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={4000} aria-label="Your reply" placeholder="Write your reply..." className={field} />

@@ -58,11 +58,11 @@ export default function PrivacyPolicyPage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaShieldAlt} title="1. Introduction" color="bg-blue-600" />
               <p className="text-slate-600 leading-relaxed text-lg mb-4">
-                Welcome to KidsPortal (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). We are committed to protecting the privacy of all our users, especially children. This Privacy Policy outlines how we collect, use, and protect your personal information and the rights you have concerning it. This policy is designed to comply with the <strong className="text-slate-900">Children&apos;s Online Privacy Protection Act (COPPA)</strong>, the <strong className="text-slate-900">General Data Protection Regulation (GDPR)</strong> for users in the EU/EEA and UK, and equivalent data protection laws in the other regions we serve.
+                Welcome to WonderPupil (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). We are committed to protecting the privacy of all our users, especially children. This Privacy Policy outlines how we collect, use, and protect your personal information and the rights you have concerning it. This policy is designed to comply with the <strong className="text-slate-900">Children&apos;s Online Privacy Protection Act (COPPA)</strong>, the <strong className="text-slate-900">General Data Protection Regulation (GDPR)</strong> for users in the EU/EEA and UK, and equivalent data protection laws in the other regions we serve.
               </p>
               <p className="text-slate-600 leading-relaxed text-lg">
-                KidsPortal is the data controller responsible for your personal information. You can reach us at any time at{" "}
-                <a href="mailto:privacy@kidsportal.com" className="text-blue-600 font-bold hover:underline">privacy@kidsportal.com</a>.
+                WonderPupil is the data controller responsible for your personal information. You can reach us at any time at{" "}
+                <a href="mailto:privacy@wonderpupil.com" className="text-blue-600 font-bold hover:underline">privacy@wonderpupil.com</a>.
               </p>
             </div>
 
@@ -154,7 +154,7 @@ export default function PrivacyPolicyPage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaCookieBite} title="5. Cookies &amp; Analytics" color="bg-sky-600" />
               <p className="text-slate-600 leading-relaxed text-lg mb-4">
-                We use essential cookies required for login and core site functionality &mdash; these can&apos;t be switched off, since the site can&apos;t work without them. We also use Google/Firebase Analytics to understand overall site usage, but <strong className="text-slate-900">only after you accept this in the cookie banner</strong> shown on your first visit. If you reject or ignore the banner, analytics never loads. You can change your choice at any time by clearing your browser&apos;s site data for KidsPortal.
+                We use essential cookies required for login and core site functionality &mdash; these can&apos;t be switched off, since the site can&apos;t work without them. We also use Google/Firebase Analytics to understand overall site usage, but <strong className="text-slate-900">only after you accept this in the cookie banner</strong> shown on your first visit. If you reject or ignore the banner, analytics never loads. You can change your choice at any time by clearing your browser&apos;s site data for WonderPupil.
               </p>
             </div>
 
@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaGlobeEurope} title="6. Who We Share Data With" color="bg-cyan-600" />
               <p className="text-slate-600 leading-relaxed text-lg mb-6">
-                We never sell personal data. We share only what&apos;s necessary with the service providers who help us run KidsPortal, each acting under their own data-processing terms:
+                We never sell personal data. We share only what&apos;s necessary with the service providers who help us run WonderPupil, each acting under their own data-processing terms:
               </p>
               <div className="grid sm:grid-cols-3 gap-4 mb-6">
                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100">
@@ -195,7 +195,7 @@ export default function PrivacyPolicyPage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaHandshake} title="8. Children's Privacy" color="bg-amber-600" />
               <p className="text-slate-600 leading-relaxed text-lg mb-4">
-                KidsPortal is built around one rule: a child never creates their own account. A parent or guardian signs up first, and every child profile is created, managed, and consented to by that parent &mdash; this is how we satisfy both COPPA&apos;s verifiable-parental-consent requirement and GDPR Article 8, which requires a parent or guardian&apos;s consent for a child&apos;s data (the exact age this applies under varies by EU country, from 13 to 16; our parent-first model covers every one of those thresholds the same way).
+                WonderPupil is built around one rule: a child never creates their own account. A parent or guardian signs up first, and every child profile is created, managed, and consented to by that parent &mdash; this is how we satisfy both COPPA&apos;s verifiable-parental-consent requirement and GDPR Article 8, which requires a parent or guardian&apos;s consent for a child&apos;s data (the exact age this applies under varies by EU country, from 13 to 16; our parent-first model covers every one of those thresholds the same way).
               </p>
               <p className="text-slate-600 leading-relaxed text-lg">
                 Child profiles use an anonymous username and avatar rather than the child&apos;s real name, and we don&apos;t knowingly collect more personal data from a child than is needed to run the learning platform.
@@ -223,7 +223,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="bg-slate-900 rounded-[2.5rem] p-8 text-center">
                 <p className="text-slate-400 mb-4 font-bold text-sm">Need help with your data?</p>
-                <a href="mailto:privacy@kidsportal.com" className="inline-block px-10 py-4 bg-white text-slate-900 rounded-2xl font-black uppercase tracking-[2px] text-xs hover:bg-amber-400 transition-all">
+                <a href="mailto:privacy@wonderpupil.com" className="inline-block px-10 py-4 bg-white text-slate-900 rounded-2xl font-black uppercase tracking-[2px] text-xs hover:bg-amber-400 transition-all">
                   Contact Privacy Team
                 </a>
               </div>
@@ -250,7 +250,7 @@ export default function PrivacyPolicyPage() {
               <SectionHeader icon={FaShieldAlt} title="12. Contact Us &amp; Complaints" color="bg-blue-600" />
               <p className="text-slate-600 leading-relaxed text-lg">
                 Questions about this policy or your data? Email us at{" "}
-                <a href="mailto:privacy@kidsportal.com" className="text-blue-600 font-bold hover:underline">privacy@kidsportal.com</a>. If you&apos;re in the EU/EEA or UK and believe we haven&apos;t handled your data properly, you also have the right to lodge a complaint with your local data protection supervisory authority.
+                <a href="mailto:privacy@wonderpupil.com" className="text-blue-600 font-bold hover:underline">privacy@wonderpupil.com</a>. If you&apos;re in the EU/EEA or UK and believe we haven&apos;t handled your data properly, you also have the right to lodge a complaint with your local data protection supervisory authority.
               </p>
             </div>
           </motion.div>

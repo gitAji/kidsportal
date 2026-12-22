@@ -163,7 +163,7 @@ function Inbox() {
               <div className="space-y-3">
                 {[{ fromAdmin: current.type === 'message', by: current.name, message: current.message, at: current.createdAt }, ...current.responses].map((m, i) => (
                   <div key={i} className={`rounded-2xl p-4 ${m.fromAdmin ? 'bg-blue-500/10 ml-8' : 'bg-slate-900 mr-8'}`}>
-                    <p className="text-xs text-slate-400">{m.fromAdmin ? 'KidsPortal team' : current.name} · {when(m.at)}</p>
+                    <p className="text-xs text-slate-400">{m.fromAdmin ? 'WonderPupil team' : current.name} · {when(m.at)}</p>
                     <p className="text-sm text-slate-200 whitespace-pre-wrap break-words">{m.message}</p>
                   </div>
                 ))}

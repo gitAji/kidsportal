@@ -11,10 +11,10 @@ export default function NotFound() {
       {/* Logo in top left */}
       <div className="absolute top-8 left-8 z-50">
         <Link href="/">
-          <div className="relative w-[200px] h-[60px] transition-transform hover:scale-105 active:scale-95">
+          <div className="relative w-[240px] h-[48px] transition-transform hover:scale-105 active:scale-95">
             <Image
-              src="/logo.png"
-              alt="KidsPortal"
+              src="/logo-horizontal.png"
+              alt="WonderPupil"
               fill
               className="object-contain object-left"
               priority

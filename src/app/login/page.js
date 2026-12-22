@@ -89,7 +89,7 @@ function ParentLogin() {
       subtitle="See your family dashboard."
       footer={
         <>
-          <p>New to KidsPortal? <Link href="/register" className={accentLink("blue")}>Create a free account</Link></p>
+          <p>New to WonderPupil? <Link href="/register" className={accentLink("blue")}>Create a free account</Link></p>
           <p>Is your child logging in? <Link href="/child-login" className={accentLink("teal")}>Student login</Link></p>
         </>
       }

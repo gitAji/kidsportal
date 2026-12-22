@@ -114,7 +114,7 @@ export default function ReportsPage() {
     // ── One student's report ──
     if (parentUid && childId) {
         const email = report?.parent.email;
-        const mailto = email && `mailto:${email}?subject=${encodeURIComponent(`${report.child.name}'s learning report`)}&body=${encodeURIComponent(`Hello,\n\nPlease find ${report.child.name}'s full learning report attached.\n\nKidsPortal`)}`;
+        const mailto = email && `mailto:${email}?subject=${encodeURIComponent(`${report.child.name}'s learning report`)}&body=${encodeURIComponent(`Hello,\n\nPlease find ${report.child.name}'s full learning report attached.\n\nWonderPupil`)}`;
         return (
             <div className="space-y-5">
                 <button onClick={() => router.push("/super-admin/reports")} className="flex items-center gap-2 py-2 text-sm font-bold text-slate-400 hover:text-white print:hidden">
