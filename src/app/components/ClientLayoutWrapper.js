@@ -1,0 +1,75 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../../firebase/auth";
+import Header from "./layout/header/Header";
+import Footer from "./layout/footer/Footer";
+import AuthModal from "./ui/AuthModal";
+import RightSidePanel from "./RightSidePanel";
+import HowItWorksContent from "./HowItWorksContent";
+import AboutUsContent from "./AboutUsContent";
+import ExitIntentModal from "./ui/ExitIntentModal";
+import { useUI } from "../providers/UIProvider"; // Import the context hook
+
+export default function ClientLayoutWrapper({ children }) {
+  const [user, setUser] = useState(null);
+  const [showExitIntentModal, setShowExitIntentModal] = useState(false);
+  
+  // Use the global state from our context
+  const { panelState, modalState, closeModal, closePanel, openModal, openPanel } = useUI();
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const handleMouseLeave = (event) => {
+      if (user || sessionStorage.getItem('exitIntentShown')) {
+        return;
+      }
+      if (event.clientY < 50) {
+        setShowExitIntentModal(true);
+        sessionStorage.setItem('exitIntentShown', 'true');
+      }
+    };
+    document.body.addEventListener("mouseleave", handleMouseLeave);
+    return () => document.body.removeEventListener("mouseleave", handleMouseLeave);
+  }, [user]);
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header
+        setIsModalOpen={openModal}
+        setIsRegister={(isRegister) => openModal(isRegister)}
+        setIsHowItWorksOpen={() => openPanel('howItWorks')}
+        setIsAboutUsOpen={() => openPanel('about')}
+      />
+      <main className="flex-grow">{children}</main>
+      <Footer />
+      <AuthModal
+        isModalOpen={modalState.auth}
+        setIsModalOpen={closeModal}
+        isRegister={modalState.isRegister}
+        setIsRegister={() => {}} // Context handles this
+      />
+      <RightSidePanel panelName="How It Works" isOpen={panelState.howItWorks} onClose={() => closePanel('howItWorks')}>
+        <HowItWorksContent />
+      </RightSidePanel>
+      <RightSidePanel panelName="About Us" isOpen={panelState.about} onClose={() => closePanel('about')}>
+        <AboutUsContent />
+      </RightSidePanel>
+      {showExitIntentModal && (
+        <ExitIntentModal
+          isOpen={showExitIntentModal}
+          onClose={() => setShowExitIntentModal(false)}
+          setIsModalOpen={() => openModal(false)}
+          setIsRegister={() => openModal(true)}
+        />
+      )}
+    </div>
+  );
+}
