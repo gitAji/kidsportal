@@ -127,7 +127,21 @@ service cloud.firestore {
       allow write: if request.auth != null || true;
     }
 
-    // 7. Support Tickets
+    // 7. Notifications — the header's bell icon subscribes to this
+    // collection for every signed-in user (query filtered to their own
+    // userId); each notification document must individually satisfy this
+    // rule for that query to succeed.
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read, write: if isAdmin();
+    }
+
+    // 8. Super-admin team members
+    match /admins/{adminId} {
+      allow read, write: if isAdmin();
+    }
+
+    // 9. Support Tickets
     match /tickets/{ticketId} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == resource.data.parentUid);
       allow create: if request.auth != null;
