@@ -1,0 +1,167 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function for admin check
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        (request.auth.token.email != null &&
+          request.auth.token.email.lower() == 'kontaktaone@gmail.com')
+      );
+    }
+
+    // Helper function for active teacher check
+    function isActiveTeacher() {
+      let email = request.auth != null && request.auth.token.email != null
+                    ? request.auth.token.email.lower()
+                    : null;
+      return email != null &&
+        exists(/databases/$(database)/documents/teachers/$(email)) &&
+        get(/databases/$(database)/documents/teachers/$(email)).data.status == 'active';
+    }
+
+    // 1. User records and their subcollections
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow list: if isAdmin();
+
+      // Account creation (signup) may only set the initial free-trial state —
+      // never a paid plan or any billing fields, which are written exclusively
+      // by the Stripe webhook / API routes via the Admin SDK (which bypasses
+      // these rules entirely, so this never blocks a real payment).
+      allow create: if request.auth != null && request.auth.uid == userId
+        && (!('planType' in request.resource.data) || request.resource.data.planType == 'free_trial')
+        && !('subscriptionStatus' in request.resource.data)
+        && !('subscriptionPlan' in request.resource.data)
+        && !('subscriptionExpiresAt' in request.resource.data)
+        && !('lastPayment' in request.resource.data);
+
+      // Profile edits may not touch billing/subscription fields — those are
+      // server-authoritative (Stripe webhook via Admin SDK). Without this, any
+      // signed-in user could grant themselves Premium for free by writing
+      // straight to their own document.
+      allow update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['subscriptionStatus', 'subscriptionPlan', 'subscriptionExpiresAt', 'lastPayment'])
+        && (
+             !request.resource.data.diff(resource.data).affectedKeys().hasAny(['planType', 'subscription'])
+             || (request.resource.data.planType == 'free_trial'
+                 && request.resource.data.subscription.plan == 'trial'
+                 && request.resource.data.subscription.status == 'active')
+           );
+
+      allow delete: if false;
+
+      // Children profiles — fully owned by the parent.
+      match /children/{childId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+        allow read, list: if isAdmin();
+      }
+
+      // Invoice/payment history — server-written only (Stripe webhook via
+      // Admin SDK); the parent may read their own but never write or delete it.
+      match /payments/{paymentId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if false;
+        allow read, list: if isAdmin();
+      }
+    }
+    
+    // 2. Teachers Collection
+    match /teachers/{teacherId} {
+      allow read: if request.auth != null && 
+                  (request.auth.token.email.lower() == teacherId.lower() || isAdmin());
+      
+      // Self-registration is an application only: your own email, pending.
+      // Activating it (which grants content write access) is admin-only.
+      allow create: if isAdmin() || (request.auth != null
+        && request.auth.token.email.lower() == teacherId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.get('isCurriculumAdmin', false) == false);
+      allow update, delete, list: if isAdmin();
+    }
+
+    // 3. Child Username Registry
+    match /child_usernames/{username} {
+      // No public reads or listing: each entry maps to a parentUid + childId.
+      // Child login looks usernames up server-side with the Admin SDK.
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.parentUid == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.parentUid == request.auth.uid
+        && request.resource.data.parentUid == request.auth.uid;
+      allow delete: if isAdmin() || (request.auth != null
+        && (resource == null || resource.data.parentUid == request.auth.uid));
+    }
+
+    // 4. Educational Content (Subjects, Levels, Lessons)
+    // Publicly readable, restricted write
+    match /learning_content/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin() || isActiveTeacher();
+    }
+
+    match /subjects/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin() || isActiveTeacher();
+    }
+    
+    match /levels/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin() || isActiveTeacher();
+    }
+
+    match /achievements/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /childStats/{document=**} {
+      allow read, write: if true;
+    }
+    
+    match /lessons/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin() || isActiveTeacher();
+    }
+
+    // 5. Global Student Search (Collection Group)
+    match /{path=**}/children/{childId} {
+      allow read, list: if isAdmin();
+    }
+
+    // 6. Global Task History (Collection Group for Reports)
+    match /{path=**}/taskHistory/{historyId} {
+      allow read, list: if true;
+    }
+
+    // 7. Notifications — the header's bell icon subscribes to this
+    // collection for every signed-in user (query filtered to their own
+    // userId); each notification document must individually satisfy this
+    // rule for that query to succeed.
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read, write: if isAdmin();
+    }
+
+    // 8. Super-admin team members
+    match /admins/{adminId} {
+      allow read, write: if isAdmin();
+    }
+
+    // 9. Support Tickets
+    match /tickets/{ticketId} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == resource.data.parentUid);
+      allow create: if request.auth != null;
+      allow update: if isAdmin();
+    }
+
+    // Default: restricted
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
