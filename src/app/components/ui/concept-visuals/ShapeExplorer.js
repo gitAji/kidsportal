@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { speakUtterance } from '@/app/utils/speech';
 
 // Speaks a short phrase in a clear English voice — same "always en-GB,
 // never mismatched with translated text" rule established for AudioPlayer
@@ -14,7 +15,7 @@ function speak(text) {
   utterance.lang = 'en-GB';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
-  window.speechSynthesis.speak(utterance);
+  speakUtterance(utterance);
 }
 
 // Regular polygon vertex points for an N-sided shape, centered in a
