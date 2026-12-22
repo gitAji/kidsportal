@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useChild } from '../../providers/ChildProvider';
 import { fetchChildStats } from '../../utils/childData';
@@ -24,8 +24,19 @@ export default function LearningGate({ children }) {
   const { id, parentUid, timeLimits, learningSchedule } = childUser;
   const requestStatus = childUser.timeExtensionRequest?.status;
 
+  // Opening hours need no network, so most pages can be decided on the spot.
+  // Only a screen-time limit has to wait for today's usage. Worked out when a
+  // page opens (same triggers as the check below), not on every render.
+  const instant = useMemo(() => {
+    if (exempt) return null;
+    const block = getScheduleStatus(learningSchedule);
+    if (block.isBlocked) return { pathname, block };
+    return timeLimits?.enabled ? null : { pathname, block: null };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exempt, pathname, id, parentUid, timeLimits, learningSchedule, requestStatus, recheck]);
+
   useEffect(() => {
-    if (exempt) return;
+    if (exempt || instant) return;
     let cancelled = false;
     const check = async () => {
       let block = getScheduleStatus(learningSchedule);
@@ -37,9 +48,9 @@ export default function LearningGate({ children }) {
     };
     check();
     return () => { cancelled = true; };
-  }, [exempt, pathname, id, parentUid, timeLimits, learningSchedule, requestStatus, recheck]);
+  }, [exempt, instant, pathname, id, parentUid, timeLimits, learningSchedule, requestStatus, recheck]);
 
-  const current = result?.pathname === pathname ? result : null;
+  const current = instant || (result?.pathname === pathname ? result : null);
   const blocked = !exempt && !!current?.block;
 
   useEffect(() => {

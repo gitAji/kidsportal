@@ -12,16 +12,19 @@ const themes = [
   { id: 'orange', name: 'Sunset Orange', colors: { primary: '#F97316', background: '#FFEDD5' } },
 ];
 
+// Apply CSS variables to the document root
+export function applyChildTheme(themeId) {
+  const theme = themes.find(t => t.id === themeId) || themes[0];
+  document.documentElement.style.setProperty('--child-primary', theme.colors.primary);
+  document.documentElement.style.setProperty('--child-background', theme.colors.background);
+  return theme;
+}
+
 export const ChildThemeProvider = ({ children, childThemeId }) => {
   const [currentTheme, setCurrentTheme] = useState(themes[0]); // Default to first theme
 
   useEffect(() => {
-    const theme = themes.find(t => t.id === childThemeId) || themes[0];
-    setCurrentTheme(theme);
-
-    // Apply CSS variables to the document root
-    document.documentElement.style.setProperty('--child-primary', theme.colors.primary);
-    document.documentElement.style.setProperty('--child-background', theme.colors.background);
+    setCurrentTheme(applyChildTheme(childThemeId));
   }, [childThemeId]);
 
   const value = { currentTheme, themes };

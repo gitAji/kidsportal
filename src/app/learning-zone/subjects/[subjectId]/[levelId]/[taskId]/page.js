@@ -564,8 +564,8 @@ export default function TaskContentPage() {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-8">
-      <SkeletonLoader variant="page" message="Loading your adventure..." />
+    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-gradient-to-b from-white to-slate-100">
+      <SkeletonLoader variant="page" message="Getting ready…" />
     </div>
   );
   if (!childUser) return null;

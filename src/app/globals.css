@@ -15,6 +15,21 @@
   --success-green: #2ecc71;
   --warning-orange: #f39c12;
   --error-red: #e74c3c;
+  /* The default child theme, so the first frame isn't a different colour. */
+  --child-primary: #3b82f6;
+  --child-background: #dbeafe;
+  /* Light only: stops dark-mode phones drawing dark frames between screens. */
+  color-scheme: only light;
+}
+
+/* Loading states stay invisible unless the wait is long enough to notice. */
+.page-loading {
+  animation: page-loading-in 0.2s ease-out 0.3s both;
+}
+
+@keyframes page-loading-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* This app is light-themed only — every component hardcodes its own

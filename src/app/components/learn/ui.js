@@ -109,6 +109,18 @@ export function LearnShell({ theme, onClose, step, total, chips, footer, footerT
   );
 }
 
+// Placeholder for the subject and level pages: it has the shape of what's coming
+// and sits on the page's own background, so nothing flashes.
+export function PathSkeleton({ label }) {
+  return (
+    <div role="status" className="page-loading max-w-3xl mx-auto w-full px-1 pt-14 pb-24">
+      <span className="sr-only">{label}</span>
+      <div className="h-48 rounded-[2rem] bg-white/70 animate-pulse" />
+      {[0, 1, 2].map(i => <div key={i} className="mt-4 h-24 rounded-2xl bg-white/70 animate-pulse" />)}
+    </div>
+  );
+}
+
 export function Chip({ children, className = 'bg-amber-50 text-amber-700 border-amber-200', ...props }) {
   return (
     <span className={`shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full border-2 font-black text-sm tabular-nums ${className}`} {...props}>

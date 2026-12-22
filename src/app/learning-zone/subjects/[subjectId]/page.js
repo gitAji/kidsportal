@@ -2,15 +2,14 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import dbData from '../../../data/db.json';
-import SkeletonLoader from '../../../components/ui/SkeletonLoader';
-import { FaLock, FaStar, FaCheckCircle, FaUnlockAlt, FaLanguage, FaRandom, FaCode, FaArrowRight, FaCalculator, FaLeaf, FaBook } from 'react-icons/fa';
+import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
+import { getSubjectTheme } from '../../../components/learn/theme';
+import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaLanguage, FaRandom, FaArrowRight } from 'react-icons/fa';
 import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
 import { loadStats, saveStats } from '../../../utils/achievements';
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-import { SUBJECT_STYLE_MAP, SUBJECT_ICON_MAP, getLevelShade } from '../../../utils/subjectStyles';
 
 // Friendly display names for subjectId prefixes (e.g. "math-3" -> "Math"),
 // so kids never see a raw internal ID like "MATH-3" in the UI.
@@ -29,55 +28,28 @@ function getSubjectDisplayName(subjectId) {
   return subjectDisplayNames[prefix] || prefix.charAt(0).toUpperCase() + prefix.slice(1);
 }
 
-// Build Lab banners: one per subject, gated by subjectId prefix (some
-// subjects share a lab across grades, e.g. "math-3" and "math-7" both get
-// the Math lab banner).
-const buildLabConfig = [
-  {
-    match: (id) => id.startsWith('coding'),
-    path: '/learning-zone/coding-lab',
-    icon: FaCode,
-    gradient: 'from-violet-600 to-purple-700',
-    title: 'Try the Build Lab!',
-    desc: 'Snap blocks together to guide a robot, match patterns, or draw with code.',
-  },
-  {
-    match: (id) => id.startsWith('math'),
-    path: '/learning-zone/math-lab',
-    icon: FaCalculator,
-    gradient: 'from-blue-600 to-cyan-600',
-    title: 'Try the Build Lab!',
-    desc: 'Tap tiles to build equations that hit the target number.',
-  },
-  {
-    match: (id) => id.startsWith('science'),
-    path: '/learning-zone/science-lab',
-    icon: FaLeaf,
-    gradient: 'from-emerald-600 to-teal-600',
-    title: 'Try the Build Lab!',
-    desc: 'Sort creatures into the habitats where they really live.',
-  },
-  {
-    match: (id) => id.startsWith('english'),
-    path: '/learning-zone/english-lab',
-    icon: FaBook,
-    gradient: 'from-amber-600 to-orange-600',
-    title: 'Try the Build Lab!',
-    desc: 'Tap words in the right order to build sentences from a clue.',
-  },
-  {
-    match: (id) => id.startsWith('tamil'),
-    path: '/learning-zone/tamil-lab',
-    icon: FaLanguage,
-    gradient: 'from-fuchsia-600 to-pink-600',
-    title: 'Try the Build Lab!',
-    desc: 'Tap Tamil words in the right order to build sentences from an English clue.',
-  },
+// One Build Lab per subject, gated by subjectId prefix (grades share a lab).
+const BUILD_LABS = [
+  ['coding', '/learning-zone/coding-lab', 'Snap blocks together to guide a robot, match patterns, or draw with code.'],
+  ['math', '/learning-zone/math-lab', 'Tap tiles to build equations that hit the target number.'],
+  ['science', '/learning-zone/science-lab', 'Sort creatures into the habitats where they really live.'],
+  ['english', '/learning-zone/english-lab', 'Tap words in the right order to build sentences from a clue.'],
+  ['tamil', '/learning-zone/tamil-lab', 'Tap Tamil words in the right order to build sentences from an English clue.'],
 ];
 
-function getBuildLabConfig(subjectId) {
+function getBuildLab(subjectId) {
   const id = (subjectId || '').toLowerCase();
-  return buildLabConfig.find((cfg) => cfg.match(id)) || null;
+  const lab = BUILD_LABS.find(([prefix]) => id.startsWith(prefix));
+  return lab ? { path: lab[1], desc: lab[2] } : null;
+}
+
+// A level is the same three steps everywhere (see the level page).
+const STEP_NAMES = { lesson: 'Learn', quiz: 'Practise', exam: 'Exam' };
+
+function levelNames(level, index) {
+  const name = level.levelName || 'Untitled topic';
+  const at = name.indexOf(':');
+  return at === -1 ? [`Level ${index + 1}`, name] : [name.slice(0, at), name.slice(at + 1).trim()];
 }
 
 // Fisher-Yates — used only to reorder the Replay Round view, never the
@@ -101,30 +73,13 @@ export default function SubjectLevelsPage() {
   const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [alertMessage, setAlertMessage] = useState(null);
+  const [shakeId, setShakeId] = useState(null);
   const [childStats, setChildStats] = useState({});
   const [generatingMore, setGeneratingMore] = useState(false);
   const [generateError, setGenerateError] = useState(null);
   const router = useRouter();
   const params = useParams();
   const { subjectId } = params;
-  const [greeting, setGreeting] = useState(null);
-
-  // Same color/icon identity this subject has on the Learning Zone hub,
-  // so its levels here don't cycle through every subject's color at
-  // random — every level card in this subject stays that one color.
-  const subjectDisplayName = getSubjectDisplayName(subjectId);
-  const subjectStyle = SUBJECT_STYLE_MAP[subjectDisplayName] || SUBJECT_STYLE_MAP.default;
-  const SubjectIcon = SUBJECT_ICON_MAP[subjectDisplayName] || SUBJECT_ICON_MAP.default;
-
-  useEffect(() => {
-    if (childUser && levels.length > 0 && !loading) {
-      const timer = setTimeout(() => {
-        setGreeting(`Level up your ${subjectId} skills! Choose a level to continue. 🦉`);
-      }, 1500);
-      const clearTimer = setTimeout(() => setGreeting(null), 8500);
-      return () => { clearTimeout(timer); clearTimeout(clearTimer); };
-    }
-  }, [childUser, levels, loading, subjectId]);
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
   // Separated from the Firestore fetch so stats always update when the student
@@ -281,10 +236,11 @@ export default function SubjectLevelsPage() {
       // Update for the next level in the array
       previousCompleted = isCompleted;
 
-      // A lighter shade of the subject's own color at Level 1, stepping
-      // darker toward the last level — so the level grid itself hints at
-      // progression, on top of the "Level X" label and progress bar.
-      const shade = getLevelShade(subjectStyle.hex, subjectStyle.borderHex, index, levels.length);
+      const steps = levelTasks.map(task => ({
+        id: task.taskId,
+        name: STEP_NAMES[task.type?.toLowerCase()] || 'Activity',
+        done: completedTaskIds.includes(task.taskId),
+      }));
 
       return {
         ...level,
@@ -297,11 +253,10 @@ export default function SubjectLevelsPage() {
         totalTasks,
         isCompleted,
         isNextUp,
-        isSequential,
-        shade,
+        steps,
       };
     });
-  }, [levels, childStats, subjectId, childUser?.isSubscriptionActive, childUser?.sequentialProgression, subjectStyle]);
+  }, [levels, childStats, subjectId, childUser?.isSubscriptionActive, childUser?.sequentialProgression]);
 
   // Once every level in the subject is finished, offer a shuffled "Replay
   // Round" for review practice. This only reorders what's displayed —
@@ -346,8 +301,6 @@ export default function SubjectLevelsPage() {
       const newLevel = await res.json();
       setLevels(prev => [...prev, newLevel]);
       setReplayMode(false);
-      setGreeting(`Hoot hoot! 🦉 A brand new level just landed: "${newLevel.levelName}"!`);
-      setTimeout(() => setGreeting(null), 8500);
     } catch (err) {
       console.error('Failed to generate more curriculum', err);
       setGenerateError("Couldn't create a new level right now — try again in a bit!");
@@ -381,352 +334,191 @@ export default function SubjectLevelsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSubjectFullyCompleted, childUser, subjectId]);
 
-  if (loading) return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-8">
-      <SkeletonLoader variant="page" message="Getting your levels ready..." />
-    </div>
-  );
+  if (loading) return <PathSkeleton label="Getting your levels ready…" />;
 
   const handleLevelClick = (level) => {
-    if (level.overrideIsLocked || level.isLocked || level.requiresPreviousLevel) {
-      const msg = level.lockMessage || t('locked');
-      setAlertMessage(msg);
-
-      // Also make Professor Owl say it!
-      setGreeting(`Hoot hoot! 🦉 ${msg}`);
-
+    if (level.isLocked) {
+      setAlertMessage(level.lockMessage || t('locked'));
+      setShakeId(level.levelId);
+      setTimeout(() => setShakeId(null), 500);
       setTimeout(() => setAlertMessage(null), 3500);
-      setTimeout(() => setGreeting(null), 8500);
     } else {
       router.push(`/learning-zone/subjects/${subjectId}/${level.levelId}`);
     }
   };
 
-  // Animation variants
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 30 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 12 } },
-    hover: { scale: 1.05, y: -5, transition: { type: "spring", stiffness: 300, damping: 20 } },
-    tap: { scale: 0.95 }
-  };
+  const theme = getSubjectTheme(subjectId);
+  const lab = getBuildLab(subjectId);
+  const completedLevels = processedLevels.filter(l => l.isCompleted).length;
 
   return (
-    <div className="flex flex-col p-2 sm:p-4 relative font-sans">
+    <div className="max-w-3xl mx-auto w-full px-1 pt-14 pb-24 font-learn">
       <MinimalBackButton />
 
       <AnimatePresence>
         {alertMessage && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: -20, x: "-50%" }}
-            animate={{ opacity: 1, scale: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, scale: 0.8, y: -20, x: "-50%" }}
-            className="fixed top-24 left-1/2 z-50 pointer-events-none"
+            role="alert"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            className="fixed bottom-28 inset-x-3 z-[350] max-w-md mx-auto flex items-center gap-3 rounded-2xl bg-slate-900 text-white p-4 shadow-2xl"
           >
-            <div className="bg-white/95 backdrop-blur-xl border-4 border-red-400 px-8 py-5 rounded-[2.5rem] shadow-[0_20px_60px_rgba(239,68,68,0.2)] flex items-center gap-5 max-w-md border-b-[10px] ring-8 ring-white/50">
-              <div className="w-14 h-14 rounded-[1.25rem] bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-lg shrink-0 transform -rotate-3">
-                <FaLock size={28} />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-red-600 font-black text-xs uppercase tracking-[0.2em] mb-1">Locked Level</span>
-                <p className="font-extrabold text-slate-800 text-lg leading-tight">
-                  {alertMessage}
-                </p>
-              </div>
-            </div>
+            <FaLock className="shrink-0 text-xl text-amber-300" />
+            <p className="font-black leading-snug">{alertMessage}</p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center z-10 relative mb-12"
-      >
-        <span className="inline-block bg-white px-6 py-2 rounded-full text-sm font-bold text-cyan-600 mb-4 shadow-sm uppercase tracking-wider">
-          {childUser?.grade} • {getSubjectDisplayName(subjectId)}
-        </span>
-        <h1 className="text-4xl md:text-6xl font-black text-slate-800 drop-shadow-sm tracking-tight">
-          {t('select_level')}
-        </h1>
-
-        {subjectId?.toLowerCase().includes('tamil') && languageLoaded && (
-          <div className="mt-6 flex justify-center">
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-white text-slate-800 font-extrabold text-sm shadow-md hover:bg-slate-50 transition-all hover:scale-[1.02] active:scale-[0.98] border-b-4 border-slate-200 group relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <FaLanguage className="text-purple-600 group-hover:rotate-12 transition-transform" size={20} />
-              <span>{language === 'en' ? 'தமிழ்' : 'English'}</span>
-            </button>
+      <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
+        <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
+        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[childUser?.grade, theme.label].filter(Boolean).join(' · ')}</p>
+        <h1 className="text-3xl font-black leading-tight mt-1">{t('select_level')}</h1>
+        {processedLevels.length > 0 && (
+          <div className="mt-4 flex items-center gap-3">
+            <div className="flex-1 h-3 rounded-full bg-black/20 overflow-hidden" role="progressbar" aria-label="Levels completed" aria-valuemin={0} aria-valuemax={processedLevels.length} aria-valuenow={completedLevels}>
+              <motion.div className="h-full rounded-full bg-yellow-300" initial={false} animate={{ width: `${(completedLevels / processedLevels.length) * 100}%` }} />
+            </div>
+            <span className="font-black text-sm tabular-nums">{completedLevels}/{processedLevels.length}</span>
           </div>
         )}
-      </motion.div>
-
-      {(() => {
-        const labCfg = getBuildLabConfig(subjectId);
-        if (!labCfg) return null;
-        const LabIcon = labCfg.icon;
-        return (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-3xl mx-auto z-10 relative mb-10 px-4"
-          >
-            <div
-              onClick={() => router.push(labCfg.path)}
-              className={`bg-gradient-to-r ${labCfg.gradient} rounded-[2rem] shadow-xl shadow-purple-200/50 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer hover:scale-[1.01] transition-transform`}
-            >
-              <div className="flex items-center gap-3 text-center sm:text-left text-white">
-                <div className="bg-white/20 backdrop-blur-sm w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">
-                  <LabIcon size={26} />
-                </div>
-                <div>
-                  <p className="font-black text-lg leading-tight">{labCfg.title}</p>
-                  <p className="text-sm font-medium text-white/80">{labCfg.desc}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0 bg-white/20 text-white font-black text-sm px-5 py-2.5 rounded-2xl">
-                Play Now <FaArrowRight />
-              </div>
-            </div>
-          </motion.div>
-        );
-      })()}
+        {subjectId?.toLowerCase().includes('tamil') && languageLoaded && (
+          <button type="button" onClick={toggleLanguage} className="mt-4 inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-white/20 hover:bg-white/30 font-black text-sm">
+            <FaLanguage size={20} /> {language === 'en' ? 'தமிழ்' : 'English'}
+          </button>
+        )}
+      </motion.header>
 
       {isSubjectFullyCompleted && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-3xl mx-auto z-10 relative mb-10 px-4"
-        >
-          <div className="bg-white rounded-[2rem] shadow-lg border-2 border-amber-200 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-center sm:text-left">
-              <div className="text-4xl">🏆</div>
-              <div>
-                <p className="font-black text-slate-800 text-lg leading-tight">You finished every level!</p>
-                <p className="text-sm font-medium text-slate-500">
-                  {replayMode ? 'Replay Round: levels are shuffled for fun practice.' : 'Get a brand new level, or play a Replay Round to practice these again.'}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0 flex-wrap justify-center">
-              <button
-                onClick={handleGenerateMore}
-                disabled={generatingMore}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-2xl font-black text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] bg-gradient-to-r from-emerald-400 to-teal-500 text-white disabled:opacity-60 disabled:hover:scale-100"
-              >
-                {generatingMore ? (
-                  <>
-                    <FaStar className="animate-spin" /> Creating your next level...
-                  </>
-                ) : (
-                  <>✨ Get More Levels!</>
-                )}
-              </button>
-              {replayMode && (
-                <button
-                  onClick={() => setReplaySeed(s => s + 1)}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition-colors"
-                >
-                  <FaRandom /> Shuffle Again
-                </button>
-              )}
-              <button
-                onClick={() => setReplayMode(prev => !prev)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl font-black text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] ${replayMode
-                  ? 'bg-slate-800 text-white'
-                  : 'bg-white border-2 border-amber-300 text-amber-600'
-                  }`}
-              >
-                <FaRandom /> {replayMode ? 'Back to Normal Order' : 'Start Replay Round'}
-              </button>
-            </div>
-            {generateError && (
-              <p className="w-full text-center text-sm font-bold text-red-500 mt-2">{generateError}</p>
+        <section className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
+          <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
+          <h2 className="text-2xl font-black text-emerald-900">You finished every level!</h2>
+          <p className="font-bold text-emerald-700 mb-4">
+            {replayMode ? 'Replay round: levels are shuffled for fun practice.' : 'Get a brand new level, or practise these again.'}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <PlayButton onClick={handleGenerateMore} disabled={generatingMore}>
+              {generatingMore ? 'Creating your next level…' : 'Get a new level'}
+            </PlayButton>
+            <PlayButton tone="plain" onClick={() => setReplayMode(prev => !prev)}>
+              <FaRandom /> {replayMode ? 'Normal order' : 'Replay round'}
+            </PlayButton>
+            {replayMode && (
+              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><FaRandom /> Shuffle</PlayButton>
             )}
           </div>
-        </motion.div>
+          {generateError && <p role="alert" className="mt-3 text-sm font-bold text-rose-700">{generateError}</p>}
+        </section>
       )}
 
-      <div className="w-full max-w-6xl mx-auto z-10 relative pb-20 space-y-12">
-        {groupedModules.map(([moduleTitle, moduleLevels]) => (
-          <div key={moduleTitle} className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="h-0.5 flex-grow bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>
-              <h2 className="text-sm text-center md:text-2xl font-black text-slate-600 uppercase tracking-wider bg-white/50 px-4 md:px-6 py-2 rounded-full backdrop-blur-sm shadow-sm">{moduleTitle}</h2>
-              <div className="h-0.5 flex-grow bg-gradient-to-r from-transparent via-cyan-200 to-transparent"></div>
+      {lab && (
+        <button type="button" onClick={() => router.push(lab.path)} className="mt-4 w-full text-left rounded-2xl bg-white border-2 border-slate-200 border-b-[6px] p-4 flex items-center gap-3 hover:bg-slate-50 active:border-b-2 transition-[border-width,background-color]">
+          <span className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${theme.soft} ${theme.text}`}><theme.icon /></span>
+          <span className="flex-1 min-w-0">
+            <span className={`block font-black uppercase tracking-widest text-[11px] ${theme.text}`}>Build Lab</span>
+            <span className="block font-bold text-sm text-slate-600 leading-snug">{lab.desc}</span>
+          </span>
+          <FaArrowRight className={`shrink-0 ${theme.text}`} />
+        </button>
+      )}
+
+      {groupedModules.map(([moduleTitle, moduleLevels]) => {
+        const [moduleNumber, ...rest] = moduleTitle.split(':');
+        const moduleName = rest.join(':').trim();
+        const done = moduleLevels.filter(l => l.isCompleted).length;
+        return (
+          <section key={moduleTitle} aria-label={moduleTitle} className="mt-8">
+            <div className="flex items-end justify-between gap-3 px-1">
+              <div className="min-w-0">
+                {moduleName && <p className={`font-black uppercase tracking-widest text-[11px] ${theme.text}`}>{moduleNumber}</p>}
+                <h2 className="text-xl font-black text-slate-800 leading-tight">{moduleName || moduleNumber}</h2>
+              </div>
+              <span className="shrink-0 font-black text-sm text-slate-600 tabular-nums">
+                {done === moduleLevels.length ? <FaCheck className="inline mr-1 text-emerald-600" /> : null}{done}/{moduleLevels.length}
+              </span>
+            </div>
+            {/* One segment per level, so progress is countable at a glance. */}
+            <div className="mt-2 flex gap-1.5" role="progressbar" aria-label={`${moduleTitle} progress`} aria-valuemin={0} aria-valuemax={moduleLevels.length} aria-valuenow={done}>
+              {moduleLevels.map(l => (
+                <span key={l.levelId} className={`h-3 flex-1 rounded-full ${l.isCompleted ? 'bg-emerald-500' : l.completedCount > 0 ? 'bg-amber-400' : 'bg-white'}`} />
+              ))}
             </div>
 
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-8"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-            >
-              {moduleLevels.map((level, index) => {
-                // If it's locked by previous progression OR hard-locked in DB
-                const isLocked = level.overrideIsLocked || level.isLocked;
-                // Every level in this subject shares the subject's own hue
-                // (matching its tile on the Learning Zone hub) instead of
-                // cycling through every subject's color, but steps from a
-                // lighter shade at Level 1 to a darker one at the last
-                // level (level.shade, computed in processedLevels) — Tailwind
-                // can't turn a runtime hex into a class, so unlocked cards
-                // get their color via inline style instead of a bg-[...] class.
-                const cardBgClass = isLocked ? "bg-slate-500 border-slate-600" : "";
-                const cardStyle = isLocked ? undefined : { backgroundColor: level.shade.bg, borderColor: level.shade.border };
+            <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+              {moduleLevels.map((level, index) => (
+                <LevelCard key={level.levelId} level={level} index={index} theme={theme} shake={shakeId === level.levelId} onClick={() => handleLevelClick(level)} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
 
-                const totalTasks = level.totalTasks;
-                const completedCount = level.completedCount;
-
-                return (
-                  <motion.div
-                    key={level.levelId}
-                    onClick={() => handleLevelClick(level)}
-                    style={cardStyle}
-                    className={`${cardBgClass} text-white rounded-[2.5rem] shadow-lg hover:shadow-xl p-5 sm:p-8 text-center cursor-pointer flex flex-col items-center justify-center sm:min-h-[260px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 ${level.isNextUp ? 'ring-4 ring-green-400 ring-offset-4 ring-offset-transparent' : ''}`}
-                    variants={cardVariants}
-                    whileHover={!isLocked ? "hover" : { scale: 1.02 }}
-                    whileTap="tap"
-                  >
-                    {/* Same corner blur-ball decoration as this subject's tile on the hub */}
-                    {!isLocked && (
-                      <>
-                        <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-                        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-black/5 rounded-full blur-xl pointer-events-none" />
-                      </>
-                    )}
-
-                    {!isLocked && !level.isCompleted && (
-                      <div className="absolute -top-10 -right-10 text-white opacity-20 transform rotate-45 group-hover:rotate-90 transition-transform duration-700 ease-in-out">
-                        <FaStar size={120} />
-                      </div>
-                    )}
-
-                    {/* Small checkmark badge when level is completed */}
-                    {level.isCompleted && (
-                      <div className="absolute top-4 right-4 z-40">
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center shadow-lg border-2 border-white"
-                        >
-                          <FaCheckCircle size={20} className="text-white" />
-                        </motion.div>
-                      </div>
-                    )}
-
-                    {/* "Next up" unlocked badge — only meaningful when the parent has
-                        level-locking (sequential progression) turned on; with Free
-                        Access, nothing was ever locked, so there's nothing to show as "unlocked" */}
-                    {level.isNextUp && !level.isCompleted && level.isSequential && (
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ type: "spring", bounce: 0.5, delay: 0.3 }}
-                        className="absolute -top-1 -right-1 z-30"
-                      >
-                        <div className="bg-green-500 text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-bl-2xl rounded-tr-[2.5rem] shadow-lg flex items-center gap-1.5 animate-pulse">
-                          <FaUnlockAlt size={12} /> Unlocked!
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* White circle + subject-colored icon, tinted to this
-                        level's own shade so it matches its card */}
-                    <div
-                      style={isLocked ? undefined : { color: level.shade.border }}
-                      className={`w-14 h-14 sm:w-20 sm:h-20 rounded-full mb-3 sm:mb-6 shadow-inner flex items-center justify-center text-2xl sm:text-4xl relative z-10 ${isLocked ? 'bg-slate-400 text-slate-200' : 'bg-white group-hover:rotate-12 transition-transform duration-300'}`}
-                    >
-                      {isLocked ? <FaLock /> : (level.badgeEmoji || <SubjectIcon />)}
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-bold opacity-90 z-10 leading-relaxed mb-1">
-                        {level.levelName?.includes(':') ? level.levelName.split(':')[0] : `Level ${index + 1}`}
-                      </p>
-                      <h3 className="text-xl sm:text-2xl font-black drop-shadow-md tracking-tight z-10 line-clamp-2">
-                        {level.levelName?.includes(':') ? level.levelName.split(':')[1].trim() : level.levelName || 'Untitled Topic'}
-                      </h3>
-                      {level.description && (
-                        <p className="text-sm font-medium opacity-80 z-10 mt-1">{level.description}</p>
-                      )}
-                    </div>
-
-                    {/* Progress bar + stats — shown on unlocked, non-completed levels */}
-                    {!isLocked && !level.isCompleted && totalTasks > 0 && (() => {
-                      const pct = Math.round((completedCount / totalTasks) * 100);
-                      return (
-                        <div className="mt-6 w-full z-10">
-                          <div className="flex justify-between items-end mb-2 px-1">
-                            <span className="text-sm font-black uppercase tracking-wider opacity-90">
-                              {completedCount}/{totalTasks} tasks
-                            </span>
-                            <span className="text-sm font-black opacity-90">
-                              {pct}%
-                            </span>
-                          </div>
-                          <div className="h-3 w-full bg-black/20 rounded-full overflow-hidden backdrop-blur-sm">
-                            <motion.div
-                              className={`h-full rounded-full ${pct >= 100 ? 'bg-green-400' : pct >= 50 ? 'bg-emerald-300' : 'bg-white/80'}`}
-                              initial={{ width: 0 }}
-                              animate={{ width: `${pct}%` }}
-                              transition={{ type: "spring", stiffness: 50, damping: 15 }}
-                            />
-                          </div>
-                          <div className="flex items-center justify-center gap-2 mt-3">
-                            <span className="bg-yellow-400/20 text-yellow-100 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm">
-                              {level.xpReward || 50} XP
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })()}
-
-                    {/* Minimal info for completed levels (behind the overlay) */}
-                    {!isLocked && level.isCompleted && (
-                      <div className="mt-6 flex items-center gap-2">
-                        <span className="bg-black/10 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm">
-                          {totalTasks} Tasks
-                        </span>
-                        <span className="bg-yellow-400/20 text-yellow-100 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm">
-                          {level.xpReward || 50} XP
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Locked badge */}
-                    {isLocked && (
-                      <div className="mt-6 w-full z-10">
-                        <div className="flex items-center gap-2 justify-center mb-2">
-                          <span className="bg-black/10 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm">
-                            {totalTasks} Tasks
-                          </span>
-                        </div>
-                        <div className="bg-slate-800/40 px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-md border border-white/10 text-center">
-                          {level.requiresSubscription ? 'Subscribe to Unlock 🔓' : (level.overrideIsLocked ? 'LOCKED' : t('locked'))}
-                        </div>
-                      </div>
-                    )}
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
-        ))}
-
-        {levels.length === 0 && (
-          <div className="bg-white/80 backdrop-blur-md rounded-[3rem] p-16 text-center border-4 border-white shadow-2xl">
-            <div className="text-7xl mb-6">🚀</div>
-            <h2 className="text-3xl font-black text-slate-800 mb-2">Ready to Start?</h2>
-            <p className="text-slate-500 font-bold mb-8">Your teacher is preparing some awesome levels for you!</p>
-            <button onClick={() => router.push('/learning-zone')} className="bg-blue-500 text-white font-black px-10 py-4 rounded-full text-xl hover:bg-blue-600 transition-all shadow-lg hover:scale-105 active:scale-95">Go Back Home</button>
-          </div>
-        )}
-      </div>
-
+      {levels.length === 0 && (
+        <div className="mt-6 rounded-[2rem] bg-white border-2 border-slate-200 p-8 text-center">
+          <theme.icon className={`mx-auto text-5xl mb-3 ${theme.text}`} />
+          <h2 className="text-2xl font-black text-slate-800">Levels are on the way</h2>
+          <p className="font-bold text-slate-500 mb-5">Your teacher is preparing them for you.</p>
+          <PlayButton tone={theme.solid} onClick={() => router.push('/learning-zone')}>Back home</PlayButton>
+        </div>
+      )}
     </div>
+  );
+}
+
+function LevelCard({ level, index, theme, shake, onClick }) {
+  const { isLocked, isCompleted, isNextUp, totalTasks, completedCount, steps } = level;
+  const [label, title] = levelNames(level, index);
+  const badge = isCompleted ? 'bg-emerald-600 text-white border-emerald-800'
+    : isLocked ? 'bg-slate-200 text-slate-400 border-slate-300'
+    : `${theme.solid} text-white border-black/25`;
+
+  return (
+    <motion.li animate={shake ? { x: [0, -8, 8, -8, 8, 0] } : { x: 0 }} transition={{ duration: 0.4 }}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-disabled={isLocked}
+        className={`w-full h-full text-left rounded-2xl border-2 border-b-[6px] p-3 flex items-center gap-3 transition-[border-width,background-color] ${isLocked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : `bg-white hover:bg-slate-50 active:border-b-2 ${isNextUp ? `${theme.border} ring-4 ring-amber-300` : 'border-slate-200'}`}`}
+      >
+        <span className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center text-2xl border-b-[5px] ${badge}`}>
+          {isLocked ? <FaLock aria-label="Locked" /> : isCompleted ? <FaCheck aria-label="Completed" /> : (level.badgeEmoji || <theme.icon aria-hidden="true" />)}
+        </span>
+
+        <span className="flex-1 min-w-0">
+          <span className={`block font-black uppercase tracking-widest text-[11px] ${isLocked ? 'text-slate-400' : theme.text}`}>
+            {label}{isNextUp ? ' · Start here' : ''}
+          </span>
+          <span className={`block font-black text-base leading-snug break-words ${isLocked ? 'text-slate-500' : 'text-slate-800'}`}>{title}</span>
+
+          {isLocked ? (
+            <span className="block text-xs font-bold text-slate-400 mt-0.5">
+              {level.requiresSubscription ? 'Subscribe to unlock' : level.requiresPreviousLevel ? 'Finish the level before this' : 'Locked'}
+            </span>
+          ) : totalTasks > 0 && (
+            <>
+              <span className="mt-2 flex gap-1" aria-label={`${completedCount} of ${totalTasks} steps done`}>
+                {steps.map(step => (
+                  <span key={step.id} className="flex-1 min-w-0">
+                    <span className={`block h-2.5 rounded-full ${step.done ? 'bg-emerald-500' : 'bg-slate-200'}`} />
+                    <span className={`block mt-0.5 text-[10px] font-black text-center truncate ${step.done ? 'text-emerald-700' : 'text-slate-400'}`}>{step.name}</span>
+                  </span>
+                ))}
+              </span>
+              {!isCompleted && (
+                <span className="inline-flex items-center gap-1 text-xs font-black text-amber-700">
+                  <FaStar className="text-amber-400" /> {level.xpReward || 50} XP
+                </span>
+              )}
+            </>
+          )}
+        </span>
+
+        {!isLocked && (
+          <span className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${isNextUp ? `${theme.solid} text-white` : `${theme.soft} ${theme.text}`}`}>
+            {isCompleted ? <FaRedo /> : <FaPlay />}
+          </span>
+        )}
+      </button>
+    </motion.li>
   );
 }
