@@ -15,9 +15,9 @@ export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
   const bannerRef = useRef(null);
-  // The Learning Zone has its own fixed bottom tab bar (BottomNav) that this
-  // banner would otherwise sit directly on top of — bump it up clear of
-  // that bar there, same offset BottomNav's own layout already reserves.
+  // The Learning Zone is the children's area: a child shouldn't be the one
+  // asked for analytics consent, and the banner would cover their lesson. A
+  // parent's stored choice still applies there.
   const isLearningZone = pathname?.startsWith("/learning-zone");
 
   useEffect(() => {
@@ -40,9 +40,7 @@ export default function CookieConsentBanner() {
   // page content happened to render underneath — on Pricing that was the
   // plan CTAs, on the home page's mobile hero it was "Start Free Trial",
   // both unreachable until a visitor dismissed the banner first. Reserve the
-  // same amount of space at the bottom of the page as the banner (plus
-  // whatever offset it's lifted by on Learning Zone, read back from the
-  // resolved style rather than assumed) so real content never renders
+  // same amount of space at the bottom of the page as the banner so real content never renders
   // underneath it. Re-measured on resize since the text reflows at
   // different widths.
   useEffect(() => {
@@ -51,8 +49,7 @@ export default function CookieConsentBanner() {
     if (!el) return;
 
     const applyReservedSpace = () => {
-      const bottomOffset = parseFloat(getComputedStyle(el).bottom) || 0;
-      document.body.style.paddingBottom = `${el.offsetHeight + bottomOffset}px`;
+      document.body.style.paddingBottom = `${el.offsetHeight}px`;
     };
 
     applyReservedSpace();
@@ -77,12 +74,12 @@ export default function CookieConsentBanner() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || isLearningZone) return null;
 
   return (
     <div
       ref={bannerRef}
-      className={`fixed inset-x-0 z-[200] p-3 sm:p-5 ${isLearningZone ? "bottom-24 sm:bottom-28" : "bottom-0"}`}
+      className="fixed inset-x-0 bottom-0 z-[200] p-3 sm:p-5"
     >
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
         <div className="hidden sm:flex flex-shrink-0 w-11 h-11 rounded-xl bg-sky-50 text-sky-600 items-center justify-center text-xl">

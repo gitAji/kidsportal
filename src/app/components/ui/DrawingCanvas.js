@@ -185,8 +185,8 @@ export default function DrawingCanvas({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6 bg-white p-4 rounded-full shadow-lg border border-slate-100 w-full md:w-auto">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6 bg-white p-3 md:p-4 rounded-3xl shadow-lg border border-slate-100 w-full md:w-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {colors.map((c) => (
             <button
               key={c.hex}
@@ -208,7 +208,7 @@ export default function DrawingCanvas({
 
         <div className="h-8 w-px bg-slate-200 hidden md:block" />
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
           <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest hidden sm:inline">Size</span>
             <input

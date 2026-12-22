@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { stopNarration } from "@/app/utils/narrator";
 
 // AudioPlayer.js already cancels its own speech on unmount, but that alone
 // isn't enough: some browsers (iOS Safari in particular has a known bug)
@@ -15,15 +16,11 @@ export default function SpeechGuard() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopNarration();
   }, [pathname]);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-
-    const stop = () => window.speechSynthesis.cancel();
+    const stop = () => stopNarration();
     const onVisibilityChange = () => {
       if (document.hidden) stop();
     };

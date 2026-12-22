@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        // Lessons and quizzes: rounded, friendly, and covers Tamil script.
+        learn: ['"Baloo Thambi 2"', 'Nunito', 'sans-serif'],
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
