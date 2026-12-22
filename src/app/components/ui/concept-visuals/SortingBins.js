@@ -1,7 +1,7 @@
 "use client";
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -32,15 +32,35 @@ export default function SortingBins({ rounds, onComplete }) {
   const [placed, setPlaced] = useState({});
   const [picked, setPicked] = useState(null);
   const [wrongBin, setWrongBin] = useState(null);
+  const [showHint, setShowHint] = useState(false);
+  const [glowBin, setGlowBin] = useState(null);
   const round = ROUNDS[index];
   const isLast = index === ROUNDS.length - 1;
   const complete = Object.keys(placed).length === round.items.length;
+
+  useEffect(() => { setShowHint(false); setGlowBin(null); }, [index, picked]);
 
   const tapItem = useCallback((i) => {
     if (placed[i] !== undefined) return;
     setPicked(i);
     speak(round.items[i].label);
   }, [placed, round]);
+
+  // Scoped to whichever item is picked up (or the first unplaced one) —
+  // a nudge, not a free answer: the child still has to tap the glowing bin.
+  const firstUnplaced = round.items.findIndex((_, i) => placed[i] === undefined);
+  const hintTargetIdx = picked !== null ? picked : firstUnplaced;
+  const toggleHint = () => {
+    if (hintTargetIdx === -1) return;
+    setShowHint((v) => !v);
+    if (!showHint) {
+      const bin = round.items[hintTargetIdx].binIndex;
+      setGlowBin(bin);
+      speak(round.hint || `Think about "${round.items[hintTargetIdx].label}" — which group does it belong in?`);
+    } else {
+      setGlowBin(null);
+    }
+  };
 
   const tapBin = useCallback((binIdx) => {
     if (picked === null) return;
@@ -68,7 +88,18 @@ export default function SortingBins({ rounds, onComplete }) {
         ))}
       </div>
 
-      <p className="text-sm font-bold text-slate-400 mb-4 text-center">{round.prompt}</p>
+      <p className="text-sm font-bold text-slate-400 mb-3 text-center">{round.prompt}</p>
+
+      {!complete && (
+        <button
+          type="button"
+          onClick={toggleHint}
+          disabled={hintTargetIdx === -1}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black border-2 transition-all active:scale-95 mb-4 disabled:opacity-40 ${showHint ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-white border-amber-200 text-amber-500 hover:bg-amber-50'}`}
+        >
+          <FaLightbulb className="text-[10px]" /> Gentle Hint
+        </button>
+      )}
 
       <div className="flex flex-wrap items-center justify-center gap-3 mb-6 min-h-[4rem]">
         {round.items.map((item, i) => placed[i] === undefined && (
@@ -92,8 +123,9 @@ export default function SortingBins({ rounds, onComplete }) {
           <motion.button
             key={bi}
             onClick={() => tapBin(bi)}
-            animate={wrongBin === bi ? { x: [0, -6, 6, -6, 0] } : { x: 0 }}
-            className="flex flex-col items-center gap-2 w-28 sm:w-32 p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-indigo-300 transition-colors"
+            animate={wrongBin === bi ? { x: [0, -6, 6, -6, 0] } : glowBin === bi ? { scale: [1, 1.05, 1] } : { x: 0 }}
+            transition={glowBin === bi ? { repeat: Infinity, duration: 1 } : undefined}
+            className={`flex flex-col items-center gap-2 w-28 sm:w-32 p-4 rounded-2xl border-2 transition-colors ${glowBin === bi ? 'border-amber-400 bg-amber-50' : 'border-dashed border-slate-300 bg-slate-50 hover:border-indigo-300'}`}
           >
             <span className="text-2xl">{bin.emoji}</span>
             <span className="text-xs font-black text-slate-600 text-center">{bin.label}</span>

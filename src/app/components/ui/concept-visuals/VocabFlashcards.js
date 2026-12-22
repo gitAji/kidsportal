@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaVolumeUp } from 'react-icons/fa';
+import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -25,6 +25,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
   ];
 
   const [flipped, setFlipped] = useState(() => new Set());
+  const [hinted, setHinted] = useState(() => new Set());
 
   const flip = useCallback((i) => {
     setFlipped((prev) => {
@@ -33,6 +34,15 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
       return next;
     });
     speak(CARDS[i].word, lang);
+  }, [CARDS, lang]);
+
+  // A guess-before-you-flip nudge: speaks (and shows) a clue for a
+  // still-face-down card without flipping it, so the tap to flip remains
+  // the child's own — a hint toward the guess, not the answer itself.
+  const hint = useCallback((e, i) => {
+    e.stopPropagation();
+    setHinted((prev) => new Set(prev).add(i));
+    speak(CARDS[i].hint || `What could this be? Think, then tap to find out!`, lang);
   }, [CARDS, lang]);
 
   const allFlipped = flipped.size === CARDS.length;
@@ -56,9 +66,26 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                 {/* Front — emoji only, a mystery to tap */}
                 <div
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-4xl shadow-md"
+                  className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 flex flex-col items-center justify-center gap-1 text-4xl shadow-md px-2"
                 >
                   {card.emoji}
+                  {hinted.has(i) && (
+                    <span className="text-[9px] font-bold text-indigo-100 text-center leading-tight normal-case">
+                      {card.hint || 'Tap to find out!'}
+                    </span>
+                  )}
+                  {!isFlipped && (
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => hint(e, i)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hint(e, i); } }}
+                      aria-label="Gentle hint"
+                      className="absolute top-1.5 right-1.5 p-1.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer"
+                    >
+                      <FaLightbulb className="text-[10px]" />
+                    </span>
+                  )}
                 </div>
                 {/* Back — word + meaning */}
                 <div

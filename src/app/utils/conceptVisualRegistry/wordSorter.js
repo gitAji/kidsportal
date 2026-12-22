@@ -4,7 +4,7 @@ import WordSorter from '@/app/components/ui/concept-visuals/WordSorter';
 // so the words a child sorts are exactly the ones they're taught and
 // tested on.
 const NOUNS_VERBS_ADJECTIVES = [
-  { prompt: 'Sort each word: is it a Noun, a Verb, or an Adjective?', bins: [
+  { prompt: 'Sort each word: is it a Noun, a Verb, or an Adjective?', hint: 'A noun names a person, animal or thing. A verb is an action word, like something you do. An adjective describes what something is like.', bins: [
     { label: 'Noun' }, { label: 'Verb' }, { label: 'Adjective' },
   ], items: [
     { text: 'girl', binIndex: 0 },
