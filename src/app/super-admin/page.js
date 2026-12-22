@@ -474,7 +474,7 @@ export default function SuperAdminDashboard() {
                             <FaTicketAlt className="text-rose-500 text-xl" />
                             Support Tickets & Messages
                         </h2>
-                        <p className="text-sm text-slate-500 font-medium mt-1">Recent inquiries from the contact form</p>
+                        <p className="text-sm text-slate-500 font-medium mt-1">Latest five. <Link href="/super-admin/tickets" className="text-blue-400 underline">Open the support inbox</Link></p>
                     </div>
                 </div>
 
