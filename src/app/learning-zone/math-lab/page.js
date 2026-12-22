@@ -4,9 +4,6 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { FaCalculator, FaShapes } from 'react-icons/fa';
 import { useChild } from '../../providers/ChildProvider';
-import { getTimeStatus } from '@/app/utils/timeLimits';
-import { getChildStats } from '@/app/utils/firestoreService';
-import TimeLimitBlockedScreen from '../../components/child/TimeLimitBlockedScreen';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
 import MinimalBackButton from '../../components/child/MinimalBackButton';
 import TileBuilder from '../../components/buildLab/TileBuilder';
@@ -15,7 +12,6 @@ import mathLevels from '../../components/buildLab/mathLevels';
 export default function MathLabPage() {
   const { childUser } = useChild();
   const router = useRouter();
-  const [timeStatus, setTimeStatus] = useState(null);
 
   useEffect(() => {
     if (!childUser && !sessionStorage.getItem('childUser')) {
@@ -23,26 +19,7 @@ export default function MathLabPage() {
     }
   }, [childUser, router]);
 
-  useEffect(() => {
-    const checkTimeStatus = async () => {
-      if (!childUser?.id) return;
-      try {
-        const stats = await getChildStats(childUser.id);
-        setTimeStatus(getTimeStatus({
-          timeLimits: childUser.timeLimits,
-          timeUsage: stats.timeUsage,
-          timeBonus: stats.timeBonus,
-        }));
-      } catch (err) {
-        console.error('Failed to check time status', err);
-        setTimeStatus(getTimeStatus({ timeLimits: childUser.timeLimits }));
-      }
-    };
-    checkTimeStatus();
-  }, [childUser?.id, childUser?.timeLimits]);
-
   if (!childUser) return <SkeletonLoader />;
-  if (timeStatus?.isBlocked) return <TimeLimitBlockedScreen status={timeStatus} />;
 
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">

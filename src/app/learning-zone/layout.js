@@ -5,7 +5,7 @@ import ChildLearningZoneHeader from "../components/child/ChildLearningZoneHeader
 import BottomNav from "../components/child/BottomNav";
 import { ChildThemeProvider } from "../providers/ChildThemeProvider";
 import { LanguageProvider } from "../providers/LanguageProvider";
-import TimeTracker from "../components/child/TimeTracker";
+import LearningGate from "../components/child/LearningGate";
 
 function LearningZoneCore({ children }) {
     const { childUser } = useChild(); // Now gets user from context
@@ -25,10 +25,9 @@ function LearningZoneCore({ children }) {
                 </div>
                 
                 <div className="relative z-10 flex flex-col min-h-screen w-full">
-                  <TimeTracker />
                   <ChildLearningZoneHeader />
                   <main className="flex-grow p-2 sm:p-4 md:p-6 pb-24 sm:pb-28">
-                      {children}
+                      <LearningGate>{children}</LearningGate>
                   </main>
                   <BottomNav />
                 </div>

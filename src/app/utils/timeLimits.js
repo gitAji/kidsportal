@@ -74,3 +74,36 @@ export function getTimeStatus({ timeLimits, timeUsage = {}, timeBonus = {} } = {
     minutesRemainingToday,
   };
 }
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const toMinutes = (hhmm) => {
+  const [h, m] = String(hhmm || '').split(':').map(Number);
+  return h * 60 + m;
+};
+
+/**
+ * Parent-configured learning hours (`learningSchedule` on the child's profile
+ * doc): { enabled, days: [0=Sun..6=Sat], startTime: "HH:MM", endTime: "HH:MM" },
+ * judged by the clock on the child's own device.
+ */
+export function getScheduleStatus(schedule, now = new Date()) {
+  const start = toMinutes(schedule?.startTime);
+  const end = toMinutes(schedule?.endTime);
+  const days = schedule?.days || [];
+  if (!schedule?.enabled || !days.length || !(end > start)) return { isBlocked: false };
+
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const today = now.getDay();
+  if (days.includes(today) && minutes >= start && minutes < end) return { isBlocked: false };
+
+  const opening = new Date(now);
+  opening.setHours(Math.floor(start / 60), start % 60, 0, 0);
+  const time = opening.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+  let offset = days.includes(today) && minutes < start ? 0 : 1;
+  while (!days.includes((today + offset) % 7)) offset += 1;
+  const day = offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : `on ${DAY_NAMES[(today + offset) % 7]}`;
+
+  return { isBlocked: true, limitType: 'schedule', opensAt: `${day} at ${time}` };
+}

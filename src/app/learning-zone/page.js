@@ -13,9 +13,7 @@ import {
   FaStar, FaPlay, FaGamepad, FaSun, FaCloud, FaMapMarkedAlt, FaFire, FaTrophy,
   FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaHandPointDown, FaArrowRight, FaCheck,
 } from 'react-icons/fa';
-import { getChildStats, getChildTaskHistory } from '@/app/utils/firestoreService';
-import { getTimeStatus } from '@/app/utils/timeLimits';
-import TimeLimitBlockedScreen from '../components/child/TimeLimitBlockedScreen';
+import { getChildTaskHistory } from '@/app/utils/firestoreService';
 import ReviewReminderCard from '../components/child/ReviewReminderCard';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../utils/subjectStyles';
 import { loadStats, computeStreak, getWeekActivity } from '../utils/achievements';
@@ -34,7 +32,6 @@ export default function LearningZonePage() {
   const { t } = useLanguage();
   const [subjects, setSubjects] = useState([]);
   const [subjectsLoading, setSubjectsLoading] = useState(true);
-  const [timeStatus, setTimeStatus] = useState(null);
   const [stats, setStats] = useState({ level: 1, points: 0, stars: 0, streak: 0, levelsCompleted: [] });
   const [weekActivity, setWeekActivity] = useState([]);
   const [greeting, setGreeting] = useState(timeGreeting());
@@ -103,23 +100,6 @@ export default function LearningZonePage() {
     loadSubjects();
   }, [childUser]);
 
-  useEffect(() => {
-    const checkTimeStatus = async () => {
-      if (!childUser?.id) return;
-      try {
-        const stats = await getChildStats(childUser.id);
-        setTimeStatus(getTimeStatus({
-          timeLimits: childUser.timeLimits,
-          timeUsage: stats.timeUsage,
-          timeBonus: stats.timeBonus,
-        }));
-      } catch (err) {
-        setTimeStatus(getTimeStatus({ timeLimits: childUser.timeLimits }));
-      }
-    };
-    checkTimeStatus();
-  }, [childUser?.id, childUser?.timeLimits]);
-
   // Arm the first-time tour once we actually know this is a first-time
   // child (zero levels ever completed, nothing to "continue") and they
   // haven't already seen it — not a grade-1/2 guess, so it reaches a
@@ -140,7 +120,6 @@ export default function LearningZonePage() {
   }, [subjectsLoading, tourStep, childUser, stats.levelsCompleted, continueTask]);
 
   if (!childUser) return null;
-  if (timeStatus?.isBlocked) return <TimeLimitBlockedScreen status={timeStatus} />;
 
   const xpIntoLevel = stats.points % 100;
 

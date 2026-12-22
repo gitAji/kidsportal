@@ -53,6 +53,10 @@ const ChildDashboard = ({ child, onClose }) => {
   const [timeLimitsEnabled, setTimeLimitsEnabled] = useState(child?.timeLimits?.enabled ?? false);
   const [dailyMinutes, setDailyMinutes] = useState(child?.timeLimits?.dailyMinutes ?? 60);
   const [weeklyMinutes, setWeeklyMinutes] = useState(child?.timeLimits?.weeklyMinutes ?? 300);
+  const [scheduleEnabled, setScheduleEnabled] = useState(child?.learningSchedule?.enabled ?? false);
+  const [scheduleDays, setScheduleDays] = useState(child?.learningSchedule?.days ?? [0, 1, 2, 3, 4, 5, 6]);
+  const [startTime, setStartTime] = useState(child?.learningSchedule?.startTime ?? '08:00');
+  const [endTime, setEndTime] = useState(child?.learningSchedule?.endTime ?? '19:00');
   const [sequentialProgression, setSequentialProgression] = useState(child?.sequentialProgression !== false);
   const [showLoginHelper, setShowLoginHelper] = useState(false);
 
@@ -84,6 +88,10 @@ const ChildDashboard = ({ child, onClose }) => {
     setTimeLimitsEnabled(child?.timeLimits?.enabled ?? false);
     setDailyMinutes(child?.timeLimits?.dailyMinutes ?? 60);
     setWeeklyMinutes(child?.timeLimits?.weeklyMinutes ?? 300);
+    setScheduleEnabled(child?.learningSchedule?.enabled ?? false);
+    setScheduleDays(child?.learningSchedule?.days ?? [0, 1, 2, 3, 4, 5, 6]);
+    setStartTime(child?.learningSchedule?.startTime ?? '08:00');
+    setEndTime(child?.learningSchedule?.endTime ?? '19:00');
     setCurrentView('details');
     setActiveTab('about');
   }, [child]);
@@ -177,6 +185,12 @@ const ChildDashboard = ({ child, onClose }) => {
       setTimeout(() => setSaveStatus(null), 3000);
       return;
     }
+    if (scheduleEnabled && (!scheduleDays.length || !startTime || !endTime || endTime <= startTime)) {
+      setSaveStatus('error');
+      setErrorMessage('Learning hours need at least one day and an end time later than the start time.');
+      setTimeout(() => setSaveStatus(null), 4000);
+      return;
+    }
     setLoading(true);
     setSaveStatus(null);
     try {
@@ -189,6 +203,7 @@ const ChildDashboard = ({ child, onClose }) => {
           dailyMinutes: Number(dailyMinutes) || 0,
           weeklyMinutes: Number(weeklyMinutes) || 0,
         },
+        learningSchedule: { enabled: scheduleEnabled, days: scheduleDays, startTime, endTime },
       };
       if (newPassword) updates.password = newPassword;
       if (username !== childData.username) {
@@ -526,6 +541,56 @@ const ChildDashboard = ({ child, onClose }) => {
                           className={inputCls}
                         />
                         <p className="text-[10px] text-slate-400 font-medium mt-1.5">0 = no weekly cap</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Learning Hours */}
+                  <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
+                    <div className="flex items-center justify-between mb-5">
+                      <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                        <FaClock className="text-emerald-500" /> Learning Hours
+                      </h3>
+                      <label className="relative inline-flex items-center cursor-pointer">
+                        <input
+                          type="checkbox"
+                          aria-label="Enable learning hours"
+                          className="sr-only peer"
+                          checked={scheduleEnabled}
+                          onChange={(e) => setScheduleEnabled(e.target.checked)}
+                        />
+                        <div className="w-12 h-7 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-sm peer-checked:bg-blue-600"></div>
+                      </label>
+                    </div>
+                    <p className="text-xs text-slate-400 font-medium mb-5">
+                      Choose when {childData.name} can learn and play, using the clock on their device. Changes apply the next time the Student Zone is opened or reloaded.
+                    </p>
+                    <div className={`space-y-5 transition-opacity ${scheduleEnabled ? '' : 'opacity-40 pointer-events-none'}`}>
+                      <div className="flex flex-wrap gap-2">
+                        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label, day) => (
+                          <button
+                            key={label}
+                            type="button"
+                            aria-pressed={scheduleDays.includes(day)}
+                            onClick={() => setScheduleDays((days) => days.includes(day) ? days.filter((d) => d !== day) : [...days, day].sort())}
+                            className={`px-4 py-2 rounded-xl border-2 text-xs font-black transition-all ${scheduleDays.includes(day)
+                              ? 'border-emerald-500 bg-emerald-50 text-emerald-600'
+                              : 'border-slate-100 bg-white text-slate-400'
+                              }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <label className="block text-xs font-bold text-slate-500">
+                          From
+                          <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className={`${inputCls} mt-2`} />
+                        </label>
+                        <label className="block text-xs font-bold text-slate-500">
+                          Until
+                          <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className={`${inputCls} mt-2`} />
+                        </label>
                       </div>
                     </div>
                   </div>

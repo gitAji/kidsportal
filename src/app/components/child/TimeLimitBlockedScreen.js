@@ -50,6 +50,13 @@ export default function TimeLimitBlockedScreen({ status }) {
         className="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-200 max-w-md w-full"
       >
         <div className="text-6xl mb-4">⏰</div>
+        {status.limitType === 'schedule' ? (
+          <>
+            <h2 className="text-2xl font-black text-slate-800 mb-2">It&apos;s Not Learning Time Yet!</h2>
+            <p className="text-slate-500 font-medium">Come back {status.opensAt}.</p>
+          </>
+        ) : (
+          <>
         <h2 className="text-2xl font-black text-slate-800 mb-2">
           Time&apos;s Up For {status.limitType === 'weekly' ? 'This Week' : 'Today'}!
         </h2>
@@ -69,6 +76,8 @@ export default function TimeLimitBlockedScreen({ status }) {
           >
             <FaPaperPlane /> {sending ? 'Sending...' : 'Ask For More Time'}
           </button>
+        )}
+          </>
         )}
       </motion.div>
     </div>
