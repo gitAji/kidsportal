@@ -4,18 +4,17 @@ import { doc, getDoc, updateDoc, runTransaction } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
-import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle, FaAsterisk } from 'react-icons/fa';
+import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { debounce } from 'lodash';
-import SaveMessage from '../ui/SaveMessage';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const avatars = [
-  { id: 'paw', icon: <FaPaw />, color: 'from-orange-400 to-red-400' },
-  { id: 'rocket', icon: <FaRocket />, color: 'from-blue-400 to-indigo-500' },
-  { id: 'car', icon: <FaCar />, color: 'from-red-400 to-rose-600' },
-  { id: 'tree', icon: <FaTree />, color: 'from-green-400 to-emerald-500' },
-  { id: 'smile', icon: <FaSmile />, color: 'from-yellow-400 to-amber-500' },
-  { id: 'default', icon: <FaUserCircle />, color: 'from-indigo-400 to-cyan-500' },
+  { id: 'paw', label: 'Paw', icon: <FaPaw />, color: 'from-orange-400 to-red-400' },
+  { id: 'rocket', label: 'Rocket', icon: <FaRocket />, color: 'from-blue-400 to-indigo-500' },
+  { id: 'car', label: 'Car', icon: <FaCar />, color: 'from-red-400 to-rose-600' },
+  { id: 'tree', label: 'Tree', icon: <FaTree />, color: 'from-green-400 to-emerald-500' },
+  { id: 'smile', label: 'Smile', icon: <FaSmile />, color: 'from-yellow-400 to-amber-500' },
+  { id: 'default', label: 'Person', icon: <FaUserCircle />, color: 'from-indigo-400 to-cyan-500' },
 ];
 
 // Must match db.json's grade names exactly ("Preschool", "Grade 1".."Grade 10") — some
@@ -56,25 +55,33 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   const gradeAutoSyncedRef = useRef(!childToEdit?.grade || childToEdit.grade === gradeForAge(childToEdit?.age));
   const [sequentialProgression, setSequentialProgression] = useState(childToEdit?.sequentialProgression !== undefined ? childToEdit.sequentialProgression : true);
   const [error, setError] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
+  // Cancelled on unmount: a caller that closes the form itself must not have a
+  // late onClose() shut the next one.
+  const closeTimer = useRef(null);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
   const [usernameStatus, setUsernameStatus] = useState({ status: 'idle', message: '' });
-  const [saveStatus, setSaveStatus] = useState(null);
-  const [errorMessage, setErrorMessage] = useState('');
-
   const debouncedCheckUsernameRef = useRef(
     debounce(async (uname, currentChildToEdit) => {
       if (!uname || (currentChildToEdit && uname === currentChildToEdit.username)) {
         setUsernameStatus({ status: 'idle', message: '' });
         return;
       }
-      setUsernameStatus({ status: 'checking', message: 'Checking availability...' });
+      setUsernameStatus({ status: 'checking', message: 'Checking…' });
       const usernameDocRef = doc(db, 'child_usernames', uname);
-      const usernameDoc = await getDoc(usernameDocRef);
-      setUsernameStatus(
-        usernameDoc.exists()
-          ? { status: 'taken', message: 'Username is taken!' }
-          : { status: 'available', message: 'Username is available!' }
-      );
+      try {
+        const usernameDoc = await getDoc(usernameDocRef);
+        setUsernameStatus(
+          usernameDoc.exists()
+            ? { status: 'taken', message: 'That username is taken. Try another.' }
+            : { status: 'available', message: 'Username is free.' }
+        );
+      } catch {
+        // Saving checks again, so a failed look-up does not block the form.
+        setUsernameStatus({ status: 'idle', message: '' });
+      }
     }, 500)
   );
 
@@ -98,22 +105,29 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
     setGrade(e.target.value);
   };
 
+  // Errors show under their own field; the first one gets the focus.
+  const validate = () => {
+    const found = {};
+    if (!name.trim()) found.childName = 'Enter your child’s first name.';
+    const years = Number(age);
+    if (!age || !Number.isInteger(years) || years < 2 || years > 18) found.childAge = 'Enter an age from 2 to 18.';
+    if (!grade) found.childGrade = 'Choose a grade.';
+    if (!username) found.childUsername = 'Choose a username.';
+    else if (username.includes('/')) found.childUsername = 'A username cannot contain “/”.';
+    else if (usernameStatus.status === 'taken') found.childUsername = usernameStatus.message;
+    if (!password && !childToEdit) found.childPassword = 'Type a password or generate one.';
+    setFieldErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) document.getElementById(first)?.focus();
+    return !first;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
-
-    if (usernameStatus.status === 'taken') {
-      setError("This username is already taken. Please choose another.");
-      return;
-    }
-    if (!password && !childToEdit) {
-      setError("A password is required for a new child profile.");
-      return;
-    }
+    if (!validate()) return;
 
     setLoading(true);
-    setSaveStatus(null);
-    setErrorMessage('');
     const parentUid = auth.currentUser.uid;
 
     try {
@@ -139,218 +153,163 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
           await updateDoc(childRef, updates);
         }
         if (onSaveSuccess) onSaveSuccess({ id: childToEdit.id, ...childToEdit, ...updates });
-        setSaveStatus('success');
-        setErrorMessage('Child profile updated successfully!');
+        setSaved(true);
       } else {
         // Create new (on the server, which picks the profile's id)
         const { child } = await postJson('/api/children', {
           name, age, weight, grade, username, password, avatar: selectedAvatar, sequentialProgression,
         });
         if (onSaveSuccess) onSaveSuccess(child);
-        setSaveStatus('success');
-        setErrorMessage('New child profile created successfully!');
+        setSaved(true);
       }
-      setTimeout(() => onClose(), 800); // give time to show success message
+      closeTimer.current = setTimeout(onClose, 800); // give time to show success message
     } catch (err) {
       console.error("Error saving child:", err);
-      setError(err.message || "Failed to save child. Please try again.");
-      setSaveStatus('error');
-      setErrorMessage(err.message || "Failed to save child. Please try again.");
+      setError(err.message || "Could not save. Please try again.");
     } finally {
       setLoading(false);
-      setTimeout(() => setSaveStatus(null), 3000);
     }
   };
 
+  const chosen = avatars.find((a) => a.id === selectedAvatar) || avatars[avatars.length - 1];
+  const input = (id) => `w-full min-h-[48px] rounded-xl border-2 bg-white px-4 text-base font-semibold text-slate-800 outline-none transition-colors placeholder:font-medium placeholder:text-slate-400 ${fieldErrors[id] ? 'border-rose-400' : 'border-slate-200 focus:border-blue-500'}`;
+  const describe = (id, hint) => ({ 'aria-invalid': !!fieldErrors[id], 'aria-describedby': fieldErrors[id] ? `${id}-error` : hint });
+  const clear = (id) => setFieldErrors((f) => (f[id] ? { ...f, [id]: undefined } : f));
+  const problem = (id) => fieldErrors[id] && <p id={`${id}-error`} className="mt-1.5 text-sm font-semibold text-rose-600">{fieldErrors[id]}</p>;
+  const label = 'mb-1.5 block text-sm font-bold text-slate-700';
+  const heading = 'text-xs font-black uppercase tracking-widest text-slate-500';
+
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: 20 }}
-      className="bg-white/95 backdrop-blur-xl p-6 sm:p-10 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-white/50 w-full max-w-xl mx-auto overflow-y-auto max-h-[90vh] relative scrollbar-hide"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 16 }}
+      className="mx-auto flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white text-left shadow-2xl"
     >
-      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 via-cyan-500 to-teal-500"></div>
-
-      <div className="text-center mb-8">
-        <h2 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">
-          {childToEdit ? 'Edit Hero Profile' : 'Create Hero Profile'}
-        </h2>
-        <p className="text-slate-500 font-medium mt-2">Let&apos;s set up their learning adventure!</p>
-      </div>
-
-      <AnimatePresence>
-        {error && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-6">
-            <div className="bg-red-50 text-red-600 px-4 py-3 rounded-2xl border border-red-100 flex items-center gap-3">
-              <FaTimesCircle className="flex-shrink-0" />
-              <p className="text-sm font-semibold">{error}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <SaveMessage status={saveStatus} message={errorMessage} />
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Avatar Selection */}
-        <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100">
-          <label className="flex items-center gap-2 text-sm font-black uppercase tracking-wider mb-4 text-slate-700">
-            <span className="bg-blue-100 text-blue-600 w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
-            Choose an Avatar
-          </label>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-            {avatars.map(({ id, icon, color }) => (
-              <motion.button
-                type="button"
-                key={id}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={() => setSelectedAvatar(id)}
-                className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-3xl transition-all duration-300 ${selectedAvatar === id
-                  ? `bg-gradient-to-br ${color} text-white shadow-lg ring-4 ring-offset-2 ring-blue-300`
-                  : 'bg-white text-slate-400 border-2 border-slate-200 hover:border-blue-300'
-                  }`}
-              >
-                {icon}
-                {selectedAvatar === id && (
-                  <motion.div
-                    initial={{ scale: 0 }} animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 bg-white text-green-500 rounded-full text-sm ring-2 ring-white"
-                  >
-                    <FaCheckCircle />
-                  </motion.div>
-                )}
-              </motion.button>
-            ))}
-          </div>
+      {/* Header: a live preview of the profile being made */}
+      <header className="flex items-center gap-4 border-b border-slate-100 py-4 pl-5 pr-16 sm:pl-7">
+        <span aria-hidden className={`flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-2xl text-white ${chosen.color}`}>{chosen.icon}</span>
+        <div className="min-w-0">
+          <h2 className="truncate text-xl font-black text-slate-900 sm:text-2xl">{childToEdit ? `Edit ${childToEdit.name}` : 'Add a learner'}</h2>
+          <p className="truncate text-sm font-medium text-slate-500">{[name.trim() || 'Your child', grade].filter(Boolean).join(' · ')}</p>
         </div>
+      </header>
 
-        {/* Basic Info */}
-        <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 space-y-4">
-          <label className="flex items-center gap-2 text-sm font-black uppercase tracking-wider mb-2 text-slate-700">
-            <span className="bg-cyan-100 text-cyan-600 w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
-            Basic Details
-          </label>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+        <div className="min-h-0 flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
+          <section className="space-y-4" aria-labelledby="learner-about">
+            <h3 id="learner-about" className={heading}>About your child</h3>
             <div>
-              <label htmlFor="childName" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">First Name</label>
-              <input type="text" id="childName" className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-2xl focus:ring-0 focus:border-blue-500 transition-colors font-semibold text-slate-800" placeholder="e.g. Leo" value={name} onChange={(e) => setName(e.target.value)} required />
+              <label htmlFor="childName" className={label}>First name</label>
+              <input type="text" id="childName" autoComplete="off" autoFocus={!childToEdit} className={input('childName')} value={name}
+                onChange={(e) => { setName(e.target.value); clear('childName'); }} {...describe('childName')} />
+              {problem('childName')}
             </div>
-            <div className="flex gap-4">
-              <div className="flex-1">
-                <label htmlFor="childAge" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">Age</label>
-                <input type="number" id="childAge" className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-2xl focus:ring-0 focus:border-blue-500 transition-colors font-semibold text-slate-800" placeholder="7" value={age} onChange={handleAgeChange} required />
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3">
+              <div>
+                <label htmlFor="childAge" className={label}>Age</label>
+                <input type="number" inputMode="numeric" min="2" max="18" id="childAge" className={input('childAge')} value={age}
+                  onChange={(e) => { handleAgeChange(e); clear('childAge'); clear('childGrade'); }} {...describe('childAge')} />
+                {problem('childAge')}
               </div>
-              <div className="flex-1">
-                <label htmlFor="childGrade" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">Grade</label>
-                <select id="childGrade" className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-2xl focus:ring-0 focus:border-blue-500 transition-colors font-semibold text-slate-800" value={grade} onChange={handleGradeChange} required>
+              <div>
+                <label htmlFor="childGrade" className={label}>Grade</label>
+                <select id="childGrade" className={input('childGrade')} value={grade}
+                  onChange={(e) => { handleGradeChange(e); clear('childGrade'); }} {...describe('childGrade', 'childGrade-hint')}>
                   <option value="" disabled>Select grade</option>
-                  {GRADE_OPTIONS.map((g) => (
-                    <option key={g} value={g}>{g}</option>
-                  ))}
+                  {GRADE_OPTIONS.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
+                {problem('childGrade')}
               </div>
             </div>
+            <p id="childGrade-hint" className="text-xs font-medium text-slate-500">The grade is suggested from the age. Change it if your child is ahead or behind.</p>
             <div>
-              <label htmlFor="childWeight" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">Weight (kg) <span className="text-slate-300 normal-case font-medium">— optional</span></label>
-              <input type="number" id="childWeight" min="0" step="0.1" className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-2xl focus:ring-0 focus:border-blue-500 transition-colors font-semibold text-slate-800" placeholder="e.g. 24.5" value={weight} onChange={(e) => setWeight(e.target.value)} />
+              <label htmlFor="childWeight" className={label}>Weight in kg <span className="font-medium text-slate-500">(optional)</span></label>
+              <input type="number" inputMode="decimal" min="0" step="0.1" id="childWeight" className={input('childWeight')} value={weight}
+                onChange={(e) => setWeight(e.target.value)} />
             </div>
-          </div>
-        </div>
+          </section>
 
-        {/* Login Credentials */}
-        <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 space-y-4">
-          <label className="flex items-center gap-2 text-sm font-black uppercase tracking-wider mb-2 text-slate-700">
-            <span className="bg-teal-100 text-teal-600 w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
-            Login Credentials
-          </label>
+          <fieldset>
+            <legend className={`mb-3 ${heading}`}>Picture</legend>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {avatars.map(({ id, label: title, icon, color }) => (
+                <label key={id} className="cursor-pointer">
+                  <input type="radio" name="avatar" value={id} checked={selectedAvatar === id} onChange={() => setSelectedAvatar(id)} className="peer sr-only" />
+                  <span className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 p-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 ${selectedAvatar === id ? 'border-blue-600 bg-blue-50' : 'border-slate-100 hover:border-slate-300'}`}>
+                    <span aria-hidden className={`flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br text-xl text-white ${color}`}>{icon}</span>
+                    <span className="text-xs font-bold text-slate-600">{title}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
-          <div>
-            <label htmlFor="childUsername" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">Secret Username</label>
-            <div className="relative">
-              <input type="text" id="childUsername" className={`w-full px-4 py-3 pr-10 bg-white border-2 rounded-2xl focus:ring-0 transition-colors font-semibold text-slate-800 ${usernameStatus.status === 'taken' ? 'border-red-400 focus:border-red-500' : usernameStatus.status === 'available' ? 'border-green-400 focus:border-green-500' : 'border-slate-200 focus:border-teal-500'}`} placeholder="e.g. superleo99" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s+/g, ''))} required />
-              <div className="absolute right-3 top-3.5">
-                {usernameStatus.status === 'checking' && <span className="animate-spin inline-block w-5 h-5 border-2 border-slate-300 border-t-teal-500 rounded-full"></span>}
-                {usernameStatus.status === 'taken' && <FaTimesCircle className="text-red-500 text-xl" />}
-                {usernameStatus.status === 'available' && <FaCheckCircle className="text-green-500 text-xl" />}
+          <section className="space-y-4" aria-labelledby="learner-signin">
+            <div>
+              <h3 id="learner-signin" className={heading}>Your child&apos;s sign-in</h3>
+              <p className="mt-1 text-sm font-medium text-slate-500">They use these on the Student Login page. Keep a note of them.</p>
+            </div>
+            <div>
+              <label htmlFor="childUsername" className={label}>Username</label>
+              <div className="relative">
+                <input type="text" id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${input('childUsername')} pr-11`} value={username}
+                  onChange={(e) => { setUsername(e.target.value.toLowerCase().replace(/\s+/g, '')); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
+                <span aria-hidden className="absolute right-4 top-1/2 -translate-y-1/2 text-lg">
+                  {usernameStatus.status === 'checking' && <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />}
+                  {usernameStatus.status === 'taken' && <FaTimesCircle className="text-rose-500" />}
+                  {usernameStatus.status === 'available' && <FaCheckCircle className="text-emerald-500" />}
+                </span>
               </div>
+              {problem('childUsername') || (
+                <p id="childUsername-status" role="status" className={`mt-1.5 text-sm font-semibold ${usernameStatus.status === 'taken' ? 'text-rose-600' : 'text-emerald-700'}`}>{usernameStatus.message}</p>
+              )}
             </div>
-            {usernameStatus.status !== 'idle' && usernameStatus.status !== 'checking' && (
-              <p className={`text-xs font-bold mt-1.5 pl-1 ${usernameStatus.status === 'available' ? 'text-green-600' : 'text-red-600'}`}>
-                {usernameStatus.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="childPassword" className="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-500">Password</label>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                id="childPassword"
-                className="flex-grow w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-2xl focus:ring-0 focus:border-teal-500 transition-colors font-semibold text-slate-800"
-                placeholder={childToEdit ? "Leave empty to keep current" : "Type or generate"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <button
-                type="button"
-                onClick={() => setPassword(generatePassword())}
-                className="px-5 py-3 bg-slate-800 text-white font-bold rounded-2xl hover:bg-slate-700 transition-colors flex items-center gap-2 group whitespace-nowrap"
-              >
-                <FaMagic className="group-hover:rotate-12 transition-transform text-teal-400" />
-                <span className="hidden sm:inline">Magic Gen</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Learning Settings */}
-        <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 space-y-4">
-          <label className="flex items-center gap-2 text-sm font-black uppercase tracking-wider mb-2 text-slate-700">
-            <span className="bg-purple-100 text-purple-600 w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
-            Learning Settings
-          </label>
-
-          <div className="flex items-center justify-between p-4 bg-white rounded-2xl border-2 border-slate-100">
             <div>
-              <h4 className="font-bold text-slate-800 text-sm">Sequential Progression</h4>
-              <p className="text-[10px] text-slate-500 font-medium">Children must finish one level to unlock the next.</p>
+              <label htmlFor="childPassword" className={label}>{childToEdit ? 'New password' : 'Password'}</label>
+              <div className="flex gap-2">
+                <input type="text" id="childPassword" autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${input('childPassword')} min-w-0 flex-1`}
+                  placeholder={childToEdit ? 'Leave empty to keep it' : ''} value={password}
+                  onChange={(e) => { setPassword(e.target.value); clear('childPassword'); }} {...describe('childPassword')} />
+                <button type="button" onClick={() => { setPassword(generatePassword()); clear('childPassword'); }}
+                  className="flex min-h-[48px] flex-shrink-0 items-center gap-2 rounded-xl border-2 border-slate-200 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">
+                  <FaMagic aria-hidden className="text-blue-600" /> Generate
+                </button>
+              </div>
+              {problem('childPassword')}
             </div>
-            <button
-              type="button"
+          </section>
+
+          <section className="flex items-center justify-between gap-4 rounded-2xl border-2 border-slate-100 p-4">
+            <div>
+              <p id="learner-order" className="text-sm font-bold text-slate-800">Levels in order</p>
+              <p className="text-xs font-medium text-slate-500">Finish one level to open the next.</p>
+            </div>
+            <button type="button" role="switch" aria-checked={sequentialProgression} aria-labelledby="learner-order"
               onClick={() => setSequentialProgression(!sequentialProgression)}
-              className={`w-14 h-8 rounded-full transition-colors relative ${sequentialProgression ? 'bg-green-500' : 'bg-slate-300'}`}
-            >
-              <motion.div
-                animate={{ x: sequentialProgression ? 24 : 4 }}
-                className="absolute top-1 w-6 h-6 bg-white rounded-full shadow-sm"
-              />
+              className="flex min-h-[44px] flex-shrink-0 items-center">
+              <span className={`relative h-8 w-14 rounded-full transition-colors ${sequentialProgression ? 'bg-emerald-600' : 'bg-slate-300'}`}>
+                <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${sequentialProgression ? 'translate-x-6' : ''}`} />
+              </span>
+            </button>
+          </section>
+        </div>
+
+        {/* Actions stay in view while the fields scroll */}
+        <footer className="border-t border-slate-100 bg-white px-5 py-4 sm:px-7">
+          {error && <p role="alert" className="mb-3 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{error}</p>}
+          {saved && <p role="status" className="mb-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">Saved.</p>}
+          <div className="flex gap-3 sm:justify-end">
+            <button type="button" onClick={onClose} disabled={loading}
+              className="min-h-[48px] flex-1 rounded-xl border-2 border-slate-200 px-6 font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-50 sm:flex-none">
+              Cancel
+            </button>
+            <button type="submit" disabled={loading || saved || usernameStatus.status === 'checking'}
+              className="min-h-[48px] flex-[2] rounded-xl bg-blue-600 px-8 font-black text-white hover:bg-blue-700 disabled:opacity-50 sm:flex-none">
+              {loading ? 'Saving…' : childToEdit ? 'Save changes' : 'Add learner'}
             </button>
           </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-4 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-6 py-4 bg-slate-100 text-slate-600 font-bold rounded-2xl hover:bg-slate-200 transition-colors"
-            disabled={loading}
-          >
-            Cancel
-          </button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            type="submit"
-            className={`px-8 py-4 font-black rounded-2xl text-white shadow-xl shadow-blue-500/20 transition-all ${loading || usernameStatus.status === 'checking' || usernameStatus.status === 'taken' ? 'bg-slate-400 cursor-not-allowed opacity-70' : 'bg-gradient-to-r from-blue-500 to-indigo-600 hover:shadow-blue-500/40'}`}
-            disabled={loading || usernameStatus.status === 'checking' || usernameStatus.status === 'taken'}
-          >
-            {loading ? 'Saving...' : (childToEdit ? 'Update Hero' : 'Launch Profile!')}
-          </motion.button>
-        </div>
+        </footer>
       </form>
     </motion.div>
   );
