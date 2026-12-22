@@ -1,6 +1,6 @@
 import { auth } from '@/firebase/config';
 
-/** 'ok' | 'verify' | 'pending' | 'rejected' | 'code' — see /api/account/status. */
+/** 'ok' | 'verify' | 'code' — see /api/account/status. */
 export async function fetchAccountState() {
     const res = await fetch('/api/account/status', { headers: { Authorization: `Bearer ${await auth.currentUser.getIdToken()}` } });
     // A broken status check must not lock families out; the server still guards

@@ -50,7 +50,7 @@ export async function POST(request) {
         }
 
         if ((await getAccountStatus(verifiedUid)).state !== 'ok') {
-            return NextResponse.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
+            return NextResponse.json({ error: 'Please verify your email first.' }, { status: 403 });
         }
 
         // Pick native price ID; fall back to USD if currency not supported

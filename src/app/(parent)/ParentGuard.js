@@ -49,7 +49,7 @@ export default function ParentGuard({ children }) {
             }
 
             try {
-                // Email verification, admin approval and the sign-in code come first.
+                // Email verification and the sign-in code come first.
                 const state = await fetchAccountState();
                 if (state !== "ok") {
                     router.replace("/account-status?next=" + encodeURIComponent(pathname));
