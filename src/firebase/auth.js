@@ -6,6 +6,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   sendEmailVerification,
+  updateProfile,
 } from "firebase/auth";
 import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
@@ -112,6 +113,7 @@ export const signUpWithEmail = async (email, password, name, onSuccess) => {
     }
 
     const result = await createUserWithEmailAndPassword(auth, email, password);
+    if (name) await updateProfile(result.user, { displayName: name }).catch(() => { });
     // Create user document in Firestore
     const userRef = doc(db, "users", result.user.uid);
 

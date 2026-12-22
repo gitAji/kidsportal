@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { PageLoader, DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/auth";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Header from "@/app/components/layout/header/Header";
 import Footer from "@/app/components/layout/footer/Footer";
 import DashboardFooter from "@/app/components/layout/footer/DashboardFooter";
@@ -16,19 +16,14 @@ import { useUI } from "@/app/providers/UIProvider";
 import ParentGuard from "./ParentGuard";
 
 // Dynamic imports for optimized loading
-const AuthModal = dynamic(() => import("@/app/components/ui/AuthModal"), { ssr: false });
-const ExitIntentModal = dynamic(() => import("@/app/components/ui/ExitIntentModal"), { ssr: false });
 const RightSidePanel = dynamic(() => import("@/app/components/RightSidePanel"), { ssr: false });
 const ParentSidebar = dynamic(() => import("@/app/components/layout/ParentSidebar"), { ssr: false });
 const HowItWorksContent = dynamic(() => import("@/app/components/HowItWorksContent"));
-const AboutUsContent = dynamic(() => import("@/app/components/AboutUsContent"));
 
 export default function ParentLayout({ children }) {
   const [user, setUser] = useState(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
-  const [showExitIntentModal, setShowExitIntentModal] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
   // Routes that should use the Workspace (Sidebar) Layout.
   // /pricing is intentionally excluded — see the comment in ParentGuard.js:
@@ -43,7 +38,7 @@ export default function ParentLayout({ children }) {
   ];
   const isWorkspace = workspacePaths.some(path => pathname?.startsWith(path));
 
-  const { panelState, modalState, closeModal, closePanel, openModal, openPanel } = useUI();
+  const { panelState, closePanel, openPanel } = useUI();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -52,20 +47,6 @@ export default function ParentLayout({ children }) {
     });
     return () => unsubscribe();
   }, []);
-
-  useEffect(() => {
-    const handleMouseLeave = (event) => {
-      if (user || sessionStorage.getItem('exitIntentShown') || loadingAuth) {
-        return;
-      }
-      if (event.clientY < 50) {
-        setShowExitIntentModal(true);
-        sessionStorage.setItem('exitIntentShown', 'true');
-      }
-    };
-    document.body.addEventListener("mouseleave", handleMouseLeave);
-    return () => document.body.removeEventListener("mouseleave", handleMouseLeave);
-  }, [user, loadingAuth]);
 
   // If we are on a workspace route and auth is still loading, show a clean spinner
   if (loadingAuth && isWorkspace) {
@@ -99,48 +80,19 @@ export default function ParentLayout({ children }) {
               <DashboardFooter />
             </main>
           </div>
-          <AuthModal
-            isModalOpen={modalState.auth}
-            setIsModalOpen={closeModal}
-            isRegister={modalState.isRegister}
-            setIsRegister={openModal}
-          />
         </div>
       ) : (
         <div className="flex flex-col min-h-screen">
-          <Header
-            setIsModalOpen={openModal}
-            setIsRegister={(isRegister) => openModal(isRegister)}
-            setIsHowItWorksOpen={() => openPanel('howItWorks')}
-            setIsAboutUsOpen={() => openPanel('about')}
-          />
+          <Header setIsHowItWorksOpen={() => openPanel('howItWorks')} />
           <main className="flex-grow">
             <Suspense fallback={<PageLoader message="Initializing your workspace..." variant="pro" />}>
               {children}
             </Suspense>
           </main>
           <Footer />
-          <AuthModal
-            isModalOpen={modalState.auth}
-            setIsModalOpen={closeModal}
-            isRegister={modalState.isRegister}
-            setIsRegister={openModal}
-          />
           <RightSidePanel panelName="How It Works" isOpen={panelState.howItWorks} onClose={() => closePanel('howItWorks')}>
             <HowItWorksContent onClose={() => closePanel('howItWorks')} />
           </RightSidePanel>
-          <RightSidePanel panelName="About Us" isOpen={panelState.about} onClose={() => closePanel('about')}>
-            <AboutUsContent onClose={() => closePanel('about')} />
-          </RightSidePanel>
-          {showExitIntentModal && (
-            <ExitIntentModal
-              isOpen={showExitIntentModal}
-              onClose={() => setShowExitIntentModal(false)}
-              setIsModalOpen={() => openModal(false)}
-              setIsRegister={() => openModal(true)}
-              isLoggedIn={!!user}
-            />
-          )}
         </div>
       )}
     </ParentGuard>
