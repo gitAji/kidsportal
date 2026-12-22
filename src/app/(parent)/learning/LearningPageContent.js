@@ -30,9 +30,9 @@ export default function LearningPage() {
     }, 0);
   }, 0);
   const levelsDisplay = `${Math.floor(totalLevels / 50) * 50}+`;
-  const subjectCount = grades.length
-    ? new Set(grades[0].subjects?.map((s) => s.subjectName)).size
-    : 0;
+  const subjectCount = new Set(
+    grades.flatMap((g) => (g.subjects || []).map((s) => s.subjectName))
+  ).size;
 
   return (
     <div className="relative min-h-screen bg-white overflow-hidden font-outfit">

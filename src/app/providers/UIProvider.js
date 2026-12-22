@@ -1,5 +1,6 @@
 "use client";
 import React, { createContext, useState, useContext } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 const UIContext = createContext();
 
@@ -33,5 +34,7 @@ export const UIProvider = ({ children }) => {
     closeModal,
   };
 
-  return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
+  return <UIContext.Provider value={value}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </UIContext.Provider>;
 };

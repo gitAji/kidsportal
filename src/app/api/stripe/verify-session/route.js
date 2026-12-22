@@ -5,6 +5,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { Timestamp } from 'firebase-admin/firestore';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notifyUpgrade } from '@/lib/notify';
 
 export async function POST(request) {
     try {
@@ -97,6 +98,10 @@ export async function POST(request) {
                         planType: 'paid',
                     }, { merge: true });
                 }
+
+                // Also covers a missed or delayed webhook; sends only once.
+                const paidPlan = session.metadata?.plan || (typeof subscription !== 'string' ? subscription?.metadata?.plan : null);
+                await notifyUpgrade(firebaseUid, paidPlan, session.id);
 
                 return NextResponse.json({ success: true, status: 'paid' });
             }

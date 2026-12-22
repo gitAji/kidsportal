@@ -67,6 +67,7 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
       }
 
       await setDoc(userRef, userData, { merge: true });
+      if (userData.role) announceRegistration(result.user);
     }
 
     if (onSuccess) onSuccess();
@@ -74,6 +75,21 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
   } catch (error) {
     console.error("Error signing in with Google", error);
     throw error;
+  }
+};
+
+// Triggers the welcome and new-registration notifications. The server sends
+// them once per new account; a failure never blocks sign-up.
+export const announceRegistration = async (user) => {
+  try {
+    await fetch("/api/notifications", {
+      method: "POST",
+      keepalive: true, // still sent if the page navigates away
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${await user.getIdToken()}` },
+      body: JSON.stringify({ action: "registered" }),
+    });
+  } catch (error) {
+    console.error("Failed to send registration notification", error);
   }
 };
 
@@ -117,6 +133,7 @@ export const signUpWithEmail = async (email, password, name, onSuccess) => {
     } catch (verificationError) {
       console.error("Failed to send verification email", verificationError);
     }
+    announceRegistration(result.user);
 
     if (onSuccess) onSuccess();
   } catch (error) {

@@ -10,11 +10,12 @@ import {
   FaTrophy, FaStar, FaKey, FaEye, FaEyeSlash, FaUserLock,
   FaFilePdf, FaExclamationTriangle, FaClipboard, FaArrowLeft,
   FaBookOpen, FaAward, FaGamepad, FaShieldAlt, FaCheck,
-  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock
+  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope
 } from 'react-icons/fa';
 import Link from 'next/link';
 import Image from 'next/image';
 import RewardsDisplay from './RewardsDisplay';
+import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
 import StickerBook from './StickerBook';
 import Reports from './Reports';
@@ -30,6 +31,7 @@ const tabs = [
   { id: 'progress', label: 'Progress', icon: <FaChartLine /> },
   { id: 'rewards', label: 'Rewards', icon: <FaTrophy /> },
   { id: 'stickers', label: 'Stickers', icon: <FaAward /> },
+  { id: 'messages', label: 'Messages', icon: <FaEnvelope /> },
   { id: 'settings', label: 'Settings', icon: <FaCog /> },
 ];
 
@@ -253,7 +255,7 @@ const ChildDashboard = ({ child, onClose }) => {
     { label: "Status", value: loginEnabled ? "Active" : "Paused", icon: <FaShieldAlt />, color: loginEnabled ? "emerald" : "rose" },
   ];
 
-  const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-300";
+  const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-400";
 
   return (
     <div className="relative w-full min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-white">
@@ -450,6 +452,10 @@ const ChildDashboard = ({ child, onClose }) => {
                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <StickerBook collectedStickerIds={childData.stickers} />
                 </div>
+              )}
+
+              {activeTab === 'messages' && (
+                <MessageThread parentUid={childData.parentUid} childId={childData.id} as="parent" otherName={childData.name} />
               )}
 
               {/* SETTINGS TAB */}

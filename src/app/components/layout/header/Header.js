@@ -1,4 +1,5 @@
 "use client";
+import { postJson } from "@/app/utils/apiClient";
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,7 +49,8 @@ export default function Header({
     if (user) {
       const q = query(collection(db, "notifications"), where("userId", "==", user.uid));
       const unsub = onSnapshot(q, (snap) => {
-        const notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
         setNotifications(notifs);
         setNotificationCount(notifs.filter((n) => !n.read).length);
       }, (err) => console.error(err));
@@ -68,10 +70,27 @@ export default function Header({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setIsMenuOpen(false);
+      setIsDropdownOpen(false);
+      setIsNotificationDropdownOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
   const toggleDropdown = useCallback(() => {
     setIsDropdownOpen((p) => !p);
     setIsNotificationDropdownOpen(false);
   }, []);
+
+  // Opening the bell marks everything as read.
+  useEffect(() => {
+    if (!isNotificationDropdownOpen || !notificationCount) return;
+    postJson("/api/notifications", { action: "markRead" }).catch((err) => console.error(err));
+  }, [isNotificationDropdownOpen, notificationCount]);
 
   const toggleNotificationDropdown = useCallback(() => {
     setIsNotificationDropdownOpen((p) => !p);
@@ -140,7 +159,7 @@ export default function Header({
               <span className="hidden md:flex items-center gap-1.5"><FaStar className="text-yellow-300 text-[10px]" /> 4.9 / 5 Rating</span>
             </div>
             <div className="flex items-center gap-4">
-              <button onClick={setIsHowItWorksOpen} className="flex items-center gap-1.5 opacity-90 hover:opacity-100 transition-opacity">
+              <button onClick={setIsHowItWorksOpen} className="flex items-center gap-1.5 py-2 -my-2 hover:underline">
                 <FaQuestionCircle className="text-[10px]" /> How It Works
               </button>
             </div>
@@ -172,6 +191,8 @@ export default function Header({
                 <div className="relative" ref={notificationRef}>
                   <button
                     onClick={toggleNotificationDropdown}
+                    aria-label={`Notifications, ${notificationCount} unread`}
+                    aria-expanded={isNotificationDropdownOpen}
                     className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition-all relative"
                   >
                     <FaBell className="text-lg" />
@@ -205,6 +226,8 @@ export default function Header({
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={toggleDropdown}
+                    aria-label="Account menu"
+                    aria-expanded={isDropdownOpen}
                     className="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-2xl hover:bg-slate-50 border border-slate-100 transition-all"
                   >
                     <div className="w-9 h-9 rounded-xl overflow-hidden border-2 border-sky-100">
@@ -264,7 +287,7 @@ export default function Header({
 
             {/* Hamburger */}
             <button
-              className="lg:hidden w-10 h-10 bg-slate-100 flex items-center justify-center rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all ml-1"
+              className="lg:hidden w-11 h-11 bg-slate-100 flex items-center justify-center rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all ml-1"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Open menu"
             >
@@ -296,7 +319,8 @@ export default function Header({
                   <Image src="/logo.png" alt="Logo" width={32} height={32} className="w-auto h-8 object-contain" />
                 </Link>
                 <button
-                  className="w-9 h-9 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all"
+                  className="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all"
+                  aria-label="Close menu"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

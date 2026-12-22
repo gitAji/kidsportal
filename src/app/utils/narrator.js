@@ -4,14 +4,16 @@
 // matching voice installed on the device. Non-English text is never read by a
 // voice for another language — if neither source has one, it stays silent.
 
+// The site narrates in a woman's voice. Named voices come first, best first.
 const DEVICE_PRIORITY = {
   en: [
-    'Google UK English Female', 'Google UK English Male', 'Daniel', 'Serena', 'Kate',
-    'Samantha', 'Google US English', 'Premium', 'Natural', 'Victoria', 'Fiona',
+    'Google UK English Female', 'Sonia', 'Libby', 'Serena', 'Kate', 'Martha', 'Stephanie',
+    'Samantha', 'Google US English', 'Jenny', 'Aria', 'Natural', 'Premium', 'Karen', 'Moira',
+    'Tessa', 'Fiona', 'Victoria', 'Female', 'Hazel', 'Susan', 'Zira',
   ],
-  ta: ['Google தமிழ்', 'Google Tamil', 'Valluvar', 'Pallavi', 'Premium', 'Natural'],
+  ta: ['Google தமிழ்', 'Google Tamil', 'Pallavi', 'Vani', 'Natural', 'Premium'],
 };
-
+const MALE_VOICE = /\b(male|daniel|arthur|oliver|ryan|thomas|george|david|mark|guy|alex|fred|aaron|gordon|rishi|valluvar)\b/i;
 const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
 // Must match MAX_CHARS in api/tts/route.js.
 const MAX_NEURAL_CHARS = 900;
@@ -32,7 +34,10 @@ export const resolveLang = (text, lang = 'en-GB') => (TAMIL_SCRIPT.test(text || 
 
 export function pickVoice(voices, lang) {
   const code = langCodeOf(lang);
-  const candidates = voices.filter(v => v.lang.toLowerCase().startsWith(code));
+  const all = voices.filter(v => v.lang.toLowerCase().startsWith(code));
+  // A man's voice only if the device has nothing else for this language.
+  const others = all.filter(v => !MALE_VOICE.test(v.name));
+  const candidates = others.length ? others : all;
   for (const namePart of DEVICE_PRIORITY[code] || []) {
     const match = candidates.find(v => v.name.includes(namePart));
     if (match) return match;
@@ -43,6 +48,9 @@ export function pickVoice(voices, lang) {
 
 let neuralState = null; // null = not asked yet
 let neuralRequest = null;
+
+const failed = new Set();
+export const UNAVAILABLE_EVENT = 'kp-narration-unavailable';
 
 export function neuralAvailable() {
   if (!neuralRequest) {
@@ -118,7 +126,11 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     detachPlayer();
     if (!hasDeviceSpeech()) return done();
     const voice = pickVoice(window.speechSynthesis.getVoices(), voiceLang);
-    if (!voice && langCodeOf(voiceLang) !== 'en') return done();
+    if (!voice && langCodeOf(voiceLang) !== 'en') {
+      failed.add(langCodeOf(voiceLang));
+      window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
+      return done();
+    }
 
     const utterance = new SpeechSynthesisUtterance(clean);
     utterance.lang = voiceLang;
@@ -169,6 +181,6 @@ export function speakUtterance(utterance) {
 
 export async function canNarrate(lang) {
   if (langCodeOf(lang) === 'en') return true;
-  if (await neuralAvailable()) return true;
+  if (!failed.has(langCodeOf(lang)) && await neuralAvailable()) return true;
   return hasDeviceSpeech() && !!pickVoice(window.speechSynthesis.getVoices(), lang);
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { FaVolumeUp, FaStop } from 'react-icons/fa';
-import { narrate, canNarrate, resolveLang } from '@/app/utils/narrator';
+import { narrate, canNarrate, resolveLang, UNAVAILABLE_EVENT } from '@/app/utils/narrator';
 
 export default function AudioPlayer({ text, lang = 'en-GB', label, customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -19,9 +19,11 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
     const check = () => canNarrate(voiceLang).then(ok => { if (!cancelled) setChecked({ lang: voiceLang, ok }); });
     check();
     window.speechSynthesis?.addEventListener?.('voiceschanged', check);
+    window.addEventListener(UNAVAILABLE_EVENT, check);
     return () => {
       cancelled = true;
       window.speechSynthesis?.removeEventListener?.('voiceschanged', check);
+      window.removeEventListener(UNAVAILABLE_EVENT, check);
     };
   }, [voiceLang, isEnglish]);
 

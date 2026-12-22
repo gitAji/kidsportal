@@ -24,7 +24,7 @@ import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
 
 // ── Shared input style ─────────────────────────────────────────────
-const inputCls = "w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 block px-4 py-3 transition-all outline-none placeholder:text-slate-300";
+const inputCls = "w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 block px-4 py-3 transition-all outline-none placeholder:text-slate-400";
 const labelCls = "block text-xs font-black text-slate-500 uppercase tracking-wider mb-1.5";
 
 // ── Helpers ────────────────────────────────────────────────────────

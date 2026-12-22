@@ -210,7 +210,7 @@ function ActivityPreviewCard() {
           </div>
           <div className="min-w-0">
             <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">Interactive Activity</p>
-            <p className="font-black text-slate-800 text-sm sm:text-base truncate">Math Wizards: Geometry Quest</p>
+            <p className="font-black text-slate-800 text-sm sm:text-base leading-snug">Math Wizards: Geometry Quest</p>
           </div>
         </div>
         <span className="flex-shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">
@@ -367,17 +367,15 @@ export default function HeroSection() {
           ) : (
             /* ── Public ── */
             <motion.div key="out" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center max-w-6xl mx-auto"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-10 items-center max-w-6xl mx-auto"
             >
               {/* Left: copy */}
-              <div className="text-center lg:text-left">
+              <div className="min-w-0 text-center lg:text-left">
                 {/* Headline */}
                 <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-                  className="text-4xl sm:text-6xl font-black text-slate-800 leading-[1.08] tracking-tight mb-5"
+                  className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-800 leading-[1.08] tracking-tight mb-5 text-balance"
                 >
-                  Where Kids Fall in Love
-                  <br className="hidden lg:block" />{" "}
-                  with{" "}
+                  Where Kids Fall in Love with{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500">
                     Learning
                   </span>
@@ -420,7 +418,7 @@ export default function HeroSection() {
 
                 {/* CTAs */}
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34 }}
-                  className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10"
+                  className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-3"
                 >
                   <div className="relative w-full sm:w-auto">
                     <motion.span
@@ -430,20 +428,22 @@ export default function HeroSection() {
                       transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
                     />
                     <Link href="/register"
-                      className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-xl shadow-sky-200/60 hover:shadow-sky-300/70 hover:-translate-y-1 transition-all duration-300"
+                      className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-xl shadow-sky-200/60 hover:shadow-sky-300/70 hover:-translate-y-1 transition-all duration-300"
                     >
                       <FaPlayCircle className="text-xl" />
-                      Start Free Trial <span className="font-normal opacity-90">— No Credit Card</span>
+                      Start Free Trial
                     </Link>
                   </div>
 
                   <Link href="#gradesCard" scroll={true}
-                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold text-base sm:text-lg text-slate-700 bg-white border-2 border-slate-200 shadow-sm hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-slate-700 bg-white border-2 border-slate-200 shadow-sm hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300"
                   >
                     <FaCompass className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
                     Explore Curriculum
                   </Link>
                 </motion.div>
+
+                <p className="mb-8 text-sm font-semibold text-slate-500">No credit card required</p>
 
                 {/* Social proof */}
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
@@ -470,7 +470,7 @@ export default function HeroSection() {
 
               {/* Right: solar system animation filling the column, with the
                   activity preview floating on top of it */}
-              <div className="relative self-stretch flex items-center justify-center min-h-[420px] py-8">
+              <div className="relative min-w-0 self-stretch flex items-center justify-center min-h-[420px] py-8">
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                   <SolarSystemDecoration />
                 </div>

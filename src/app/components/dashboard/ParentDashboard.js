@@ -7,7 +7,7 @@ import Link from "next/link";
 import Subscription from "./Subscription";
 import ChildrenList from "./ChildrenList";
 import AddChildForm from "./AddChildForm";
-import Notifications from "./Notifications";
+import LiveNotifications from './LiveNotifications';
 import { DashboardSkeleton } from "../ui/SkeletonLoader";
 import Modal from "../ui/Modal";
 import { getChildStats, getChildAchievements } from "@/app/utils/firestoreService";
@@ -203,7 +203,7 @@ const ParentDashboard = () => {
               flex
             >
               <Suspense fallback={<div className="animate-pulse h-24 bg-slate-50 rounded-xl" />}>
-                <Notifications notifications={parentData?.notifications} />
+                <LiveNotifications />
               </Suspense>
             </SectionCard>
           </div>
