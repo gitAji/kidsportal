@@ -8,11 +8,12 @@ import { scoreTraceMatch } from '@/app/utils/traceMatch';
 // one canvas like before — is what lets "Done!" actually check whether the
 // strokes follow the template, with no AI/network call involved.
 export default function DrawingCanvas({
-  width = 600,
-  height = 400,
   template = null,
   onFinish = null
 }) {
+  const boxRef = useRef(null);
+  // Drawn at the size actually on screen, so phones see the whole letter.
+  const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
   const templateCanvasRef = useRef(null);
   const inkCanvasRef = useRef(null);
   const contextRef = useRef(null);
@@ -84,9 +85,20 @@ export default function DrawingCanvas({
   };
 
   useEffect(() => {
+    const box = boxRef.current;
+    const measure = () => setSize(old => (
+      old.width === box.clientWidth && old.height === box.clientHeight ? old : { width: box.clientWidth, height: box.clientHeight }
+    ));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const inkCanvas = inkCanvasRef.current;
     const templateCanvas = templateCanvasRef.current;
-    if (!inkCanvas || !templateCanvas) return;
+    if (!inkCanvas || !templateCanvas || !width || !height) return;
     const dpr = window.devicePixelRatio || 1;
 
     const inkContext = setupCanvas(inkCanvas, width, height, dpr);
@@ -165,7 +177,7 @@ export default function DrawingCanvas({
   return (
     <div className="flex flex-col items-center w-full max-w-2xl mx-auto">
       <div className="w-full bg-white rounded-3xl shadow-xl overflow-hidden border-4 border-indigo-100 p-4 md:p-6 mb-4">
-        <div className="relative w-full h-[300px] md:h-[400px]">
+        <div ref={boxRef} className="relative w-full h-[300px] md:h-[400px]">
           <canvas
             ref={templateCanvasRef}
             className="absolute inset-0 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl w-full h-full pointer-events-none"

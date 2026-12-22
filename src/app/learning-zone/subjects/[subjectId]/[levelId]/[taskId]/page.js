@@ -601,7 +601,8 @@ export default function TaskContentPage() {
         />
       );
     }
-    return <InteractiveLesson taskData={taskData} childUser={childUser} onComplete={handleLessonComplete} onClose={leave} />;
+    // Teacher-made tasks don't store their subject, so pass it from the address.
+    return <InteractiveLesson taskData={{ subjectId, ...taskData }} childUser={childUser} onComplete={handleLessonComplete} onClose={leave} />;
   }
 
   const totalQuestions = taskData.questions.length;
@@ -697,6 +698,9 @@ export default function TaskContentPage() {
   const questionText = cleanLabel(currentQuestion.questionText);
   const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
+  // Typed and tracing questions have no tiles, even if empty choices were saved with them.
+  const choices = !['identification', 'writing'].includes(currentQuestion.type) && currentQuestion.options?.length
+    ? currentQuestion.options : null;
 
   let footer = null;
   if (answered) {
@@ -716,7 +720,7 @@ export default function TaskContentPage() {
       </Feedback>
     );
   } else {
-    const needsCheck = !currentQuestion.options && currentQuestion.type !== 'writing';
+    const needsCheck = !choices && currentQuestion.type !== 'writing';
     if (needsCheck || !isExam) {
       footer = (
         <div className="flex gap-3 justify-between">
@@ -790,9 +794,9 @@ export default function TaskContentPage() {
             onListen={() => trackEvent(childUser?.uid || childUser?.id, 'audio_listen_used', { taskId: taskData?.taskId, questionIndex: currentQuestionIndex + 1 })}
           />
 
-          {currentQuestion.options && (
+          {choices && (
             <Options
-              options={currentQuestion.options}
+              options={choices}
               correctAnswer={currentQuestion.correctAnswer}
               selected={userAnswer}
               answered={answered}
@@ -858,11 +862,7 @@ export default function TaskContentPage() {
             <button type="button" onClick={() => setShowDrawingTool(false)} aria-label="Close" className="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg z-10"><FaTimesCircle size={22} /></button>
             <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><FaPaintBrush className={theme.text} /> Write your answer</h3>
             <div className="w-full overflow-y-auto rounded-2xl">
-              <DrawingCanvas
-                width={Math.min(750, window.innerWidth - 108)}
-                height={Math.min(400, window.innerHeight * 0.5)}
-                onFinish={handleDrawingFinish}
-              />
+              <DrawingCanvas onFinish={handleDrawingFinish} />
             </div>
             <p className="text-xs font-bold text-slate-400 mt-3 uppercase tracking-widest">{t('writing_instruction')}</p>
           </div>
