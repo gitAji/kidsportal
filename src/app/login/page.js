@@ -166,9 +166,9 @@ function UnifiedLoginPage() {
     }
 
     return (
-        <div className="min-h-screen bg-white flex items-center justify-center p-6 relative overflow-hidden font-outfit">
+        <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden font-outfit">
             {/* Logo in top left */}
-            <div className="absolute top-8 left-8 z-50">
+            <div className="relative z-50 mb-2 self-start lg:absolute lg:top-8 lg:left-8 lg:mb-0">
                 <Link href="/">
                     <div className="relative w-[200px] h-[60px] transition-transform hover:scale-105 active:scale-95">
                         <Image
@@ -188,20 +188,20 @@ function UnifiedLoginPage() {
                 <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-cyan-50/50 rounded-full blur-[120px]" />
             </div>
 
-            <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
                 {/* ── Left Side: Identity Selector ── */}
-                <div className="space-y-8">
+                <div className="space-y-6 lg:space-y-8">
                     <div>
                         <motion.button
                             onClick={() => router.push("/")}
                             whileHover={{ x: -5 }}
-                            className="flex items-center gap-2 text-slate-400 hover:text-blue-600 font-bold uppercase tracking-widest text-[11px] mb-12 transition-colors"
+                            className="flex items-center gap-2 text-slate-400 hover:text-blue-600 font-bold uppercase tracking-widest text-[11px] py-3 mb-3 lg:mb-9 transition-colors"
                         >
                             <FaHome /> Back to home
                         </motion.button>
                         {lockedToStudent ? (
                             <>
-                                <h1 className="text-5xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-6">
+                                <h1 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-3 lg:mb-6">
                                     Welcome to the <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-500">Student Zone.</span>
                                 </h1>
                                 <p className="text-slate-500 text-lg font-medium max-w-md">
@@ -210,7 +210,7 @@ function UnifiedLoginPage() {
                             </>
                         ) : (
                             <>
-                                <h1 className="text-5xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-6">
+                                <h1 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-3 lg:mb-6">
                                     Pick your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">destination.</span>
                                 </h1>
                                 <p className="text-slate-500 text-lg font-medium max-w-md">
@@ -227,23 +227,25 @@ function UnifiedLoginPage() {
                         too would just be a second, confusing way into it, when
                         the home page's own Login button already covers that. */}
                     {!lockedToStudent && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-2 gap-3 sm:gap-6">
                             {roles.map((role) => (
                                 <button
                                     key={role.id}
+                                    type="button"
+                                    aria-pressed={activeRole === role.id}
                                     onClick={() => { setActiveRole(role.id); setError(""); }}
-                                    className={`p-8 rounded-[2.5rem] border-2 transition-all duration-300 text-left group relative overflow-hidden ${activeRole === role.id
+                                    className={`p-4 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border-2 transition-all duration-300 text-left group relative overflow-hidden ${activeRole === role.id
                                         ? `bg-white border-blue-500 shadow-2xl shadow-blue-500/10`
                                         : 'bg-slate-50 border-slate-100 hover:border-slate-200'
                                         }`}
                                 >
-                                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6 transition-all duration-300 ${activeRole === role.id
+                                    <div className={`w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-6 transition-all duration-300 ${activeRole === role.id
                                         ? `bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg`
                                         : `bg-white text-slate-400 group-hover:text-blue-500`
                                         }`}>
                                         {role.icon}
                                     </div>
-                                    <h3 className={`font-black text-xl mb-1 transition-colors ${activeRole === role.id ? 'text-slate-900' : 'text-slate-400 group-hover:text-slate-600'}`}>
+                                    <h3 className={`font-black text-base sm:text-xl mb-1 transition-colors ${activeRole === role.id ? 'text-slate-900' : 'text-slate-600'}`}>
                                         {role.title}
                                     </h3>
                                     <p className="text-xs uppercase font-bold tracking-widest text-slate-400 group-hover:text-slate-500 transition-colors">
@@ -260,7 +262,7 @@ function UnifiedLoginPage() {
                     key={activeRole}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white border border-slate-100 rounded-[3rem] p-8 md:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative"
+                    className="bg-white border border-slate-100 rounded-3xl sm:rounded-[3rem] p-6 sm:p-8 md:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative"
                 >
                     <div className="mb-10 flex items-center justify-between">
                         <div>
@@ -298,6 +300,7 @@ function UnifiedLoginPage() {
                         </motion.div>
                     ) : error ? (
                         <motion.div
+                            role="alert"
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             className="bg-rose-50 border border-rose-100 p-4 rounded-2xl mb-8 flex items-center gap-3"
@@ -313,14 +316,15 @@ function UnifiedLoginPage() {
                         {activeRole === 'student' ? (
                             <>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Username</label>
+                                    <label htmlFor="login-username" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Username</label>
                                     <div className="relative">
                                         <FaUserGraduate className="absolute left-5 top-1/2 -translate-y-1/2 text-blue-500" />
                                         <input
                                             type="text"
+                                            id="login-username"
                                             value={username}
                                             onChange={(e) => setUsername(e.target.value)}
-                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                             placeholder="e.g. leo123"
                                             name="student-username"
                                             autoComplete="off"
@@ -332,14 +336,15 @@ function UnifiedLoginPage() {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Password</label>
+                                    <label htmlFor="login-student-password" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Password</label>
                                     <div className="relative">
                                         <FaKey className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input
                                             type="password"
+                                            id="login-student-password"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                             placeholder="Your secret password"
                                             name="student-password"
                                             autoComplete="off"
@@ -354,28 +359,32 @@ function UnifiedLoginPage() {
                         ) : (
                             <>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Email Address</label>
+                                    <label htmlFor="login-email" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Email Address</label>
                                     <div className="relative">
                                         <FaEnvelope className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input
                                             type="email"
+                                            id="login-email"
+                                            autoComplete="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                             placeholder="parent@example.com"
                                             required
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Secure Password</label>
+                                    <label htmlFor="login-password" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Secure Password</label>
                                     <div className="relative">
                                         <FaKey className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input
                                             type="password"
+                                            id="login-password"
+                                            autoComplete="current-password"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                             placeholder="••••••••"
                                             required
                                         />

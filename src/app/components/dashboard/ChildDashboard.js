@@ -253,7 +253,7 @@ const ChildDashboard = ({ child, onClose }) => {
     { label: "Status", value: loginEnabled ? "Active" : "Paused", icon: <FaShieldAlt />, color: loginEnabled ? "emerald" : "rose" },
   ];
 
-  const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-300";
+  const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-400";
 
   return (
     <div className="relative w-full min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-white">
