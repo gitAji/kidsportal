@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 
 function speak(text, lang) {
@@ -55,26 +55,28 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
         {CARDS.map((card, i) => {
           const isFlipped = flipped.has(i);
           return (
-            <div key={i} className="relative h-28 sm:h-32" style={{ perspective: 1000 }}>
-              <motion.button
-                onClick={() => flip(i)}
-                className="relative w-full h-full"
-                style={{ transformStyle: 'preserve-3d' }}
-                animate={{ rotateY: isFlipped ? 180 : 0 }}
-                transition={{ duration: 0.5, ease: 'easeInOut' }}
-              >
-                {/* Front — emoji only, a mystery to tap */}
-                <div
-                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 flex flex-col items-center justify-center gap-1 text-4xl shadow-md px-2"
-                >
-                  {card.emoji}
-                  {hinted.has(i) && (
-                    <span className="text-[9px] font-bold text-indigo-100 text-center leading-tight normal-case">
-                      {card.hint || 'Tap to find out!'}
-                    </span>
-                  )}
-                  {!isFlipped && (
+            <div key={i} className="relative h-28 sm:h-32">
+              <AnimatePresence mode="wait" initial={false}>
+                {!isFlipped ? (
+                  /* Face-down — tap to pop it open. A scale+fade swap
+                     instead of a 3D flip, which renders inconsistently
+                     across mobile browsers and reads as more "stuck"
+                     than satisfying to tap. */
+                  <motion.button
+                    key="front"
+                    onClick={() => flip(i)}
+                    aria-label="Tap to reveal this word"
+                    exit={{ scale: 0.3, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: 'easeIn' }}
+                    whileTap={{ scale: 0.95 }}
+                    className="absolute inset-0 w-full h-full rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 flex flex-col items-center justify-center gap-1 text-4xl shadow-md px-2"
+                  >
+                    {card.emoji}
+                    {hinted.has(i) && (
+                      <span className="text-[9px] font-bold text-indigo-100 text-center leading-tight normal-case">
+                        {card.hint || 'Tap to find out!'}
+                      </span>
+                    )}
                     <span
                       role="button"
                       tabIndex={0}
@@ -85,17 +87,20 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                     >
                       <FaLightbulb className="text-[10px]" />
                     </span>
-                  )}
-                </div>
-                {/* Back — word + meaning */}
-                <div
-                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                  className="absolute inset-0 rounded-2xl bg-white border-2 border-emerald-200 flex flex-col items-center justify-center gap-0.5 px-2 text-center shadow-sm"
-                >
-                  <span className="text-lg sm:text-xl font-black text-slate-800 leading-tight">{card.word}</span>
-                  {card.meaning && <span className="text-[10px] font-semibold text-slate-400 leading-tight">{card.meaning}</span>}
-                </div>
-              </motion.button>
+                  </motion.button>
+                ) : (
+                  <motion.div
+                    key="back"
+                    initial={{ scale: 0.3, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 340, damping: 18 }}
+                    className="absolute inset-0 w-full h-full rounded-2xl bg-white border-2 border-emerald-200 flex flex-col items-center justify-center gap-0.5 px-2 text-center shadow-sm"
+                  >
+                    <span className="text-lg sm:text-xl font-black text-slate-800 leading-tight">{card.word}</span>
+                    {card.meaning && <span className="text-[10px] font-semibold text-slate-400 leading-tight">{card.meaning}</span>}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

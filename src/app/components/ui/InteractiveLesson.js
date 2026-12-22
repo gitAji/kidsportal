@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     FaLightbulb, FaRobot, FaSmileWink, FaBrain, FaCheckCircle, FaSpinner, FaArrowLeft, FaHome,
     FaArrowRight, FaPlay, FaStar, FaVolumeUp, FaBookOpen, FaGraduationCap,
-    FaCalculator, FaFlask, FaLaptopCode, FaGlobeAmericas, FaCode, FaFeatherAlt, FaLock,
+    FaCalculator, FaFlask, FaLaptopCode, FaGlobeAmericas, FaCode, FaFeatherAlt, FaLock, FaLanguage,
 } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import { useRouter } from 'next/navigation';
@@ -14,7 +14,6 @@ import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
-import { getNarrationLang } from '@/app/utils/narrationLang';
 
 const SWIPE_THRESHOLD = 80;
 
@@ -62,6 +61,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // order. revealedTiles holds the indices already uncovered.
     const [revealedTiles, setRevealedTiles] = useState(() => new Set());
     const [speakingTileIndex, setSpeakingTileIndex] = useState(null);
+    // Tamil-subject lessons only: a child who authored-Tamil text is too
+    // hard for can flip to an English translation instead (and back) —
+    // fetched once per lesson from /api/translate and cached, not
+    // re-fetched on every toggle. Every other subject has no second
+    // language to flip to, so this stays false/unused there.
+    const [showEnglish, setShowEnglish] = useState(false);
+    const [translatedContent, setTranslatedContent] = useState(null);
+    const [isTranslating, setIsTranslating] = useState(false);
+    const [translateError, setTranslateError] = useState(false);
     const theme = getSubjectTheme(taskData);
     const ThemeIcon = theme.icon;
     // Preschool (grade-0) and Grades 1-3 get the tap-to-discover board (see
@@ -75,6 +83,12 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // teaches those concepts far better than flipping a card and reading a
     // paragraph. See utils/conceptVisuals.js.
     const conceptVisual = getConceptVisual(taskData?.taskId);
+    // taskData (a raw db.json task object, or a Firestore copy of one) never
+    // actually carries a subjectId field — every caller of this component
+    // passes just the task — so subjectId alone would never match here.
+    // taskId always does carry it as a prefix (e.g. "tamil-1-level-3-lesson"),
+    // same fallback getSubjectTheme above already relies on for its icon/theme.
+    const isTamilSubject = /tamil/i.test(taskData?.subjectId || '') || /tamil/i.test(taskData?.taskId || '');
     const { t } = useLanguage();
 
     React.useEffect(() => {
@@ -96,7 +110,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // to keep cards short, but that routinely produced nonsense fragments
     // ("and the second digit tells") with no complete thought on screen —
     // worse than a slightly longer, grammatical sentence.
-    const displayContent = taskData?.content || "";
+    const displayContent = (isTamilSubject && showEnglish && translatedContent)
+        ? translatedContent
+        : (taskData?.content || "");
     const cleanContent = displayContent.replace(/[*#_]/g, "");
     const sentences = (cleanContent.match(/[^.!?]+[.!?]+/g) || [cleanContent])
         .map(s => cleanStr(s.trim()))
@@ -135,12 +151,57 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
         setActiveWordRange(null);
     }, [validCurrentSentenceIndex]);
 
-    // A new lesson (or a retake) starts with every tile face-down again.
+    // A new lesson (or a retake) starts with every tile face-down again,
+    // and back in its originally-authored language — a cached English
+    // translation from a previous lesson must never leak into this one.
     useEffect(() => {
         setRevealedTiles(new Set());
         setSpeakingTileIndex(null);
         setActiveWordRange(null);
+        setShowEnglish(false);
+        setTranslatedContent(null);
+        setTranslateError(false);
     }, [taskData?.taskId]);
+
+    const toggleContentLanguage = async () => {
+        if (showEnglish) {
+            setShowEnglish(false);
+            return;
+        }
+        if (translatedContent) {
+            setShowEnglish(true);
+            return;
+        }
+        setIsTranslating(true);
+        setTranslateError(false);
+        try {
+            const res = await fetch('/api/translate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: taskData?.content || '', targetLanguage: 'en' }),
+            });
+            const data = await res.json();
+            if (data.translatedText) {
+                setTranslatedContent(data.translatedText);
+                setShowEnglish(true);
+                trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
+            } else {
+                setTranslateError(true);
+            }
+        } catch {
+            setTranslateError(true);
+        }
+        setIsTranslating(false);
+    };
+
+    // Narration always matches whatever text is actually on screen right
+    // now, not the subject's default — flipping a Tamil lesson to English
+    // and still hearing it read in a Tamil voice (or vice versa) was the
+    // exact bug that got the old language toggle pulled entirely. Built off
+    // isTamilSubject directly rather than getNarrationLang(taskData?.subjectId)
+    // — that call was always a no-op here anyway, since taskData never
+    // actually carries a subjectId field (see isTamilSubject above).
+    const narrationLang = isTamilSubject ? (showEnglish ? 'en-GB' : 'ta-IN') : 'en-GB';
 
     const allTilesRevealed = sentences.length > 0 && revealedTiles.size === sentences.length;
 
@@ -344,6 +405,27 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-800 leading-tight">
                         {cleanStr(taskData.taskName)}
                     </h1>
+
+                    {/* Tamil <-> English flip — only Tamil lessons have a second
+                        language to show, and only the plain sentence/tile flow
+                        (not a dedicated concept visual, which has its own
+                        hardcoded content). */}
+                    {isTamilSubject && !conceptVisual && (
+                        <div className="mt-4 flex flex-col items-center gap-1.5">
+                            <button
+                                type="button"
+                                onClick={toggleContentLanguage}
+                                disabled={isTranslating}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-orange-200 text-orange-600 font-black text-xs sm:text-sm shadow-sm hover:shadow-md hover:border-orange-300 transition-all disabled:opacity-60"
+                            >
+                                {isTranslating ? <FaSpinner className="animate-spin" /> : <FaLanguage />}
+                                {isTranslating ? 'Translating…' : showEnglish ? 'தமிழில் காட்டு (Show in Tamil)' : 'Show in English'}
+                            </button>
+                            {translateError && (
+                                <p className="text-[11px] font-bold text-rose-500">Couldn&apos;t translate right now — try again in a moment.</p>
+                            )}
+                        </div>
+                    )}
                 </motion.div>
 
                 {/* Concept Card — The Star of the Page */}
@@ -415,65 +497,59 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                                     {sentences.map((sentence, idx) => {
                                         const revealed = revealedTiles.has(idx);
                                         const speaking = speakingTileIndex === idx;
-                                        const faceStyle = { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' };
                                         return (
-                                            <div
-                                                key={idx}
-                                                className="relative min-h-[9rem] sm:min-h-[11rem]"
-                                                style={{ perspective: 1000, WebkitPerspective: 1000 }}
-                                            >
-                                                <motion.div
-                                                    className="relative w-full h-full"
-                                                    style={{ transformStyle: 'preserve-3d', WebkitTransformStyle: 'preserve-3d' }}
-                                                    animate={{ rotateY: revealed ? 180 : 0 }}
-                                                    transition={{ duration: 0.5, ease: 'easeInOut' }}
-                                                >
-                                                    {/* Front face — face-down, tap to flip */}
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleTileTap(idx)}
-                                                        disabled={revealed}
-                                                        aria-label="Tap to flip this card"
-                                                        style={faceStyle}
-                                                        className={`absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center gap-1.5 shadow-lg text-white active:scale-95 transition-transform`}
-                                                    >
-                                                        <span className="text-3xl sm:text-4xl">❓</span>
-                                                        <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-80">Tap me!</span>
-                                                    </button>
-
-                                                    {/* Back face — the revealed fact, pre-rotated so it faces
-                                                        forward once the card above has flipped 180deg */}
-                                                    <div
-                                                        style={{ ...faceStyle, transform: 'rotateY(180deg)' }}
-                                                        className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-white border-2 border-amber-100 shadow-md p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-center"
-                                                    >
-                                                        {revealed && (
-                                                            <>
-                                                                <span className="absolute top-2 right-2 text-amber-400">
-                                                                    <FaStar className="text-sm" />
-                                                                </span>
-                                                                <span className="text-3xl sm:text-4xl" role="img" aria-hidden="true">
-                                                                    {getConceptEmoji(sentence, taskData?.subjectId)}
-                                                                </span>
-                                                                <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
-                                                                    {speaking ? renderReadAlongText(sentence) : sentence}
-                                                                </p>
-                                                                <AudioPlayer
-                                                                    text={sentence}
-                                                                    lang={getNarrationLang(taskData?.subjectId)}
-                                                                    icon={<FaVolumeUp className="text-xs" />}
-                                                                    autoPlay
-                                                                    onPlay={() => {
-                                                                        setSpeakingTileIndex(idx);
-                                                                        trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: idx + 1 });
-                                                                    }}
-                                                                    onWordBoundary={(charIndex, charLength) => setActiveWordRange(charIndex < 0 ? null : { charIndex, charLength })}
-                                                                    customClassName="p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors"
-                                                                />
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                </motion.div>
+                                            <div key={idx} className="relative min-h-[9rem] sm:min-h-[11rem]">
+                                                <AnimatePresence mode="wait" initial={false}>
+                                                    {!revealed ? (
+                                                        /* Face-down — tap to pop it open. A plain scale+fade
+                                                           swap instead of a 3D flip: just as clear a "something's
+                                                           hiding here" cue, without the backface-visibility CSS
+                                                           that renders inconsistently across mobile browsers. */
+                                                        <motion.button
+                                                            key="front"
+                                                            type="button"
+                                                            onClick={() => handleTileTap(idx)}
+                                                            aria-label="Tap to reveal this card"
+                                                            exit={{ scale: 0.3, opacity: 0 }}
+                                                            transition={{ duration: 0.2, ease: 'easeIn' }}
+                                                            whileTap={{ scale: 0.95 }}
+                                                            className={`absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center gap-1.5 shadow-lg text-white`}
+                                                        >
+                                                            <span className="text-3xl sm:text-4xl">❓</span>
+                                                            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-80">Tap me!</span>
+                                                        </motion.button>
+                                                    ) : (
+                                                        <motion.div
+                                                            key="back"
+                                                            initial={{ scale: 0.3, opacity: 0 }}
+                                                            animate={{ scale: 1, opacity: 1 }}
+                                                            transition={{ type: 'spring', stiffness: 340, damping: 18 }}
+                                                            className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-white border-2 border-amber-100 shadow-md p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-center"
+                                                        >
+                                                            <span className="absolute top-2 right-2 text-amber-400">
+                                                                <FaStar className="text-sm" />
+                                                            </span>
+                                                            <span className="text-3xl sm:text-4xl" role="img" aria-hidden="true">
+                                                                {getConceptEmoji(sentence, taskData?.subjectId)}
+                                                            </span>
+                                                            <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                                                                {speaking ? renderReadAlongText(sentence) : sentence}
+                                                            </p>
+                                                            <AudioPlayer
+                                                                text={sentence}
+                                                                lang={narrationLang}
+                                                                icon={<FaVolumeUp className="text-xs" />}
+                                                                autoPlay
+                                                                onPlay={() => {
+                                                                    setSpeakingTileIndex(idx);
+                                                                    trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: idx + 1 });
+                                                                }}
+                                                                onWordBoundary={(charIndex, charLength) => setActiveWordRange(charIndex < 0 ? null : { charIndex, charLength })}
+                                                                customClassName="p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors"
+                                                            />
+                                                        </motion.div>
+                                                    )}
+                                                </AnimatePresence>
                                             </div>
                                         );
                                     })}
@@ -542,7 +618,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                                     {/* Listen Button */}
                                     <AudioPlayer
                                         text={sentences[validCurrentSentenceIndex]}
-                                        lang={getNarrationLang(taskData?.subjectId)}
+                                        lang={narrationLang}
                                         label="Listen"
                                         icon={<FaVolumeUp />}
                                         onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: validCurrentSentenceIndex + 1 })}

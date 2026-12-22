@@ -11,6 +11,14 @@ const SCENARIOS = [
 
 const entry = { Component: SequenceOrderer, props: { scenarios: SCENARIOS } };
 
+// Tamil: the six traditional calendar months, in order, starting from the
+// Tamil New Year month — exactly as the lesson's own text gives them.
+const TAMIL_MONTHS = [
+  { title: 'தமிழ் மாதங்களை வரிசைப்படுத்துக',
+    hint: 'சித்திரையிலிருந்து தொடங்கி, தமிழ்ப் புத்தாண்டு மாதம் முதலில் வரும்.',
+    steps: ['சித்திரை', 'வைகாசி', 'ஆனி', 'ஆடி', 'ஆவணி', 'புரட்டாசி'] },
+];
+
 export default {
   'computerscience-1-level-4-lesson': entry,
   'computerscience-1-level-5-lesson': entry,
@@ -21,4 +29,5 @@ export default {
   'coding-2-level-1-lesson': entry,
   'computerscience-2-level-17-lesson': entry,
   'computerscience-2-level-19-lesson': entry,
+  'tamil-2-level-19-lesson': { Component: SequenceOrderer, props: { scenarios: TAMIL_MONTHS, lang: 'ta-IN' } },
 };
