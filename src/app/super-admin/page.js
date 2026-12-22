@@ -230,9 +230,10 @@ export default function SuperAdminDashboard() {
             </div>
 
             {/* ── Everything in one place ── */}
-            <nav aria-label="Reports and tools" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <nav aria-label="Reports and tools" className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
-                    ['/super-admin/students', 'Student reports', 'Every learner, full history, CSV'],
+                    ['/super-admin/reports', 'Student reports', 'Parent requests and full reports'],
+                    ['/super-admin/students', 'Students', 'All learners, logins, CSV'],
                     ['/super-admin/payments', 'Payments & invoices', 'All customers or one, PDF, email'],
                     ['/super-admin/tickets', 'Support inbox', `${tickets.filter(t => t.unreadForAdmin).length} unread`],
                     ['/super-admin/parents', 'Parents', 'Accounts, message, payments'],

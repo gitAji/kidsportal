@@ -1,13 +1,13 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     FaChild, FaSearch, FaUserAlt, FaLock, FaLockOpen, FaKey,
     FaChartBar, FaTimes, FaCopy, FaCheckCircle, FaSpinner, FaDownload,
 } from 'react-icons/fa';
-import Link from 'next/link';
 import { downloadCsv } from '../../utils/csv';
 
 async function authedFetch(path, options = {}) {
@@ -62,8 +62,8 @@ export default function StudentsManagement() {
             const { students: rows } = await authedFetch('/api/admin/students?report=all');
             const iso = (ms) => (ms ? new Date(ms).toISOString().slice(0, 10) : '');
             downloadCsv(`students-report-${new Date().toISOString().slice(0, 10)}.csv`,
-                ['Student', 'Username', 'Grade', 'Parent', 'Parent email', 'Login', 'Created', 'Last active', 'Tasks done', 'Total score', 'Active days', 'Minutes learning', 'Subjects'],
-                rows.map((r) => [r.name, r.username, r.grade, r.parentName, r.parentEmail, r.loginEnabled ? 'Active' : 'Blocked', iso(r.createdAt), iso(r.lastActive), r.totalTasksCompleted, r.totalScore, r.uniqueDaysActive, r.totalMinutesActive, r.subjects]));
+                ['Student', 'Student ID', 'Username', 'Grade', 'Parent', 'Parent email', 'Login', 'Created', 'Last active', 'Tasks done', 'Total score', 'Active days', 'Minutes learning', 'Subjects'],
+                rows.map((r) => [r.name, r.id, r.username, r.grade, r.parentName, r.parentEmail, r.loginEnabled ? 'Active' : 'Blocked', iso(r.createdAt), iso(r.lastActive), r.totalTasksCompleted, r.totalScore, r.uniqueDaysActive, r.totalMinutesActive, r.subjects]));
         } catch (err) {
             setError(err.message);
         } finally {
@@ -116,6 +116,7 @@ export default function StudentsManagement() {
 
     const filteredStudents = students.filter((s) =>
         (s.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        s.id.toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
         (s.username || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (s.parentEmail || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (s.parentName || '').toLowerCase().includes(searchTerm.toLowerCase())
@@ -151,7 +152,7 @@ export default function StudentsManagement() {
                 <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                     type="text"
-                    placeholder="Search by student name, username, or parent email..."
+                    placeholder="Search by student name, ID, username, or parent email..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-800 rounded-[2rem] pl-14 pr-8 py-5 text-white font-bold placeholder:text-slate-600 outline-none focus:border-blue-500/50 transition-all"
@@ -188,6 +189,7 @@ export default function StudentsManagement() {
                                             <div>
                                                 <p className="text-white font-black text-sm leading-tight">{student.name}</p>
                                                 <p className="text-[10px] text-slate-500 font-bold">@{student.username || 'no-username'}</p>
+                                                <p className="text-[10px] text-slate-500 font-mono select-all">ID {student.id}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -211,7 +213,7 @@ export default function StudentsManagement() {
                                     <td className="px-8 py-5">
                                         <div className="flex items-center justify-end gap-2">
                                             <Link
-                                                href={`/super-admin/students/report?parentUid=${student.parentUid}&childId=${student.id}`}
+                                                href={`/super-admin/reports?parentUid=${student.parentUid}&childId=${student.id}`}
                                                 title="Full report"
                                                 aria-label={`Full report for ${student.name}`}
                                                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"
