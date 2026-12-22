@@ -7,6 +7,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { getFirestore } from 'firebase/firestore';
 import { app } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
+import { applyChildTheme } from './ChildThemeProvider';
 
 const ChildContext = createContext();
 
@@ -27,6 +28,7 @@ export function ChildProvider({ children }) {
 
       if (storedChildUser) {
         const parsedUser = JSON.parse(storedChildUser);
+        applyChildTheme(parsedUser.theme); // so the loader already has their colour
         try {
           // Fetch Child and Parent data via API to avoid permission issues
           const response = await fetch('/api/child-profile', {
@@ -138,9 +140,9 @@ export function ChildProvider({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-8">
+      <div className="min-h-screen bg-[var(--child-background)] flex items-center justify-center p-8">
         <div className="w-full max-w-4xl">
-          <SkeletonLoader variant="page" message="Loading your learning adventure..." />
+          <SkeletonLoader variant="page" />
         </div>
       </div>
     );

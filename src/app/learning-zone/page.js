@@ -274,7 +274,7 @@ export default function LearningZonePage() {
                     {continueTask.taskName || 'Your last task'}
                   </h3>
                 </div>
-                <div className="bg-white px-4 sm:px-5 py-2.5 rounded-full font-black text-sm shadow flex items-center gap-2 shrink-0" style={{ color: continueStyle.borderHex }}>
+                <div className={`bg-white px-4 sm:px-5 py-2.5 rounded-full font-black text-sm shadow flex items-center gap-2 shrink-0 ${continueStyle.icon}`}>
                   {actionLabel} <FaArrowRight className="text-xs" />
                 </div>
               </div>

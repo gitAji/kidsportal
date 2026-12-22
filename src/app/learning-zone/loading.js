@@ -1,5 +1,5 @@
 import { PageLoader } from "@/app/components/ui/SkeletonLoader";
 
 export default function Loading() {
-    return <PageLoader message="Opening the Learning Adventure..." />;
+    return <PageLoader />;
 }

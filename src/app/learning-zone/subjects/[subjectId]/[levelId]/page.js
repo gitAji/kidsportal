@@ -2,9 +2,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import dbData from '../../../../data/db.json';
-import SkeletonLoader from '../../../../components/ui/SkeletonLoader';
 import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLock, FaPlay, FaRedo, FaBrain } from 'react-icons/fa';
-import { PlayButton } from '../../../../components/learn/ui';
+import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
 import { useChild } from '../../../../providers/ChildProvider';
@@ -146,11 +145,7 @@ export default function LevelTasksPage() {
     return next?.taskId || null;
   }, [levelData, childStats, isLessonDone]);
 
-  if (loading) return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-8">
-      <SkeletonLoader variant="page" message="Getting your tasks ready..." />
-    </div>
-  );
+  if (loading) return <PathSkeleton label="Getting your tasks ready…" />;
   if (!levelData) return <div className="text-center p-10 font-bold text-2xl text-gray-600">Level not found.</div>;
 
   const theme = getSubjectTheme(subjectId);
