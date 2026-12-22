@@ -28,11 +28,12 @@ export const POST = async (req) => {
                         title: 'Welcome to KidsPortal',
                         message: isTeacher
                             ? 'We have your teacher application. We will review it before you can add content.'
-                            : 'Your account is ready. Add a learner from your dashboard to get started.',
+                            : 'Thanks for signing up. We will email you as soon as your account is approved.',
                     }),
-                    notifyAdmins(isTeacher
-                        ? { title: 'New teacher application', message: `${user.email} applied to be a teacher and is waiting for approval.` }
-                        : { title: 'New registration', message: `${user.email} just registered.` }),
+                    isTeacher
+                        ? notifyAdmins({ title: 'New teacher application', message: `${user.email} applied to be a teacher and is waiting for approval.` })
+                        // Verified accounts are queued for approval, which emails the admin.
+                        : !user.emailVerified && notifyAdmins({ title: 'New registration', message: `${user.email} registered and still has to verify their email.` }),
                 ]);
             }
             return Response.json({ ok: true });

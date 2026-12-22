@@ -19,6 +19,7 @@ import {
   FaTrashAlt, FaTimes,
 } from "react-icons/fa";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
+import AccountSecurity from "@/app/components/ui/AccountSecurity";
 import { CURRENCY_PRICES, NATIVE_CURRENCIES, countryToCurrency, checkoutCurrency } from "@/lib/pricingConfig";
 import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
@@ -483,6 +484,8 @@ export default function SettingsPage() {
                     )}
                   </div>
                 </Card>
+
+                <AccountSecurity defaultPhone={phoneNumber} />
 
                 {/* Address */}
                 <Card title="Address">

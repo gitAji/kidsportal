@@ -1,9 +1,15 @@
 "use client";
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const Modal = ({ children, onClose, unstyled = false }) => {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm overflow-y-auto h-full w-full flex justify-center items-center p-4">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm overflow-y-auto h-full w-full flex justify-center items-center p-4">
       {unstyled ? (
         <div className="relative w-full max-w-xl mx-auto z-[101]">
           {/* We omit the built-in close button for unstyled to let the child manage its own or let it exist behind transparently if needed, 
@@ -11,7 +17,9 @@ const Modal = ({ children, onClose, unstyled = false }) => {
           <div className="relative">
             {children}
             <button
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-800 transition-colors z-[102] text-3xl leading-none"
+              type="button"
+              aria-label="Close"
+              className="absolute top-3 right-3 h-11 w-11 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors z-[102] text-3xl leading-none"
               onClick={onClose}
             >
               &times;

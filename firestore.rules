@@ -22,15 +22,25 @@ service cloud.firestore {
         get(/databases/$(database)/documents/teachers/$(email)).data.status == 'active';
     }
 
+    // False only when this account asks for an emailed code at every sign-in
+    // and this sign-in has not entered it (see src/lib/session.js).
+    function sessionCleared() {
+      let check = /databases/$(database)/documents/loginChecks/$(request.auth.uid);
+      return !exists(check)
+        || get(check).data.get('enabled', false) != true
+        || request.auth.token.auth_time in get(check).data.sessions;
+    }
+
     // True when the signed-in parent has this child in their own list.
     function isMyChild(childId) {
       return request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/children/$(childId));
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/children/$(childId))
+        && sessionCleared();
     }
 
     // 1. User records and their subcollections
     match /users/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && request.auth.uid == userId && sessionCleared();
       allow list: if isAdmin();
 
       // Account creation (signup) may only set the initial free-trial state —
@@ -48,7 +58,7 @@ service cloud.firestore {
       // server-authoritative (Stripe webhook via Admin SDK). Without this, any
       // signed-in user could grant themselves Premium for free by writing
       // straight to their own document.
-      allow update: if request.auth != null && request.auth.uid == userId
+      allow update: if request.auth != null && request.auth.uid == userId && sessionCleared()
         && !request.resource.data.diff(resource.data).affectedKeys()
              .hasAny(['subscriptionStatus', 'subscriptionPlan', 'subscriptionExpiresAt', 'lastPayment'])
         && (
@@ -62,7 +72,7 @@ service cloud.firestore {
 
       // Children profiles — fully owned by the parent.
       match /children/{childId} {
-        allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+        allow read, update, delete: if request.auth != null && request.auth.uid == userId && sessionCleared();
         // Created only by /api/children. A parent who could pick the id could
         // copy another family's and pass isMyChild() below.
         allow create: if false;
@@ -72,7 +82,7 @@ service cloud.firestore {
       // Invoice/payment history — server-written only (Stripe webhook via
       // Admin SDK); the parent may read their own but never write or delete it.
       match /payments/{paymentId} {
-        allow read: if request.auth != null && request.auth.uid == userId;
+        allow read: if request.auth != null && request.auth.uid == userId && sessionCleared();
         allow write: if false;
         allow read, list: if isAdmin();
       }

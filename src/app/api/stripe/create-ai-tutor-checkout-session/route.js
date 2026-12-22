@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
+import { getAccountStatus } from '@/lib/accountStatus';
 import { safeErrorResponse } from '@/lib/apiError';
 
 export async function POST(request) {
@@ -19,6 +20,10 @@ export async function POST(request) {
         const verifiedUid = await getVerifiedUid(request);
         if (!verifiedUid || verifiedUid !== uid) {
             return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+        }
+
+        if ((await getAccountStatus(verifiedUid)).state !== 'ok') {
+            return NextResponse.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
         }
 
         const priceId = process.env.NEXT_PUBLIC_STRIPE_AI_TUTOR_PRICE_ID;

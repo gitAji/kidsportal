@@ -1,299 +1,237 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, setDoc, collection, getDocs, limit, query } from "firebase/firestore";
-import { auth, db } from "@/firebase/config";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaArrowRight, FaCheckCircle, FaUsers, FaBookOpen, FaStar,
-} from "react-icons/fa";
-import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
-import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
-import AddChildForm from "@/app/components/dashboard/AddChildForm";
+import { updateProfile } from "firebase/auth";
+import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
+import { FaChild, FaCheck } from "react-icons/fa";
+import { resendVerificationEmail } from "@/firebase/auth";
+import { auth, db } from "@/firebase/config";
+import { postJson } from "@/app/utils/apiClient";
+import { fetchAccountState } from "@/app/utils/accountStatus";
+import { GRADE_OPTIONS, gradeForAge, generatePassword, suggestUsername, randomSuffix } from "@/app/utils/childDefaults";
+import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
 
-// Same subject list/colors as the Profile settings page, so a family sees
-// identical choices whether they're setting this up now or changing it
-// later — deliberately duplicated rather than shared, to keep this page
-// self-contained and not risk touching profile/page.js.
-const SUBJECTS = [
-  { id: "English", label: "🇬🇧 English", color: "blue" },
-  { id: "Tamil", label: "🇮🇳 Tamil", color: "orange" },
-  { id: "Math", label: "🔢 Math", color: "purple" },
-  { id: "Science", label: "🔬 Science", color: "green" },
-  { id: "Art", label: "🎨 Art", color: "pink" },
-  { id: "Music", label: "🎵 Music", color: "indigo" },
-  { id: "History", label: "📜 History", color: "amber" },
-  { id: "Geography", label: "🌍 Geography", color: "teal" },
-  { id: "Computer Science", label: "💻 Computer Science", color: "cyan" },
-  { id: "Coding", label: "⌨️ Coding", color: "violet" },
-  { id: "Life Skills", label: "🤝 Life Skills", color: "teal" },
-  { id: "Physical Education", label: "⚽ Physical Education", color: "red" },
-  { id: "Norwegian", label: "🇳🇴 Norwegian", color: "blue" },
-  { id: "French", label: "🇫🇷 French", color: "blue" },
-  { id: "Spanish", label: "🇪🇸 Spanish", color: "yellow" },
-  { id: "German", label: "🇩🇪 German", color: "slate" },
-];
+const AGES = Array.from({ length: 13 }, (_, i) => i + 3);
+const selectClass = "w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none focus:border-blue-500";
 
-const CHILD_COUNT_OPTIONS = [1, 2, 3, 4, 5];
+// The whole set-up is one short screen: your child's name and age (and your
+// name, if we don't have it). A login for the child is filled in.
+export default function OnboardingPage() {
+  const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [needsParentName, setNeedsParentName] = useState(true);
+  const [parentName, setParentName] = useState("");
+  const [childName, setChildName] = useState("");
+  const [age, setAge] = useState("");
+  const [gradeChoice, setGradeChoice] = useState("");
+  const [usernameChoice, setUsernameChoice] = useState(null); // null = still automatic
+  const [passwordChoice, setPasswordChoice] = useState(null);
+  const [suggested, setSuggested] = useState({ suffix: "", password: "" });
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [child, setChild] = useState(null); // set once the profile exists
 
-function StepShell({ eyebrow, title, subtitle, children }) {
+  const grade = gradeChoice || gradeForAge(age);
+  const username = usernameChoice ?? (childName.trim() ? suggestUsername(childName, suggested.suffix) : "");
+  const password = passwordChoice ?? suggested.password;
+
+  useEffect(() => {
+    let cancelled = false;
+    auth.authStateReady().then(async () => {
+      const user = auth.currentUser;
+      if (!user) {
+        router.replace("/login?redirect=/onboarding");
+        return;
+      }
+      try {
+        // Email verification, admin approval and the sign-in code come first.
+        if ((await fetchAccountState()) !== "ok") {
+          router.replace("/account-status?next=/onboarding");
+          return;
+        }
+        const [parent, children] = await Promise.all([
+          getDoc(doc(db, "users", user.uid)),
+          getDocs(collection(db, "users", user.uid, "children")),
+        ]);
+        if (cancelled) return;
+        if (!children.empty) {
+          router.replace("/dashboard");
+          return;
+        }
+        const known = user.displayName || parent.data()?.displayName || "";
+        setParentName(known);
+        setNeedsParentName(!known);
+      } catch (err) {
+        console.error("Could not load the account:", err);
+      }
+      if (cancelled) return;
+      setSuggested({ suffix: randomSuffix(), password: generatePassword() });
+      setReady(true);
+    });
+    return () => { cancelled = true; };
+  }, [router]);
+
+  const saveParentName = async () => {
+    const name = parentName.trim();
+    if (!needsParentName || !name) return;
+    await updateProfile(auth.currentUser, { displayName: name });
+    await setDoc(doc(db, "users", auth.currentUser.uid), { displayName: name }, { merge: true });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSaving(true);
+    try {
+      await saveParentName();
+      let name = username;
+      for (let attempt = 1; ; attempt++) {
+        try {
+          const { child: created } = await postJson("/api/children", {
+            name: childName.trim(), age, grade, username: name, password: password.trim(), avatar: "default",
+          });
+          setChild(created);
+          break;
+        } catch (err) {
+          // Someone else has the automatic name: quietly try another number.
+          if (err.status !== 409 || usernameChoice !== null || attempt === 5) throw err;
+          name = suggestUsername(childName, randomSuffix());
+        }
+      }
+    } catch (err) {
+      console.error("Set-up failed:", err);
+      setError(err.message || "Could not save. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!ready) return <div className="min-h-screen bg-slate-50" />;
+  if (child) return <AllSet child={child} />;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.3 }}
-      className="bg-white border border-slate-100 rounded-[3rem] p-8 md:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] w-full max-w-2xl mx-auto"
+    <AuthShell
+      icon={<FaChild />}
+      title="Add your child"
+      subtitle="One short step, then you're ready."
+      footer={<p><Link href="/dashboard" className={accentLink("blue")}>Skip for now</Link></p>}
     >
-      <div className="text-center mb-8">
-        <span className="text-blue-500 font-black uppercase tracking-[3px] text-[10px] mb-2 block">{eyebrow}</span>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900">{title}</h1>
-        {subtitle && <p className="text-slate-500 font-medium mt-2 max-w-lg mx-auto">{subtitle}</p>}
-      </div>
-      {children}
-    </motion.div>
+      {error && <AuthNotice>{error}</AuthNotice>}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {needsParentName && (
+          <AuthField
+            label="Your name" id="parentName" autoComplete="name" required
+            value={parentName} onChange={(e) => setParentName(e.target.value)}
+          />
+        )}
+        <AuthField
+          label="Child's name" id="childName" autoComplete="off" required maxLength={60}
+          value={childName} onChange={(e) => setChildName(e.target.value)}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="age" className="mb-1.5 block text-sm font-bold text-slate-700">Age</label>
+            <select id="age" required className={selectClass} value={age} onChange={(e) => { setAge(e.target.value); setGradeChoice(""); }}>
+              <option value="">Choose</option>
+              {AGES.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="grade" className="mb-1.5 block text-sm font-bold text-slate-700">Grade</label>
+            <select id="grade" required className={selectClass} value={grade} onChange={(e) => setGradeChoice(e.target.value)}>
+              <option value="">Choose</option>
+              {GRADE_OPTIONS.map((g) => <option key={g} value={g}>{g}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <fieldset className="space-y-3 rounded-2xl bg-slate-50 p-4">
+          <legend className="sr-only">Your child&apos;s login</legend>
+          <p className="text-sm font-bold text-slate-700">
+            Your child&apos;s login <span className="font-normal text-slate-500">(filled in for you, change it if you like)</span>
+          </p>
+          <AuthField
+            label="Username" id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} required
+            placeholder="Type the name above" value={username}
+            onChange={(e) => setUsernameChoice(e.target.value.toLowerCase().replace(/[\s/]+/g, ""))}
+          />
+          <AuthField
+            label="Password" id="childPassword" autoComplete="off" autoCapitalize="none" spellCheck={false} required
+            value={password} onChange={(e) => setPasswordChoice(e.target.value)}
+          />
+        </fieldset>
+
+        <AuthButton busy={saving}>Create profile</AuthButton>
+      </form>
+    </AuthShell>
   );
 }
 
-export default function OnboardingPage() {
+function AllSet({ child }) {
   const router = useRouter();
-  const [checking, setChecking] = useState(true);
-  const [uid, setUid] = useState(null);
+  // Children can't start until the parent's email is confirmed. Google
+  // accounts already are.
+  const [verified, setVerified] = useState(() => !!auth.currentUser?.emailVerified);
+  const [note, setNote] = useState("");
 
-  const [step, setStep] = useState("subjects"); // "subjects" | "count" | "children" | "finish"
-  const [subjects, setSubjects] = useState(DEFAULT_LEARNING_SUBJECTS);
-  const [childCount, setChildCount] = useState(null);
-  const [childIndex, setChildIndex] = useState(0);
-  const [childrenCreated, setChildrenCreated] = useState(0);
-  const [savingSubjects, setSavingSubjects] = useState(false);
+  const checkVerified = async () => {
+    setNote("");
+    await auth.currentUser.reload();
+    if (auth.currentUser.emailVerified) setVerified(true);
+    else setNote("Not verified yet. Tap the link in the email, then try again.");
+  };
 
-  const justSavedRef = useRef(false);
-  useEffect(() => { justSavedRef.current = false; }, [childIndex]);
-
-  // Auth gate + skip straight to the dashboard for anyone who's already
-  // been through this (or had children added some other way) — onboarding
-  // should never block a returning parent.
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (u) => {
-      if (!u) { router.push("/login"); return; }
-      setUid(u.uid);
-      try {
-        const childrenSnap = await getDocs(query(collection(db, "users", u.uid, "children"), limit(1)));
-        if (!childrenSnap.empty) {
-          router.push("/dashboard");
-          return;
-        }
-      } catch (err) {
-        console.error("Onboarding: failed to check existing children", err);
-      }
-      setChecking(false);
-    });
-    return () => unsub();
-  }, [router]);
-
-  const finishOnboarding = () => setStep("finish");
-
-  const handleContinueFromSubjects = async () => {
-    if (subjects.length === 0 || !uid) return;
-    setSavingSubjects(true);
+  const resend = async () => {
     try {
-      await setDoc(doc(db, "users", uid), { learningSubjects: subjects }, { merge: true });
-    } catch (err) {
-      console.error("Failed to save learning subjects", err);
+      await resendVerificationEmail();
+      setNote("Email sent. Check your inbox and spam folder.");
+    } catch {
+      setNote("Couldn't send the email just now. Please try again in a minute.");
     }
-    setSavingSubjects(false);
-    setStep("count");
   };
 
-  const handlePickCount = (n) => {
-    setChildCount(n);
-    setChildIndex(0);
-    setStep("children");
+  const start = () => {
+    localStorage.removeItem("childUser");
+    sessionStorage.setItem("childUser", JSON.stringify({ ...child, parentUid: auth.currentUser.uid }));
+    router.push("/learning-zone");
   };
-
-  useEffect(() => {
-    if (step === "children" && childCount !== null && childIndex >= childCount) {
-      finishOnboarding();
-    }
-  }, [step, childIndex, childCount]);
-
-  useEffect(() => {
-    if (step === "finish") {
-      const t = setTimeout(() => router.push("/dashboard"), 2200);
-      return () => clearTimeout(t);
-    }
-  }, [step, router]);
-
-  if (checking) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-8">
-        <div className="w-full max-w-2xl"><DashboardSkeleton /></div>
-      </div>
-    );
-  }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-6 relative overflow-hidden font-outfit">
-      <div className="absolute top-8 left-8 z-50">
-        <Link href="/">
-          <div className="relative w-[200px] h-[60px] transition-transform hover:scale-105 active:scale-95">
-            <Image src="/logo.png" alt="KidsPortal" fill className="object-contain object-left" priority />
-          </div>
-        </Link>
-      </div>
+    <AuthShell
+      accent="teal"
+      icon={<FaCheck />}
+      title={`${child.name} is all set!`}
+      subtitle="Keep these two safe. Your child uses them in Student login."
+    >
+      <dl className="mb-5 space-y-2 rounded-2xl bg-slate-50 p-4">
+        <div className="flex justify-between gap-3">
+          <dt className="text-slate-500">Username</dt>
+          <dd className="break-all font-black text-slate-900">{child.username}</dd>
+        </div>
+        <div className="flex justify-between gap-3">
+          <dt className="text-slate-500">Password</dt>
+          <dd className="break-all font-black text-slate-900">{child.password}</dd>
+        </div>
+      </dl>
 
-      {step !== "finish" && (
-        <button
-          onClick={() => router.push("/dashboard")}
-          className="absolute top-8 right-8 z-50 text-slate-400 hover:text-blue-600 font-bold text-sm transition-colors"
-        >
-          Skip for now →
-        </button>
+      {!verified && (
+        <AuthNotice tone="warning" title="One last step: check your email">
+          <p>We sent a link to {auth.currentUser?.email}. Tap it, then come back here.</p>
+          <div className="mt-3 flex flex-wrap gap-4">
+            <button type="button" onClick={checkVerified} className="font-black underline">I&apos;ve tapped the link</button>
+            <button type="button" onClick={resend} className="underline">Send it again</button>
+          </div>
+          {note && <p className="mt-2">{note}</p>}
+        </AuthNotice>
       )}
 
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-50/50 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-cyan-50/50 rounded-full blur-[120px]" />
+      <div className="space-y-3">
+        {verified && <AuthButton accent="teal" type="button" onClick={start}>Start learning with {child.name}</AuthButton>}
+        <Link href="/dashboard" className="block w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-center font-bold text-slate-700 hover:bg-slate-50">
+          Go to my dashboard
+        </Link>
       </div>
-
-      <div className="relative z-10 w-full pt-20 md:pt-0">
-        <AnimatePresence mode="wait">
-          {step === "subjects" && (
-            <StepShell
-              key="subjects"
-              eyebrow="Step 1 of 2"
-              title="What should your child learn?"
-              subtitle="Pick as many as you like — you can always change this later in Settings."
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-                {SUBJECTS.map((subj) => {
-                  const isSelected = subjects.includes(subj.id);
-                  return (
-                    <button
-                      type="button"
-                      key={subj.id}
-                      onClick={() => setSubjects((prev) =>
-                        prev.includes(subj.id) ? prev.filter((s) => s !== subj.id) : [...prev, subj.id]
-                      )}
-                      className={`flex items-center gap-2 px-4 py-3 rounded-xl border-2 text-sm font-bold transition-all ${isSelected
-                        ? `bg-${subj.color}-50 border-${subj.color}-400 text-${subj.color}-700 shadow-sm`
-                        : "bg-white border-slate-200 text-slate-400 hover:border-slate-300"
-                        }`}
-                    >
-                      <span className="text-base">{subj.label.split(" ")[0]}</span>
-                      <span className="truncate">{subj.label.split(" ").slice(1).join(" ")}</span>
-                      {isSelected && <span className="ml-auto text-xs">✓</span>}
-                    </button>
-                  );
-                })}
-              </div>
-              {subjects.length === 0 && (
-                <p className="text-xs text-red-500 font-bold text-center -mt-4 mb-6">⚠️ Please select at least one subject</p>
-              )}
-              <button
-                onClick={handleContinueFromSubjects}
-                disabled={subjects.length === 0 || savingSubjects}
-                className="w-full h-16 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl font-black text-white shadow-xl shadow-blue-500/20 transition-all flex items-center justify-center gap-3 disabled:opacity-50 hover:shadow-2xl hover:shadow-blue-500/30 active:scale-[0.98]"
-              >
-                {savingSubjects ? (
-                  <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>Continue <FaArrowRight className="text-sm" /></>
-                )}
-              </button>
-            </StepShell>
-          )}
-
-          {step === "count" && (
-            <StepShell
-              key="count"
-              eyebrow="Step 2 of 2"
-              title="How many children will be learning?"
-              subtitle="We'll help you set up a profile for each one, right now."
-            >
-              <div className="flex items-center justify-center gap-2 mb-2 text-blue-500">
-                <FaUsers className="text-3xl" />
-              </div>
-              <div className="grid grid-cols-5 gap-3 mb-8 mt-6">
-                {CHILD_COUNT_OPTIONS.map((n) => (
-                  <motion.button
-                    key={n}
-                    type="button"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => handlePickCount(n)}
-                    className="aspect-square rounded-2xl border-2 border-slate-200 text-slate-700 font-black text-2xl hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600 transition-all flex items-center justify-center"
-                  >
-                    {n}{n === 5 ? "+" : ""}
-                  </motion.button>
-                ))}
-              </div>
-              <button
-                onClick={() => setStep("subjects")}
-                className="w-full text-center text-sm font-bold text-slate-400 hover:text-blue-600 transition-colors"
-              >
-                ← Back
-              </button>
-            </StepShell>
-          )}
-
-          {step === "children" && childCount !== null && childIndex < childCount && (
-            <motion.div
-              key={`child-${childIndex}`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="w-full flex flex-col items-center"
-            >
-              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-5 py-2 rounded-full font-black text-xs uppercase tracking-widest mb-6">
-                <FaBookOpen /> Profile {childIndex + 1} of {childCount}
-              </div>
-              <AddChildForm
-                onSaveSuccess={() => {
-                  justSavedRef.current = true;
-                  setChildrenCreated((c) => c + 1);
-                  setChildIndex((i) => i + 1);
-                }}
-                onClose={() => {
-                  if (!justSavedRef.current) {
-                    // A real Cancel, not a post-save close — stop adding
-                    // children and wrap up with whatever was already saved.
-                    finishOnboarding();
-                  }
-                }}
-              />
-            </motion.div>
-          )}
-
-          {step === "finish" && (
-            <StepShell key="finish" eyebrow="All set" title="You're ready to go!">
-              <div className="flex flex-col items-center gap-6 py-4">
-                <motion.div
-                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", bounce: 0.6 }}
-                  className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white text-4xl shadow-xl shadow-blue-500/30"
-                >
-                  <FaStar />
-                </motion.div>
-                <p className="text-slate-500 font-medium text-center max-w-sm">
-                  {childrenCreated > 0
-                    ? `${childrenCreated} learner profile${childrenCreated === 1 ? "" : "s"} ready to go. Taking you to your dashboard…`
-                    : "Taking you to your dashboard — you can add a learner profile anytime."}
-                </p>
-                <Link
-                  href="/dashboard"
-                  className="w-full h-14 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl font-black text-white shadow-lg transition-all flex items-center justify-center gap-3 hover:shadow-xl active:scale-[0.98]"
-                >
-                  Go to Dashboard <FaCheckCircle />
-                </Link>
-              </div>
-            </StepShell>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
+    </AuthShell>
   );
 }
