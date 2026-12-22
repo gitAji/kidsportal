@@ -225,7 +225,7 @@ export default function BillingPage() {
                             <BillingRow
                                 icon={<FaCalendarAlt />}
                                 label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? "Renews on" : "Next payment") : "Expires on"}
-                                value={formatDate(sub?.currentPeriodEnd)}
+                                value={formatDate(sub?.currentPeriodEnd || (billing?.access === "paid" && billing.renewsAt))}
                                 valueClass={isExpired ? "text-red-500" : "text-slate-800"}
                             />
                             {isPaid && (
