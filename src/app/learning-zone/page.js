@@ -13,7 +13,7 @@ import {
   FaStar, FaPlay, FaGamepad, FaSun, FaCloud, FaMapMarkedAlt, FaFire, FaTrophy,
   FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaHandPointDown, FaArrowRight, FaCheck,
 } from 'react-icons/fa';
-import { getChildTaskHistory } from '@/app/utils/firestoreService';
+import { fetchChildHistory } from '@/app/utils/childData';
 import ReviewReminderCard from '../components/child/ReviewReminderCard';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../utils/subjectStyles';
 import { loadStats, computeStreak, getWeekActivity } from '../utils/achievements';
@@ -68,7 +68,7 @@ export default function LearningZonePage() {
     let cancelled = false;
     (async () => {
       try {
-        const [mostRecent] = await getChildTaskHistory(childId, 1);
+        const [mostRecent] = await fetchChildHistory(childUser, 1);
         if (!cancelled && mostRecent?.taskId && mostRecent?.subjectId && mostRecent?.levelId) {
           setContinueTask(mostRecent);
         }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
+import { authorizeChild } from '@/lib/childAccess';
 import { GoogleGenAI } from "@google/genai";
 import { safeErrorResponse } from '@/lib/apiError';
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
@@ -16,7 +17,7 @@ export async function POST(request) {
     if (missingKey) return missingKey;
 
     try {
-        const { gradeId, subjectId, levelId, taskId, childId } = await request.json();
+        const { gradeId, subjectId, levelId, taskId, childId, parentUid } = await request.json();
 
         if (!gradeId || !subjectId || !levelId || !taskId) {
             return NextResponse.json({ error: 'Missing required parameters' }, { status: 400 });
@@ -25,7 +26,7 @@ export async function POST(request) {
         let pastPerformanceContext = "";
 
         // Fetch past task history for context if childId is provided
-        if (childId) {
+        if (childId && !(await authorizeChild(request, parentUid, childId)).denied) {
             // We limit to 3 but do not order by timestamp yet to avoid the missing composite index error
             const historySnap = await adminDb.collection(`childStats/${childId}/taskHistory`)
                 .where('subjectId', '==', subjectId)

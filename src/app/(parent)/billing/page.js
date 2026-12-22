@@ -12,6 +12,7 @@ import {
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
+import { postJson } from "@/app/utils/apiClient";
 
 // ── Helpers ────────────────────────────────────────────────────────
 function formatDate(ts) {
@@ -68,6 +69,11 @@ export default function BillingPage() {
     const [payments, setPayments] = useState([]);
     const [paymentsLoading, setPaymentsLoading] = useState(true);
     const [syncing, setSyncing] = useState(false);
+    const [billing, setBilling] = useState(null);
+
+    const loadBilling = () => postJson("/api/billing", {})
+        .then(setBilling)
+        .catch((err) => console.error("Billing details:", err));
 
     const syncWithStripe = async () => {
         setSyncing(true);
@@ -80,6 +86,7 @@ export default function BillingPage() {
             });
             const data = await res.json();
             if (!data.success) alert(data.error || "Sync failed.");
+            await loadBilling();
         } catch (err) {
             console.error("Sync error:", err);
             alert("Network error during sync.");
@@ -91,6 +98,7 @@ export default function BillingPage() {
     useEffect(() => {
         const unsubAuth = onAuthStateChanged(auth, (user) => {
             if (!user) { setLoading(false); return; }
+            loadBilling();
 
             const ref = doc(db, "users", user.uid);
             const unsubSnap = onSnapshot(ref, (snap) => {
@@ -145,7 +153,16 @@ export default function BillingPage() {
     const isPaid = ["premium_monthly", "premium_yearly"].includes(sub?.plan);
     const isTrial = sub?.plan === "trial";
     const isActive = sub?.status === "active" || sub?.status === "trialing";
-    const isExpired = sub?.status === "expired";
+    // Free access given by the KidsPortal team counts as premium, trial or not.
+    const granted = billing?.access === "granted";
+    const isExpired = sub?.status === "expired" && !granted;
+    const promo = billing?.promo;
+    const history = billing?.payments?.length
+        ? billing.payments.filter((p) => p.status !== "draft")
+        : payments.map((p) => ({
+            id: p.id, amount: p.amountPaid || 0, currency: (p.currency || "usd").toUpperCase(),
+            date: p.paymentDate?.toMillis?.() || null, url: p.hostedInvoiceUrl,
+        }));
     const days = daysLeft(sub?.currentPeriodEnd);
 
     // Card display
@@ -188,8 +205,8 @@ export default function BillingPage() {
                                     <FaCrown />
                                 </div>
                                 <div>
-                                    <h2 className="text-base font-black text-slate-800">{planInfo.label}</h2>
-                                    <p className="text-xs text-slate-400 font-medium mt-0.5">Up to {planInfo.children} children accounts</p>
+                                    <h2 className="text-base font-black text-slate-800">{granted ? "Premium (free access)" : planInfo.label}</h2>
+                                    <p className="text-xs text-slate-400 font-medium mt-0.5">Up to {granted ? 4 : planInfo.children} children accounts</p>
                                 </div>
                             </div>
                             <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${isActive && isPaid ? "bg-green-100 text-green-600" :
@@ -197,16 +214,18 @@ export default function BillingPage() {
                                     isExpired ? "bg-red-100 text-red-500" :
                                         "bg-slate-100 text-slate-400"
                                 }`}>
-                                {isExpired ? "Expired" : isActive ? "Active" : sub?.status || "—"}
+                                {granted ? "Active" : isExpired ? "Expired" : isActive ? "Active" : sub?.status || "—"}
                             </span>
                         </div>
 
                         <div className="divide-y divide-slate-50">
+                            {promo && <BillingRow icon={<FaCheckCircle />} label="Promo code" value={promo.code} valueClass="text-green-600" />}
+                            {!granted && <>
                             <BillingRow icon={<FaSyncAlt />} label="Billing cycle" value={planInfo.cycle} />
                             <BillingRow
                                 icon={<FaCalendarAlt />}
                                 label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? "Renews on" : "Next payment") : "Expires on"}
-                                value={formatDate(sub?.currentPeriodEnd)}
+                                value={formatDate(sub?.currentPeriodEnd || (billing?.access === "paid" && billing.renewsAt))}
                                 valueClass={isExpired ? "text-red-500" : "text-slate-800"}
                             />
                             {isPaid && (
@@ -217,9 +236,11 @@ export default function BillingPage() {
                                     valueClass={isActive ? "text-green-600" : "text-red-500"}
                                 />
                             )}
+                            </>}
+                            {granted && <BillingRow icon={<FaCheckCircle />} label="To pay" value="Nothing" valueClass="text-green-600" />}
                         </div>
 
-                        {isTrial && isActive && days !== null && days <= 10 && (
+                        {!granted && isTrial && isActive && days !== null && days <= 10 && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-amber-50 border border-amber-100 rounded-xl text-xs font-bold text-amber-600">
                                 <FaExclamationTriangle className="flex-shrink-0" />
                                 Your free trial expires in {days} day{days !== 1 ? "s" : ""}.
@@ -244,10 +265,28 @@ export default function BillingPage() {
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
                         <FaCreditCard className="text-blue-400 text-base" />
-                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">Payment Method</h2>
+                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">How you pay</h2>
                     </div>
-                    <div className="p-6">
-                        {cardLast4 ? (
+                    <div className="p-6 space-y-4">
+                        {granted && (
+                            <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
+                                The KidsPortal team gave your family free premium access{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}. There is nothing to pay.
+                            </p>
+                        )}
+                        {promo && (
+                            <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
+                                Promo code applied: {promo.label}{promo.free ? ". You are not being charged." : ""}
+                            </p>
+                        )}
+                        {billing?.method && <p className="text-sm font-black text-slate-800">{billing.method}</p>}
+                        {billing?.addOn && (billing.addOn.method || billing.addOn.promo) && (
+                            <p className="text-sm font-medium text-slate-500">
+                                AI Tutor Pack: {[billing.addOn.method, billing.addOn.promo && `promo code ${billing.addOn.promo.label}`].filter(Boolean).join(", ")}
+                            </p>
+                        )}
+                        {billing?.method ? (
+                            isPaid && <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">Change payment method</button>
+                        ) : granted || promo?.free ? null : cardLast4 ? (
                             <div className="flex items-center gap-5">
                                 <div className="w-16 h-10 bg-gradient-to-br from-slate-800 to-slate-700 rounded-lg flex items-end pb-1.5 px-2 shadow-md flex-shrink-0">
                                     <div className="flex gap-0.5">
@@ -267,7 +306,7 @@ export default function BillingPage() {
                                 <div className="w-16 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
                                     <FaLock className="text-slate-300 text-lg" />
                                 </div>
-                                <p className="text-sm font-black text-slate-500">No card on file</p>
+                                <p className="text-sm font-black text-slate-500">{billing?.access === "trial" ? "Free trial. Nothing has been charged." : "No card on file"}</p>
                             </div>
                         )}
                     </div>
@@ -285,19 +324,20 @@ export default function BillingPage() {
                         <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">Invoice History</h2>
                     </div>
                     <div className="p-6">
-                        {paymentsLoading ? (
+                        {paymentsLoading && !billing ? (
                             <div className="flex justify-center py-4"><FaSpinner className="animate-spin text-slate-200" /></div>
-                        ) : payments.length > 0 ? (
+                        ) : history.length > 0 ? (
                             <div className="space-y-4">
-                                {payments.map((p) => (
-                                    <div key={p.id} className="flex items-center justify-between py-4 border-b border-slate-50 last:border-0 px-2 -mx-2 rounded-xl hover:bg-slate-50 transition-all">
+                                {history.map((p) => (
+                                    <div key={p.id} className="flex items-center justify-between gap-3 py-4 border-b border-slate-50 last:border-0 px-2 -mx-2 rounded-xl hover:bg-slate-50 transition-all">
                                         <div>
-                                            <p className="text-base font-black text-slate-800">{(p.currency || '$').toUpperCase()} {p.amountPaid?.toFixed(2)}</p>
-                                            <p className="text-xs text-slate-400 font-medium mt-0.5">{p.paymentDate?.toDate ? formatDate(p.paymentDate) : "Recent Payment"}</p>
+                                            <p className="text-base font-black text-slate-800">{p.currency} {p.amount.toFixed(2)}{p.status === "open" ? " (not paid yet)" : ""}</p>
+                                            <p className="text-xs text-slate-400 font-medium mt-0.5">{[p.date ? formatDate(p.date) : "Recent Payment", p.how].filter(Boolean).join(" · ")}</p>
+                                            {p.promo && <p className="text-xs text-green-600 font-bold mt-0.5">Promo code: {p.promo}</p>}
                                         </div>
-                                        {p.hostedInvoiceUrl && (
-                                            <a href={p.hostedInvoiceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-black transition-all">
-                                                View PDF <FaExternalLinkAlt className="text-[10px]" />
+                                        {p.url && (
+                                            <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-black transition-all">
+                                                View invoice <FaExternalLinkAlt className="text-[10px]" />
                                             </a>
                                         )}
                                     </div>
@@ -311,7 +351,7 @@ export default function BillingPage() {
 
                 {/* ── Action Buttons ── */}
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="space-y-3">
-                    {isPaid && isActive ? (
+                    {granted && !isPaid ? null : isPaid && isActive ? (
                         <button onClick={openPortal} disabled={portalLoading} className="w-full py-4 bg-blue-600 text-white text-sm font-black rounded-2xl hover:bg-blue-700 shadow-md shadow-blue-100 flex items-center justify-center gap-2">
                             {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />} Manage Subscription
                         </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { childHeaders } from '@/app/utils/apiClient';
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
@@ -30,7 +31,7 @@ export function ChildProvider({ children }) {
           // Fetch Child and Parent data via API to avoid permission issues
           const response = await fetch('/api/child-profile', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await childHeaders(parsedUser.id),
             body: JSON.stringify({ parentUid: parsedUser.parentUid, childId: parsedUser.id })
           });
 

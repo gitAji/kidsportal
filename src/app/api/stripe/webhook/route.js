@@ -6,6 +6,7 @@ import { getStripe } from '@/lib/stripe';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { Timestamp } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
+import { claimOnce, notifyUser, notifyAdmins, notifyUpgrade } from '@/lib/notify';
 
 // Helper to find Firebase UID from various possible sources in the Stripe event
 async function getFirebaseUid(stripe, event) {
@@ -164,6 +165,7 @@ export async function POST(request) {
 
                     if (plan === 'ai_tutor_pack') {
                         await updateAiTutorPackInFirestore(uid, subscription);
+                        await notifyUpgrade(uid, plan, session.id);
                         break;
                     }
 
@@ -185,6 +187,7 @@ export async function POST(request) {
                     }
 
                     await updateSubscriptionInFirestore(uid, subscription, plan, cardData);
+                    await notifyUpgrade(uid, plan, session.id);
                 }
                 break;
             }
@@ -237,12 +240,23 @@ export async function POST(request) {
                 }
 
                 await updateSubscriptionInFirestore(uid, subscription, plan, cardData);
+
+                // A switch from monthly to yearly in the billing portal.
+                const yearly = process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID;
+                const oldPrice = event.data.previous_attributes?.items?.data?.[0]?.price?.id;
+                if (oldPrice && oldPrice !== yearly && subscription.items.data[0]?.price?.id === yearly) {
+                    await notifyUpgrade(uid, 'premium_yearly', event.id);
+                }
                 break;
             }
 
             case 'customer.subscription.deleted': {
                 const subscription = event.data.object;
                 console.log(`Webhook: customer.subscription.deleted for ${subscription.id}`);
+                if (uid && await claimOnce(`cancel_${subscription.id}`)) {
+                    await notifyUser(uid, { title: 'Your KidsPortal subscription has ended', message: 'Your subscription has been canceled. You can resubscribe from the pricing page at any time.' });
+                    await notifyAdmins({ title: 'Subscription canceled', message: `Subscription ${subscription.id} was canceled (user ${uid}).` });
+                }
 
                 if (subscription.metadata?.plan === 'ai_tutor_pack') {
                     if (uid && adminDb) {
@@ -285,6 +299,9 @@ export async function POST(request) {
                 const invoice = event.data.object;
                 console.log(`Webhook: invoice.payment_failed for ${invoice.id}`);
                 if (uid && adminDb) {
+                    if (await claimOnce(`payfail_${invoice.id}`)) {
+                        await notifyUser(uid, { title: 'Your KidsPortal payment did not go through', message: 'We could not take your latest payment. Please check your card in your billing settings.' });
+                    }
                     // Record the failed payment in history
                     await recordPaymentInFirestore(uid, invoice);
 

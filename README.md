@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Email notifications
+
+Notifications always appear on the dashboard. To also send them by email, set these server environment variables in the hosting settings (never commit them):
+
+| Variable | Value |
+| --- | --- |
+| `GMAIL_USER` | The Gmail address that sends the mail |
+| `GMAIL_APP_PASSWORD` | A Google app password for that account |
+| `CHILD_SESSION_SECRET` | Optional. Signs children's sessions; the Firebase Admin private key is used if unset |
+
+A personal Gmail account can only send a few hundred messages a day.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

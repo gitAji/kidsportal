@@ -1,4 +1,5 @@
 "use client";
+import { childHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect } from 'react';
 import { useChild } from '@/app/providers/ChildProvider';
 import { ACHIEVEMENTS, loadUnlockedAchievements, loadStats } from '@/app/utils/achievements';
@@ -29,7 +30,7 @@ export default function RewardsTabContent() {
       setLoading(false);
 
       try {
-        const res = await fetch(`/api/child-stats?childId=${childId}&parentUid=${childUser.parentUid}`);
+        const res = await fetch(`/api/child-stats?childId=${childId}&parentUid=${childUser.parentUid}`, { headers: await childHeaders(childId) });
         if (res.ok) {
           const { stats: fsStats, achievements: fsAchs } = await res.json();
           if (fsAchs && fsAchs.length > 0) setUnlockedIds(new Set(fsAchs.map(a => a.achievementId)));

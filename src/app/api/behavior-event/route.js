@@ -8,16 +8,20 @@
 // session to write Firestore directly under security rules.
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
+import { authorizeChild } from '@/lib/childAccess';
 import { FieldValue } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
 
 export async function POST(request) {
     try {
-        const { childId, event, screen, metadata } = await request.json();
+        const { parentUid, childId, event, screen, metadata } = await request.json();
 
         if (!childId || !event) {
             return NextResponse.json({ error: 'Missing childId or event' }, { status: 400 });
         }
+
+        const { denied } = await authorizeChild(request, parentUid, childId);
+        if (denied) return denied;
 
         await adminDb.collection(`childStats/${childId}/behaviorEvents`).add({
             event,

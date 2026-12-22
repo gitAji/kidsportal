@@ -3,6 +3,7 @@
 // Uses Admin SDK to bypass Firestore security rules (children have no Auth session)
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
+import { authorizeChild } from '@/lib/childAccess';
 import { FieldValue } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
 
@@ -13,15 +14,8 @@ export async function GET(request) {
         const childId = searchParams.get('childId');
         const parentUid = searchParams.get('parentUid');
 
-        if (!childId || !parentUid) {
-            return NextResponse.json({ error: 'Missing childId or parentUid' }, { status: 400 });
-        }
-
-        // Verify the child actually belongs to this parent
-        const childDoc = await adminDb.doc(`users/${parentUid}/children/${childId}`).get();
-        if (!childDoc.exists) {
-            return NextResponse.json({ error: 'Child not found' }, { status: 404 });
-        }
+        const { denied } = await authorizeChild(request, parentUid, childId);
+        if (denied) return denied;
 
         // Fetch stats
         const statsDoc = await adminDb.doc(`childStats/${childId}`).get();
@@ -44,23 +38,18 @@ export async function POST(request) {
     try {
         const { childId, parentUid, stats, newAchievements, sessionHistory, taskId, attemptNumber, isRetake, subjectId, levelId, score, type, taskName } = await request.json();
 
-        if (!childId || !parentUid) {
-            return NextResponse.json({ error: 'Missing childId or parentUid' }, { status: 400 });
-        }
-
-        // Verify the child actually belongs to this parent
-        const childDoc = await adminDb.doc(`users/${parentUid}/children/${childId}`).get();
-        if (!childDoc.exists) {
-            return NextResponse.json({ error: 'Child not found' }, { status: 404 });
-        }
+        const { denied } = await authorizeChild(request, parentUid, childId);
+        if (denied) return denied;
 
         const batch = adminDb.batch();
 
         // 1. Save detailed stats to childStats collection
         if (stats) {
             const statsRef = adminDb.doc(`childStats/${childId}`);
+            // Screen time and bonus minutes are never taken from this payload.
+            const { timeUsage: _timeUsage, timeBonus: _timeBonus, ...progress } = stats;
             batch.set(statsRef, {
-                ...stats,
+                ...progress,
                 updatedAt: FieldValue.serverTimestamp(),
             }, { merge: true });
 

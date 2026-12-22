@@ -220,7 +220,7 @@ export default function PricingPage() {
             </p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex-shrink-0 pt-1">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="ml-auto flex-shrink-0 pt-1">
             <CurrencySelector selected={currencyCode} onChange={setCurrencyCode} />
           </motion.div>
         </div>

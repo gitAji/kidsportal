@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from 'react';
 import { useChild } from '../../providers/ChildProvider';
-import { addTimeUsage } from '../../utils/firestoreService';
+import { addChildTimeUsage } from '../../utils/childData';
 import { getDateKey } from '../../utils/timeLimits';
 
 const FLUSH_INTERVAL_MS = 30000; // sync accumulated active time every 30s
@@ -31,7 +31,7 @@ export default function TimeTracker() {
       const seconds = activeSecondsRef.current;
       if (seconds < 1) return;
       activeSecondsRef.current = 0;
-      addTimeUsage(childUser.id, getDateKey(), seconds / 60).catch((err) => {
+      addChildTimeUsage(childUser, getDateKey(), Math.min(seconds / 60, 5)).catch((err) => {
         console.error('Failed to record time usage', err);
       });
     };
@@ -51,7 +51,7 @@ export default function TimeTracker() {
       tick();
       flush();
     };
-  }, [childUser?.id]);
+  }, [childUser?.id, childUser?.parentUid]);
 
   return null;
 }

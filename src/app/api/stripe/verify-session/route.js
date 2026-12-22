@@ -5,6 +5,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { Timestamp } from 'firebase-admin/firestore';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notifyUpgrade } from '@/lib/notify';
 
 export async function POST(request) {
     try {
@@ -63,7 +64,20 @@ export async function POST(request) {
                 }
 
                 // 2. Force update Firestore if it's lagging (webhook failure backup)
-                if (userData.planType !== 'paid') {
+                const isAddOn = session.metadata?.plan === 'ai_tutor_pack';
+                if (isAddOn && subscription && typeof subscription !== 'string') {
+                    await userRef.set({
+                        aiTutorPack: {
+                            stripeSubscriptionId: subscription.id,
+                            stripeCustomerId: session.customer,
+                            status: subscription.status,
+                            active: ['active', 'trialing'].includes(subscription.status),
+                            currentPeriodEnd: Timestamp.fromMillis(subscription.current_period_end * 1000),
+                            lastUpdated: Timestamp.now(),
+                        },
+                    }, { merge: true });
+                }
+                if (!isAddOn && userData.planType !== 'paid') {
                     console.log(`VerifySession: Forcing plan update for user ${firebaseUid}`);
 
                     const plan = session.metadata?.plan || (typeof subscription !== 'string' ? subscription.metadata?.plan : 'premium_monthly');
@@ -97,6 +111,10 @@ export async function POST(request) {
                         planType: 'paid',
                     }, { merge: true });
                 }
+
+                // Also covers a missed or delayed webhook; sends only once.
+                const paidPlan = session.metadata?.plan || (typeof subscription !== 'string' ? subscription?.metadata?.plan : null);
+                await notifyUpgrade(firebaseUid, paidPlan, session.id);
 
                 return NextResponse.json({ success: true, status: 'paid' });
             }

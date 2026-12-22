@@ -5,10 +5,10 @@
 // child's MOST RECENT attempt at it was wrong — once they get it right, it
 // drops off the list instead of nagging them about something they already
 // fixed.
-import { getChildTaskHistory } from './firestoreService';
+import { fetchChildHistory } from './childData';
 
-export async function getWeakSpots(childId, { maxHistoryDocs = 60, maxItems = 6 } = {}) {
-    if (!childId) return [];
+export async function getWeakSpots(child, { maxHistoryDocs = 60, maxItems = 6 } = {}) {
+    if (!child?.id) return [];
 
     let historyDocs = [];
     try {
@@ -16,7 +16,7 @@ export async function getWeakSpots(childId, { maxHistoryDocs = 60, maxItems = 6 
         // since sessionHistory is built by prepending each answer, within a
         // single doc's history[] too. That ordering is what lets a single
         // pass below find each question's most recent attempt first.
-        historyDocs = await getChildTaskHistory(childId, maxHistoryDocs);
+        historyDocs = await fetchChildHistory(child, maxHistoryDocs);
     } catch {
         return [];
     }

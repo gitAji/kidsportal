@@ -60,6 +60,7 @@ export default function ChildLoginForm() {
       const foundChild = data.child;
       const storage = rememberMe ? localStorage : sessionStorage;
       storage.setItem("childUser", JSON.stringify(foundChild));
+      if (data.sessionToken) storage.setItem(`childToken_${foundChild.id}`, data.sessionToken);
 
       router.push("/learning-zone"); // Redirect to new learning zone dashboard
 

@@ -53,9 +53,12 @@ export async function POST(request) {
                 await adminDb.doc(`child_usernames/${childData.username.toLowerCase()}`).delete().catch(() => { });
             }
 
-            await childDoc.ref.delete();
+            // recursiveDelete also removes the child's messages subcollection.
+            await adminDb.recursiveDelete(childDoc.ref);
         }
 
+        await deleteQueryResults(adminDb.collection('reportRequests').where('parentUid', '==', verifiedUid));
+        await deleteQueryResults(adminDb.collection('notifications').where('userId', '==', verifiedUid));
         await userRef.delete();
         await adminAuth.deleteUser(verifiedUid);
 

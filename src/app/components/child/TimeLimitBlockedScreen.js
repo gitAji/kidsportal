@@ -1,4 +1,5 @@
 "use client";
+import { childHeaders } from '@/app/utils/apiClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useChild } from '../../providers/ChildProvider';
 import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
@@ -17,7 +18,7 @@ export default function TimeLimitBlockedScreen({ status }) {
   const callTimeRequest = useCallback(async (action) => {
     const res = await fetch('/api/time-request', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await childHeaders(id),
       body: JSON.stringify({ parentUid, childId: id, action }),
     });
     if (!res.ok) throw new Error(`Time request failed (${res.status})`);

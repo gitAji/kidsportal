@@ -93,7 +93,7 @@ function shuffleArray(arr) {
 
 import { collection, query, where, getDocs, orderBy } from 'firebase/firestore';
 import { db } from '@/firebase/config';
-import { getChildStats } from '@/app/utils/firestoreService';
+import { fetchChildStats } from '@/app/utils/childData';
 
 export default function SubjectLevelsPage() {
   const { childUser } = useChild();
@@ -141,7 +141,7 @@ export default function SubjectLevelsPage() {
     // count as completed, so a task the parent un-completed drops out of
     // the merged list even though it's still in this browser's local copy.
     try {
-      const fsStats = await getChildStats(childId);
+      const fsStats = await fetchChildStats(childUser);
       if (fsStats && Array.isArray(fsStats.completedTasks_list)) {
         const reconciled = {
           ...local,
@@ -211,12 +211,10 @@ export default function SubjectLevelsPage() {
           }
         }
 
-        // Numeric sort by level ID pattern math-1-level-X
-        const sortedData = data.sort((a, b) => {
-          const aId = parseInt(a.levelId.split('-').pop());
-          const bId = parseInt(b.levelId.split('-').pop());
-          return aId - bId;
-        });
+        // The teacher's saved order wins; older levels fall back to the number
+        // in their id (math-1-level-X).
+        const position = (l) => l.order ?? ((parseInt(l.levelId?.split('-').pop(), 10) || 0) - 1);
+        const sortedData = data.sort((a, b) => position(a) - position(b));
 
         setLevels(sortedData);
       } catch (err) {
