@@ -22,6 +22,10 @@ export default function GamesHubPage() {
 
   if (!childUser) return null;
 
+  const isUnlocked = (game) => hasCompletedLessonInSubject(completedTasksList, dbData, childUser.gradeId, game.subjectId);
+  // Playable games first, so a child never has to scroll past locked ones.
+  const orderedGames = [...games].sort((a, b) => isUnlocked(b) - isUnlocked(a));
+
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       {/* "Arcade" background motif — distinguishes Games from Home's sky and
@@ -56,15 +60,34 @@ export default function GamesHubPage() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {games.map((game) => {
-          const unlocked = hasCompletedLessonInSubject(completedTasksList, dbData, childUser.gradeId, game.subjectId);
+        {/* Coding Build Lab — reused, not duplicated, and always open */}
+        <Link href={CODING_GAME_LINK.href}>
+          <motion.div
+            whileHover={{ scale: 1.03, y: -6 }}
+            whileTap={{ scale: 0.97 }}
+            className={`relative h-full min-h-[200px] rounded-[2rem] p-6 flex flex-col justify-between gap-4 overflow-hidden shadow-lg hover:shadow-xl border-b-[8px] border-x-[4px] border-t-4 border-white/50 bg-gradient-to-br ${CODING_GAME_LINK.color} cursor-pointer`}
+          >
+            <div className="absolute -bottom-6 -right-6 text-7xl opacity-20">{CODING_GAME_LINK.icon}</div>
+            <div className="relative z-10">
+              <p className="text-xs font-black uppercase tracking-widest text-white/80 mb-1">{CODING_GAME_LINK.subjectLabel}</p>
+              <h2 className="text-2xl font-extrabold text-white drop-shadow-md leading-tight">{CODING_GAME_LINK.title}</h2>
+              <p className="text-white/90 text-sm font-medium mt-2">{CODING_GAME_LINK.description}</p>
+            </div>
+            <div className="relative z-10 flex items-center gap-2 text-white font-bold bg-black/20 w-fit px-4 py-2 rounded-full backdrop-blur-md text-sm">
+              <FaPlay className="text-xs" /> Play
+            </div>
+          </motion.div>
+        </Link>
+
+        {orderedGames.map((game) => {
+          const unlocked = isUnlocked(game);
           const bestStars = gameStats?.bestStars?.[game.id] || 0;
 
           const CardInner = (
             <motion.div
               whileHover={unlocked ? { scale: 1.03, y: -6 } : {}}
               whileTap={unlocked ? { scale: 0.97 } : {}}
-              className={`relative h-[220px] rounded-[2rem] p-6 flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl border-b-[8px] border-x-[4px] border-t-4 border-white/50 bg-gradient-to-br ${game.color} ${unlocked ? 'cursor-pointer' : 'opacity-60 grayscale cursor-not-allowed'}`}
+              className={`relative h-full min-h-[200px] rounded-[2rem] p-6 flex flex-col justify-between gap-4 overflow-hidden shadow-lg hover:shadow-xl border-b-[8px] border-x-[4px] border-t-4 border-white/50 bg-gradient-to-br ${game.color} ${unlocked ? 'cursor-pointer' : 'saturate-[0.35] brightness-90 cursor-not-allowed'}`}
             >
               <div className="absolute -bottom-6 -right-6 text-7xl opacity-20">{game.icon}</div>
               <div className="relative z-10">
@@ -99,25 +122,6 @@ export default function GamesHubPage() {
             <div key={game.id}>{CardInner}</div>
           );
         })}
-
-        {/* Coding Build Lab — reused, not duplicated, and always open */}
-        <Link href={CODING_GAME_LINK.href}>
-          <motion.div
-            whileHover={{ scale: 1.03, y: -6 }}
-            whileTap={{ scale: 0.97 }}
-            className={`relative h-[220px] rounded-[2rem] p-6 flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl border-b-[8px] border-x-[4px] border-t-4 border-white/50 bg-gradient-to-br ${CODING_GAME_LINK.color} cursor-pointer`}
-          >
-            <div className="absolute -bottom-6 -right-6 text-7xl opacity-20">{CODING_GAME_LINK.icon}</div>
-            <div className="relative z-10">
-              <p className="text-xs font-black uppercase tracking-widest text-white/80 mb-1">{CODING_GAME_LINK.subjectLabel}</p>
-              <h2 className="text-2xl font-extrabold text-white drop-shadow-md leading-tight">{CODING_GAME_LINK.title}</h2>
-              <p className="text-white/90 text-sm font-medium mt-2">{CODING_GAME_LINK.description}</p>
-            </div>
-            <div className="relative z-10 flex items-center gap-2 text-white font-bold bg-black/20 w-fit px-4 py-2 rounded-full backdrop-blur-md text-sm">
-              <FaPlay className="text-xs" /> Play
-            </div>
-          </motion.div>
-        </Link>
       </div>
     </div>
   );

@@ -350,7 +350,7 @@ export default function LearningZonePage() {
           <SkeletonLoader variant="subjects" count={6} />
         ) : (
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8"
             initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
             {subjects.map((subject, index) => {
@@ -375,7 +375,7 @@ export default function LearningZonePage() {
                       variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1, transition: { type: "spring", bounce: 0.5 } } }}
                       whileHover={{ scale: 1.05, y: -4 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`${style.bg} ${style.border} border-b-[8px] border-r-[4px] border-l-4 border-t-4 rounded-[2.5rem] p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-lg hover:shadow-xl transition-all h-[240px] relative overflow-hidden`}
+                      className={`${style.bg} ${style.border} border-b-[8px] border-r-[4px] border-l-4 border-t-4 rounded-[2rem] sm:rounded-[2.5rem] p-3 pt-9 sm:p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-lg hover:shadow-xl transition-all h-[180px] sm:h-[240px] relative overflow-hidden`}
                     >
                       <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
                       <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-black/5 rounded-full blur-xl" />
@@ -384,16 +384,16 @@ export default function LearningZonePage() {
                           itself shows how far along a kid is, not just a
                           flat "tap to enter" tile. */}
                       {totalLevels > 0 && (
-                        <div className="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                        <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
                           <FaTrophy className="text-[10px] text-amber-400" />
                           <span className={`text-[11px] font-black ${style.icon}`}>{completedLevels}/{totalLevels}</span>
                         </div>
                       )}
 
-                      <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-4 relative z-10">
-                        <Icon className={`text-5xl ${style.icon}`} />
+                      <div className="w-16 h-16 sm:w-24 sm:h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-2 sm:mb-4 relative z-10">
+                        <Icon className={`text-3xl sm:text-5xl ${style.icon}`} />
                       </div>
-                      <h3 className="text-2xl font-black text-white drop-shadow-sm relative z-10">{displayName}</h3>
+                      <h3 className="text-base sm:text-2xl leading-tight font-black text-white drop-shadow-sm relative z-10">{displayName}</h3>
 
                       {totalLevels > 0 && (
                         <div className="w-full max-w-[140px] h-1.5 bg-black/15 rounded-full overflow-hidden mt-3 relative z-10">
