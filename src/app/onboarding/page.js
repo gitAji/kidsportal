@@ -1,4 +1,5 @@
 "use client";
+import { fetchAccountState } from "@/app/utils/accountStatus";
 import { useEffect, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc, setDoc, collection, getDocs, limit, query } from "firebase/firestore";
@@ -80,6 +81,7 @@ export default function OnboardingPage() {
     const unsub = onAuthStateChanged(auth, async (u) => {
       if (!u) { router.push("/login"); return; }
       setUid(u.uid);
+      if ((await fetchAccountState()) !== "ok") { router.replace("/account-status?next=/onboarding"); return; }
       try {
         const childrenSnap = await getDocs(query(collection(db, "users", u.uid, "children"), limit(1)));
         if (!childrenSnap.empty) {

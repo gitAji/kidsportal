@@ -4,6 +4,7 @@ import { getStripe } from '@/lib/stripe';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
+import { getAccountStatus } from '@/lib/accountStatus';
 
 // Native Stripe Price IDs per currency
 const PRICE_IDS = {
@@ -46,6 +47,10 @@ export async function POST(request) {
         const verifiedUid = await getVerifiedUid(request);
         if (!verifiedUid || verifiedUid !== uid) {
             return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+        }
+
+        if ((await getAccountStatus(verifiedUid)).state !== 'ok') {
+            return NextResponse.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
         }
 
         // Pick native price ID; fall back to USD if currency not supported

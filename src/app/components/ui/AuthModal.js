@@ -49,6 +49,8 @@ export default function AuthModal({
           return;
         }
         await signUpWithEmail(email, password, `${firstName} ${lastName}`.trim(), () => setIsModalOpen(false));
+        router.push("/account-status?next=/onboarding");
+        return;
       } else {
         await signInWithEmail(email, password);
         setIsModalOpen(false);
@@ -66,7 +68,8 @@ export default function AuthModal({
     setError(null);
     try {
       await signInWithGoogle(() => setIsModalOpen(false));
-      router.push("/");
+      // Passes straight through to the home page for an approved account.
+      router.push("/account-status?next=/");
     } catch (err) {
       setError(getFriendlyAuthError(err));
     } finally {

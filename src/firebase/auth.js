@@ -49,7 +49,16 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
         lastLogin: new Date(),
       };
 
-      const existingDoc = await getDoc(userRef);
+      let existingDoc;
+      try {
+        existingDoc = await getDoc(userRef);
+      } catch (error) {
+        // An existing account that asks for a code at sign-in: its record stays
+        // closed until the code is entered on the next screen.
+        if (error.code !== "permission-denied") throw error;
+        if (onSuccess) onSuccess();
+        return result;
+      }
       if (!existingDoc.exists() || !existingDoc.data().role) {
         userData.role = 'parent';
         userData.planType = 'free_trial';
