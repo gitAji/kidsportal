@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useChild } from '../../providers/ChildProvider';
-import { getChildStats } from '../../utils/firestoreService';
+import { fetchChildStats } from '../../utils/childData';
 import { getScheduleStatus, getTimeStatus } from '../../utils/timeLimits';
 import TimeLimitBlockedScreen from './TimeLimitBlockedScreen';
 import TimeTracker from './TimeTracker';
@@ -21,7 +21,7 @@ export default function LearningGate({ children }) {
   const [result, setResult] = useState(null);
   const [recheck, setRecheck] = useState(0);
   const exempt = ALWAYS_OPEN.some((path) => pathname.startsWith(path));
-  const { id, timeLimits, learningSchedule } = childUser;
+  const { id, parentUid, timeLimits, learningSchedule } = childUser;
   const requestStatus = childUser.timeExtensionRequest?.status;
 
   useEffect(() => {
@@ -30,14 +30,14 @@ export default function LearningGate({ children }) {
     const check = async () => {
       let block = getScheduleStatus(learningSchedule);
       if (!block.isBlocked && timeLimits?.enabled) {
-        const stats = await getChildStats(id).catch(() => ({}));
+        const stats = await fetchChildStats({ id, parentUid }).catch(() => ({}));
         block = getTimeStatus({ timeLimits, timeUsage: stats.timeUsage, timeBonus: stats.timeBonus });
       }
       if (!cancelled) setResult({ pathname, block: block.isBlocked ? block : null });
     };
     check();
     return () => { cancelled = true; };
-  }, [exempt, pathname, id, timeLimits, learningSchedule, requestStatus, recheck]);
+  }, [exempt, pathname, id, parentUid, timeLimits, learningSchedule, requestStatus, recheck]);
 
   const current = result?.pathname === pathname ? result : null;
   const blocked = !exempt && !!current?.block;

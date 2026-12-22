@@ -51,30 +51,10 @@ export async function deleteLevel(gradeId, subjectId, levelId) {
 
 // ── CHILD STATS & ACHIEVEMENTS ────────────────────────────────────────────
 
-/** Save a child's stats object to Firestore */
-export async function saveChildStats(childId, stats) {
-    await setDoc(doc(db, 'childStats', childId), {
-        ...stats,
-        updatedAt: serverTimestamp(),
-    }, { merge: true });
-}
-
 /** Get a child's stats from Firestore */
 export async function getChildStats(childId) {
     const snap = await getDoc(doc(db, 'childStats', childId));
     return snap.exists() ? snap.data() : {};
-}
-
-/** Record a newly unlocked achievement for a child */
-export async function recordAchievement(childId, achievement) {
-    const id = `${childId}_${achievement.id}`;
-    await setDoc(doc(db, 'achievements', id), {
-        childId,
-        achievementId: achievement.id,
-        name: achievement.name,
-        emoji: achievement.emoji,
-        unlockedAt: serverTimestamp(),
-    });
 }
 
 /** Get all achievements for a child */
@@ -115,15 +95,6 @@ export async function getChildBehaviorEvents(childId, maxEntries = 500) {
 }
 
 // ── SCREEN TIME LIMITS ──────────────────────────────────────────────────────
-
-/** Add elapsed minutes to a child's usage total for a given date (YYYY-MM-DD). */
-export async function addTimeUsage(childId, dateKey, minutesDelta) {
-    if (!minutesDelta) return;
-    await setDoc(doc(db, 'childStats', childId), {
-        timeUsage: { [dateKey]: increment(minutesDelta) },
-        updatedAt: serverTimestamp(),
-    }, { merge: true });
-}
 
 /** Grant bonus minutes for a specific date (a parent approving a time request). */
 export async function grantBonusTime(childId, dateKey, minutes) {

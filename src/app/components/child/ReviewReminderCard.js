@@ -42,7 +42,7 @@ export default function ReviewReminderCard({ childUser }) {
 
         let cancelled = false;
         (async () => {
-            const spots = await getWeakSpots(childId, { maxItems: 3 });
+            const spots = await getWeakSpots(childUser, { maxItems: 3 });
             if (cancelled || spots.length === 0) return;
             setWeakSpots(spots);
             // A short delay so this doesn't compete with the welcome banner
@@ -50,7 +50,7 @@ export default function ReviewReminderCard({ childUser }) {
             setTimeout(() => { if (!cancelled) setVisible(true); }, 2500);
         })();
         return () => { cancelled = true; };
-    }, [childId]);
+    }, [childId, childUser]);
 
     const markShownToday = () => {
         if (!childId || typeof window === 'undefined') return;

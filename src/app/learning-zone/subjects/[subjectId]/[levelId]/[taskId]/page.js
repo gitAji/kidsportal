@@ -1,4 +1,5 @@
 "use client";
+import { childHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import SkeletonLoader from '../../../../../components/ui/SkeletonLoader';
@@ -129,8 +130,9 @@ export default function TaskContentPage() {
         try {
           const aiRes = await fetch('/api/generate-task', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await childHeaders(childUser.id),
             body: JSON.stringify({
+              parentUid: childUser.parentUid,
               gradeId: childUser.gradeId,
               subjectId,
               levelId,
@@ -397,9 +399,9 @@ export default function TaskContentPage() {
       }
 
       // Always sync this attempt (first play or retake) so parents see a full log
-      fetch('/api/child-stats', {
+      childHeaders(childUser.id).then((headers) => fetch('/api/child-stats', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           childId,
           parentUid: childUser.parentUid,
@@ -415,7 +417,7 @@ export default function TaskContentPage() {
           attemptNumber: updatedStats._attemptNumber || 1,
           isRetake: !!updatedStats._isRepeat,
         }),
-      }).catch(console.error);
+      })).catch(console.error);
     }
   };
 
@@ -499,9 +501,9 @@ export default function TaskContentPage() {
     }
 
     // Always sync this attempt (first play or practice replay) so parents see a full log
-    fetch('/api/child-stats', {
+    childHeaders(childUser.id).then((headers) => fetch('/api/child-stats', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
         childId,
         parentUid: childUser.parentUid,
@@ -517,7 +519,7 @@ export default function TaskContentPage() {
         attemptNumber: updatedStats._attemptNumber || 1,
         isRetake: !!updatedStats._isRepeat,
       }),
-    }).catch(console.error);
+    })).catch(console.error);
 
     setNewAchievements(unlocked);
     setScore(finalScore);

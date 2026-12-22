@@ -1,5 +1,6 @@
+import { postJson } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useRef } from 'react';
-import { doc, getDoc, setDoc, updateDoc, collection, runTransaction, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, updateDoc, runTransaction } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
@@ -141,30 +142,11 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
         setSaveStatus('success');
         setErrorMessage('Child profile updated successfully!');
       } else {
-        // Create new
-        childRef = doc(collection(db, "users", parentUid, "children"));
-        const newChildData = {
-          name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, grade, username, avatar: selectedAvatar,
-          password, loginEnabled: true, photoURL: '', assignedTasks: [], points: 0,
-          stickers: [], progress: { overall: 0, subjects: {} }, parentUid,
-          professorCharacter: 'owl', timeAlertsEnabled: true,
-          sequentialProgression,
-          // Screen time limits default to off — a parent opts in and sets
-          // minutes from the child's Settings tab.
-          timeLimits: { enabled: false, dailyMinutes: 60, weeklyMinutes: 300 },
-          timeExtensionRequest: null,
-          // Lets admin tooling (e.g. the pilot-program dashboard) measure
-          // setup time — minutes from account creation to first login.
-          createdAt: serverTimestamp(),
-        };
-
-        await runTransaction(db, async (t) => {
-          const usernameDoc = await t.get(usernameDocRef);
-          if (usernameDoc.exists()) throw new Error("This username is already taken.");
-          t.set(childRef, newChildData);
-          t.set(usernameDocRef, { parentUid, childId: childRef.id });
+        // Create new (on the server, which picks the profile's id)
+        const { child } = await postJson('/api/children', {
+          name, age, weight, grade, username, password, avatar: selectedAvatar, sequentialProgression,
         });
-        if (onSaveSuccess) onSaveSuccess({ id: childRef.id, ...newChildData });
+        if (onSaveSuccess) onSaveSuccess(child);
         setSaveStatus('success');
         setErrorMessage('New child profile created successfully!');
       }
