@@ -1,5 +1,6 @@
 "use client";
 import { childHeaders } from '@/app/utils/apiClient';
+import { mergeProgress } from '@/app/utils/progress';
 import React, { useState, useEffect } from 'react';
 import { useChild } from '@/app/providers/ChildProvider';
 import { ACHIEVEMENTS, loadUnlockedAchievements, loadStats } from '@/app/utils/achievements';
@@ -33,8 +34,8 @@ export default function RewardsTabContent() {
         const res = await fetch(`/api/child-stats?childId=${childId}&parentUid=${childUser.parentUid}`, { headers: await childHeaders(childId) });
         if (res.ok) {
           const { stats: fsStats, achievements: fsAchs } = await res.json();
-          if (fsAchs && fsAchs.length > 0) setUnlockedIds(new Set(fsAchs.map(a => a.achievementId)));
-          if (fsStats && Object.keys(fsStats).length > 0) setStats(fsStats);
+          if (fsAchs) setUnlockedIds(new Set([...localUnlocked, ...fsAchs.map(a => a.achievementId)]));
+          if (fsStats && Object.keys(fsStats).length > 0) setStats(mergeProgress(fsStats, localStats));
         }
       } catch (e) { /* use local fallback */ }
     };

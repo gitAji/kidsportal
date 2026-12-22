@@ -1,6 +1,7 @@
 "use client";
 
 import { childHeaders } from '@/app/utils/apiClient';
+import { syncProgress } from '@/app/utils/syncProgress';
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
@@ -99,6 +100,9 @@ export function ChildProvider({ children }) {
             // families get it too, so they can test the full experience.
             const aiTutorStatus = parentData.aiTutorPack?.status;
             const isAiTutorActive = !!parentData.pilotAccess || !!parentData.aiTutorPack?.active || aiTutorStatus === 'active' || aiTutorStatus === 'trialing';
+
+            // Before any page reads progress from this device.
+            await syncProgress(freshData).catch((err) => console.error('Could not load saved progress', err));
 
             setChildUser({ ...freshData, isSubscriptionActive: isSubActive, isAiTutorPackActive: isAiTutorActive });
 
