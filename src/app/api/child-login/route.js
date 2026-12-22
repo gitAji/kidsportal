@@ -1,5 +1,6 @@
 import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
+import { createChildToken } from '@/lib/childSession';
 
 export const POST = async (req) => {
     try {
@@ -82,7 +83,7 @@ export const POST = async (req) => {
         const { password: _password, ...childDataWithoutPassword } = childData;
         const foundChild = { id: childDoc.id, ...childDataWithoutPassword, parentUid };
 
-        return new Response(JSON.stringify({ child: foundChild }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ child: foundChild, sessionToken: createChildToken(parentUid, childId) }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 
     } catch (error) {
         console.error("Child Login API Error:", error);

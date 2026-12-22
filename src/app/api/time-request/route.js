@@ -1,5 +1,6 @@
 import { adminDb } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
+import { notifyUser } from '@/lib/notify';
 
 // A child's "Ask For More Time" goes through the server because children have
 // no Firebase Auth session, so Firestore rules refuse their direct writes.
@@ -34,6 +35,8 @@ export const POST = async (req) => {
                 timeExtensionRequest: { status: 'pending', requestedAt: FieldValue.serverTimestamp() },
             });
             status = 'pending';
+            const name = child.name || 'Your child';
+            await notifyUser(parentUid, { title: `${name} is asking for more time`, message: `${name} has used up their learning time and is asking for more. Approve it from your dashboard.` });
         }
 
         return Response.json({ status });

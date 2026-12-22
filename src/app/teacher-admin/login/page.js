@@ -8,7 +8,7 @@ import {
     FaShieldAlt
 } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { signInWithGoogle } from "@/firebase/auth";
+import { signInWithGoogle, announceRegistration } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
@@ -91,6 +91,7 @@ function TeacherLoginPage() {
                 } catch (verificationError) {
                     console.error("Failed to send verification email", verificationError);
                 }
+                announceRegistration(user);
 
                 setError("APPLICATION_RECEIVED");
             } else {
@@ -132,6 +133,7 @@ function TeacherLoginPage() {
                     createdAt: serverTimestamp(),
                     status: 'pending'
                 });
+                announceRegistration(user);
                 setError("APPLICATION_RECEIVED");
             } else {
                 setError("NO_ACCOUNT");
