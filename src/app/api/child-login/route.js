@@ -1,3 +1,4 @@
+import { getAccountStatus } from '@/lib/accountStatus';
 import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { createChildToken } from '@/lib/childSession';
@@ -64,6 +65,10 @@ export const POST = async (req) => {
                         error: "Ask your parent to verify their email before you can start learning! Check the inbox for the account they signed up with.",
                         code: "PARENT_EMAIL_NOT_VERIFIED",
                     }), { status: 403 });
+                }
+                const { state } = await getAccountStatus(parentUid);
+                if (state === 'pending' || state === 'rejected') {
+                    return new Response(JSON.stringify({ error: "Your parent's account is not approved yet. Ask them to check their email." }), { status: 403 });
                 }
             } catch (err) {
                 console.error(`Child login: failed to check email verification for parent ${parentUid}`, err);

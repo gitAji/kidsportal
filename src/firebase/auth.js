@@ -6,6 +6,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   sendEmailVerification,
+  updateProfile,
 } from "firebase/auth";
 import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
@@ -49,7 +50,16 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
         lastLogin: new Date(),
       };
 
-      const existingDoc = await getDoc(userRef);
+      let existingDoc;
+      try {
+        existingDoc = await getDoc(userRef);
+      } catch (error) {
+        // An existing account that asks for a code at sign-in: its record stays
+        // closed until the code is entered on the next screen.
+        if (error.code !== "permission-denied") throw error;
+        if (onSuccess) onSuccess();
+        return result;
+      }
       if (!existingDoc.exists() || !existingDoc.data().role) {
         userData.role = 'parent';
         userData.planType = 'free_trial';
@@ -103,6 +113,7 @@ export const signUpWithEmail = async (email, password, name, onSuccess) => {
     }
 
     const result = await createUserWithEmailAndPassword(auth, email, password);
+    if (name) await updateProfile(result.user, { displayName: name }).catch(() => { });
     // Create user document in Firestore
     const userRef = doc(db, "users", result.user.uid);
 

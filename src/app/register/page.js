@@ -8,10 +8,11 @@ import { auth } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
 
-// Sign-up asks for as little as possible. Names are collected on the next
-// screen, together with the first child.
+// Sign-up asks for as little as possible. The name is here because an admin
+// sees it when approving the account.
 export default function RegisterPage() {
   const router = useRouter();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -26,13 +27,14 @@ export default function RegisterPage() {
     return () => { cancelled = true; };
   }, [router]);
 
-  // /onboarding sends anyone who already has a child on to the dashboard.
+  // New accounts confirm their email and wait for approval on /account-status,
+  // which passes approved ones straight on to the set-up screen.
   const run = async (signUp) => {
     setError("");
     setLoading(true);
     try {
       await signUp();
-      router.push("/onboarding");
+      router.push("/account-status?next=/onboarding");
     } catch (err) {
       setError(err.message === "TEACHER_PROHIBITED" ? err.message : getFriendlyAuthError(err));
       setLoading(false);
@@ -41,7 +43,7 @@ export default function RegisterPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    run(() => signUpWithEmail(email.trim(), password, ""));
+    run(() => signUpWithEmail(email.trim(), password, name.trim()));
   };
 
   return (
@@ -49,7 +51,7 @@ export default function RegisterPage() {
       accent="blue"
       icon={<FaRocket />}
       title="Create your free account"
-      subtitle="Set up your child in under a minute."
+      subtitle="Takes a minute. We check each new account before it opens."
       footer={<p>Already have an account? <Link href="/login" className={accentLink("blue")}>Parent log in</Link></p>}
     >
       {error === "TEACHER_PROHIBITED" ? (
@@ -61,6 +63,10 @@ export default function RegisterPage() {
       <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading} />
       <AuthDivider>or use email</AuthDivider>
       <form onSubmit={handleSubmit} className="space-y-4">
+        <AuthField
+          label="Your name" id="name" autoComplete="name" required
+          value={name} onChange={(e) => setName(e.target.value)}
+        />
         <AuthField
           label="Email" id="email" type="email" autoComplete="email" required
           placeholder="parent@example.com" value={email} onChange={(e) => setEmail(e.target.value)}

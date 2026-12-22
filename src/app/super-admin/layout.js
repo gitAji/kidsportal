@@ -6,7 +6,7 @@ import Image from "next/image";
 import {
     FaUsers, FaChalkboardTeacher, FaUserShield, FaCreditCard,
     FaSignOutAlt, FaHome, FaChartBar, FaBars, FaTimes,
-    FaTicketAlt, FaFileInvoiceDollar, FaCog, FaUsersCog, FaGift, FaUserAstronaut, FaChild, FaFileAlt
+    FaTicketAlt, FaFileInvoiceDollar, FaCog, FaUsersCog, FaUserCheck, FaGift, FaUserAstronaut, FaChild, FaFileAlt
 } from "react-icons/fa";
 import SuperAdminGuard from "./SuperAdminGuard";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
     { name: 'Dashboard', path: '/super-admin', icon: <FaChartBar /> },
+    { name: 'Approvals', path: '/super-admin/approvals', icon: <FaUserCheck /> },
     { name: 'Teachers', path: '/super-admin/teachers', icon: <FaChalkboardTeacher /> },
     { name: 'Parents', path: '/super-admin/parents', icon: <FaUsers /> },
     { name: 'Students', path: '/super-admin/students', icon: <FaChild /> },

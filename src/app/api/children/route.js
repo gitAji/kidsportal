@@ -2,6 +2,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
+import { getAccountStatus } from '@/lib/accountStatus';
 
 // Child profiles are created here, never by the browser. Firestore rules treat
 // "this id is in your children list" as proof of ownership, which only holds if
@@ -13,6 +14,10 @@ export async function POST(request) {
         const parentUid = await getVerifiedUid(request);
         if (!parentUid) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
         if (!adminDb) return Response.json({ error: 'Internal Server Error' }, { status: 500 });
+
+        if ((await getAccountStatus(parentUid)).state !== 'ok') {
+            return Response.json({ error: 'Your account is still waiting for approval.' }, { status: 403 });
+        }
 
         const body = await request.json();
         const name = text(body.name);

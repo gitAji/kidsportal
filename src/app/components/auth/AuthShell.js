@@ -115,8 +115,8 @@ export function AuthButton({ accent = "blue", busy, children, type = "submit", .
   return (
     <button
       type={type}
-      disabled={busy || props.disabled}
       {...props}
+      disabled={busy || props.disabled}
       className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-bold text-white transition-colors disabled:opacity-60 ${ACCENTS[accent].button}`}
     >
       {busy ? <span aria-label="Please wait" className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : children}

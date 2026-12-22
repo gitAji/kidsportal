@@ -4,6 +4,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
+import { fetchAccountState } from "@/app/utils/accountStatus";
 
 // Routes that require a logged-in parent account. /pricing is intentionally
 // excluded: it's linked from the public marketing site (CurriculumShowcase,
@@ -48,6 +49,13 @@ export default function ParentGuard({ children }) {
             }
 
             try {
+                // Email verification, admin approval and the sign-in code come first.
+                const state = await fetchAccountState();
+                if (state !== "ok") {
+                    router.replace("/account-status?next=" + encodeURIComponent(pathname));
+                    return;
+                }
+
                 // Check if user exists in 'users' collection (Parents)
                 const userDoc = await getDoc(doc(db, "users", user.uid));
 

@@ -67,7 +67,7 @@ function ParentLogin() {
       const result = await signIn();
       const { creationTime, lastSignInTime } = result.user.metadata;
       // First time through Google: go straight to setting up a child.
-      router.push(creationTime === lastSignInTime ? "/onboarding" : redirect);
+      router.push(creationTime === lastSignInTime ? "/account-status?next=/onboarding" : redirect);
     } catch (err) {
       setError(err.message === "TEACHER_PROHIBITED" ? err.message : getFriendlyAuthError(err));
       setLoading(false);

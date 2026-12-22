@@ -8,14 +8,15 @@ import { FaChild, FaCheck } from "react-icons/fa";
 import { resendVerificationEmail } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { postJson } from "@/app/utils/apiClient";
+import { fetchAccountState } from "@/app/utils/accountStatus";
 import { GRADE_OPTIONS, gradeForAge, generatePassword, suggestUsername, randomSuffix } from "@/app/utils/childDefaults";
 import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
 
 const AGES = Array.from({ length: 13 }, (_, i) => i + 3);
 const selectClass = "w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none focus:border-blue-500";
 
-// The whole set-up is one short screen: your name, your child's name and age.
-// A login for the child is filled in and can be changed.
+// The whole set-up is one short screen: your child's name and age (and your
+// name, if we don't have it). A login for the child is filled in.
 export default function OnboardingPage() {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -44,6 +45,11 @@ export default function OnboardingPage() {
         return;
       }
       try {
+        // Email verification, admin approval and the sign-in code come first.
+        if ((await fetchAccountState()) !== "ok") {
+          router.replace("/account-status?next=/onboarding");
+          return;
+        }
         const [parent, children] = await Promise.all([
           getDoc(doc(db, "users", user.uid)),
           getDocs(collection(db, "users", user.uid, "children")),
