@@ -44,7 +44,7 @@ export default function SuperAdminLayout({ children }) {
 
     return (
         <SuperAdminGuard>
-            <div className="flex min-h-screen bg-slate-900 text-slate-100 overflow-x-hidden">
+            <div className="flex min-h-screen bg-slate-900 text-slate-100 overflow-x-hidden print:bg-white print:text-slate-900">
                 {/* ── Mobile Overlay ── */}
                 <AnimatePresence>
                     {sidebarOpen && (
@@ -166,7 +166,7 @@ export default function SuperAdminLayout({ children }) {
                         </div>
                     </header>
 
-                    <main className="p-4 sm:p-8 pb-16 min-h-[calc(100vh-5rem)]">
+                    <main className="p-4 sm:p-8 pb-16 min-h-[calc(100vh-5rem)] print:p-0">
                         <Suspense fallback={<DashboardSkeleton />}>
                             {children}
                         </Suspense>

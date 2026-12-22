@@ -39,6 +39,12 @@ export const POST = async (req) => {
         if (body.action === 'reply') {
             const message = cleanText(body.message, 'message');
             if (!message) return bad('Please write a message.');
+            // Each reply emails the team, and the conversation is one document.
+            const own = (doc.data().responses || []).filter((r) => !r.fromAdmin);
+            if (own.filter((r) => new Date(r.timestamp).getTime() > Date.now() - 60 * 60 * 1000).length >= HOURLY_LIMIT * 2) {
+                return bad('That is a lot of replies. Please try again a little later.', 429);
+            }
+            if (doc.data().responses?.length >= 200) return bad('This conversation is very long. Please start a new message.', 409);
             await replyToTicket(doc, { message });
             return Response.json({ ok: true });
         }

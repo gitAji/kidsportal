@@ -75,7 +75,7 @@ export async function createTicket({ uid = null, name, email, subject, message, 
     } else {
         await Promise.all([
             notifyAdmins({ title: `New ${type === 'contact' ? 'contact message' : 'support ticket'} ${number}`, message: `${name} <${email}>\n${subject}\n\n${message}` }),
-            uid ? notifyUser(uid, { title: `We received your ticket ${number}`, message: `Thanks, we have your message "${subject}" and will reply soon.` }) : null,
+            uid ? notifyUser(uid, { title: `We received your ticket ${number}`, message: 'Thanks, we have your message and will reply soon.' }) : null,
         ]);
     }
     return { id: doc.id, reference: number };
