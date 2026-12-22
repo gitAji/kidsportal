@@ -497,65 +497,59 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                                     {sentences.map((sentence, idx) => {
                                         const revealed = revealedTiles.has(idx);
                                         const speaking = speakingTileIndex === idx;
-                                        const faceStyle = { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' };
                                         return (
-                                            <div
-                                                key={idx}
-                                                className="relative min-h-[9rem] sm:min-h-[11rem]"
-                                                style={{ perspective: 1000, WebkitPerspective: 1000 }}
-                                            >
-                                                <motion.div
-                                                    className="relative w-full h-full"
-                                                    style={{ transformStyle: 'preserve-3d', WebkitTransformStyle: 'preserve-3d' }}
-                                                    animate={{ rotateY: revealed ? 180 : 0 }}
-                                                    transition={{ duration: 0.5, ease: 'easeInOut' }}
-                                                >
-                                                    {/* Front face — face-down, tap to flip */}
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleTileTap(idx)}
-                                                        disabled={revealed}
-                                                        aria-label="Tap to flip this card"
-                                                        style={faceStyle}
-                                                        className={`absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center gap-1.5 shadow-lg text-white active:scale-95 transition-transform`}
-                                                    >
-                                                        <span className="text-3xl sm:text-4xl">❓</span>
-                                                        <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-80">Tap me!</span>
-                                                    </button>
-
-                                                    {/* Back face — the revealed fact, pre-rotated so it faces
-                                                        forward once the card above has flipped 180deg */}
-                                                    <div
-                                                        style={{ ...faceStyle, transform: 'rotateY(180deg)' }}
-                                                        className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-white border-2 border-amber-100 shadow-md p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-center"
-                                                    >
-                                                        {revealed && (
-                                                            <>
-                                                                <span className="absolute top-2 right-2 text-amber-400">
-                                                                    <FaStar className="text-sm" />
-                                                                </span>
-                                                                <span className="text-3xl sm:text-4xl" role="img" aria-hidden="true">
-                                                                    {getConceptEmoji(sentence, taskData?.subjectId)}
-                                                                </span>
-                                                                <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
-                                                                    {speaking ? renderReadAlongText(sentence) : sentence}
-                                                                </p>
-                                                                <AudioPlayer
-                                                                    text={sentence}
-                                                                    lang={narrationLang}
-                                                                    icon={<FaVolumeUp className="text-xs" />}
-                                                                    autoPlay
-                                                                    onPlay={() => {
-                                                                        setSpeakingTileIndex(idx);
-                                                                        trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: idx + 1 });
-                                                                    }}
-                                                                    onWordBoundary={(charIndex, charLength) => setActiveWordRange(charIndex < 0 ? null : { charIndex, charLength })}
-                                                                    customClassName="p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors"
-                                                                />
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                </motion.div>
+                                            <div key={idx} className="relative min-h-[9rem] sm:min-h-[11rem]">
+                                                <AnimatePresence mode="wait" initial={false}>
+                                                    {!revealed ? (
+                                                        /* Face-down — tap to pop it open. A plain scale+fade
+                                                           swap instead of a 3D flip: just as clear a "something's
+                                                           hiding here" cue, without the backface-visibility CSS
+                                                           that renders inconsistently across mobile browsers. */
+                                                        <motion.button
+                                                            key="front"
+                                                            type="button"
+                                                            onClick={() => handleTileTap(idx)}
+                                                            aria-label="Tap to reveal this card"
+                                                            exit={{ scale: 0.3, opacity: 0 }}
+                                                            transition={{ duration: 0.2, ease: 'easeIn' }}
+                                                            whileTap={{ scale: 0.95 }}
+                                                            className={`absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br ${theme.gradient} flex flex-col items-center justify-center gap-1.5 shadow-lg text-white`}
+                                                        >
+                                                            <span className="text-3xl sm:text-4xl">❓</span>
+                                                            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-80">Tap me!</span>
+                                                        </motion.button>
+                                                    ) : (
+                                                        <motion.div
+                                                            key="back"
+                                                            initial={{ scale: 0.3, opacity: 0 }}
+                                                            animate={{ scale: 1, opacity: 1 }}
+                                                            transition={{ type: 'spring', stiffness: 340, damping: 18 }}
+                                                            className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-white border-2 border-amber-100 shadow-md p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-center"
+                                                        >
+                                                            <span className="absolute top-2 right-2 text-amber-400">
+                                                                <FaStar className="text-sm" />
+                                                            </span>
+                                                            <span className="text-3xl sm:text-4xl" role="img" aria-hidden="true">
+                                                                {getConceptEmoji(sentence, taskData?.subjectId)}
+                                                            </span>
+                                                            <p className="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                                                                {speaking ? renderReadAlongText(sentence) : sentence}
+                                                            </p>
+                                                            <AudioPlayer
+                                                                text={sentence}
+                                                                lang={narrationLang}
+                                                                icon={<FaVolumeUp className="text-xs" />}
+                                                                autoPlay
+                                                                onPlay={() => {
+                                                                    setSpeakingTileIndex(idx);
+                                                                    trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: idx + 1 });
+                                                                }}
+                                                                onWordBoundary={(charIndex, charLength) => setActiveWordRange(charIndex < 0 ? null : { charIndex, charLength })}
+                                                                customClassName="p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors"
+                                                            />
+                                                        </motion.div>
+                                                    )}
+                                                </AnimatePresence>
                                             </div>
                                         );
                                     })}
