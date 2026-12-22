@@ -3,6 +3,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { getStripe } from '@/lib/stripe';
 import { sendMail } from '@/lib/mailer';
+import { INVOICE_DETAILS, SUBSCRIPTION_DETAILS, familyBilling, customerIds, invoiceView, stripeReady } from '@/lib/billingDetails';
 import { safeErrorResponse } from '@/lib/apiError';
 
 const MAX_INVOICES = 2000;
@@ -17,10 +18,10 @@ async function listPayments() {
         const u = d.data();
         const info = { uid: d.id, email: u.email || '', name: u.displayName || u.firstName || '' };
         users.set(d.id, info);
-        [u.subscription?.stripeCustomerId, u.aiTutorPack?.stripeCustomerId].filter(Boolean).forEach((id) => byCustomer.set(id, info));
+        customerIds(u).forEach((id) => byCustomer.set(id, info));
     });
 
-    if (!process.env.STRIPE_SECRET_KEY) {
+    if (!stripeReady()) {
         const snap = await adminDb.collectionGroup('payments').get();
         const payments = snap.docs.map((d) => {
             const p = d.data();
@@ -29,31 +30,63 @@ async function listPayments() {
                 id: p.invoiceId || d.id, number: p.invoiceId || d.id, date: p.paymentDate?.toMillis?.() || null,
                 status: p.status, amount: p.amountPaid || 0, currency: (p.currency || 'usd').toUpperCase(),
                 uid: user.uid || null, email: user.email || '', name: user.name || '',
-                url: p.hostedInvoiceUrl || null, pdf: null,
+                url: p.hostedInvoiceUrl || null, pdf: null, how: null, promo: null,
             };
         });
         return { payments, source: 'saved records (Stripe is not connected)', truncated: false };
     }
 
-    const invoices = await getStripe().invoices.list({ limit: 100 }).autoPagingToArray({ limit: MAX_INVOICES });
+    const invoices = await getStripe().invoices.list({ limit: 100, expand: INVOICE_DETAILS }).autoPagingToArray({ limit: MAX_INVOICES });
     const payments = invoices.map((inv) => {
         const customer = typeof inv.customer === 'string' ? inv.customer : inv.customer?.id;
         const user = byCustomer.get(customer) || {};
         return {
-            id: inv.id,
-            number: inv.number || inv.id,
-            date: inv.created * 1000,
-            status: inv.status,
-            amount: (inv.status === 'paid' ? inv.amount_paid : inv.amount_due) / 100,
-            currency: inv.currency.toUpperCase(),
+            ...invoiceView(inv),
             uid: user.uid || null,
             email: inv.customer_email || user.email || '',
             name: inv.customer_name || user.name || '',
-            url: inv.hosted_invoice_url || null,
-            pdf: inv.invoice_pdf || null,
         };
     });
     return { payments, source: 'Stripe', truncated: invoices.length === MAX_INVOICES };
+}
+
+// One row per family that pays, paid before, used a code or was given access.
+async function listFamilies() {
+    const users = (await adminDb.collection('users').get()).docs.map((d) => ({ uid: d.id, data: d.data() }));
+    let subscriptions = [];
+    let invoices = [];
+    if (stripeReady()) {
+        const stripe = getStripe();
+        [subscriptions, invoices] = await Promise.all([
+            stripe.subscriptions.list({ status: 'all', limit: 100, expand: SUBSCRIPTION_DETAILS }).autoPagingToArray({ limit: MAX_INVOICES }),
+            stripe.invoices.list({ limit: 100, expand: INVOICE_DETAILS }).autoPagingToArray({ limit: MAX_INVOICES }),
+        ]);
+    }
+    const group = (list) => list.reduce((map, item) => {
+        const id = typeof item.customer === 'string' ? item.customer : item.customer?.id;
+        return map.set(id, [...(map.get(id) || []), item]);
+    }, new Map());
+    const subsBy = group(subscriptions);
+    const billsBy = group(invoices);
+
+    const families = users.map(({ uid, data }) => {
+        const ids = customerIds(data);
+        const billing = familyBilling(data, {
+            subscriptions: ids.flatMap((id) => subsBy.get(id) || []),
+            invoices: ids.flatMap((id) => billsBy.get(id) || []),
+        });
+        const last = billing.payments.find((p) => p.status === 'paid');
+        delete billing.payments;
+        return {
+            ...billing,
+            uid,
+            email: data.email || '',
+            name: data.displayName || data.firstName || '',
+            lastPayment: last ? { amount: last.amount, currency: last.currency } : null,
+        };
+    }).filter((f) => ['paid', 'granted'].includes(f.access) || f.addOn || f.lastPayment || f.codesUsed.length || f.status === 'canceled');
+    families.sort((a, b) => (b.renewsAt || b.grantedAt || 0) - (a.renewsAt || a.grantedAt || 0));
+    return { families, fromStripe: stripeReady() };
 }
 
 export const POST = async (req) => {
@@ -67,6 +100,8 @@ export const POST = async (req) => {
             report.payments.sort((a, b) => (b.date || 0) - (a.date || 0));
             return Response.json(report);
         }
+
+        if (body.action === 'families') return Response.json(await listFamilies());
 
         if (body.action === 'email') {
             if (typeof body.invoiceId !== 'string' || !body.invoiceId.startsWith('in_')) return bad('That invoice cannot be emailed.');
