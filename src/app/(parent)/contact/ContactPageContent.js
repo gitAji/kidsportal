@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import ContactForm from '../../components/support/ContactForm';
 import { FaEnvelope, FaMapMarkerAlt, FaPhone, FaTicketAlt, FaClock, FaArrowRight, FaQuestionCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
@@ -108,6 +109,10 @@ export default function ContactPage() {
                 Open a Ticket <FaArrowRight className="text-xs" />
               </Link>
             </motion.div>
+          </div>
+
+          <div className="max-w-3xl mx-auto mt-8 bg-white border-2 border-slate-100 rounded-[2.5rem] p-6 md:p-10 shadow-sm">
+            <ContactForm />
           </div>
 
           {/* Secondary info strip */}

@@ -150,6 +150,10 @@ export default function ParentsManagement() {
                                                     ? parent.lastLogin.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
                                                     : 'Recently'}
                                             </p>
+                                            <div className="flex gap-3 mt-2 text-xs font-bold">
+                                                <Link href={`/super-admin/payments?q=${encodeURIComponent(parent.email || '')}`} className="text-blue-400 hover:underline">Payments</Link>
+                                                <Link href={`/super-admin/tickets?to=${encodeURIComponent(parent.email || '')}`} className="text-blue-400 hover:underline">Message</Link>
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>

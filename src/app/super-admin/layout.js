@@ -6,7 +6,7 @@ import Image from "next/image";
 import {
     FaUsers, FaChalkboardTeacher, FaUserShield, FaCreditCard,
     FaSignOutAlt, FaHome, FaChartBar, FaBars, FaTimes,
-    FaTicketAlt, FaCog, FaUsersCog, FaGift, FaUserAstronaut, FaChild
+    FaTicketAlt, FaFileInvoiceDollar, FaCog, FaUsersCog, FaGift, FaUserAstronaut, FaChild
 } from "react-icons/fa";
 import SuperAdminGuard from "./SuperAdminGuard";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
@@ -22,7 +22,8 @@ const navItems = [
     { name: 'Pilot Program', path: '/super-admin/pilot-program', icon: <FaUserAstronaut /> },
     { name: 'Subscriptions', path: '/super-admin/subscriptions', icon: <FaCreditCard /> },
     { name: 'Promo Codes', path: '/super-admin/promo-codes', icon: <FaGift /> },
-    { name: 'Tickets', path: '/super-admin/tickets', icon: <FaTicketAlt /> },
+    { name: 'Payments', path: '/super-admin/payments', icon: <FaFileInvoiceDollar /> },
+    { name: 'Support Inbox', path: '/super-admin/tickets', icon: <FaTicketAlt /> },
     { name: 'Learning Config', path: '/super-admin/learning-config', icon: <FaCog /> },
     { name: 'Team & Roles', path: '/super-admin/team', icon: <FaUsersCog /> },
 ];
@@ -59,7 +60,7 @@ export default function SuperAdminLayout({ children }) {
 
                 {/* ── Sidebar ── */}
                 <aside
-                    className={`fixed inset-y-0 left-0 bg-slate-950 border-r border-slate-800 transition-all duration-300 z-[60] 
+                    className={`print:hidden fixed inset-y-0 left-0 bg-slate-950 border-r border-slate-800 transition-all duration-300 z-[60] 
                         ${sidebarOpen ? 'w-64 translate-x-0' : 'w-64 -translate-x-full lg:translate-x-0 lg:w-20'}`}
                 >
                     <div className="flex flex-col h-full">
@@ -132,9 +133,9 @@ export default function SuperAdminLayout({ children }) {
                 </aside>
 
                 {/* ── Main Content Area ── */}
-                <div className={`flex-grow flex flex-col min-w-0 transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'}`}>
+                <div className={`flex-grow flex flex-col min-w-0 transition-all duration-300 ${sidebarOpen ? 'lg:ml-64 print:ml-0' : 'lg:ml-20 print:ml-0'}`}>
                     {/* Top Bar */}
-                    <header className="h-20 border-b border-slate-800 bg-slate-900/50 backdrop-blur-md flex items-center justify-between px-4 sm:px-8 sticky top-0 z-[50]">
+                    <header className="print:hidden h-20 border-b border-slate-800 bg-slate-900/50 backdrop-blur-md flex items-center justify-between px-4 sm:px-8 sticky top-0 z-[50]">
                         <div className="flex items-center gap-4">
                             <button
                                 onClick={() => setSidebarOpen(!sidebarOpen)}

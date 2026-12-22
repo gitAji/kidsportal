@@ -69,7 +69,34 @@ export async function GET(request) {
             const parentSnap = await adminDb.doc(`users/${parentUid}`).get();
             const parentData = parentSnap.exists ? parentSnap.data() : {};
 
+            const [historySnap, achievementsSnap] = await Promise.all([
+                adminDb.collection(`childStats/${childId}/taskHistory`).get(),
+                adminDb.collection('achievements').where('childId', '==', childId).get(),
+            ]);
+            const history = historySnap.docs.map((d) => {
+                const h = d.data();
+                const answers = Array.isArray(h.history) ? h.history : [];
+                return {
+                    id: d.id,
+                    at: toMillis(h.timestamp),
+                    subject: h.subjectId && h.subjectId !== 'unknown_subject' ? h.subjectId : 'other',
+                    level: h.levelId && h.levelId !== 'unknown_level' ? h.levelId : '',
+                    task: h.taskName || h.taskId || '',
+                    type: h.type || 'task',
+                    score: Number(h.score) || 0,
+                    attempt: h.attemptNumber || 1,
+                    answered: answers.length,
+                    correct: answers.filter((a) => a?.isCorrect).length,
+                };
+            }).sort((a, b) => (b.at || 0) - (a.at || 0));
+
             return NextResponse.json({
+                history,
+                achievements: achievementsSnap.docs.map((d) => ({ name: d.data().name, emoji: d.data().emoji, at: toMillis(d.data().unlockedAt) })),
+                timeByDay: Object.entries(stats.timeUsage || {}).map(([day, minutes]) => ({ day, minutes: Math.round(Number(minutes) || 0) })).sort((a, b) => b.day.localeCompare(a.day)),
+                timeLimits: child.data.timeLimits || null,
+                learningSchedule: child.data.learningSchedule || null,
+                plan: parentData.subscription?.plan || parentData.planType || null,
                 id: childId,
                 parentUid,
                 parentEmail: parentData.email || null,
@@ -117,6 +144,18 @@ export async function GET(request) {
         }));
 
         students.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        // The all-students report adds each learner's totals (one read each).
+        if (searchParams.get('report') === 'all') {
+            await Promise.all(students.map(async (s) => {
+                const stats = (await adminDb.doc(`childStats/${s.id}`).get()).data() || {};
+                s.totalTasksCompleted = stats.totalTasksCompleted || 0;
+                s.totalScore = stats.totalScore || 0;
+                s.uniqueDaysActive = stats.uniqueDays || 0;
+                s.totalMinutesActive = Math.round(Object.values(stats.timeUsage || {}).reduce((sum, v) => sum + (Number(v) || 0), 0));
+                s.subjects = (stats.subjectsExplored_list || []).join('; ');
+            }));
+        }
 
         return NextResponse.json({ students });
     } catch (error) {

@@ -4,6 +4,7 @@ import {
     collection, getDocs, query, orderBy
 } from 'firebase/firestore';
 import { db } from '@/firebase/config';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
     FaCreditCard, FaSearch, FaFilter, FaDownload,
@@ -13,6 +14,8 @@ import {
 export default function SubscriptionsManagement() {
     const [subscriptions, setSubscriptions] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [filter, setFilter] = useState('all');
+    const shown = subscriptions.filter((s) => filter === 'all' || s.subscriptionStatus === filter);
 
     useEffect(() => {
         const fetchSubs = async () => {
@@ -43,9 +46,9 @@ export default function SubscriptionsManagement() {
                     <p className="text-slate-500 font-medium font-outfit uppercase tracking-widest text-xs">Monitor subscription cycles and platform earnings</p>
                 </div>
                 <div className="flex gap-4">
-                    <button className="flex items-center gap-3 bg-slate-800 hover:bg-slate-700 text-white px-6 py-4 rounded-2xl font-bold text-sm border border-slate-700 transition-all">
-                        <FaDownload /> Export Report
-                    </button>
+                    <Link href="/super-admin/payments" className="flex items-center gap-3 bg-slate-800 hover:bg-slate-700 text-white px-6 py-4 rounded-2xl font-bold text-sm border border-slate-700 transition-all">
+                        <FaDownload /> Payment report & invoices
+                    </Link>
                 </div>
             </div>
 
@@ -70,11 +73,12 @@ export default function SubscriptionsManagement() {
                     <div className="flex gap-4">
                         <div className="relative">
                             <FaFilter className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" />
-                            <select className="bg-slate-900 border border-slate-800 text-slate-400 text-xs font-bold px-10 py-3 rounded-xl appearance-none outline-none focus:border-purple-500">
-                                <option>All Statuses</option>
-                                <option>Active</option>
-                                <option>Past Due</option>
-                                <option>Canceled</option>
+                            <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Status" className="bg-slate-900 border border-slate-800 text-slate-400 text-xs font-bold px-10 py-3 rounded-xl appearance-none outline-none focus:border-purple-500">
+                                <option value="all">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="trialing">Trial</option>
+                                <option value="past_due">Past Due</option>
+                                <option value="canceled">Canceled</option>
                             </select>
                         </div>
                     </div>
@@ -91,7 +95,7 @@ export default function SubscriptionsManagement() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-800/30">
-                            {subscriptions.map((sub, i) => (
+                            {shown.map((sub, i) => (
                                 <tr key={i} className="hover:bg-slate-900/50 transition-colors">
                                     <td className="px-10 py-6">
                                         <div className="font-black text-white">{sub.displayName || sub.name || 'User'}</div>
@@ -117,7 +121,7 @@ export default function SubscriptionsManagement() {
                                     </td>
                                 </tr>
                             ))}
-                            {subscriptions.length === 0 && (
+                            {shown.length === 0 && (
                                 <tr>
                                     <td colSpan="5" className="px-10 py-20 text-center text-slate-500 font-bold">
                                         No active subscriptions found.

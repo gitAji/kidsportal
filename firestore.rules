@@ -80,7 +80,12 @@ service cloud.firestore {
         && request.auth.token.email.lower() == teacherId
         && request.resource.data.status == 'pending'
         && request.resource.data.get('isCurriculumAdmin', false) == false);
-      allow update, delete, list: if isAdmin();
+      // Teachers may edit their own profile details, never status or access.
+      allow update: if isAdmin() || (request.auth != null
+        && request.auth.token.email.lower() == teacherId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['fullName', 'bio', 'schoolName', 'gradeLevel', 'profileImage', 'preferences', 'updatedAt']));
+      allow delete, list: if isAdmin();
     }
 
     // 3. Child Username Registry
@@ -155,7 +160,10 @@ service cloud.firestore {
     // 9. Support Tickets
     match /tickets/{ticketId} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == resource.data.parentUid);
-      allow create: if request.auth != null;
+      // Tickets are created by /api/tickets and /api/contact (Admin SDK), which
+      // log every change. A client-side create could forge a message "from"
+      // the team in someone else's account.
+      allow create: if false;
       allow update: if isAdmin();
     }
 

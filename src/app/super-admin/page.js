@@ -14,6 +14,7 @@ import {
 } from 'react-icons/fa';
 import Link from 'next/link';
 import LiveNotifications from '../components/dashboard/LiveNotifications';
+import { postJson } from '../utils/apiClient';
 
 export default function SuperAdminDashboard() {
     const [stats, setStats] = useState({
@@ -124,13 +125,8 @@ export default function SuperAdminDashboard() {
 
     const fetchTickets = async () => {
         try {
-            const q = query(
-                collection(db, 'tickets'),
-                orderBy('createdAt', 'desc'),
-                limit(5)
-            );
-            const snap = await getDocs(q);
-            setTickets(snap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+            const data = await postJson('/api/admin/tickets', { action: 'list' });
+            setTickets(data.tickets);
         } catch (error) {
             console.error("Error fetching tickets:", error);
         }
@@ -196,11 +192,11 @@ export default function SuperAdminDashboard() {
         },
         {
             name: 'Open Tickets',
-            value: tickets.filter(t => t.status === 'open').length,
+            value: tickets.filter(t => t.status === 'open' || t.status === 'in_progress').length,
             detail: 'Support requests',
             icon: <FaTicketAlt />,
             gradient: 'from-rose-600 to-rose-700',
-            path: '#'
+            path: '/super-admin/tickets'
         },
     ];
 
@@ -232,6 +228,25 @@ export default function SuperAdminDashboard() {
                     </div>
                 </div>
             </div>
+
+            {/* ── Everything in one place ── */}
+            <nav aria-label="Reports and tools" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                    ['/super-admin/students', 'Student reports', 'Every learner, full history, CSV'],
+                    ['/super-admin/payments', 'Payments & invoices', 'All customers or one, PDF, email'],
+                    ['/super-admin/tickets', 'Support inbox', `${tickets.filter(t => t.unreadForAdmin).length} unread`],
+                    ['/super-admin/parents', 'Parents', 'Accounts, message, payments'],
+                    ['/super-admin/subscriptions', 'Subscriptions', 'Who is on which plan'],
+                    ['/super-admin/teachers', 'Teachers', `${stats.pendingTeachers} waiting for approval`],
+                    ['/super-admin/promo-codes', 'Promo codes', 'Discounts'],
+                    ['/super-admin/team', 'Team & roles', 'Who can use this area'],
+                ].map(([href, title, detail]) => (
+                    <Link key={href} href={href} className="rounded-2xl border border-slate-800 bg-slate-950 p-5 hover:border-blue-500/50 transition-colors">
+                        <p className="font-black text-white">{title}</p>
+                        <p className="text-xs text-slate-400 mt-1">{detail}</p>
+                    </Link>
+                ))}
+            </nav>
 
             {/* ── Stats Grid ── */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -474,7 +489,7 @@ export default function SuperAdminDashboard() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-800/30">
-                            {tickets.map((ticket) => (
+                            {tickets.slice(0, 5).map((ticket) => (
                                 <tr key={ticket.id} className="hover:bg-slate-900/50 transition-colors">
                                     <td className="px-6 py-5">
                                         <div>
@@ -489,7 +504,7 @@ export default function SuperAdminDashboard() {
                                         <p className="text-slate-400 text-sm line-clamp-1 max-w-xs">{ticket.message}</p>
                                     </td>
                                     <td className="px-6 py-5 text-slate-500 text-[10px] font-bold uppercase tracking-wider text-right">
-                                        {ticket.createdAt?.toDate?.() ? ticket.createdAt.toDate().toLocaleDateString() : 'Recently'}
+                                        {ticket.createdAt ? new Date(ticket.createdAt).toLocaleDateString() : 'Recently'}
                                     </td>
                                 </tr>
                             ))}

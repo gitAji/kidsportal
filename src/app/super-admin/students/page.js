@@ -5,9 +5,10 @@ import { auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     FaChild, FaSearch, FaUserAlt, FaLock, FaLockOpen, FaKey,
-    FaChartBar, FaTimes, FaCopy, FaCheckCircle, FaSpinner, FaClock,
-    FaStar, FaFire, FaBookOpen,
+    FaChartBar, FaTimes, FaCopy, FaCheckCircle, FaSpinner, FaDownload,
 } from 'react-icons/fa';
+import Link from 'next/link';
+import { downloadCsv } from '../../utils/csv';
 
 async function authedFetch(path, options = {}) {
     const idToken = await auth.currentUser?.getIdToken();
@@ -25,19 +26,6 @@ async function authedFetch(path, options = {}) {
     return data;
 }
 
-function formatDate(ms) {
-    if (!ms) return '—';
-    return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-function formatMinutes(mins) {
-    if (mins === null || mins === undefined) return '—';
-    if (mins < 60) return `${mins} min`;
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
-    return `${h}h ${m}m`;
-}
-
 export default function StudentsManagement() {
     const searchParams = useSearchParams();
     const [students, setStudents] = useState([]);
@@ -48,9 +36,7 @@ export default function StudentsManagement() {
     const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
     const [busyId, setBusyId] = useState(null);
 
-    const [reportTarget, setReportTarget] = useState(null); // { parentUid, childId }
-    const [reportData, setReportData] = useState(null);
-    const [reportLoading, setReportLoading] = useState(false);
+    const [exporting, setExporting] = useState(false);
 
     const [resetResult, setResetResult] = useState(null); // { name, username, newPassword }
     const [copied, setCopied] = useState(false);
@@ -70,17 +56,18 @@ export default function StudentsManagement() {
 
     useEffect(() => { fetchStudents(); }, [fetchStudents]);
 
-    const openReport = async (student) => {
-        setReportTarget(student);
-        setReportData(null);
-        setReportLoading(true);
+    const exportAll = async () => {
+        setExporting(true);
         try {
-            const data = await authedFetch(`/api/admin/students?parentUid=${student.parentUid}&childId=${student.id}`);
-            setReportData(data);
+            const { students: rows } = await authedFetch('/api/admin/students?report=all');
+            const iso = (ms) => (ms ? new Date(ms).toISOString().slice(0, 10) : '');
+            downloadCsv(`students-report-${new Date().toISOString().slice(0, 10)}.csv`,
+                ['Student', 'Username', 'Grade', 'Parent', 'Parent email', 'Login', 'Created', 'Last active', 'Tasks done', 'Total score', 'Active days', 'Minutes learning', 'Subjects'],
+                rows.map((r) => [r.name, r.username, r.grade, r.parentName, r.parentEmail, r.loginEnabled ? 'Active' : 'Blocked', iso(r.createdAt), iso(r.lastActive), r.totalTasksCompleted, r.totalScore, r.uniqueDaysActive, r.totalMinutesActive, r.subjects]));
         } catch (err) {
             setError(err.message);
         } finally {
-            setReportLoading(false);
+            setExporting(false);
         }
     };
 
@@ -147,6 +134,9 @@ export default function StudentsManagement() {
                         Every learner across every family — {students.length} total
                     </p>
                 </div>
+                <button type="button" onClick={exportAll} disabled={exporting || !students.length} className="flex items-center gap-3 bg-blue-600 text-white px-6 py-4 rounded-2xl font-bold text-sm disabled:opacity-40">
+                    <FaDownload /> {exporting ? 'Preparing...' : 'Download all reports (CSV)'}
+                </button>
             </div>
 
             {error && (
@@ -220,13 +210,14 @@ export default function StudentsManagement() {
                                     </td>
                                     <td className="px-8 py-5">
                                         <div className="flex items-center justify-end gap-2">
-                                            <button
-                                                onClick={() => openReport(student)}
-                                                title="View report"
+                                            <Link
+                                                href={`/super-admin/students/report?parentUid=${student.parentUid}&childId=${student.id}`}
+                                                title="Full report"
+                                                aria-label={`Full report for ${student.name}`}
                                                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"
                                             >
                                                 <FaChartBar className="text-xs" />
-                                            </button>
+                                            </Link>
                                             <button
                                                 onClick={() => handleResetPassword(student)}
                                                 disabled={busyId === student.id}
@@ -254,96 +245,6 @@ export default function StudentsManagement() {
                     </table>
                 </div>
             </div>
-
-            {/* ── Report Modal ── */}
-            <AnimatePresence>
-                {reportTarget && (
-                    <motion.div
-                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] flex items-center justify-center p-6"
-                    >
-                        <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick={() => setReportTarget(null)} />
-                        <motion.div
-                            initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-                            className="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50 max-h-[85vh] overflow-y-auto"
-                        >
-                            <button onClick={() => setReportTarget(null)} className="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors">
-                                <FaTimes className="text-xl" />
-                            </button>
-
-                            <div className="mb-8">
-                                <h2 className="text-2xl font-black text-white tracking-tight mb-1">{reportTarget.name}&apos;s Report</h2>
-                                <p className="text-slate-500 font-medium text-sm">{reportTarget.parentEmail}</p>
-                            </div>
-
-                            {reportLoading ? (
-                                <div className="py-12 text-center text-slate-500 font-bold">
-                                    <FaSpinner className="animate-spin inline-block mr-2" /> Loading...
-                                </div>
-                            ) : reportData ? (
-                                <div className="space-y-5">
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5">
-                                            <FaBookOpen className="text-blue-500 mb-2" />
-                                            <p className="text-2xl font-black text-white">{reportData.totalTasksCompleted}</p>
-                                            <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Tasks Done</p>
-                                        </div>
-                                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5">
-                                            <FaStar className="text-amber-400 mb-2" />
-                                            <p className="text-2xl font-black text-white">{reportData.totalScore}</p>
-                                            <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Total Score</p>
-                                        </div>
-                                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5">
-                                            <FaFire className="text-rose-400 mb-2" />
-                                            <p className="text-2xl font-black text-white">{reportData.uniqueDaysActive}</p>
-                                            <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Active Days</p>
-                                        </div>
-                                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5">
-                                            <FaClock className="text-emerald-400 mb-2" />
-                                            <p className="text-2xl font-black text-white">{formatMinutes(reportData.totalMinutesActive)}</p>
-                                            <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Time Learning</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-2 text-sm">
-                                        <div className="flex justify-between py-2 border-b border-slate-800/50">
-                                            <span className="text-slate-500 font-bold">Grade</span>
-                                            <span className="text-slate-200 font-bold">{reportData.grade || '—'}</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 border-b border-slate-800/50">
-                                            <span className="text-slate-500 font-bold">Username</span>
-                                            <span className="text-slate-200 font-bold">@{reportData.username || '—'}</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 border-b border-slate-800/50">
-                                            <span className="text-slate-500 font-bold">Account Created</span>
-                                            <span className="text-slate-200 font-bold">{formatDate(reportData.createdAt)}</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 border-b border-slate-800/50">
-                                            <span className="text-slate-500 font-bold">First Login</span>
-                                            <span className="text-slate-200 font-bold">{formatDate(reportData.firstLoginAt)}</span>
-                                        </div>
-                                        <div className="flex justify-between py-2">
-                                            <span className="text-slate-500 font-bold">Last Active</span>
-                                            <span className="text-slate-200 font-bold">{formatDate(reportData.lastActive)}</span>
-                                        </div>
-                                    </div>
-
-                                    {reportData.subjectsExplored?.length > 0 && (
-                                        <div>
-                                            <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-2">Subjects Explored</p>
-                                            <div className="flex flex-wrap gap-2">
-                                                {reportData.subjectsExplored.map((s) => (
-                                                    <span key={s} className="bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-full">{s}</span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            ) : null}
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
 
             {/* ── Reset Password Result Modal ── */}
             <AnimatePresence>

@@ -211,12 +211,10 @@ export default function SubjectLevelsPage() {
           }
         }
 
-        // Numeric sort by level ID pattern math-1-level-X
-        const sortedData = data.sort((a, b) => {
-          const aId = parseInt(a.levelId.split('-').pop());
-          const bId = parseInt(b.levelId.split('-').pop());
-          return aId - bId;
-        });
+        // The teacher's saved order wins; older levels fall back to the number
+        // in their id (math-1-level-X).
+        const position = (l) => l.order ?? ((parseInt(l.levelId?.split('-').pop(), 10) || 0) - 1);
+        const sortedData = data.sort((a, b) => position(a) - position(b));
 
         setLevels(sortedData);
       } catch (err) {
