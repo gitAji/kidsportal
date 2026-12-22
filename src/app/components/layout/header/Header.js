@@ -1,4 +1,5 @@
 "use client";
+import { postJson } from "@/app/utils/apiClient";
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,7 +49,8 @@ export default function Header({
     if (user) {
       const q = query(collection(db, "notifications"), where("userId", "==", user.uid));
       const unsub = onSnapshot(q, (snap) => {
-        const notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
         setNotifications(notifs);
         setNotificationCount(notifs.filter((n) => !n.read).length);
       }, (err) => console.error(err));
@@ -72,6 +74,12 @@ export default function Header({
     setIsDropdownOpen((p) => !p);
     setIsNotificationDropdownOpen(false);
   }, []);
+
+  // Opening the bell marks everything as read.
+  useEffect(() => {
+    if (!isNotificationDropdownOpen || !notificationCount) return;
+    postJson("/api/notifications", { action: "markRead" }).catch((err) => console.error(err));
+  }, [isNotificationDropdownOpen, notificationCount]);
 
   const toggleNotificationDropdown = useCallback(() => {
     setIsNotificationDropdownOpen((p) => !p);

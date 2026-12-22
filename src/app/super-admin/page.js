@@ -13,6 +13,7 @@ import {
     FaGlobe, FaClock, FaUserPlus, FaTicketAlt
 } from 'react-icons/fa';
 import Link from 'next/link';
+import LiveNotifications from '../components/dashboard/LiveNotifications';
 
 export default function SuperAdminDashboard() {
     const [stats, setStats] = useState({
@@ -207,7 +208,13 @@ export default function SuperAdminDashboard() {
     const greeting = now.getHours() < 12 ? 'Good Morning' : now.getHours() < 17 ? 'Good Afternoon' : 'Good Evening';
 
     return (
-        <div className="space-y-10">
+        <div className="flex flex-col gap-10">
+            {/* Registrations, upgrades and cancellations, newest first */}
+            <div className="order-last bg-white rounded-3xl p-4">
+                <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 px-2 pt-2">Notifications</h2>
+                <LiveNotifications />
+            </div>
+
             {/* ── Welcome Header ── */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>

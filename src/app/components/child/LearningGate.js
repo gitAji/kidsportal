@@ -9,7 +9,7 @@ import TimeTracker from './TimeTracker';
 import SkeletonLoader from '../ui/SkeletonLoader';
 
 // Progress and preference pages stay open — only learning and games are gated.
-const ALWAYS_OPEN = ['/learning-zone/dashboard', '/learning-zone/rewards', '/learning-zone/settings'];
+const ALWAYS_OPEN = ['/learning-zone/dashboard', '/learning-zone/rewards', '/learning-zone/settings', '/learning-zone/messages'];
 const RECHECK_WHILE_BLOCKED_MS = 30000;
 
 // The one place parental learning hours and screen-time limits are enforced.

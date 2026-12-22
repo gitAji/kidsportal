@@ -148,6 +148,7 @@ function UnifiedLoginPage() {
             // loading the wrong child.
             sessionStorage.removeItem("childUser");
             localStorage.setItem("childUser", JSON.stringify(data.child));
+            if (data.sessionToken) localStorage.setItem(`childToken_${data.child.id}`, data.sessionToken);
             router.push("/learning-zone");
         } catch (err) {
             console.error("Student Login Error:", err);
