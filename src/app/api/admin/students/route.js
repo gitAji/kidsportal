@@ -118,6 +118,18 @@ export async function GET(request) {
 
         students.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
+        // The all-students report adds each learner's totals (one read each).
+        if (searchParams.get('report') === 'all') {
+            await Promise.all(students.map(async (s) => {
+                const stats = (await adminDb.doc(`childStats/${s.id}`).get()).data() || {};
+                s.totalTasksCompleted = stats.totalTasksCompleted || 0;
+                s.totalScore = stats.totalScore || 0;
+                s.uniqueDaysActive = stats.uniqueDays || 0;
+                s.totalMinutesActive = Math.round(Object.values(stats.timeUsage || {}).reduce((sum, v) => sum + (Number(v) || 0), 0));
+                s.subjects = (stats.subjectsExplored_list || []).join('; ');
+            }));
+        }
+
         return NextResponse.json({ students });
     } catch (error) {
         return safeErrorResponse('Admin students GET error:', error, 'Failed to load students.');

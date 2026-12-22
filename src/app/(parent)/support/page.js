@@ -2,15 +2,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaTicketAlt, FaPaperPlane, FaEnvelope, FaPhone, FaChevronDown,
-  FaInbox, FaClock, FaCheckCircle, FaQuestionCircle, FaArrowRight, FaReply
+  FaTicketAlt, FaEnvelope, FaPhone, FaChevronDown, FaQuestionCircle, FaArrowRight
 } from "react-icons/fa";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
+import SupportCenter from "@/app/components/support/SupportCenter";
 
 const QUICK_HELP = [
   {
@@ -31,13 +31,6 @@ const QUICK_HELP = [
   },
 ];
 
-const STATUS_STYLES = {
-  open: { bg: "bg-amber-50", text: "text-amber-600", border: "border-amber-200", label: "Open" },
-  in_progress: { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-200", label: "In Progress" },
-  resolved: { bg: "bg-emerald-50", text: "text-emerald-600", border: "border-emerald-200", label: "Resolved" },
-  closed: { bg: "bg-slate-100", text: "text-slate-500", border: "border-slate-200", label: "Closed" },
-};
-
 const CONTACT_CHANNELS = [
   {
     icon: <FaEnvelope />,
@@ -57,44 +50,17 @@ const CONTACT_CHANNELS = [
   },
 ];
 
-function formatTicketDate(createdAt) {
-  const date = createdAt?.toDate?.();
-  return date ? date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "Just now";
-}
-
 export default function SupportPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-
-  const [formStatus, setFormStatus] = useState("idle");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-
-  const [tickets, setTickets] = useState([]);
-  const [ticketsLoading, setTicketsLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState(null);
-
-  const loadTickets = async (uid) => {
-    setTicketsLoading(true);
-    try {
-      const snap = await getDocs(query(collection(db, "tickets"), where("parentUid", "==", uid)));
-      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      rows.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      setTickets(rows);
-    } catch (err) {
-      console.error("Error loading tickets:", err);
-    }
-    setTicketsLoading(false);
-  };
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (u) => {
       if (!u) { router.push("/login"); return; }
       setUser(u);
-      setEmail(u.email || "");
       setName(u.displayName || "");
 
       try {
@@ -108,37 +74,10 @@ export default function SupportPage() {
         console.error("Error loading profile:", err);
       }
 
-      await loadTickets(u.uid);
       setLoading(false);
     });
     return () => unsub();
   }, [router]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!user) return;
-    setFormStatus("sending");
-
-    try {
-      await addDoc(collection(db, "tickets"), {
-        name,
-        email,
-        subject,
-        message,
-        parentUid: user.uid,
-        type: "support",
-        status: "open",
-        createdAt: serverTimestamp(),
-      });
-      setFormStatus("success");
-      setSubject("");
-      setMessage("");
-      loadTickets(user.uid);
-    } catch (error) {
-      console.error("Error opening ticket:", error);
-      setFormStatus("error");
-    }
-  };
 
   if (loading) return <DashboardSkeleton />;
 
@@ -150,7 +89,7 @@ export default function SupportPage() {
         </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Support</h1>
-          <p className="text-slate-500 font-medium text-sm">Find a quick answer below, or open a ticket and our team will follow up by email.</p>
+          <p className="text-slate-500 font-medium text-sm">Find a quick answer below, or write to us below. Replies show here and arrive by email.</p>
         </div>
       </div>
 
@@ -195,135 +134,7 @@ export default function SupportPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {/* Ticket form */}
-        <div className="lg:col-span-3 bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
-          {formStatus === "success" ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="py-16 text-center"
-            >
-              <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
-                <FaPaperPlane />
-              </div>
-              <h3 className="text-2xl font-black text-slate-800 mb-2">Ticket Opened!</h3>
-              <p className="text-slate-500 font-medium">We&apos;ll get back to you at {email} soon.</p>
-              <button
-                onClick={() => setFormStatus("idle")}
-                className="mt-8 text-blue-600 font-bold hover:underline"
-              >
-                Open another ticket
-              </button>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <h2 className="text-sm font-black text-slate-400 uppercase tracking-widest">Open a Ticket</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="text-xs font-bold text-slate-400 mb-2 block uppercase tracking-wide">Your Name</label>
-                  <input
-                    required
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
-                    placeholder="Enter your name"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-bold text-slate-400 mb-2 block uppercase tracking-wide">Email Address</label>
-                  <input
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
-                    placeholder="name@example.com"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="text-xs font-bold text-slate-400 mb-2 block uppercase tracking-wide">Subject</label>
-                <input
-                  required
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
-                  placeholder="How can we help?"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-slate-400 mb-2 block uppercase tracking-wide">Message</label>
-                <textarea
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={5}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all resize-none"
-                  placeholder="Write your message here..."
-                />
-              </div>
-              <button
-                disabled={formStatus === "sending"}
-                className={`w-full py-5 rounded-2xl font-black text-lg text-white shadow-xl transition-all flex items-center justify-center gap-2 ${formStatus === "sending" ? "bg-slate-400" : "bg-blue-600 hover:bg-blue-700 shadow-blue-200 active:scale-[0.98]"
-                  }`}
-              >
-                {formStatus === "sending" ? "Opening ticket..." : "Open Ticket"} <FaPaperPlane />
-              </button>
-              {formStatus === "error" && (
-                <p className="text-red-500 text-sm font-bold text-center mt-2">Failed to open ticket. Please try again.</p>
-              )}
-            </form>
-          )}
-        </div>
-
-        {/* Past tickets */}
-        <div className="lg:col-span-2 bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
-          <h2 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-5">Your Tickets</h2>
-          {ticketsLoading ? (
-            <div className="space-y-3">
-              {[0, 1].map((i) => (
-                <div key={i} className="h-20 rounded-2xl bg-slate-100 animate-pulse" />
-              ))}
-            </div>
-          ) : tickets.length === 0 ? (
-            <div className="text-center py-10">
-              <FaInbox className="text-3xl text-slate-300 mx-auto mb-3" />
-              <p className="text-slate-400 font-bold text-sm">No tickets yet</p>
-              <p className="text-slate-400 text-xs font-medium mt-1">Anything you submit will show up here.</p>
-            </div>
-          ) : (
-            <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
-              {tickets.map((ticket) => {
-                const status = STATUS_STYLES[ticket.status || "open"] || STATUS_STYLES.open;
-                const replyCount = ticket.responses?.length || 0;
-                return (
-                  <div key={ticket.id} className="p-4 rounded-2xl border border-slate-100 hover:border-slate-200 transition-colors">
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="font-bold text-slate-700 text-sm truncate">{ticket.subject}</p>
-                      <span className={`flex-shrink-0 px-2.5 py-1 rounded-lg ${status.bg} ${status.border} border ${status.text} text-[9px] font-black uppercase tracking-widest`}>
-                        {status.label}
-                      </span>
-                    </div>
-                    <p className="text-slate-400 text-xs font-medium mt-1 line-clamp-2">{ticket.message}</p>
-                    <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-400 font-bold">
-                      <span className="flex items-center gap-1"><FaClock size={9} /> {formatTicketDate(ticket.createdAt)}</span>
-                      {replyCount > 0 && (
-                        <span className="flex items-center gap-1 text-blue-500"><FaReply size={9} /> {replyCount} {replyCount === 1 ? "reply" : "replies"}</span>
-                      )}
-                      {ticket.status === "resolved" && (
-                        <span className="flex items-center gap-1 text-emerald-500"><FaCheckCircle size={9} /> Resolved</span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
+      <SupportCenter defaultName={name} />
 
       {/* Other ways to reach us */}
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">

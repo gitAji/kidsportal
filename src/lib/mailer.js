@@ -8,12 +8,12 @@ const transport = user && pass ? nodemailer.createTransport({
     service: 'gmail', auth: { user, pass }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
 }) : null;
 
-export async function sendMail({ to, subject, text }) {
+export async function sendMail({ to, subject, text, attachments }) {
     if (!transport) {
         console.warn('Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD are not set.');
         return false;
     }
     if (!to) return false;
-    await transport.sendMail({ from: `"KidsPortal" <${user}>`, to, subject, text });
+    await transport.sendMail({ from: `"KidsPortal" <${user}>`, to, subject, text, attachments });
     return true;
 }

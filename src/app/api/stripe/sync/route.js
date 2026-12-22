@@ -31,11 +31,12 @@ export async function POST(request) {
         const subscriptions = await stripe.subscriptions.list({
             customer: customerId,
             status: 'all',
-            limit: 1,
+            limit: 10,
             expand: ['data.default_payment_method']
         });
 
-        const sub = subscriptions.data[0];
+        // The AI Tutor Pack add-on is tracked separately and is never the main plan.
+        const sub = subscriptions.data.find((s) => s.metadata?.plan !== 'ai_tutor_pack');
         let subData = null;
 
         if (sub) {

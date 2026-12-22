@@ -13,7 +13,8 @@ import {
     FaGraduationCap,
     FaExternalLinkAlt,
     FaBars,
-    FaTimes
+    FaTimes,
+    FaQuestionCircle
 } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
@@ -22,9 +23,10 @@ import { useTeacher } from "@/context/TeacherContext";
 import { useUnsavedChanges } from "@/context/UnsavedChangesContext";
 
 const menuItems = [
-    { name: "Curriculum", icon: <FaBook />, path: "/teacher-admin" },
-    { name: "Reports", icon: <FaChartLine />, path: "/teacher-admin/reports" },
-    { name: "Settings", icon: <FaCog />, path: "/teacher-admin/settings" },
+    { name: "My Lessons", icon: <FaBook />, path: "/teacher-admin" },
+    { name: "Student Results", icon: <FaChartLine />, path: "/teacher-admin/reports" },
+    { name: "My Account", icon: <FaCog />, path: "/teacher-admin/settings" },
+    { name: "Help & Messages", icon: <FaQuestionCircle />, path: "/teacher-admin/help" },
 ];
 
 export default function TeacherSidebar() {
@@ -110,7 +112,7 @@ export default function TeacherSidebar() {
                                 <div className={`text-xl flex-shrink-0 ${isActive ? "text-blue-600" : "text-slate-400 group-hover:text-blue-500"}`}>
                                     {item.icon}
                                 </div>
-                                {(!isCollapsed || isMobileOpen) && <span className="text-sm font-semibold whitespace-nowrap">{item.name}</span>}
+                                {(!isCollapsed || isMobileOpen) && <span className="text-base font-semibold whitespace-nowrap">{item.name}</span>}
 
                                 {isActive && (
                                     <motion.div
