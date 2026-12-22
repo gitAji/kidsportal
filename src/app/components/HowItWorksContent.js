@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { auth } from "@/firebase/config";
 import {
   FaUserPlus,
   FaChild,
@@ -43,6 +45,13 @@ const steps = [
 
 export default function HowItWorksContent({ onClose }) {
   const [activeStep, setActiveStep] = useState(0);
+  const router = useRouter();
+
+  const getStarted = () => {
+    onClose?.();
+    // A signed-in parent has nothing to sign up for.
+    router.push(auth.currentUser ? "/dashboard" : "/register");
+  };
 
   return (
     <div className="relative h-full flex flex-col bg-white">
@@ -110,7 +119,7 @@ export default function HowItWorksContent({ onClose }) {
             Join thousands of happy families who make learning an adventure every single day.
           </p>
           <button
-            onClick={onClose}
+            onClick={getStarted}
             className="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black shadow-xl shadow-blue-200 hover:bg-blue-700 hover:scale-[1.02] transition-all flex items-center gap-2 mx-auto"
           >
             Let&apos;s Get Started <FaArrowRight />
