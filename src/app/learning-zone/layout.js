@@ -2,6 +2,7 @@
 
 import { ChildProvider, useChild } from "../providers/ChildProvider";
 import ChildLearningZoneHeader from "../components/child/ChildLearningZoneHeader";
+import BottomNav from "../components/child/BottomNav";
 import { ChildThemeProvider } from "../providers/ChildThemeProvider";
 import { LanguageProvider } from "../providers/LanguageProvider";
 import TimeTracker from "../components/child/TimeTracker";
@@ -26,9 +27,10 @@ function LearningZoneCore({ children }) {
                 <div className="relative z-10 flex flex-col min-h-screen w-full">
                   <TimeTracker />
                   <ChildLearningZoneHeader />
-                  <main className="flex-grow p-2 sm:p-4 md:p-6">
+                  <main className="flex-grow p-2 sm:p-4 md:p-6 pb-24 sm:pb-28">
                       {children}
                   </main>
+                  <BottomNav />
                 </div>
             </div>
         </ChildThemeProvider>

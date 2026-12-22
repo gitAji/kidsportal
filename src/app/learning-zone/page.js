@@ -11,14 +11,14 @@ import { db } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
 import {
   FaStar, FaPlay, FaGamepad, FaSun, FaCloud, FaMapMarkedAlt, FaFire, FaTrophy,
-  FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaHandPointDown, FaArrowRight,
+  FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaHandPointDown, FaArrowRight, FaCheck,
 } from 'react-icons/fa';
 import { getChildStats, getChildTaskHistory } from '@/app/utils/firestoreService';
 import { getTimeStatus } from '@/app/utils/timeLimits';
 import TimeLimitBlockedScreen from '../components/child/TimeLimitBlockedScreen';
 import ReviewReminderCard from '../components/child/ReviewReminderCard';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../utils/subjectStyles';
-import { loadStats, computeStreak } from '../utils/achievements';
+import { loadStats, computeStreak, getWeekActivity } from '../utils/achievements';
 
 const AVATAR_ICONS = { paw: FaPaw, rocket: FaRocket, car: FaCar, tree: FaTree, smile: FaSmile };
 
@@ -35,7 +35,8 @@ export default function LearningZonePage() {
   const [subjects, setSubjects] = useState([]);
   const [subjectsLoading, setSubjectsLoading] = useState(true);
   const [timeStatus, setTimeStatus] = useState(null);
-  const [stats, setStats] = useState({ level: 1, points: 0, streak: 0, levelsCompleted: [] });
+  const [stats, setStats] = useState({ level: 1, points: 0, stars: 0, streak: 0, levelsCompleted: [] });
+  const [weekActivity, setWeekActivity] = useState([]);
   const [greeting, setGreeting] = useState(timeGreeting());
   const [continueTask, setContinueTask] = useState(null);
   // First-time tour: 0 = not yet decided, 1 = pointing at Subjects,
@@ -49,9 +50,11 @@ export default function LearningZonePage() {
     setStats({
       level: localStats.currentLevel || 1,
       points: localStats.totalScore || 0,
+      stars: localStats.totalStars || 0,
       streak: computeStreak(localStats.uniqueDays_list),
       levelsCompleted: localStats.levelsCompleted || [],
     });
+    setWeekActivity(getWeekActivity(localStats.uniqueDays_list));
     // Re-evaluate the greeting on mount too, in case this page was left
     // open across a time-of-day boundary (e.g. a tablet left on overnight).
     setGreeting(timeGreeting());
@@ -202,6 +205,9 @@ export default function LearningZonePage() {
                     <FaFire className="text-[10px]" /> {stats.streak}-day streak
                   </motion.div>
                 )}
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-amber-700 rounded-full font-black text-xs uppercase tracking-widest border border-amber-200 shadow-sm">
+                  <FaStar className="text-[10px]" /> {stats.stars}
+                </div>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight leading-tight">
                 {greeting}, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-500">{childUser.name}</span>!
@@ -211,6 +217,33 @@ export default function LearningZonePage() {
               </p>
             </div>
           </div>
+
+          {/* This week's streak calendar — Su-Sat, a filled check for any
+              day this child completed something, so "X-day streak" above
+              isn't just a bare number but something they can see build up
+              day by day across the week. */}
+          {weekActivity.length > 0 && (
+            <div className="flex items-center justify-between gap-1 sm:gap-2 bg-slate-50/80 rounded-2xl px-2 sm:px-4 py-3 border border-slate-100">
+              {weekActivity.map((day) => (
+                <div key={day.label} className="flex flex-col items-center gap-1 flex-1">
+                  <span className="text-[10px] font-black text-slate-400 uppercase">{day.label}</span>
+                  <div
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[11px] font-black transition-colors ${
+                      day.active
+                        ? 'bg-orange-400 text-white shadow-sm'
+                        : day.isToday
+                          ? 'bg-white border-2 border-blue-400 text-blue-500'
+                          : day.isFuture
+                            ? 'bg-slate-100 text-slate-300'
+                            : 'bg-slate-100 text-slate-400'
+                    }`}
+                  >
+                    {day.active ? <FaCheck className="text-[10px]" /> : day.date.getDate()}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Level progress */}
           <div>
