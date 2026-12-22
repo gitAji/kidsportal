@@ -79,7 +79,7 @@ export default function SubjectsPage() {
       {loading ? (
         <SkeletonLoader variant="subjects" count={6} />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto w-full pb-10 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-w-6xl mx-auto w-full pb-10 relative z-10">
           {subjects.length > 0 ? (
             subjects.map((subject, index) => {
               const Icon = subjectIconMap[subject.subjectName] || subjectIconMap.default;
@@ -96,18 +96,18 @@ export default function SubjectsPage() {
                     transition={{ delay: index * 0.05 }}
                     whileHover={{ scale: 1.03, y: -4 }}
                     whileTap={{ scale: 0.97 }}
-                    className={`${style.bg} ${style.border} text-white rounded-[2.5rem] shadow-lg hover:shadow-xl p-8 text-center cursor-pointer flex flex-col items-center justify-center min-h-[280px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 border-white/50`}
+                    className={`${style.bg} ${style.border} text-white h-full rounded-[2rem] sm:rounded-[2.5rem] shadow-lg hover:shadow-xl p-3 pt-10 sm:p-8 text-center cursor-pointer flex flex-col items-center justify-center min-h-[170px] sm:min-h-[280px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 border-white/50`}
                   >
                     {totalLevels > 0 && (
-                      <div className="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                      <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
                         <FaTrophy className="text-[10px] text-amber-400" />
                         <span className={`text-[11px] font-black ${style.icon}`}>{completed}/{totalLevels}</span>
                       </div>
                     )}
-                    <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className={`text-5xl ${style.icon}`} />
+                    <div className="w-16 h-16 sm:w-24 sm:h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+                      <Icon className={`text-3xl sm:text-5xl ${style.icon}`} />
                     </div>
-                    <h2 className="text-3xl font-black drop-shadow-md">{displayName}</h2>
+                    <h2 className="text-lg sm:text-3xl leading-tight font-black drop-shadow-md">{displayName}</h2>
                   </motion.div>
                 </Link>
               );

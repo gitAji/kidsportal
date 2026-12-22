@@ -7,6 +7,11 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // slate-400 is the app's "muted text" colour. The stock value is only
+      // 2.6:1 on white; dark surfaces reset --muted-text in globals.css.
+      textColor: {
+        slate: { 400: "var(--muted-text, #64748b)" },
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

@@ -556,12 +556,12 @@ export default function SubjectLevelsPage() {
           <div key={moduleTitle} className="space-y-6">
             <div className="flex items-center gap-4">
               <div className="h-0.5 flex-grow bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>
-              <h2 className="text-xl md:text-2xl font-black text-slate-500 uppercase tracking-wider bg-white/50 px-6 py-2 rounded-full backdrop-blur-sm shadow-sm">{moduleTitle}</h2>
+              <h2 className="text-sm text-center md:text-2xl font-black text-slate-600 uppercase tracking-wider bg-white/50 px-4 md:px-6 py-2 rounded-full backdrop-blur-sm shadow-sm">{moduleTitle}</h2>
               <div className="h-0.5 flex-grow bg-gradient-to-r from-transparent via-cyan-200 to-transparent"></div>
             </div>
 
             <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"
+              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-8"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -577,7 +577,7 @@ export default function SubjectLevelsPage() {
                 // level (level.shade, computed in processedLevels) — Tailwind
                 // can't turn a runtime hex into a class, so unlocked cards
                 // get their color via inline style instead of a bg-[...] class.
-                const cardBgClass = isLocked ? "bg-slate-300 border-slate-400" : "";
+                const cardBgClass = isLocked ? "bg-slate-500 border-slate-600" : "";
                 const cardStyle = isLocked ? undefined : { backgroundColor: level.shade.bg, borderColor: level.shade.border };
 
                 const totalTasks = level.totalTasks;
@@ -588,7 +588,7 @@ export default function SubjectLevelsPage() {
                     key={level.levelId}
                     onClick={() => handleLevelClick(level)}
                     style={cardStyle}
-                    className={`${cardBgClass} text-white rounded-[2.5rem] shadow-lg hover:shadow-xl p-8 text-center cursor-pointer flex flex-col items-center justify-center min-h-[260px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 ${isLocked ? 'opacity-80 grayscale-[0.5]' : ''} ${level.isNextUp ? 'ring-4 ring-green-400 ring-offset-4 ring-offset-transparent' : ''}`}
+                    className={`${cardBgClass} text-white rounded-[2.5rem] shadow-lg hover:shadow-xl p-5 sm:p-8 text-center cursor-pointer flex flex-col items-center justify-center sm:min-h-[260px] relative overflow-hidden group border-b-[8px] border-x-[4px] border-t-4 ${level.isNextUp ? 'ring-4 ring-green-400 ring-offset-4 ring-offset-transparent' : ''}`}
                     variants={cardVariants}
                     whileHover={!isLocked ? "hover" : { scale: 1.02 }}
                     whileTap="tap"
@@ -640,7 +640,7 @@ export default function SubjectLevelsPage() {
                         level's own shade so it matches its card */}
                     <div
                       style={isLocked ? undefined : { color: level.shade.border }}
-                      className={`w-20 h-20 rounded-full mb-6 shadow-inner flex items-center justify-center text-4xl relative z-10 ${isLocked ? 'bg-slate-400 text-slate-200' : 'bg-white group-hover:rotate-12 transition-transform duration-300'}`}
+                      className={`w-14 h-14 sm:w-20 sm:h-20 rounded-full mb-3 sm:mb-6 shadow-inner flex items-center justify-center text-2xl sm:text-4xl relative z-10 ${isLocked ? 'bg-slate-400 text-slate-200' : 'bg-white group-hover:rotate-12 transition-transform duration-300'}`}
                     >
                       {isLocked ? <FaLock /> : (level.badgeEmoji || <SubjectIcon />)}
                     </div>
@@ -649,7 +649,7 @@ export default function SubjectLevelsPage() {
                       <p className="text-sm font-bold opacity-90 z-10 leading-relaxed mb-1">
                         {level.levelName?.includes(':') ? level.levelName.split(':')[0] : `Level ${index + 1}`}
                       </p>
-                      <h3 className="text-2xl font-black drop-shadow-md tracking-tight z-10 line-clamp-2">
+                      <h3 className="text-xl sm:text-2xl font-black drop-shadow-md tracking-tight z-10 line-clamp-2">
                         {level.levelName?.includes(':') ? level.levelName.split(':')[1].trim() : level.levelName || 'Untitled Topic'}
                       </h3>
                       {level.description && (

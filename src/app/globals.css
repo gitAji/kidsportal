@@ -134,3 +134,33 @@ button {
     /* Equivalent to sm:text-6xl */
   }
 }
+
+/* Muted text flips to the lighter grey on dark surfaces, and back on light ones. */
+.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-\[\#0f172a\], .from-slate-800, .from-slate-900 {
+  --muted-text: #94a3b8;
+}
+.bg-white, .bg-slate-50 {
+  --muted-text: #64748b;
+}
+
+/* Keyboard users need to see where they are, even on controls that use outline-none. */
+:focus-visible {
+  outline: 3px solid #4f46e5 !important;
+  outline-offset: 2px;
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

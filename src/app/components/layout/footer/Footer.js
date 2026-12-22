@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaShieldAlt, FaHeart, FaChalkboardTeacher, FaTwitter, FaFacebookF, FaInstagram, FaStar } from "react-icons/fa";
+import { FaShieldAlt, FaHeart, FaChalkboardTeacher } from "react-icons/fa";
 import CountrySelector from "../../ui/CountrySelector";
 
 const LINKS = {
@@ -82,24 +82,16 @@ export default function Footer() {
               A safe, engaging, and ad-free learning platform built for kids aged 5–16.
               Trusted by 10,000+ families worldwide to make education fun.
             </p>
-            {/* Social links */}
-            <div className="flex gap-3">
-              {[FaTwitter, FaFacebookF, FaInstagram].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-white transition-all">
-                  <Icon className="text-sm" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Link columns */}
           {Object.entries(LINKS).map(([heading, items]) => (
             <div key={heading}>
               <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">{heading}</h4>
-              <ul className="space-y-2.5">
+              <ul>
                 {items.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className="text-slate-400 text-sm hover:text-white transition-colors">
+                    <Link href={href} className="inline-block py-2 text-slate-400 text-sm hover:text-white transition-colors">
                       {label}
                     </Link>
                   </li>
@@ -122,7 +114,7 @@ export default function Footer() {
           
           <div className="flex flex-wrap items-center gap-4">
             <CountrySelector />
-            <Link href="/teacher-admin/login" className="group flex items-center gap-1.5 hover:text-slate-300 transition-colors" title="Teacher Portal">
+            <Link href="/teacher-admin/login" className="group flex items-center gap-1.5 py-2 hover:text-slate-300 transition-colors" title="Teacher Portal">
               <FaChalkboardTeacher className="text-sm group-hover:scale-110 transition-transform" /> Teacher Portal
             </Link>
           </div>

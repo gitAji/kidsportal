@@ -40,6 +40,7 @@ function DashboardTabs() {
             return (
               <button
                 key={tab.id}
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl font-black text-sm transition-all ${
                   isActive
@@ -48,7 +49,7 @@ function DashboardTabs() {
                 }`}
               >
                 <Icon className="text-sm" />
-                <span className="hidden sm:inline">{tab.label}</span>
+                <span>{tab.label}</span>
               </button>
             );
           })}

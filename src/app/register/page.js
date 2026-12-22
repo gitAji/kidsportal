@@ -127,7 +127,7 @@ export default function RegisterPage() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white border border-slate-100 rounded-[3rem] p-8 md:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative w-full"
+                    className="bg-white border border-slate-100 rounded-3xl sm:rounded-[3rem] p-6 sm:p-8 md:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative w-full"
                 >
                     <div className="mb-10 text-center lg:text-left">
                         <span className="text-blue-500 font-black uppercase tracking-[3px] text-[10px] mb-2 block">Create Account</span>
@@ -160,6 +160,7 @@ export default function RegisterPage() {
                         </motion.div>
                     ) : error ? (
                         <motion.div
+                            role="alert"
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             className="bg-rose-50 border border-rose-100 p-4 rounded-2xl mb-8 flex items-center gap-3"
@@ -174,14 +175,16 @@ export default function RegisterPage() {
                     <form onSubmit={handleEmailRegister} className="space-y-5">
                         <div className="grid grid-cols-1 gap-5">
                             <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Full Name</label>
+                                <label htmlFor="register-name" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Full Name</label>
                                 <div className="relative">
                                     <FaUser className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input
                                         type="text"
+                                        id="register-name"
+                                        autoComplete="name"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
-                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                         placeholder="John Doe"
                                         required
                                     />
@@ -189,14 +192,16 @@ export default function RegisterPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Email Address</label>
+                                <label htmlFor="register-email" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Email Address</label>
                                 <div className="relative">
                                     <FaEnvelope className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input
                                         type="email"
+                                        id="register-email"
+                                        autoComplete="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                         placeholder="parent@example.com"
                                         required
                                     />
@@ -206,28 +211,32 @@ export default function RegisterPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Password</label>
+                                <label htmlFor="register-password" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Password</label>
                                 <div className="relative">
                                     <FaLock className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input
                                         type="password"
+                                        id="register-password"
+                                        autoComplete="new-password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                         placeholder="••••••••"
                                         required
                                     />
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Confirm</label>
+                                <label htmlFor="register-confirm" className="text-[11px] font-black uppercase tracking-[2px] text-slate-400 ml-1">Confirm</label>
                                 <div className="relative">
                                     <FaLock className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
                                     <input
                                         type="password"
+                                        id="register-confirm"
+                                        autoComplete="new-password"
                                         value={confirmPassword}
                                         onChange={(e) => setConfirmPassword(e.target.value)}
-                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-300"
+                                        className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-14 pr-6 py-4 text-slate-800 focus:border-blue-500 focus:bg-white outline-none transition-all font-semibold placeholder:text-slate-400"
                                         placeholder="••••••••"
                                         required
                                     />

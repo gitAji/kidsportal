@@ -199,7 +199,7 @@ export default function PricingPage() {
       <div className="absolute top-20 left-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none" />
       <div className="absolute bottom-20 right-10 w-80 h-80 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none" />
 
-      <main className="flex-grow px-4 py-16 flex flex-col items-center justify-center relative z-10">
+      <div className="flex-grow px-4 py-16 flex flex-col items-center justify-center relative z-10">
 
         {/* Header + currency picker row */}
         <div className="w-full max-w-3xl flex items-start justify-between mb-8 flex-wrap gap-4">
@@ -442,7 +442,7 @@ export default function PricingPage() {
           </div>
         </motion.div>
 
-      </main>
+      </div>
     </div>
   );
 }
