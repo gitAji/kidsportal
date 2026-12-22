@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     FaLightbulb, FaRobot, FaSmileWink, FaBrain, FaCheckCircle, FaSpinner, FaArrowLeft, FaHome,
     FaArrowRight, FaPlay, FaStar, FaVolumeUp, FaBookOpen, FaGraduationCap,
-    FaCalculator, FaFlask, FaLaptopCode, FaGlobeAmericas, FaCode, FaFeatherAlt, FaLock,
+    FaCalculator, FaFlask, FaLaptopCode, FaGlobeAmericas, FaCode, FaFeatherAlt, FaLock, FaLanguage,
 } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import { useRouter } from 'next/navigation';
@@ -14,7 +14,6 @@ import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
-import { getNarrationLang } from '@/app/utils/narrationLang';
 
 const SWIPE_THRESHOLD = 80;
 
@@ -62,6 +61,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // order. revealedTiles holds the indices already uncovered.
     const [revealedTiles, setRevealedTiles] = useState(() => new Set());
     const [speakingTileIndex, setSpeakingTileIndex] = useState(null);
+    // Tamil-subject lessons only: a child who authored-Tamil text is too
+    // hard for can flip to an English translation instead (and back) —
+    // fetched once per lesson from /api/translate and cached, not
+    // re-fetched on every toggle. Every other subject has no second
+    // language to flip to, so this stays false/unused there.
+    const [showEnglish, setShowEnglish] = useState(false);
+    const [translatedContent, setTranslatedContent] = useState(null);
+    const [isTranslating, setIsTranslating] = useState(false);
+    const [translateError, setTranslateError] = useState(false);
     const theme = getSubjectTheme(taskData);
     const ThemeIcon = theme.icon;
     // Preschool (grade-0) and Grades 1-3 get the tap-to-discover board (see
@@ -75,6 +83,12 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // teaches those concepts far better than flipping a card and reading a
     // paragraph. See utils/conceptVisuals.js.
     const conceptVisual = getConceptVisual(taskData?.taskId);
+    // taskData (a raw db.json task object, or a Firestore copy of one) never
+    // actually carries a subjectId field — every caller of this component
+    // passes just the task — so subjectId alone would never match here.
+    // taskId always does carry it as a prefix (e.g. "tamil-1-level-3-lesson"),
+    // same fallback getSubjectTheme above already relies on for its icon/theme.
+    const isTamilSubject = /tamil/i.test(taskData?.subjectId || '') || /tamil/i.test(taskData?.taskId || '');
     const { t } = useLanguage();
 
     React.useEffect(() => {
@@ -96,7 +110,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
     // to keep cards short, but that routinely produced nonsense fragments
     // ("and the second digit tells") with no complete thought on screen —
     // worse than a slightly longer, grammatical sentence.
-    const displayContent = taskData?.content || "";
+    const displayContent = (isTamilSubject && showEnglish && translatedContent)
+        ? translatedContent
+        : (taskData?.content || "");
     const cleanContent = displayContent.replace(/[*#_]/g, "");
     const sentences = (cleanContent.match(/[^.!?]+[.!?]+/g) || [cleanContent])
         .map(s => cleanStr(s.trim()))
@@ -135,12 +151,57 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
         setActiveWordRange(null);
     }, [validCurrentSentenceIndex]);
 
-    // A new lesson (or a retake) starts with every tile face-down again.
+    // A new lesson (or a retake) starts with every tile face-down again,
+    // and back in its originally-authored language — a cached English
+    // translation from a previous lesson must never leak into this one.
     useEffect(() => {
         setRevealedTiles(new Set());
         setSpeakingTileIndex(null);
         setActiveWordRange(null);
+        setShowEnglish(false);
+        setTranslatedContent(null);
+        setTranslateError(false);
     }, [taskData?.taskId]);
+
+    const toggleContentLanguage = async () => {
+        if (showEnglish) {
+            setShowEnglish(false);
+            return;
+        }
+        if (translatedContent) {
+            setShowEnglish(true);
+            return;
+        }
+        setIsTranslating(true);
+        setTranslateError(false);
+        try {
+            const res = await fetch('/api/translate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: taskData?.content || '', targetLanguage: 'en' }),
+            });
+            const data = await res.json();
+            if (data.translatedText) {
+                setTranslatedContent(data.translatedText);
+                setShowEnglish(true);
+                trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
+            } else {
+                setTranslateError(true);
+            }
+        } catch {
+            setTranslateError(true);
+        }
+        setIsTranslating(false);
+    };
+
+    // Narration always matches whatever text is actually on screen right
+    // now, not the subject's default — flipping a Tamil lesson to English
+    // and still hearing it read in a Tamil voice (or vice versa) was the
+    // exact bug that got the old language toggle pulled entirely. Built off
+    // isTamilSubject directly rather than getNarrationLang(taskData?.subjectId)
+    // — that call was always a no-op here anyway, since taskData never
+    // actually carries a subjectId field (see isTamilSubject above).
+    const narrationLang = isTamilSubject ? (showEnglish ? 'en-GB' : 'ta-IN') : 'en-GB';
 
     const allTilesRevealed = sentences.length > 0 && revealedTiles.size === sentences.length;
 
@@ -344,6 +405,27 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-800 leading-tight">
                         {cleanStr(taskData.taskName)}
                     </h1>
+
+                    {/* Tamil <-> English flip — only Tamil lessons have a second
+                        language to show, and only the plain sentence/tile flow
+                        (not a dedicated concept visual, which has its own
+                        hardcoded content). */}
+                    {isTamilSubject && !conceptVisual && (
+                        <div className="mt-4 flex flex-col items-center gap-1.5">
+                            <button
+                                type="button"
+                                onClick={toggleContentLanguage}
+                                disabled={isTranslating}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-orange-200 text-orange-600 font-black text-xs sm:text-sm shadow-sm hover:shadow-md hover:border-orange-300 transition-all disabled:opacity-60"
+                            >
+                                {isTranslating ? <FaSpinner className="animate-spin" /> : <FaLanguage />}
+                                {isTranslating ? 'Translating…' : showEnglish ? 'தமிழில் காட்டு (Show in Tamil)' : 'Show in English'}
+                            </button>
+                            {translateError && (
+                                <p className="text-[11px] font-bold text-rose-500">Couldn&apos;t translate right now — try again in a moment.</p>
+                            )}
+                        </div>
+                    )}
                 </motion.div>
 
                 {/* Concept Card — The Star of the Page */}
@@ -460,7 +542,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                                                                 </p>
                                                                 <AudioPlayer
                                                                     text={sentence}
-                                                                    lang={getNarrationLang(taskData?.subjectId)}
+                                                                    lang={narrationLang}
                                                                     icon={<FaVolumeUp className="text-xs" />}
                                                                     autoPlay
                                                                     onPlay={() => {
@@ -542,7 +624,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete }) {
                                     {/* Listen Button */}
                                     <AudioPlayer
                                         text={sentences[validCurrentSentenceIndex]}
-                                        lang={getNarrationLang(taskData?.subjectId)}
+                                        lang={narrationLang}
                                         label="Listen"
                                         icon={<FaVolumeUp />}
                                         onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: validCurrentSentenceIndex + 1 })}
