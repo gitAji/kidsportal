@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaCookieBite } from "react-icons/fa";
 import { initAnalytics } from "@/firebase/config";
 
@@ -12,6 +13,11 @@ const STORAGE_KEY = "cookie-consent";
 // that tracks a visitor before they've chosen.
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  // The Learning Zone has its own fixed bottom tab bar (BottomNav) that this
+  // banner would otherwise sit directly on top of — bump it up clear of
+  // that bar there, same offset BottomNav's own layout already reserves.
+  const isLearningZone = pathname?.startsWith("/learning-zone");
 
   useEffect(() => {
     let choice;
@@ -41,7 +47,7 @@ export default function CookieConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-[200] p-4 sm:p-5">
+    <div className={`fixed inset-x-0 z-[200] p-4 sm:p-5 ${isLearningZone ? "bottom-24 sm:bottom-28" : "bottom-0"}`}>
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
           <FaCookieBite />
