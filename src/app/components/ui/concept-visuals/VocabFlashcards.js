@@ -2,6 +2,7 @@
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { speakUtterance } from '@/app/utils/speech';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -9,7 +10,7 @@ function speak(text, lang) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang || 'en-GB';
   utterance.rate = 0.9;
-  window.speechSynthesis.speak(utterance);
+  speakUtterance(utterance);
 }
 
 // A tap-to-flip vocabulary grid for word-learning lessons (greetings,

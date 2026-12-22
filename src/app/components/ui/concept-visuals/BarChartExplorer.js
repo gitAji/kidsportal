@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp } from 'react-icons/fa';
+import { speakUtterance } from '@/app/utils/speech';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -10,7 +11,7 @@ function speak(text) {
   utterance.lang = 'en-GB';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
-  window.speechSynthesis.speak(utterance);
+  speakUtterance(utterance);
 }
 
 const BAR_COLORS = ['#60a5fa', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#fb923c'];

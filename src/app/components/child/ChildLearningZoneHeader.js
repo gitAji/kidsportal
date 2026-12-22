@@ -113,7 +113,7 @@ export default function ChildLearningZoneHeader() {
             >
               <div className="relative mb-8">
                 <div className="w-24 h-24 bg-blue-100 rounded-[2.5rem] animate-pulse absolute -inset-4 blur-2xl opacity-50" />
-                <Image src="/logo.png" alt="Logo" width={200} height={60} className="relative z-10 w-auto h-16" />
+                <Image src="/logo.png" alt="Logo" width={64} height={64} className="relative z-10 w-auto h-16" />
               </div>
               <h2 className="text-3xl font-black text-slate-800 mb-2">{t('see_you_soon')}</h2>
               <p className="text-slate-500 font-bold uppercase tracking-[4px] text-xs">{t('preparing_logout')}</p>

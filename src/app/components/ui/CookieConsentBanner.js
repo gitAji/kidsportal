@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaCookieBite } from "react-icons/fa";
@@ -14,6 +14,7 @@ const STORAGE_KEY = "cookie-consent";
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
+  const bannerRef = useRef(null);
   // The Learning Zone has its own fixed bottom tab bar (BottomNav) that this
   // banner would otherwise sit directly on top of — bump it up clear of
   // that bar there, same offset BottomNav's own layout already reserves.
@@ -34,6 +35,38 @@ export default function CookieConsentBanner() {
     }
   }, []);
 
+  // Being `position: fixed` keeps this banner clear of the document's normal
+  // flow, which is exactly why nothing pushed it out of the way of whatever
+  // page content happened to render underneath — on Pricing that was the
+  // plan CTAs, on the home page's mobile hero it was "Start Free Trial",
+  // both unreachable until a visitor dismissed the banner first. Reserve the
+  // same amount of space at the bottom of the page as the banner (plus
+  // whatever offset it's lifted by on Learning Zone, read back from the
+  // resolved style rather than assumed) so real content never renders
+  // underneath it. Re-measured on resize since the text reflows at
+  // different widths.
+  useEffect(() => {
+    if (!visible) return;
+    const el = bannerRef.current;
+    if (!el) return;
+
+    const applyReservedSpace = () => {
+      const bottomOffset = parseFloat(getComputedStyle(el).bottom) || 0;
+      document.body.style.paddingBottom = `${el.offsetHeight + bottomOffset}px`;
+    };
+
+    applyReservedSpace();
+    const resizeObserver = new ResizeObserver(applyReservedSpace);
+    resizeObserver.observe(el);
+    window.addEventListener("resize", applyReservedSpace);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", applyReservedSpace);
+      document.body.style.paddingBottom = "";
+    };
+  }, [visible, isLearningZone]);
+
   function choose(value) {
     try {
       localStorage.setItem(STORAGE_KEY, value);
@@ -47,12 +80,15 @@ export default function CookieConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className={`fixed inset-x-0 z-[200] p-4 sm:p-5 ${isLearningZone ? "bottom-24 sm:bottom-28" : "bottom-0"}`}>
-      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+    <div
+      ref={bannerRef}
+      className={`fixed inset-x-0 z-[200] p-3 sm:p-5 ${isLearningZone ? "bottom-24 sm:bottom-28" : "bottom-0"}`}
+    >
+      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+        <div className="hidden sm:flex flex-shrink-0 w-11 h-11 rounded-xl bg-sky-50 text-sky-600 items-center justify-center text-xl">
           <FaCookieBite />
         </div>
-        <p className="text-slate-600 text-sm leading-relaxed flex-grow">
+        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed flex-grow">
           We use a small amount of analytics to understand how KidsPortal is used and keep improving it. We only turn this
           on with your consent &mdash; see our{" "}
           <Link href="/privacy" className="text-sky-600 font-bold hover:underline">

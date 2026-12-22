@@ -203,9 +203,10 @@ export default function ChildReportPage() {
     if (!resetTarget || !parentUid) return;
     setResetting(true);
     try {
+      const idToken = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/reset-level", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({
           childId, parentUid,
           levelId: resetTarget.levelId,

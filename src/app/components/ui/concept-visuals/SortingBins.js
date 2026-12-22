@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { speakUtterance } from '@/app/utils/speech';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -10,7 +11,7 @@ function speak(text) {
   utterance.lang = 'en-GB';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
-  window.speechSynthesis.speak(utterance);
+  speakUtterance(utterance);
 }
 
 // A tap-to-sort grouping activity: tap an item, then tap the bin it

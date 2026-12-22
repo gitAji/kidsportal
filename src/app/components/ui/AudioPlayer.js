@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import { FaVolumeUp, FaStop } from 'react-icons/fa';
+import { pickVoice } from '@/app/utils/speech';
 
 export default function AudioPlayer({ text, lang = 'en-GB', label, customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
   const [voices, setVoices] = useState([]);
@@ -107,46 +108,14 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
         };
       }
 
-      // 3. Advanced Voice Selection — this is a UK curriculum app, so a
-      // British voice is tried first; US/other English voices are still
-      // listed as fallbacks for browsers/devices with no UK voice at all.
-      const ENGLISH_PRIORITY = [
-        'Google UK English Female', 'Google UK English Male', 'Daniel', 'Serena', 'Kate',
-        'Samantha', 'Google US English', 'Premium', 'Natural', 'Victoria', 'Fiona'
-      ];
-      // Same idea for Tamil, once a real Tamil voice exists on the device:
-      // prefer the known higher-quality named ones (Edge's neural Tamil
-      // voices are "Valluvar"/"Pallavi"; Chrome's is "Google தமிழ்") over
-      // whatever generic local voice also happens to match.
-      const TAMIL_PRIORITY = ['Google தமிழ்', 'Google Tamil', 'Valluvar', 'Pallavi', 'Premium', 'Natural'];
-      // A network-backed voice (Google/Microsoft's online voices) is almost
-      // always far clearer than an always-available local/offline one —
-      // `localService` is a real signal the Web Speech API exposes, not a
-      // guess, so prefer it whenever no named voice above matches.
-      const pickBestVoice = (candidates, priority = []) => {
-        for (const namePart of priority) {
-          const match = candidates.find(v => v.name.includes(namePart));
-          if (match) return match;
-        }
-        return candidates.find(v => !v.localService) || candidates[0];
-      };
-
-      if (langVoices.length > 0) {
-        const bestVoice = isEnglish
-          ? pickBestVoice(langVoices, ENGLISH_PRIORITY)
-          : pickBestVoice(langVoices, TAMIL_PRIORITY);
-
-        if (bestVoice) {
-          utterance.voice = bestVoice;
-          console.log(`Using voice: ${bestVoice.name} (${bestVoice.lang})`);
-        }
-      }
+      const bestVoice = pickVoice(voices, lang);
+      if (bestVoice) utterance.voice = bestVoice;
 
       window.speechSynthesis.speak(utterance);
     } else {
       console.warn("Text-to-speech not supported in this browser.");
     }
-  }, [isPlaying, stopSpeech, text, lang, langVoices, isEnglish, voiceAvailable, onPlay, onWordBoundary]);
+  }, [isPlaying, stopSpeech, text, lang, voices, voiceAvailable, onPlay, onWordBoundary]);
 
   const handleClick = (e) => {
     if (e) {

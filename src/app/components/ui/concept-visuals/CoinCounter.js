@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp, FaRedo } from 'react-icons/fa';
 import MoneyPiece, { isNoteValue } from '@/app/components/ui/Money';
+import { speakUtterance } from '@/app/utils/speech';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -11,7 +12,7 @@ function speak(text) {
   utterance.lang = 'en-GB';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
-  window.speechSynthesis.speak(utterance);
+  speakUtterance(utterance);
 }
 
 // £ amounts in whole pence, formatted the way the lesson content writes

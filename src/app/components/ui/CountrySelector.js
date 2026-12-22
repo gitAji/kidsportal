@@ -54,8 +54,8 @@ export default function CountrySelector() {
              setSelectedCountry(COUNTRIES.find(c => c.code === "GLOBAL"));
           }
         }
-      } catch (err) {
-        console.error("Could not auto-detect location", err);
+      } catch {
+        // Ad blockers and strict networks block this lookup; keep the default.
       }
     };
     

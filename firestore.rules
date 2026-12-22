@@ -6,11 +6,9 @@ service cloud.firestore {
     // Helper function for admin check
     function isAdmin() {
       return request.auth != null && (
-        request.auth.token.admin == true || 
-        (request.auth.token.email != null && (
-          request.auth.token.email.lower() == 'kontaktaone@gmail.com' ||
-          request.auth.token.email.lower() == 'teacher_test@example.com'
-        ))
+        request.auth.token.admin == true ||
+        (request.auth.token.email != null &&
+          request.auth.token.email.lower() == 'kontaktaone@gmail.com')
       );
     }
 
@@ -76,14 +74,28 @@ service cloud.firestore {
       allow read: if request.auth != null && 
                   (request.auth.token.email.lower() == teacherId.lower() || isAdmin());
       
-      allow create: if request.auth != null;
+      // Self-registration is an application only: your own email, pending.
+      // Activating it (which grants content write access) is admin-only.
+      allow create: if isAdmin() || (request.auth != null
+        && request.auth.token.email.lower() == teacherId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.get('isCurriculumAdmin', false) == false);
       allow update, delete, list: if isAdmin();
     }
 
     // 3. Child Username Registry
     match /child_usernames/{username} {
-      allow read: if true; 
-      allow write: if request.auth != null; 
+      // No public reads or listing: each entry maps to a parentUid + childId.
+      // Child login looks usernames up server-side with the Admin SDK.
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.parentUid == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.parentUid == request.auth.uid
+        && request.resource.data.parentUid == request.auth.uid;
+      allow delete: if isAdmin() || (request.auth != null
+        && (resource == null || resource.data.parentUid == request.auth.uid));
     }
 
     // 4. Educational Content (Subjects, Levels, Lessons)
@@ -124,7 +136,6 @@ service cloud.firestore {
     // 6. Global Task History (Collection Group for Reports)
     match /{path=**}/taskHistory/{historyId} {
       allow read, list: if true;
-      allow write: if request.auth != null || true;
     }
 
     // 7. Notifications — the header's bell icon subscribes to this

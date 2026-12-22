@@ -80,7 +80,7 @@ export default function ParentSidebar() {
                                     <Image
                                         src="/logo.png"
                                         alt="KidsPortal"
-                                        width={120}
+                                        width={40}
                                         height={40}
                                         className="w-auto h-10 object-contain"
                                         priority
