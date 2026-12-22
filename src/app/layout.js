@@ -30,7 +30,6 @@ export const metadata = {
     description: DEFAULT_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
-    images: [{ url: "/logo.png", width: 500, height: 500, alt: SITE_NAME }],
     locale: "en_US",
     type: "website",
   },
@@ -38,7 +37,6 @@ export const metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: ["/logo.png"],
   },
 };
 

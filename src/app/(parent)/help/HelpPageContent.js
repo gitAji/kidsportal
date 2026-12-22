@@ -19,6 +19,7 @@ import {
   FaChalkboardTeacher
 } from "react-icons/fa";
 import BackToTop from "@/app/components/ui/BackToTop";
+import { faqs } from "./faqData";
 
 const categories = [
   { id: "getting-started", name: "Journey Start", icon: <FaRocket />, color: "bg-blue-500", shadow: "shadow-blue-200" },
@@ -51,34 +52,6 @@ const steps = [
     desc: "Watch them grow as they collect stickers, XP, and real mastery!",
     icon: <FaTrophy />,
     color: "from-yellow-500 to-orange-600"
-  }
-];
-
-const faqs = [
-  {
-    category: "getting-started",
-    question: "How do I start my child's learning journey?",
-    answer: "It's easy! First, register your parent account. From your dashboard, click 'Add Child' to create a learner profile. Your child can then log in using the unique credentials you set for them."
-  },
-  {
-    category: "account",
-    question: "How can I manage my child's account?",
-    answer: "Everything is controlled from your secure Parent Dashboard. You can update their mission credentials, customize their avatar, and see their learning progress in real-time."
-  },
-  {
-    category: "billing",
-    question: "What's the difference between Free and Premium?",
-    answer: "The Free plan includes the first two 'Missions' of every subject. Premium unlocks the full world of learning—hundreds of lessons, advanced analytics, and deeper student insights."
-  },
-  {
-    category: "getting-started",
-    question: "Which devices are supported for learning?",
-    answer: "KidsPortal is built for the modern world. It works beautifully on tablets (iPad/Android), laptops, and desktop computers. Progress is saved automatically regardless of the device used."
-  },
-  {
-    category: "safety",
-    question: "Is the learning environment secure?",
-    answer: "Yes, 100%. KidsPortal is a digital safe-haven. There are no ads, no external chat, and no tracking. We focus entirely on providing a pure, distracted-free learning experience."
   }
 ];
 
