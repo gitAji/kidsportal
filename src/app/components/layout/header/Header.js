@@ -109,7 +109,7 @@ export default function Header({
             >
               <div className="relative mb-8 flex justify-center">
                 <div className="w-24 h-24 bg-sky-100 rounded-full animate-pulse absolute blur-2xl opacity-50" />
-                <Image src="/logo.png" alt="Logo" width={180} height={55} className="relative z-10 w-auto h-14" />
+                <Image src="/logo.png" alt="Logo" width={56} height={56} className="relative z-10 w-auto h-14" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800 mb-2">Logging you out securely…</h2>
               <p className="text-slate-500 font-semibold uppercase tracking-[3px] text-xs">See you soon! 👋</p>
@@ -152,7 +152,7 @@ export default function Header({
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image src="/logo.png" alt="KidsPortal" width={120} height={40} className="w-auto h-10 object-contain" />
+            <Image src="/logo.png" alt="KidsPortal" width={40} height={40} className="w-auto h-10 object-contain" />
           </Link>
 
           {/* Desktop links */}
@@ -293,7 +293,7 @@ export default function Header({
               {/* Drawer header */}
               <div className="flex justify-between items-center p-4 border-b border-slate-100">
                 <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                  <Image src="/logo.png" alt="Logo" width={100} height={35} className="w-auto h-8 object-contain" />
+                  <Image src="/logo.png" alt="Logo" width={32} height={32} className="w-auto h-8 object-contain" />
                 </Link>
                 <button
                   className="w-9 h-9 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all"

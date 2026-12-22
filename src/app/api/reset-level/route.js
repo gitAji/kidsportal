@@ -8,13 +8,23 @@ import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
+import { getVerifiedUid } from '@/lib/verifyAuth';
 
 export async function POST(request) {
     try {
+        const verifiedUid = await getVerifiedUid(request);
+        if (!verifiedUid) {
+            return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+        }
+
         const { childId, parentUid, levelId, taskIds } = await request.json();
 
         if (!childId || !parentUid || !levelId || !Array.isArray(taskIds) || taskIds.length === 0) {
             return NextResponse.json({ error: 'Missing childId, parentUid, levelId, or taskIds' }, { status: 400 });
+        }
+
+        if (parentUid !== verifiedUid) {
+            return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
         }
 
         // Verify the child actually belongs to this parent.
