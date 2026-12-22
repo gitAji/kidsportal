@@ -57,6 +57,7 @@ export async function POST(request) {
             await adminDb.recursiveDelete(childDoc.ref);
         }
 
+        await deleteQueryResults(adminDb.collection('reportRequests').where('parentUid', '==', verifiedUid));
         await deleteQueryResults(adminDb.collection('notifications').where('userId', '==', verifiedUid));
         await userRef.delete();
         await adminAuth.deleteUser(verifiedUid);

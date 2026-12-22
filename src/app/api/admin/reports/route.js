@@ -6,6 +6,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { safeErrorResponse } from '@/lib/apiError';
 import { reportRequestRef, isDocId, toMillis } from '@/lib/reportRequests';
+import { notifyUser } from '@/lib/notify';
 
 // Firestore timestamps become { seconds }, which the report already reads.
 function plain(value) {
@@ -120,19 +121,16 @@ export async function POST(request) {
             return NextResponse.json({ error: 'There is no waiting request for this student.' }, { status: 409 });
         }
 
-        const batch = adminDb.batch();
-        batch.update(ref, {
+        await ref.update({
             status: 'sent',
             fulfilledAt: FieldValue.serverTimestamp(),
             fulfilledBy: admin.email,
         });
-        batch.set(adminDb.collection('notifications').doc(), {
-            userId: parentUid,
+        // Dashboard notification plus email to the parent's account address.
+        await notifyUser(parentUid, {
+            title: 'Your report has been sent',
             message: `${snap.data().childName}'s full report has been sent to your email.`,
-            read: false,
-            timestamp: FieldValue.serverTimestamp(),
         });
-        await batch.commit();
 
         return NextResponse.json({ success: true });
     } catch (err) {

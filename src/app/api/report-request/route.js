@@ -5,6 +5,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notifyAdmins } from '@/lib/notify';
 import { reportRequestRef, isDocId, toMillis } from '@/lib/reportRequests';
 
 const summary = (data) => data && {
@@ -53,6 +54,10 @@ export async function POST(request) {
                 note: typeof body.note === 'string' ? body.note.trim().slice(0, 500) : '',
                 status: 'pending',
                 requestedAt: FieldValue.serverTimestamp(),
+            });
+            await notifyAdmins({
+                title: 'New report request',
+                message: `A parent asked for ${child.name || 'a student'}'s full report (student ID ${body.childId}).`,
             });
         }
 
