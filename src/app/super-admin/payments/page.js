@@ -35,7 +35,7 @@ function Payments() {
   }, []);
 
   const rows = (report?.payments || []).filter((p) =>
-    `${p.name} ${p.email} ${p.number}`.toLowerCase().includes(search.toLowerCase())
+    `${p.name} ${p.email} ${p.number} ${p.how || ''} ${p.promo || ''}`.toLowerCase().includes(search.toLowerCase())
     && (status === 'all' || p.status === status)
     && (!from || p.date >= new Date(`${from}T00:00:00`).getTime())
     && (!to || p.date <= new Date(`${to}T23:59:59`).getTime()));
@@ -58,8 +58,8 @@ function Payments() {
 
   const exportCsv = () => downloadCsv(
     `payments-${new Date().toISOString().slice(0, 10)}.csv`,
-    ['Date', 'Invoice', 'Name', 'Email', 'Amount', 'Currency', 'Status', 'Online invoice', 'PDF'],
-    rows.map((p) => [p.date ? new Date(p.date).toISOString().slice(0, 10) : '', p.number, p.name, p.email, p.amount, p.currency, p.status, p.url, p.pdf]),
+    ['Date', 'Invoice', 'Name', 'Email', 'Amount', 'Currency', 'Status', 'Paid with', 'Promo code', 'Online invoice', 'PDF'],
+    rows.map((p) => [p.date ? new Date(p.date).toISOString().slice(0, 10) : '', p.number, p.name, p.email, p.amount, p.currency, p.status, p.how, p.promo, p.url, p.pdf]),
   );
 
   return (
@@ -77,7 +77,7 @@ function Payments() {
       {report?.truncated && <p className="text-amber-300 text-sm">Only the newest 2000 invoices are shown. Use Stripe for older ones.</p>}
 
       <div className="flex flex-wrap gap-3 items-end">
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Customer name, email or invoice number" aria-label="Search payments" className={`${input} w-80 max-w-full`} />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email, invoice number or promo code" aria-label="Search payments" className={`${input} w-80 max-w-full`} />
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className={input}>
           <option value="all">All statuses</option>
           <option value="paid">Paid</option>
@@ -106,11 +106,11 @@ function Payments() {
       <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950">
         <table className="w-full min-w-[800px] text-left text-sm">
           <thead className="text-xs uppercase tracking-widest text-slate-500">
-            <tr>{['Date', 'Customer', 'Invoice', 'Amount', 'Status', 'Actions'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
+            <tr>{['Date', 'Customer', 'Invoice', 'Amount', 'Paid with', 'Status', 'Actions'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
           </thead>
           <tbody className="divide-y divide-slate-800/60">
-            {report === null && <tr><td colSpan={6} className="px-4 py-8 text-slate-500">Loading...</td></tr>}
-            {report && rows.length === 0 && <tr><td colSpan={6} className="px-4 py-8 text-slate-500">No payments found.</td></tr>}
+            {report === null && <tr><td colSpan={7} className="px-4 py-8 text-slate-500">Loading...</td></tr>}
+            {report && rows.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-slate-500">No payments found.</td></tr>}
             {rows.map((p) => (
               <tr key={p.id} className="text-slate-300">
                 <td className="px-4 py-3 whitespace-nowrap">{day(p.date)}</td>
@@ -122,6 +122,10 @@ function Payments() {
                 </td>
                 <td className="px-4 py-3 text-xs">{p.number}</td>
                 <td className="px-4 py-3 font-bold text-white whitespace-nowrap">{money(p.amount, p.currency)}</td>
+                <td className="px-4 py-3 text-xs">
+                  {p.how || '—'}
+                  {p.promo && <span className="block text-emerald-400 font-bold">Code: {p.promo}</span>}
+                </td>
                 <td className="px-4 py-3 capitalize">{p.status === 'open' ? 'Unpaid' : p.status}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
