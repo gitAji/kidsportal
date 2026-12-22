@@ -231,6 +231,29 @@ export function computeStreak(uniqueDaysList) {
     return streak;
 }
 
+// This week's Sun-Sat activity row, for a streak calendar strip (which days
+// this week had any completed task). Built from the same uniqueDays_list
+// computeStreak uses, so it never disagrees with the streak number shown
+// next to it.
+export function getWeekActivity(uniqueDaysList) {
+    const days = new Set((uniqueDaysList || []).map(d => new Date(d).toDateString()));
+    const today = new Date();
+    const startOfWeek = new Date(today);
+    startOfWeek.setDate(today.getDate() - today.getDay()); // back to Sunday
+    const labels = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    return labels.map((label, i) => {
+        const date = new Date(startOfWeek);
+        date.setDate(startOfWeek.getDate() + i);
+        return {
+            label,
+            date,
+            isToday: date.toDateString() === today.toDateString(),
+            isFuture: date > today,
+            active: days.has(date.toDateString()),
+        };
+    });
+}
+
 export function loadStats(childId) {
     if (typeof window === "undefined") return {};
     try {
