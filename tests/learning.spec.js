@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import db from '../src/app/data/db.json';
+import { isRightAnswer } from '../src/app/utils/lessonText';
 
 const english = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('english'));
 const level = english.levels[0];
@@ -31,4 +32,13 @@ test('a child can finish a quiz and the score is saved', async ({ page }) => {
     }
     await expect(page.getByRole('button', { name: /practi[cs]e again/i })).toBeVisible();
     await expect.poll(() => saved.length).toBe(1);
+});
+
+test('typed punctuation and apostrophes are not forgiven', () => {
+    const marked = (correctAnswer, given) => isRightAnswer({ correctAnswer }, given);
+    expect(marked(',', '.')).toBe(false);
+    expect(marked('?', '?')).toBe(true);
+    expect(marked("isn't", 'isnt')).toBe(false);
+    expect(marked("isn't", 'Isn’t.')).toBe(true);
+    expect(marked('an', 'a')).toBe(false);
 });

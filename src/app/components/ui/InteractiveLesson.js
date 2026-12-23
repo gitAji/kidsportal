@@ -10,7 +10,7 @@ import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
-import { splitSentences, buildQuickCheck, cleanLabel } from '@/app/utils/lessonText';
+import { splitSentences, quickChecksFor, cleanLabel } from '@/app/utils/lessonText';
 import { unlockAudio } from '@/app/utils/narrator';
 import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
@@ -54,7 +54,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const content = showEnglish && translated ? translated : taskData?.content || '';
     const sentences = useMemo(() => splitSentences(content), [content]);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
-    const checks = useMemo(() => (gradeNum === 0 ? [] : buildQuickCheck(sentences)), [sentences, gradeNum]);
+    const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
     const plan = useMemo(() => [
         ...sentences.map((sentence, i) => ({ kind: 'card', sentence, i })),
         ...(conceptVisual ? [{ kind: 'visual' }] : []),

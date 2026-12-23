@@ -267,7 +267,8 @@ export default function TaskContentPage() {
     }
 
     // If it's a typed answer, have the AI tutor interactively grade it and give custom feedback
-    if (currentQuestion.type === 'identification' && answerToCheck.length > 0) {
+    // Spelling and punctuation answers are strict: the AI grader forgives them.
+    if (currentQuestion.type === 'identification' && !currentQuestion.strict && answerToCheck.length > 0) {
       setIsCheckingAnswer(true);
       try {
         const aiRes = await fetch('/api/evaluate-answer', {

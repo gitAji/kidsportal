@@ -21,3 +21,9 @@ To run the check by hand: **GitHub > Actions > Syllabus check > Run workflow**.
   CBSE Tamil, Malaysia's Tamil-medium curriculum and Ennum Ezhuthum.
 - GitHub pauses scheduled jobs in a public repository after 60 days without any
   activity. Re-enable it on the Actions tab if that happens.
+
+## Content review
+
+- [grade3-english-review.md](grade3-english-review.md): every Grade 3 English
+  unit on one page, for a teacher to approve.
+- [audit/](audit/README.md): AI review of all grades and subjects.

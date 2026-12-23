@@ -49,7 +49,11 @@ function keyWordOf(sentence) {
 // capitals or punctuation. Typed answers are forgiving about both.
 export function isRightAnswer(question, given) {
   const exact = (v) => String(v ?? '').trim();
-  const loose = (v) => exact(v).toLowerCase().replace(/[.!?,;:]+$/, '').replace(/\s+/g, ' ');
+  const loose = (v) => {
+    const text = exact(v).toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+    // Keep an answer that is only punctuation, or "?" would match ".".
+    return text.replace(/[.!?,;:]+$/, '') || text;
+  };
   const answer = question?.correctAnswer;
   if (question?.options?.includes(answer)) return exact(given) === exact(answer);
   return loose(given) === loose(answer);
@@ -88,4 +92,14 @@ export function buildQuickCheck(sentences, max = 3) {
       options: shuffled([answer, ...distractors]),
     };
   }).filter(q => q.options.length >= 2);
+}
+
+// A lesson may carry its own gap-fill cards ({ sentence, answer, options }).
+// They apply only while their sentence is still in the lesson, so an edited or
+// translated lesson falls back to the generated ones.
+export function quickChecksFor(task, sentences) {
+  const own = (task?.checks || [])
+    .filter(c => sentences.includes(c.sentence) && c.sentence.includes(c.answer))
+    .map(c => ({ ...c, prompt: c.sentence.replace(new RegExp(`\\b${c.answer}\\b`), '_____'), options: shuffled(c.options) }));
+  return own.length ? own : buildQuickCheck(sentences);
 }
