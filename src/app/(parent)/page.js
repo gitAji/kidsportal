@@ -11,6 +11,7 @@ import SkeletonLoader from "../components/ui/SkeletonLoader";
 import HomePageClient from "../components/HomePageClient";
 const CurriculumShowcase = lazy(() => import("../components/ui/CurriculumShowcase"));
 import db from '../data/db.json'; // Import from src/app/data/db.json
+import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
@@ -140,9 +141,7 @@ export default async function HomePage() {
 
   // Derive headline stats from the real curriculum data instead of hand-maintained
   // numbers, so they can't silently go stale as grades/subjects are added.
-  const gradeRange = grades.length
-    ? `${Math.min(...grades.map((g) => parseInt(g.gradeId.replace("grade-", ""), 10)))}-${Math.max(...grades.map((g) => parseInt(g.gradeId.replace("grade-", ""), 10)))}`
-    : "1-10";
+  const gradeRange = gradeRangeLabel(grades);
   const totalLevels = grades.reduce((sum, g) => {
     const seenNames = new Set();
     return sum + (g.subjects || []).reduce((s, subject) => {
@@ -186,8 +185,8 @@ export default async function HomePage() {
               { num: "10K+",        label: "Happy Families",    grad: "from-violet-500 to-purple-500", hover: "hover:border-violet-100" },
               { num: "4.9★",        label: "Average Rating",    grad: "from-amber-400 to-orange-400",  hover: "hover:border-amber-100" },
             ].map(({ num, label, grad, hover }) => (
-              <div key={label} className={`text-center group p-6 rounded-2xl bg-white border-2 border-slate-100 shadow-sm hover:shadow-md ${hover} hover:-translate-y-1 transition-all duration-300`}>
-                <div className={`text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br ${grad} mb-2 group-hover:scale-105 transition-transform`}>{num}</div>
+              <div key={label} className={`text-center group px-2 py-6 sm:px-6 rounded-2xl bg-white border-2 border-slate-100 shadow-sm hover:shadow-md ${hover} hover:-translate-y-1 transition-all duration-300`}>
+                <div className={`${String(num).length > 6 ? "flex items-center justify-center min-h-9 md:min-h-10 lg:min-h-12 leading-tight text-xl sm:text-2xl xl:text-3xl" : "text-3xl md:text-4xl lg:text-5xl"} font-black text-transparent bg-clip-text bg-gradient-to-br ${grad} mb-2 group-hover:scale-105 transition-transform`}>{num}</div>
                 <div className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-widest">{label}</div>
               </div>
             ))}
