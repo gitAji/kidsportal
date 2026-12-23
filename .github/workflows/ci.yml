@@ -27,6 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/check-content.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test

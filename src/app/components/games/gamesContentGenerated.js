@@ -313,12 +313,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Why does a plant need its stem?",
             "options": [
-              "To attract insects",
-              "To produce seeds",
-              "To transport water and support the plant upright",
-              "To absorb sunlight only"
+              "To carry water and hold the plant up",
+              "To soak up water from deep in the soil",
+              "To make seeds that grow into new plants",
+              "To attract bees with its bright colours"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           },
           {
             "prompt": "Which of the following correctly describes the function of roots?",
@@ -348,12 +348,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What is a program?",
             "options": [
-              "A picture drawn on paper",
-              "A password",
-              "A type of mouse",
-              "An algorithm written in a way a computer can understand and follow"
+              "An algorithm a computer can follow",
+              "A picture that is drawn on a screen",
+              "A part that lets you move the pointer",
+              "A secret word used to open a tablet"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "Can an algorithm be followed by a person, not just a computer?",
@@ -378,10 +378,10 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "In block-based coding, what do we do to turn an algorithm into a program?",
             "options": [
-              "Choose and connect the matching blocks in the correct order",
-              "Say the algorithm out loud",
-              "Draw a picture of the algorithm",
-              "Delete the algorithm"
+              "Join the matching blocks in order",
+              "Draw a picture of each of the steps",
+              "Say each step out loud to the screen",
+              "Join any blocks you like the colour of"
             ],
             "correctIndex": 0
           },
@@ -695,12 +695,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which of these is a shared feature of all amphibians, such as frogs?",
             "options": [
-              "They are all classed as fish",
-              "They all have fur",
-              "They all can fly",
-              "They usually live part of their life in water and part on land"
+              "They often live in water and on land",
+              "They are covered in thick warm fur",
+              "They have feathers and lay hard eggs",
+              "They breathe only with gills all their life"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "A classification key might first ask 'Does it have a backbone?' Which group of animals would answer no?",
@@ -780,12 +780,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which of these best describes a condition in an if block?",
             "options": [
-              "A sound played at the start",
-              "A colour chosen for the background",
-              "A question that is either true or false, checked by the program",
-              "A number saved permanently"
+              "A question that is true or false",
+              "A colour picked for the backdrop",
+              "A sound that plays at the start",
+              "A number that never changes"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           }
         ]
       }
@@ -807,22 +807,22 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "When comparing two texts on the same theme, you should look at...",
             "options": [
-              "only the page numbers",
+              "how many words each author uses for the theme",
               "how each author presents the theme differently",
-              "the cover colour",
-              "the font used"
+              "which of the two texts was printed more recently",
+              "how each author sets out the pages of the text"
             ],
             "correctIndex": 1
           },
           {
             "prompt": "A 'theme' in a text is...",
             "options": [
-              "the title of the book",
+              "the list of characters who appear and what each one looks like",
+              "the order in which the events happen from start to finish",
               "an underlying message or idea, like courage or friendship",
-              "the main character's name",
-              "the number of chapters"
+              "the time and place where the events of a story happen"
             ],
-            "correctIndex": 1
+            "correctIndex": 2
           },
           {
             "prompt": "Comparing two poems about the same theme might reveal that the poets...",
@@ -837,12 +837,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which is a good comparison question when studying two texts about loss?",
             "options": [
-              "What colour is the cover?",
-              "Who published each book?",
-              "Which book is longer?",
-              "How does each writer's choice of language affect the reader's feelings about loss?"
+              "Which of the two texts is longer, and how many paragraphs does each one have?",
+              "How does each writer's choice of language affect the reader's feelings about loss?",
+              "How many times does each writer use the word \"loss\" on the first page?",
+              "Which of the two writers has written the greater number of other books?"
             ],
-            "correctIndex": 3
+            "correctIndex": 1
           },
           {
             "prompt": "If one story about friendship ends happily and another ends sadly, this shows...",
@@ -1601,12 +1601,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What is 'plot'?",
             "options": [
-              "the author's biography",
-              "the book's cover design",
-              "a list of characters",
-              "the sequence of events shaped to build tension and meaning"
+              "the time and place in which a story happens",
+              "events shaped to build tension and meaning",
+              "the lesson that a reader should take from it",
+              "the way each character looks and speaks"
             ],
-            "correctIndex": 3
+            "correctIndex": 1
           },
           {
             "prompt": "A recurring theme in many coming-of-age novels is...",
@@ -1631,12 +1631,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Why do skilled readers support their interpretation of a theme with quotations?",
             "options": [
-              "quotations are required by law",
-              "because quotations replace analysis",
-              "to prove the interpretation is grounded in the text, not just opinion",
-              "to make the essay longer"
+              "to make the answer look as long as possible",
+              "to show the reading comes from the text",
+              "to avoid having to give any opinion at all",
+              "to show they have copied the text correctly"
             ],
-            "correctIndex": 2
+            "correctIndex": 1
           }
         ]
       }
@@ -1741,12 +1741,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "In the complex sentence \"நண்பனுக்காக நகரத்திலிருந்து பரிசு வாங்கினேன்\" (I bought a gift from the city for my friend), which case marker shows \"for my friend\"?",
             "options": [
-              "-இல் (locative)",
-              "-ஐ (accusative)",
               "-க்காக (dative/benefactive extension)",
-              "-ஆல் (instrumental)"
+              "-ஓடு (sociative, \"along with\")",
+              "-இலிருந்து (ablative, \"from\")",
+              "-ஐ (accusative, the object marker)"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           },
           {
             "prompt": "Which marker is the more classical/literary alternative for showing location, often seen in poetry, compared with the everyday -இல்?",
@@ -1963,12 +1963,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What does 'historical context' mean when studying a novel?",
             "options": [
-              "the time and circumstances in which the novel was written and set",
-              "the novel's page count",
-              "the font used in the printed edition",
-              "the author's favourite colour"
+              "the order of chapters and how long each one is",
+              "when it was written and set, and what life was like",
+              "how many copies of the novel have been sold",
+              "what modern readers think about the ending"
             ],
-            "correctIndex": 0
+            "correctIndex": 1
           },
           {
             "prompt": "Strong analysis of a novel's theme should draw on...",
@@ -2093,12 +2093,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What does \"புணர்ச்சி\" (puṇarcci) refer to in Tamil grammar?",
             "options": [
-              "The meter used in classical poetry",
-              "The classification of Tamil vowels",
-              "The rules for combining words with sound changes at their junction",
-              "The formal structure of a letter"
+              "சொற்கள் சேரும்போது வரும் ஒலி மாற்ற விதிகள் (sound changes when words join)",
+              "செய்யுளின் அடிகளை எண்ணும் விதிகள் (counting the lines of a verse)",
+              "வினைச்சொல்லின் காலம் காட்டும் விதிகள் (showing the tense of verbs)",
+              "பெயர்ச்சொல்லை வகைப்படுத்தும் விதிகள் (sorting nouns into types)"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           },
           {
             "prompt": "When \"மழை\" (rain) and \"காலம்\" (season) combine, what compound word results?",
@@ -2335,22 +2335,22 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What is the recommended first step when tackling an unseen poem?",
             "options": [
-              "skip the poem and answer from memory",
-              "only read the title",
-              "immediately write a full essay",
-              "read it once for overall meaning and mood before analysing detail"
+              "count every syllable in every line before reading",
+              "read it once for overall meaning and mood",
+              "look up the poet's life story and summarise it",
+              "underline all the adjectives and list them in order"
             ],
-            "correctIndex": 3
+            "correctIndex": 1
           },
           {
             "prompt": "Annotating a poem on a second reading mainly helps you to...",
             "options": [
+              "decide which single poem is the best ever written",
               "identify specific techniques and their effects",
-              "avoid analysing the poem",
-              "memorise it word for word",
-              "translate it into prose"
+              "correct the poet's spelling and punctuation",
+              "work out how long the poem took to write"
             ],
-            "correctIndex": 0
+            "correctIndex": 1
           },
           {
             "prompt": "Comparing two unseen poems on the same theme effectively means...",
@@ -2365,10 +2365,10 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which is the best approach if you cannot identify the poem's exact historical period?",
             "options": [
-              "skip the question entirely",
-              "focus on what the language and imagery achieve, regardless of period",
-              "refuse to analyse the poem at all",
-              "invent a false historical context"
+              "invent a date and build the answer around it",
+              "focus on what the language and imagery achieve",
+              "leave the question and choose not to write anything",
+              "write only about the history you think it might be"
             ],
             "correctIndex": 1
           },
@@ -2465,22 +2465,22 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What is the main focus of Bhakti literature (பக்தி இலக்கியம்)?",
             "options": [
-              "Sangam-era war poetry only",
-              "Devotional poetry and hymns addressed to gods such as Shiva and Vishnu",
-              "Modern city life and free verse",
-              "Formal letter writing"
+              "Devotional hymns to gods such as Shiva and Vishnu",
+              "Songs praising the victories of kings in battle",
+              "Verses on the love between two young people",
+              "Rules for trade, farming and collecting taxes"
             ],
-            "correctIndex": 1
+            "correctIndex": 0
           },
           {
             "prompt": "Who typically composed the devotional poetry of the Bhakti era?",
             "options": [
-              "Anonymous folk singers only",
-              "Only royal court historians",
-              "Modern journalists",
-              "Poet-saints devoted to gods such as Shiva and Vishnu"
+              "Poet-saints devoted to gods such as Shiva and Vishnu",
+              "Modern novelists who were writing for daily newspapers",
+              "Court accountants who recorded the taxes of each village",
+              "Foreign travellers who were writing about their journeys"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "Roughly during which centuries did modern Tamil literature (நவீன இலக்கியம்) begin to grow?",
@@ -2530,20 +2530,20 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "How does classical Tamil spelling typically compare to everyday spoken Tamil?",
             "options": [
-              "Spoken Tamil is always longer than classical Tamil",
-              "Classical Tamil has no fixed grammar rules",
-              "They are always identical",
-              "Classical Tamil is closer to traditional grammatical rules and full spellings, while spoken Tamil often contracts words"
+              "Classical keeps full forms; speech often contracts words",
+              "Classical contracts words; speech keeps their full forms",
+              "The two are spelled and pronounced in exactly the same way",
+              "Classical Tamil is written using a completely foreign script"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "Why is it useful for a Tamil speaker to be able to move between classical and colloquial registers?",
             "options": [
-              "It is never useful, one register is always correct",
-              "Different situations call for different registers — formal for essays and exams, colloquial for everyday conversation",
-              "Colloquial Tamil should always be used, even in exams",
-              "Classical Tamil should always be used, even in casual chats"
+              "Colloquial Tamil is required in all essays and examinations",
+              "Formal and everyday situations call for different styles",
+              "Classical forms are the only ones family members can follow",
+              "Each register can be used with just one person for life"
             ],
             "correctIndex": 1
           },
@@ -2922,12 +2922,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Modern students are advised to study Tholkappiyam by:",
             "options": [
-              "Memorizing every verse without context",
-              "Treating it only as a religious text",
-              "Understanding its historical and structural significance rather than memorizing it word for word",
-              "Ignoring it since it is outdated"
+              "Grasping its historical and structural significance",
+              "Learning every single line of it off by heart",
+              "Treating it as a modern novel about daily life",
+              "Ignoring its grammar and reading only the titles"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           }
         ]
       }
@@ -3089,12 +3089,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Why might a nineteenth-century writer's perspective differ significantly from a modern writer's on the same topic?",
             "options": [
-              "Older writers are always factually incorrect",
-              "Modern writers never have any bias",
-              "Differences in historical and social context shape each writer's assumptions and attitudes",
-              "There is no real difference between time periods"
+              "Each writer's context shapes their assumptions",
+              "Older writers were unable to hold personal views",
+              "Modern writers are not influenced by their times",
+              "Topics never change their meaning across history"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           },
           {
             "prompt": "Which approach to answering a comparison question is considered weakest at GCSE?",
@@ -3109,12 +3109,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "A question asks students to evaluate how effectively a nineteenth-century writer conveys their fear of a place. What should a top-level answer include?",
             "options": [
-              "A simple list of every fact mentioned in the text",
-              "A retelling of events in chronological order",
-              "An opinion with no reference to the text at all",
-              "A personal, critical judgement on effectiveness, supported by precise evidence and analysis of method"
+              "A critical judgement backed by evidence and method",
+              "A retelling of everything that happens in the extract",
+              "A list of techniques with no comment on their effect",
+              "The writer's life story, told in as much detail as possible"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           }
         ]
       }
@@ -3189,12 +3189,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "The \"பெண்ணிய நோக்கு\" (feminist approach) to literary criticism focuses primarily on:",
             "options": [
-              "The number of pages in a text",
-              "How gender is represented and whose voices are centered or silenced",
-              "The color of a book's cover",
-              "Only the author's date of birth"
+              "How gender is shown and whose voices are heard",
+              "How many lines each stanza of a poem contains",
+              "Which rhyme scheme a poet has chosen to follow",
+              "The price and print history of each published book"
             ],
-            "correctIndex": 1
+            "correctIndex": 0
           },
           {
             "prompt": "Which critical approach reads a text through the author's life and the social conditions of its era?",
@@ -3209,10 +3209,10 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Why do advanced literary critics often apply more than one theoretical framework to a single text?",
             "options": [
-              "Because no single approach fully captures a text's meaning, and each reveals different insights",
-              "Because texts have no fixed meaning worth analyzing",
-              "To make the analysis as long as possible",
-              "Because only one framework is ever correct"
+              "No one approach captures everything in a text",
+              "Each theory always reaches the same conclusion",
+              "A text can only be read after three theories fail",
+              "Using one theory is forbidden in literary study"
             ],
             "correctIndex": 0
           },
@@ -3284,12 +3284,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Compared to Silappathikaram, which is centered on tragedy and injustice, Manimekalai is centered on:",
             "options": [
-              "Military conquest",
-              "Agricultural life",
-              "Romantic courtship alone",
-              "Renunciation, compassion, and Buddhist philosophical teaching"
+              "Renunciation, compassion, and Buddhist philosophical teaching",
+              "Farming, trade, and the daily work of village craftspeople",
+              "Royal conquest, battle strategy, and the glory of the kings",
+              "Courtship, secret meetings, and the landscapes of young love"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "The epic's encounters between Manimekalai and teachers of rival philosophical schools reflect:",

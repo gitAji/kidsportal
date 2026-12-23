@@ -1145,7 +1145,7 @@ Your turn: Write a heading and three sentences about an animal you know.
 
 **Exam**
 
-1. Which sentence should start a NEW paragraph after three sentences about breakfast? → **Later that evening, we went to the fair.** / The toast was crunchy. / I spread jam on it. / The juice was cold.
+1. Which sentence should start a NEW paragraph after three sentences about breakfast? → **Later that evening, we went to the fair.** / I spread some red jam on my slice of toast. / The juice in my glass was very cold to drink. / The toast was warm and crunchy to eat.
 2. Which heading fits: "Wear a helmet. Check your brakes. Use lights at night." → **Staying Safe on a Bicycle** / The History of Wheels / My Favourite Food / How to Bake Bread
 3. Which sentence does NOT belong in a paragraph about the sea? → **My homework is due on Friday.** / Waves crash on the shore. / Crabs hide in rock pools. / The water tastes salty.
 4. What is the job of a subheading? → **to name a smaller part of a text** / to end a story / to show someone speaking / to join two clauses
@@ -1210,7 +1210,7 @@ Your turn: Draw a story in three boxes: beginning, middle and end. Write one sen
 2. "Deep under the sea lived a lonely crab." This sentence mainly tells us... → **a character and the setting** / how the problem is solved / the ending / the author's name
 3. Which sentence belongs at the end of a story about a lost puppy? → **At last, the puppy ran into her arms.** / One day, Lily got a puppy. / Then the puppy slipped through the gate. / The puppy was called Pip.
 4. Which sentence shows how a character feels without using "sad"? → **Tears rolled down his cheeks.** / He had a blue shirt. / He walked to school. / His bag was full.
-5. Which makes the sentence more exciting? "The dragon came." → **With a mighty roar, the dragon swooped down.** / The dragon came here. / A dragon did come. / The dragon. Came.
+5. Which makes the sentence more exciting? "The dragon came." → **With a roar, the dragon swooped down.** / The dragon came and then it was there. / There was a dragon and it came to us. / A dragon did come here on that day.
 6. Which time phrase starts a new part of a story well? → **The next morning,** / Because of the, / Under very, / And but,
 
 Build: Build the sentence about the ending. → **The end shows how the problem is solved**
@@ -1275,7 +1275,7 @@ Your turn: Write a simile about yourself, then a pair of lines that rhyme.
 3. Read: "The blanket was as soft as a cloud." What does this tell us? → **the blanket was very soft** / the blanket was in the sky / the blanket was wet / the blanket was grey
 4. Which sentence is NOT a simile? → **I would like some water.** / The water was like glass. / He is as strong as an ox. / The moon was like a coin.
 5. Which word rhymes with "bear"? → **chair** / beer / bean / bar
-6. Why do poets use similes? → **to help the reader picture something** / to make a list / to ask for help / to end a paragraph
+6. Why do poets use similes? → **to help the reader picture something** / to make a list of several things / to turn a sentence into a question / to show that a paragraph has ended
 
 Build: Build the simile about the baby. → **The baby was as quiet as a mouse**
 

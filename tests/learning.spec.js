@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 import db from '../src/app/data/db.json';
-import { isRightAnswer, cleanLabel, splitSentences } from '../src/app/utils/lessonText';
+import { isOpenAnswer, isRightAnswer, cleanLabel, splitSentences } from '../src/app/utils/lessonText';
 
 const english = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('english'));
 const level = english.levels[0];
@@ -71,6 +71,28 @@ test('a wrongly built sentence can be tried again', async ({ page }) => {
     await expect(bank.locator('button:disabled')).toHaveCount(0);
     await answer(page, order);
     await expect(page.getByText(`2 / ${quiz.questions.length}`)).toBeVisible();
+});
+
+test('a sentence answer is checked by the child when the grader is unavailable', async ({ page, context }) => {
+    const grade = db.grades.find((g) => g.gradeId === 'grade-4');
+    const found = grade.subjects.flatMap((s) => s.levels.map((l) => ({ s, l, t: l.tasks.find((t) => t.type === 'quiz') })))
+        .find(({ t }) => t?.questions.some(isOpenAnswer));
+    const open = found.t.questions.find(isOpenAnswer);
+    const questionOrder = [open, ...found.t.questions.filter((q) => q !== open)].map((q) => q.questionId);
+    await context.addInitScript(([key, value]) => {
+        localStorage.setItem('childUser', JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-4' }));
+        localStorage.setItem(key, value);
+    }, [`kidsportal_progress_testchild_${found.t.taskId}`, JSON.stringify({ questionOrder })]);
+    await context.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 4' } } }));
+    await context.route('**/api/evaluate-answer', (r) => r.fulfill({ status: 503, json: { error: 'unavailable' } }));
+
+    await page.goto(`/learning-zone/subjects/${found.s.subjectId}/${found.l.levelId}/${found.t.taskId}`);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    await page.getByRole('textbox', { name: 'Your answer' }).fill('my own way of saying it');
+    await page.getByRole('button', { name: /check answer/i }).click();
+    await expect(page.getByText(open.correctAnswer, { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Yes, I got it' }).click();
+    await expect(page.getByText(`2 / ${found.t.questions.length}`)).toBeVisible();
 });
 
 test('typed punctuation and apostrophes are not forgiven', () => {

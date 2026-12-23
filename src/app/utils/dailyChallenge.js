@@ -3,6 +3,7 @@
 // achievements.js/gameStats.js's curriculum and game stats so playing the
 // Daily Challenge never affects a child's subject/level analytics.
 import db from '../data/db.json';
+import { isOpenAnswer } from './lessonText';
 
 const STATS_KEY = "kidsportal_daily_challenge";
 export const QUESTIONS_PER_CHALLENGE = 6;
@@ -37,7 +38,8 @@ function shuffle(arr, rand) {
 // Every quiz/exam question for a grade, tagged with its subject, pulled
 // from the same db.json shape used everywhere else (grades -> subjects ->
 // levels -> tasks -> questions). Only quick multiple-choice and typed questions
-// are used: tracing, matching, sentence building and reading need their own screen.
+// are used: tracing, matching, sentence building, reading and sentence-long answers
+// need their own screen.
 function collectQuestionPool(gradeId) {
   const grade = db.grades.find((g) => g.gradeId === gradeId);
   if (!grade) return [];
@@ -48,7 +50,7 @@ function collectQuestionPool(gradeId) {
       (level.tasks || []).forEach((task) => {
         if (task.type !== 'quiz' && task.type !== 'exam') return;
         (task.questions || []).forEach((q) => {
-          if (['writing', 'match', 'order'].includes(q.type) || q.passage || !q.correctAnswer) return;
+          if (['writing', 'match', 'order'].includes(q.type) || q.passage || isOpenAnswer(q) || !q.correctAnswer) return;
           pool.push({
             ...q,
             subjectId: subject.subjectId,
