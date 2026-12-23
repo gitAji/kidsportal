@@ -6,5 +6,10 @@
   command = "npm run build"
   publish = ".next"
 
+# The Firebase project ID is public (every visitor's browser receives it), so
+# finding it in the code is not a leak. Every other secret is still scanned for.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "FIREBASE_ADMIN_PROJECT_ID"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
