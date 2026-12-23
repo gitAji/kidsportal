@@ -36,6 +36,13 @@ const hasChoices = (q) => q.type === 'multiple-choice' || q.type === 'counting';
 export function questionProblem(q) {
     if (q.type === 'writing') return null;
     if (!String(q.questionText || '').trim()) return 'type the question';
+    if (q.type === 'match') {
+        const pairs = q.pairs || [];
+        const filled = pairs.length > 1 && pairs.every((p) => p.left?.trim() && p.right?.trim());
+        const different = ['left', 'right'].every((side) => new Set(pairs.map((p) => p[side])).size === pairs.length);
+        return filled && different ? null : 'fill in every pair, each one different';
+    }
+    if (q.type === 'order' && (q.words || []).length < 2) return 'type the sentence to build';
     if (!String(q.correctAnswer ?? '').trim()) return 'mark the right answer';
     if (hasChoices(q) && !(q.options || []).includes(q.correctAnswer)) return 'mark the right answer';
     return null;
@@ -53,6 +60,15 @@ function MoveButtons({ index, count, onMove }) {
 function QuestionEditor({ question, onChange, onRemove, index, canEdit }) {
     const options = question.options?.length ? question.options : ['', '', '', ''];
     const set = (patch) => onChange({ ...question, ...patch });
+    const pairs = question.pairs?.length ? question.pairs : [{ left: '', right: '' }, { left: '', right: '' }];
+    // The stored answer has to stay in step with the pairs children see.
+    const setPairs = (next) => set({ pairs: next, correctAnswer: next.map((p) => `${p.left} → ${p.right}`).join(', ') });
+    const setSentence = (value) => set({ correctAnswer: value, words: value.trim().split(/\s+/).filter(Boolean) });
+    const setType = (type) => {
+        if (type === 'match') set({ type, pairs, correctAnswer: pairs.map((p) => `${p.left} → ${p.right}`).join(', ') });
+        else if (type === 'order') set({ type, words: String(question.correctAnswer || '').trim().split(/\s+/).filter(Boolean) });
+        else set({ type });
+    };
     const setOption = (i, value) => {
         const next = options.map((o, n) => (n === i ? value : o));
         // Editing the choice marked as right keeps it marked.
@@ -70,15 +86,35 @@ function QuestionEditor({ question, onChange, onRemove, index, canEdit }) {
                 <textarea rows={2} value={question.questionText || ''} onChange={(e) => set({ questionText: e.target.value })} className={field} />
             </label>
             <label className={labelText}>How will children answer?
-                <select value={question.type || 'multiple-choice'} onChange={(e) => set({ type: e.target.value })} className={field}>
+                <select value={question.type || 'multiple-choice'} onChange={(e) => setType(e.target.value)} className={field}>
                     <option value="multiple-choice">Pick one of several answers</option>
                     <option value="identification">Type the answer</option>
                     <option value="counting">Count the pictures, then pick</option>
                     <option value="writing">Trace or write on the screen</option>
+                    <option value="match">Match the pairs</option>
+                    <option value="order">Put words in order to build a sentence</option>
                 </select>
             </label>
 
-            {hasChoices(question) ? (
+            {question.type === 'match' ? (
+                <div>
+                    <p className={labelText}>Pairs that belong together. Children see the right side mixed up.</p>
+                    {pairs.map((pair, i) => (
+                        <div key={i} className="flex items-center gap-3 mb-2">
+                            {['left', 'right'].map((side) => (
+                                <input key={side} value={pair[side]} aria-label={`Pair ${i + 1}, ${side}`} placeholder={side === 'left' ? 'Left' : 'Its partner'}
+                                    onChange={(e) => setPairs(pairs.map((p, n) => (n === i ? { ...p, [side]: e.target.value } : p)))} className={field} />
+                            ))}
+                            {canEdit && pairs.length > 2 && <button type="button" className={danger} aria-label={`Remove pair ${i + 1}`} onClick={() => setPairs(pairs.filter((_, n) => n !== i))}><FaTrash /></button>}
+                        </div>
+                    ))}
+                    {canEdit && <button type="button" className={plain} onClick={() => setPairs([...pairs, { left: '', right: '' }])}><FaPlus /> Another pair</button>}
+                </div>
+            ) : question.type === 'order' ? (
+                <label className={labelText}>The sentence. Children see its words mixed up.
+                    <input value={question.correctAnswer || ''} onChange={(e) => setSentence(e.target.value)} className={field} />
+                </label>
+            ) : hasChoices(question) ? (
                 <div>
                     <p className={labelText}>Answers. Press the circle next to the right one.</p>
                     {options.map((option, i) => (

@@ -20,18 +20,57 @@ test.beforeEach(async ({ context }) => {
     await context.route('**/api/behavior-event', (r) => r.fulfill({ json: {} }));
 });
 
+// Gives the right answer to whatever kind of question is showing.
+async function answer(page, question) {
+    if (question.type === 'match') {
+        for (const { left, right } of question.pairs) {
+            await page.locator(`main button[data-side="left"][data-text="${left}"]`).click();
+            await page.locator(`main button[data-side="right"][data-text="${right}"]`).click();
+        }
+    } else if (question.type === 'order') {
+        const bank = page.getByRole('group', { name: 'Words to use' });
+        for (const word of question.words) {
+            await bank.locator('button:enabled').getByText(word, { exact: true }).first().click();
+        }
+    } else {
+        await page.locator('main button:has(span.shrink-0)')
+            .filter({ has: page.getByText(question.correctAnswer, { exact: true }) }).click();
+        return;
+    }
+    await page.getByRole('button', { name: /check/i }).click();
+}
+
 test('a child can finish a quiz and the score is saved', async ({ page }) => {
     await page.goto(url);
     await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
     for (let n = 0; n < quiz.questions.length; n++) {
         await expect(page.getByText(`${n + 1} / ${quiz.questions.length}`)).toBeVisible();
         const heading = (await page.locator('main h2').first().innerText()).trim();
-        const { correctAnswer } = quiz.questions.find((q) => q.questionText.trim() === heading);
-        await page.locator('main button:has(span.shrink-0)')
-            .filter({ has: page.getByText(correctAnswer, { exact: true }) }).click();
+        await answer(page, quiz.questions.find((q) => q.questionText.trim() === heading));
     }
     await expect(page.getByRole('button', { name: /practi[cs]e again/i })).toBeVisible();
     await expect.poll(() => saved.length).toBe(1);
+    expect(saved[0].sessionHistory.filter((item) => !item.isCorrect)).toEqual([]);
+});
+
+test('a wrongly built sentence can be tried again', async ({ page }) => {
+    const order = quiz.questions.find((q) => q.type === 'order');
+    // Put it first by resuming an attempt that was saved in that order.
+    const questionOrder = [order, ...quiz.questions.filter((q) => q !== order)].map((q) => q.questionId);
+    await page.addInitScript(([key, value]) => localStorage.setItem(key, value),
+        [`kidsportal_progress_testchild_${quiz.taskId}`, JSON.stringify({ questionOrder })]);
+
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    const bank = page.getByRole('group', { name: 'Words to use' });
+    for (const word of [...order.words].reverse()) {
+        await bank.locator('button:enabled').getByText(word, { exact: true }).first().click();
+    }
+    await page.getByRole('button', { name: /check/i }).click();
+    await page.getByRole('button', { name: /try again/i }).click();
+    await expect(bank.locator('button:disabled')).toHaveCount(0);
+    await answer(page, order);
+    await expect(page.getByText(`2 / ${quiz.questions.length}`)).toBeVisible();
 });
 
 test('typed punctuation and apostrophes are not forgiven', () => {

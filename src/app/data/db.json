@@ -44002,8 +44002,9 @@
                   "taskId": "english-3-level-1-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write the names of three people, three places and three things. Which ones need a capital letter?",
                   "questions": [
                     {
                       "questionId": "english-3-level-1-quiz-v2q1",
@@ -44054,51 +44055,88 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-1-quiz-v2q5",
-                      "questionText": "Which sentence uses capital letters correctly?",
-                      "correctAnswer": "We visited London in April.",
+                      "questionId": "english-3-level-1-quiz-v3m1",
+                      "questionText": "Match each noun to what it names.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "nurse",
+                          "right": "a person"
+                        },
+                        {
+                          "left": "beach",
+                          "right": "a place"
+                        },
+                        {
+                          "left": "spoon",
+                          "right": "a thing"
+                        },
+                        {
+                          "left": "Paris",
+                          "right": "one special city"
+                        }
+                      ],
+                      "correctAnswer": "nurse → a person, beach → a place, spoon → a thing, Paris → one special city"
+                    },
+                    {
+                      "questionId": "english-3-level-1-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not a noun?",
+                      "correctAnswer": "quickly",
                       "type": "multiple-choice",
                       "options": [
-                        "we visited London in april.",
-                        "We visited London in April.",
-                        "We visited london in April.",
-                        "We visited London in april."
+                        "village",
+                        "quickly",
+                        "ladder",
+                        "kitten"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-1-quiz-v2q6",
-                      "questionText": "Which group has only nouns?",
-                      "correctAnswer": "chair, lion, village",
+                      "questionId": "english-3-level-1-quiz-v3w1",
+                      "questionText": "Build the sentence about Maya.",
+                      "type": "order",
+                      "words": [
+                        "Maya",
+                        "has",
+                        "a",
+                        "new",
+                        "bicycle"
+                      ],
+                      "correctAnswer": "Maya has a new bicycle"
+                    },
+                    {
+                      "questionId": "english-3-level-1-quiz-v3w2",
+                      "questionText": "Build the sentence about the boy.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "boy",
+                        "found",
+                        "a",
+                        "shell",
+                        "on",
+                        "the",
+                        "beach"
+                      ],
+                      "correctAnswer": "The boy found a shell on the beach"
+                    },
+                    {
+                      "questionId": "english-3-level-1-quiz-v3t1",
+                      "questionText": "True or false: 'school' is a proper noun.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "sing, jump, clap",
-                        "happy, lion, soft",
-                        "chair, run, village",
-                        "chair, lion, village"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-1-quiz-v2q7",
-                      "questionText": "Which noun names a place? 'My uncle drove a van to the market.'",
-                      "correctAnswer": "market",
+                      "questionId": "english-3-level-1-quiz-v3t2",
+                      "questionText": "True or false: 'Monday' needs a capital letter.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "drove",
-                        "uncle",
-                        "market",
-                        "van"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-1-quiz-v2q8",
-                      "questionText": "A proper noun must always begin with...",
-                      "correctAnswer": "a capital letter",
-                      "type": "multiple-choice",
-                      "options": [
-                        "a full stop",
-                        "a vowel",
-                        "a comma",
-                        "a capital letter"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -44183,16 +44221,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-1-exam-v2q7",
-                      "questionText": "Which of these is NOT a noun?",
-                      "correctAnswer": "bravely",
-                      "type": "multiple-choice",
-                      "options": [
-                        "island",
-                        "kindness",
-                        "pencil",
-                        "bravely"
-                      ]
+                      "questionId": "english-3-level-1-exam-v3w1",
+                      "questionText": "Build the sentence about London.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "went",
+                        "to",
+                        "London",
+                        "by",
+                        "train"
+                      ],
+                      "correctAnswer": "We went to London by train"
                     },
                     {
                       "questionId": "english-3-level-1-exam-v2t1",
@@ -44256,8 +44296,9 @@
                   "taskId": "english-3-level-2-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Act out three verbs. Ask someone to guess each one, then write them down.",
                   "questions": [
                     {
                       "questionId": "english-3-level-2-quiz-v2q1",
@@ -44308,51 +44349,84 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-2-quiz-v2q5",
-                      "questionText": "Which verb matches: \"She ___ a letter to Grandma.\"",
-                      "correctAnswer": "writes",
+                      "questionId": "english-3-level-2-quiz-v3m1",
+                      "questionText": "Match each animal to the verb it does.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "A bird",
+                          "right": "flies"
+                        },
+                        {
+                          "left": "A fish",
+                          "right": "swims"
+                        },
+                        {
+                          "left": "A frog",
+                          "right": "hops"
+                        },
+                        {
+                          "left": "A snake",
+                          "right": "slithers"
+                        }
+                      ],
+                      "correctAnswer": "A bird → flies, A fish → swims, A frog → hops, A snake → slithers"
+                    },
+                    {
+                      "questionId": "english-3-level-2-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not a verb?",
+                      "correctAnswer": "spoon",
                       "type": "multiple-choice",
                       "options": [
-                        "pencil",
-                        "writes",
-                        "paper",
-                        "neat"
+                        "whisper",
+                        "dance",
+                        "spoon",
+                        "climb"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-2-quiz-v2q6",
-                      "questionText": "Which group has only verbs?",
-                      "correctAnswer": "read, hop, shout",
+                      "questionId": "english-3-level-2-quiz-v3w1",
+                      "questionText": "Build the sentence about the baby.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "baby",
+                        "is",
+                        "asleep"
+                      ],
+                      "correctAnswer": "The baby is asleep"
+                    },
+                    {
+                      "questionId": "english-3-level-2-quiz-v3w2",
+                      "questionText": "Build the sentence about the goat.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "goat",
+                        "eats",
+                        "green",
+                        "leaves"
+                      ],
+                      "correctAnswer": "The goat eats green leaves"
+                    },
+                    {
+                      "questionId": "english-3-level-2-quiz-v3t1",
+                      "questionText": "True or false: every sentence needs a verb.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "read, happy, shout",
-                        "bus, road, stop sign",
-                        "tall, hop, red",
-                        "read, hop, shout"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-2-quiz-v2q7",
-                      "questionText": "Which sentence is correct?",
-                      "correctAnswer": "The children are happy.",
+                      "questionId": "english-3-level-2-quiz-v3t2",
+                      "questionText": "True or false: in 'We are tired.', the verb is 'tired'.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "The children be happy.",
-                        "The children are happy.",
-                        "The children am happy.",
-                        "The children is happy."
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-2-quiz-v2q8",
-                      "questionText": "Which sentence is missing a verb?",
-                      "correctAnswer": "The big brown bear.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "A bear ran away.",
-                        "The big brown bear.",
-                        "The bear sleeps.",
-                        "The bear is big."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -44437,16 +44511,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-2-exam-v2q7",
-                      "questionText": "Which sentence has a being verb and not a doing verb?",
-                      "correctAnswer": "My brother is tired.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "My brother kicks the ball.",
-                        "My brother paints a fence.",
-                        "My brother climbs trees.",
-                        "My brother is tired."
-                      ]
+                      "questionId": "english-3-level-2-exam-v3w1",
+                      "questionText": "Build the sentence about the children.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "children",
+                        "were",
+                        "in",
+                        "the",
+                        "garden"
+                      ],
+                      "correctAnswer": "The children were in the garden"
                     },
                     {
                       "questionId": "english-3-level-2-exam-v2t1",
@@ -44510,8 +44586,9 @@
                   "taskId": "english-3-level-3-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Draw your favourite animal. Write three adjectives that describe it.",
                   "questions": [
                     {
                       "questionId": "english-3-level-3-quiz-v2q1",
@@ -44562,51 +44639,85 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-3-quiz-v2q5",
-                      "questionText": "Which adjective tells us how someone feels?",
-                      "correctAnswer": "proud",
+                      "questionId": "english-3-level-3-quiz-v3m1",
+                      "questionText": "Match each thing to the adjective that fits it best.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "a lemon",
+                          "right": "sour"
+                        },
+                        {
+                          "left": "a feather",
+                          "right": "light"
+                        },
+                        {
+                          "left": "an oven",
+                          "right": "hot"
+                        },
+                        {
+                          "left": "a rock",
+                          "right": "hard"
+                        }
+                      ],
+                      "correctAnswer": "a lemon → sour, a feather → light, an oven → hot, a rock → hard"
+                    },
+                    {
+                      "questionId": "english-3-level-3-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not an adjective?",
+                      "correctAnswer": "jumped",
                       "type": "multiple-choice",
                       "options": [
-                        "green",
-                        "proud",
-                        "wooden",
-                        "square"
+                        "gentle",
+                        "shiny",
+                        "jumped",
+                        "enormous"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-3-quiz-v2q6",
-                      "questionText": "Which is a noun phrase with an adjective?",
-                      "correctAnswer": "a sleepy puppy",
+                      "questionId": "english-3-level-3-quiz-v3w1",
+                      "questionText": "Build the sentence about the ball.",
+                      "type": "order",
+                      "words": [
+                        "She",
+                        "kicked",
+                        "the",
+                        "red",
+                        "ball"
+                      ],
+                      "correctAnswer": "She kicked the red ball"
+                    },
+                    {
+                      "questionId": "english-3-level-3-quiz-v3w2",
+                      "questionText": "Build the sentence about the puppy.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "puppy",
+                        "has",
+                        "soft",
+                        "ears"
+                      ],
+                      "correctAnswer": "The puppy has soft ears"
+                    },
+                    {
+                      "questionId": "english-3-level-3-quiz-v3t1",
+                      "questionText": "True or false: in 'a tall tree', the adjective is 'tree'.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "runs very fast",
-                        "under the table",
-                        "she is going",
-                        "a sleepy puppy"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-3-quiz-v2q7",
-                      "questionText": "Which adjective best describes ice?",
-                      "correctAnswer": "cold",
+                      "questionId": "english-3-level-3-quiz-v3t2",
+                      "questionText": "True or false: an adjective can tell us about colour.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "fluffy",
-                        "cold",
-                        "spicy",
-                        "loud"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-3-quiz-v2q8",
-                      "questionText": "Which sentence has two adjectives?",
-                      "correctAnswer": "The old man had a long beard.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "He saw a dog.",
-                        "She sang and danced.",
-                        "The man walked to the shop.",
-                        "The old man had a long beard."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -44691,16 +44802,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-3-exam-v2q7",
-                      "questionText": "Which noun would \"juicy\" best describe?",
-                      "correctAnswer": "orange",
-                      "type": "multiple-choice",
-                      "options": [
-                        "orange",
-                        "cloud",
-                        "pencil",
-                        "brick"
-                      ]
+                      "questionId": "english-3-level-3-exam-v3w1",
+                      "questionText": "Build the sentence about the night.",
+                      "type": "order",
+                      "words": [
+                        "It",
+                        "was",
+                        "a",
+                        "cold",
+                        "night"
+                      ],
+                      "correctAnswer": "It was a cold night"
                     },
                     {
                       "questionId": "english-3-level-3-exam-v2t1",
@@ -44764,8 +44876,9 @@
                   "taskId": "english-3-level-4-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write two sentences about your morning. Use an adverb in each one.",
                   "questions": [
                     {
                       "questionId": "english-3-level-4-quiz-v2q1",
@@ -44816,51 +44929,86 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-4-quiz-v2q5",
-                      "questionText": "Which adverb tells us where?",
-                      "correctAnswer": "everywhere",
+                      "questionId": "english-3-level-4-quiz-v3m1",
+                      "questionText": "Match each action to the adverb that fits it best.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "tiptoed",
+                          "right": "quietly"
+                        },
+                        {
+                          "left": "shouted",
+                          "right": "loudly"
+                        },
+                        {
+                          "left": "ran the race",
+                          "right": "quickly"
+                        },
+                        {
+                          "left": "smiled",
+                          "right": "happily"
+                        }
+                      ],
+                      "correctAnswer": "tiptoed → quietly, shouted → loudly, ran the race → quickly, smiled → happily"
+                    },
+                    {
+                      "questionId": "english-3-level-4-quiz-v3o1",
+                      "questionText": "Odd one out: which word does not tell us how?",
+                      "correctAnswer": "tomorrow",
                       "type": "multiple-choice",
                       "options": [
-                        "later",
-                        "kindly",
-                        "everywhere",
-                        "angrily"
+                        "tomorrow",
+                        "slowly",
+                        "gently",
+                        "bravely"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-4-quiz-v2q6",
-                      "questionText": "Which adverb fits: \"The baby slept ___.\"",
-                      "correctAnswer": "peacefully",
+                      "questionId": "english-3-level-4-quiz-v3w1",
+                      "questionText": "Build the sentence about the cat.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "cat",
+                        "purred",
+                        "softly"
+                      ],
+                      "correctAnswer": "The cat purred softly"
+                    },
+                    {
+                      "questionId": "english-3-level-4-quiz-v3w2",
+                      "questionText": "Build the sentence about the rain.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "rain",
+                        "fell",
+                        "heavily",
+                        "on",
+                        "the",
+                        "roof"
+                      ],
+                      "correctAnswer": "The rain fell heavily on the roof"
+                    },
+                    {
+                      "questionId": "english-3-level-4-quiz-v3t1",
+                      "questionText": "True or false: an adverb tells us more about a verb.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "peace",
-                        "peaceful",
-                        "pieces",
-                        "peacefully"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-4-quiz-v2q7",
-                      "questionText": "Which word turns \"careful\" into an adverb?",
-                      "correctAnswer": "carefully",
+                      "questionId": "english-3-level-4-quiz-v3t2",
+                      "questionText": "True or false: 'soon' tells us where something happens.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "carefully",
-                        "carefulness",
-                        "caring",
-                        "cared"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-4-quiz-v2q8",
-                      "questionText": "Which adverb fits: \"Finish your work, and ___ you can play.\"",
-                      "correctAnswer": "then",
-                      "type": "multiple-choice",
-                      "options": [
-                        "then",
-                        "desk",
-                        "happy",
-                        "green"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -44945,16 +45093,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-4-exam-v2q7",
-                      "questionText": "Which adverb best fits: \"The glass is thin, so hold it ___.\"",
-                      "correctAnswer": "gently",
-                      "type": "multiple-choice",
-                      "options": [
-                        "wildly",
-                        "carelessly",
-                        "roughly",
-                        "gently"
-                      ]
+                      "questionId": "english-3-level-4-exam-v3w1",
+                      "questionText": "Build the sentence about the tortoise.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "tortoise",
+                        "walked",
+                        "very",
+                        "slowly"
+                      ],
+                      "correctAnswer": "The tortoise walked very slowly"
                     },
                     {
                       "questionId": "english-3-level-4-exam-v2t1",
@@ -45018,8 +45167,9 @@
                   "taskId": "english-3-level-5-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write three sentences about a friend. Use their name once, then use pronouns.",
                   "questions": [
                     {
                       "questionId": "english-3-level-5-quiz-v2q1",
@@ -45070,51 +45220,88 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-5-quiz-v2q5",
-                      "questionText": "Which pronoun fits: \"The kitten is lost. Can you find ___?\"",
-                      "correctAnswer": "it",
+                      "questionId": "english-3-level-5-quiz-v3m1",
+                      "questionText": "Match each noun to the pronoun that can replace it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "the girl",
+                          "right": "she"
+                        },
+                        {
+                          "left": "the king",
+                          "right": "he"
+                        },
+                        {
+                          "left": "the pencil",
+                          "right": "it"
+                        },
+                        {
+                          "left": "the players",
+                          "right": "they"
+                        }
+                      ],
+                      "correctAnswer": "the girl → she, the king → he, the pencil → it, the players → they"
+                    },
+                    {
+                      "questionId": "english-3-level-5-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not a pronoun?",
+                      "correctAnswer": "lamp",
                       "type": "multiple-choice",
                       "options": [
                         "we",
-                        "they",
-                        "it",
-                        "I"
+                        "her",
+                        "lamp",
+                        "them"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-5-quiz-v2q6",
-                      "questionText": "Which sentence about the book is correct?",
-                      "correctAnswer": "Mum gave the book to me.",
+                      "questionId": "english-3-level-5-quiz-v3w1",
+                      "questionText": "Build the sentence about the book.",
+                      "type": "order",
+                      "words": [
+                        "He",
+                        "gave",
+                        "the",
+                        "book",
+                        "to",
+                        "me"
+                      ],
+                      "correctAnswer": "He gave the book to me"
+                    },
+                    {
+                      "questionId": "english-3-level-5-quiz-v3w2",
+                      "questionText": "Build the sentence about the park.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "played",
+                        "with",
+                        "them",
+                        "in",
+                        "the",
+                        "park"
+                      ],
+                      "correctAnswer": "We played with them in the park"
+                    },
+                    {
+                      "questionId": "english-3-level-5-quiz-v3t1",
+                      "questionText": "True or false: a pronoun takes the place of a noun.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "Mum gave the book to they.",
-                        "Mum gave the book to me.",
-                        "Mum gave the book to we.",
-                        "Mum gave the book to I."
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-5-quiz-v2q7",
-                      "questionText": "Which sentence about swimming is correct?",
-                      "correctAnswer": "She and I went swimming.",
+                      "questionId": "english-3-level-5-quiz-v3t2",
+                      "questionText": "True or false: we can use 'it' for Grandma.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "Me and her went swimming.",
-                        "Her and me went swimming.",
-                        "She and I went swimming.",
-                        "Us went swimming."
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-5-quiz-v2q8",
-                      "questionText": "Why do writers use pronouns?",
-                      "correctAnswer": "to avoid repeating a noun",
-                      "type": "multiple-choice",
-                      "options": [
-                        "to show an action",
-                        "to end a sentence",
-                        "to avoid repeating a noun",
-                        "to describe a colour"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -45199,16 +45386,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-5-exam-v2q7",
-                      "questionText": "Which pronoun shows something belongs to me?",
-                      "correctAnswer": "mine",
-                      "type": "multiple-choice",
-                      "options": [
-                        "mine",
-                        "I",
-                        "we",
-                        "me"
-                      ]
+                      "questionId": "english-3-level-5-exam-v3w1",
+                      "questionText": "Build the sentence about helping.",
+                      "type": "order",
+                      "words": [
+                        "She",
+                        "asked",
+                        "us",
+                        "to",
+                        "help",
+                        "her"
+                      ],
+                      "correctAnswer": "She asked us to help her"
                     },
                     {
                       "questionId": "english-3-level-5-exam-v2t1",
@@ -45272,8 +45461,9 @@
                   "taskId": "english-3-level-6-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write one statement, one question, one command and one exclamation about your home.",
                   "questions": [
                     {
                       "questionId": "english-3-level-6-quiz-v2q1",
@@ -45324,51 +45514,86 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-6-quiz-v2q5",
-                      "questionText": "Which mark ends this? \"Can we go to the park\"",
-                      "correctAnswer": "?",
+                      "questionId": "english-3-level-6-quiz-v3m1",
+                      "questionText": "Match each sentence to its kind.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "The sun is a star.",
+                          "right": "statement"
+                        },
+                        {
+                          "left": "Where is my hat?",
+                          "right": "question"
+                        },
+                        {
+                          "left": "Sit down, please.",
+                          "right": "command"
+                        },
+                        {
+                          "left": "How tall you are!",
+                          "right": "exclamation"
+                        }
+                      ],
+                      "correctAnswer": "The sun is a star. → statement, Where is my hat? → question, Sit down, please. → command, How tall you are! → exclamation"
+                    },
+                    {
+                      "questionId": "english-3-level-6-quiz-v3o1",
+                      "questionText": "Odd one out: which sentence is not a question?",
+                      "correctAnswer": "Close the window.",
                       "type": "multiple-choice",
                       "options": [
-                        "!",
-                        ",",
-                        ".",
-                        "?"
+                        "Close the window.",
+                        "Is it raining?",
+                        "Can we go now?",
+                        "Who took my pen?"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-6-quiz-v2q6",
-                      "questionText": "Which mark ends this? \"My bag is on the chair\"",
-                      "correctAnswer": ".",
+                      "questionId": "english-3-level-6-quiz-v3w1",
+                      "questionText": "Build the question about lunch.",
+                      "type": "order",
+                      "words": [
+                        "What",
+                        "did",
+                        "you",
+                        "eat",
+                        "for",
+                        "lunch"
+                      ],
+                      "correctAnswer": "What did you eat for lunch"
+                    },
+                    {
+                      "questionId": "english-3-level-6-quiz-v3w2",
+                      "questionText": "Build the command about shoes.",
+                      "type": "order",
+                      "words": [
+                        "Please",
+                        "take",
+                        "off",
+                        "your",
+                        "shoes"
+                      ],
+                      "correctAnswer": "Please take off your shoes"
+                    },
+                    {
+                      "questionId": "english-3-level-6-quiz-v3t1",
+                      "questionText": "True or false: a question ends with a question mark.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "'",
-                        ",",
-                        ".",
-                        "?"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-6-quiz-v2q7",
-                      "questionText": "Which sentence is punctuated correctly?",
-                      "correctAnswer": "How fast you run!",
+                      "questionId": "english-3-level-6-quiz-v3t2",
+                      "questionText": "True or false: 'Open your book.' is a question.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "How fast you run,",
-                        "how fast you run!",
-                        "How fast you run!",
-                        "How fast you run?"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-6-quiz-v2q8",
-                      "questionText": "Which sentence starts and ends correctly?",
-                      "correctAnswer": "The bell rang.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "the bell rang",
-                        "The bell rang.",
-                        "The bell rang",
-                        "the bell rang."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -45453,16 +45678,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-6-exam-v2q7",
-                      "questionText": "Which word often starts a command?",
-                      "correctAnswer": "a verb, such as Stop",
-                      "type": "multiple-choice",
-                      "options": [
-                        "the word Why",
-                        "a verb, such as Stop",
-                        "the word What",
-                        "a name, such as Sam"
-                      ]
+                      "questionId": "english-3-level-6-exam-v3w1",
+                      "questionText": "Build the exclamation about the cake.",
+                      "type": "order",
+                      "words": [
+                        "What",
+                        "a",
+                        "big",
+                        "cake",
+                        "that",
+                        "is"
+                      ],
+                      "correctAnswer": "What a big cake that is"
                     },
                     {
                       "questionId": "english-3-level-6-exam-v2t1",
@@ -45526,8 +45753,9 @@
                   "taskId": "english-3-level-7-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write what you like and what you do not like. Join them with but.",
                   "questions": [
                     {
                       "questionId": "english-3-level-7-quiz-v2q1",
@@ -45578,51 +45806,90 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-7-quiz-v2q5",
-                      "questionText": "Choose the best word: \"She was thirsty, ___ she drank some water.\"",
-                      "correctAnswer": "so",
+                      "questionId": "english-3-level-7-quiz-v3m1",
+                      "questionText": "Match each start to its ending.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "I wore a coat",
+                          "right": "because it was cold."
+                        },
+                        {
+                          "left": "It started to rain,",
+                          "right": "so we went inside."
+                        },
+                        {
+                          "left": "You can have rice",
+                          "right": "or noodles."
+                        },
+                        {
+                          "left": "The bag was small",
+                          "right": "but very heavy."
+                        }
+                      ],
+                      "correctAnswer": "I wore a coat → because it was cold., It started to rain, → so we went inside., You can have rice → or noodles., The bag was small → but very heavy."
+                    },
+                    {
+                      "questionId": "english-3-level-7-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not a joining word?",
+                      "correctAnswer": "table",
                       "type": "multiple-choice",
                       "options": [
                         "because",
-                        "or",
-                        "so",
+                        "and",
+                        "table",
                         "but"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-7-quiz-v2q6",
-                      "questionText": "Choose the best word: \"We clapped ___ the show was brilliant.\"",
-                      "correctAnswer": "because",
-                      "type": "multiple-choice",
-                      "options": [
+                      "questionId": "english-3-level-7-quiz-v3w1",
+                      "questionText": "Build the sentence about the dog.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "dog",
+                        "barked",
                         "because",
-                        "but",
+                        "it",
+                        "was",
+                        "hungry"
+                      ],
+                      "correctAnswer": "The dog barked because it was hungry"
+                    },
+                    {
+                      "questionId": "english-3-level-7-quiz-v3w2",
+                      "questionText": "Build the sentence about being tired.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "was",
+                        "tired",
                         "so",
-                        "or"
+                        "I",
+                        "went",
+                        "to",
+                        "bed"
+                      ],
+                      "correctAnswer": "I was tired so I went to bed"
+                    },
+                    {
+                      "questionId": "english-3-level-7-quiz-v3t1",
+                      "questionText": "True or false: 'because' gives a reason.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "True",
+                      "options": [
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-7-quiz-v2q7",
-                      "questionText": "Which sentence gives a reason?",
-                      "correctAnswer": "I smiled because I won.",
+                      "questionId": "english-3-level-7-quiz-v3t2",
+                      "questionText": "True or false: 'or' shows the reason for something.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "I smiled or frowned.",
-                        "I smiled because I won.",
-                        "I smiled and waved.",
-                        "I smiled but stayed quiet."
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-7-quiz-v2q8",
-                      "questionText": "Which sentence shows a difference?",
-                      "correctAnswer": "I ran fast, but I missed the bus.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "I ran fast because I was late.",
-                        "I ran fast, but I missed the bus.",
-                        "I ran fast and caught the bus.",
-                        "I was late, so I ran fast."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -45707,16 +45974,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-7-exam-v2q7",
-                      "questionText": "Which conjunction gives a choice?",
-                      "correctAnswer": "or",
-                      "type": "multiple-choice",
-                      "options": [
-                        "and",
-                        "because",
-                        "or",
-                        "so"
-                      ]
+                      "questionId": "english-3-level-7-exam-v3w1",
+                      "questionText": "Build the sentence about the hill.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "hill",
+                        "was",
+                        "steep",
+                        "but",
+                        "we",
+                        "climbed",
+                        "it"
+                      ],
+                      "correctAnswer": "The hill was steep but we climbed it"
                     },
                     {
                       "questionId": "english-3-level-7-exam-v2t1",
@@ -45780,8 +46051,9 @@
                   "taskId": "english-3-level-8-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write what you do before school and after school.",
                   "questions": [
                     {
                       "questionId": "english-3-level-8-quiz-v2q1",
@@ -45832,51 +46104,88 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-8-quiz-v2q5",
-                      "questionText": "Which is a main clause?",
-                      "correctAnswer": "the dog barked",
+                      "questionId": "english-3-level-8-quiz-v3m1",
+                      "questionText": "Match each start to its ending.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "Wash your hands",
+                          "right": "before you eat."
+                        },
+                        {
+                          "left": "We dried the dishes",
+                          "right": "after we washed them."
+                        },
+                        {
+                          "left": "The phone rang",
+                          "right": "while I was in the bath."
+                        },
+                        {
+                          "left": "Put up your umbrella",
+                          "right": "when it rains."
+                        }
+                      ],
+                      "correctAnswer": "Wash your hands → before you eat., We dried the dishes → after we washed them., The phone rang → while I was in the bath., Put up your umbrella → when it rains."
+                    },
+                    {
+                      "questionId": "english-3-level-8-quiz-v3o1",
+                      "questionText": "Odd one out: which word does not tell us about time?",
+                      "correctAnswer": "under",
                       "type": "multiple-choice",
                       "options": [
-                        "the dog barked",
-                        "after the dog barked",
-                        "because the dog barked",
-                        "when the dog barked"
+                        "while",
+                        "under",
+                        "after",
+                        "before"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-8-quiz-v2q6",
-                      "questionText": "Which is a subordinate clause?",
-                      "correctAnswer": "when the bell rings",
+                      "questionId": "english-3-level-8-quiz-v3w1",
+                      "questionText": "Build the sentence about teeth.",
+                      "type": "order",
+                      "words": [
+                        "Brush",
+                        "your",
+                        "teeth",
+                        "before",
+                        "you",
+                        "sleep"
+                      ],
+                      "correctAnswer": "Brush your teeth before you sleep"
+                    },
+                    {
+                      "questionId": "english-3-level-8-quiz-v3w2",
+                      "questionText": "Build the sentence about the bell.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "went",
+                        "home",
+                        "after",
+                        "the",
+                        "bell",
+                        "rang"
+                      ],
+                      "correctAnswer": "We went home after the bell rang"
+                    },
+                    {
+                      "questionId": "english-3-level-8-quiz-v3t1",
+                      "questionText": "True or false: a main clause makes sense on its own.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "the class is quiet",
-                        "we go outside",
-                        "when the bell rings",
-                        "the bell rings"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-8-quiz-v2q7",
-                      "questionText": "In 'We cheered when she scored.', what is the subordinate clause?",
-                      "correctAnswer": "when she scored",
+                      "questionId": "english-3-level-8-quiz-v3t2",
+                      "questionText": "True or false: 'when I woke up' makes sense on its own.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "when she scored",
-                        "We cheered",
-                        "she",
-                        "cheered when"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-8-quiz-v2q8",
-                      "questionText": "Which sentence makes sense?",
-                      "correctAnswer": "I ate breakfast after I woke up.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "I woke up after I ate breakfast in my sleep.",
-                        "I put on my shoes before I had any feet.",
-                        "I ate breakfast after I woke up.",
-                        "I ate breakfast while I was fast asleep."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -45961,16 +46270,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-8-exam-v2q7",
-                      "questionText": "Which sentence means the same as \"We ate, and then we played.\"?",
-                      "correctAnswer": "We played after we ate.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "We ate after we played.",
-                        "We ate because we played.",
-                        "We played after we ate.",
-                        "We played before we ate."
-                      ]
+                      "questionId": "english-3-level-8-exam-v3w1",
+                      "questionText": "Build the sentence about singing.",
+                      "type": "order",
+                      "words": [
+                        "Dad",
+                        "sings",
+                        "while",
+                        "he",
+                        "cooks"
+                      ],
+                      "correctAnswer": "Dad sings while he cooks"
                     },
                     {
                       "questionId": "english-3-level-8-exam-v2t1",
@@ -46034,8 +46344,9 @@
                   "taskId": "english-3-level-9-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Put a toy in three places. Say where it is each time, then write the sentences.",
                   "questions": [
                     {
                       "questionId": "english-3-level-9-quiz-v2q1",
@@ -46086,51 +46397,87 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-9-quiz-v2q5",
-                      "questionText": "Where is something that has a chair on one side and a desk on the other?",
-                      "correctAnswer": "between them",
-                      "type": "multiple-choice",
-                      "options": [
-                        "inside them",
-                        "between them",
-                        "under them",
-                        "during them"
-                      ]
+                      "questionId": "english-3-level-9-quiz-v3m1",
+                      "questionText": "Match each thing to where you find it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "A nest is",
+                          "right": "in a tree."
+                        },
+                        {
+                          "left": "A rug is",
+                          "right": "on the floor."
+                        },
+                        {
+                          "left": "Roots grow",
+                          "right": "under the ground."
+                        },
+                        {
+                          "left": "The filling goes",
+                          "right": "between the bread."
+                        }
+                      ],
+                      "correctAnswer": "A nest is → in a tree., A rug is → on the floor., Roots grow → under the ground., The filling goes → between the bread."
                     },
                     {
-                      "questionId": "english-3-level-9-quiz-v2q6",
-                      "questionText": "Find the preposition: 'The mouse hid behind the box.'",
-                      "correctAnswer": "behind",
+                      "questionId": "english-3-level-9-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not a preposition?",
+                      "correctAnswer": "jump",
                       "type": "multiple-choice",
                       "options": [
-                        "hid",
                         "behind",
-                        "mouse",
-                        "box"
+                        "during",
+                        "jump",
+                        "between"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-9-quiz-v2q7",
-                      "questionText": "Which phrase tells us when?",
-                      "correctAnswer": "after dinner",
+                      "questionId": "english-3-level-9-quiz-v3w1",
+                      "questionText": "Build the sentence about the shoes.",
+                      "type": "order",
+                      "words": [
+                        "My",
+                        "shoes",
+                        "are",
+                        "under",
+                        "the",
+                        "bed"
+                      ],
+                      "correctAnswer": "My shoes are under the bed"
+                    },
+                    {
+                      "questionId": "english-3-level-9-quiz-v3w2",
+                      "questionText": "Build the sentence about the bird.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "bird",
+                        "sat",
+                        "on",
+                        "the",
+                        "fence"
+                      ],
+                      "correctAnswer": "The bird sat on the fence"
+                    },
+                    {
+                      "questionId": "english-3-level-9-quiz-v3t1",
+                      "questionText": "True or false: 'behind' tells us where something is.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "inside the tent",
-                        "near the shop",
-                        "after dinner",
-                        "over the bridge"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-9-quiz-v2q8",
-                      "questionText": "Which sentence makes sense?",
-                      "correctAnswer": "The plane flew over the clouds.",
+                      "questionId": "english-3-level-9-quiz-v3t2",
+                      "questionText": "True or false: in 'under the table', the word 'table' is the preposition.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "The plane flew because the clouds.",
-                        "The plane flew over the clouds.",
-                        "The plane flew during the clouds.",
-                        "The plane flew while the clouds."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -46215,16 +46562,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-9-exam-v2q7",
-                      "questionText": "Which group has only prepositions?",
-                      "correctAnswer": "in, under, after",
-                      "type": "multiple-choice",
-                      "options": [
-                        "in, under, after",
-                        "she, they, him",
-                        "in, run, after",
-                        "big, under, red"
-                      ]
+                      "questionId": "english-3-level-9-exam-v3w1",
+                      "questionText": "Build the sentence about hiding.",
+                      "type": "order",
+                      "words": [
+                        "He",
+                        "hid",
+                        "behind",
+                        "the",
+                        "door"
+                      ],
+                      "correctAnswer": "He hid behind the door"
                     },
                     {
                       "questionId": "english-3-level-9-exam-v2t1",
@@ -46288,8 +46636,9 @@
                   "taskId": "english-3-level-10-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Find five things in your room. Write each one with a or an.",
                   "questions": [
                     {
                       "questionId": "english-3-level-10-quiz-v2q1",
@@ -46340,51 +46689,87 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-10-quiz-v2q5",
-                      "questionText": "Choose: \"He ate ___ orange.\"",
-                      "correctAnswer": "an",
+                      "questionId": "english-3-level-10-quiz-v3m1",
+                      "questionText": "Match \"a\" or \"an\" with the right words.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "an",
+                          "right": "goes before owl"
+                        },
+                        {
+                          "left": "a",
+                          "right": "goes before goat"
+                        },
+                        {
+                          "left": "a vowel",
+                          "right": "e"
+                        },
+                        {
+                          "left": "a consonant",
+                          "right": "t"
+                        }
+                      ],
+                      "correctAnswer": "an → goes before owl, a → goes before goat, a vowel → e, a consonant → t"
+                    },
+                    {
+                      "questionId": "english-3-level-10-quiz-v3o1",
+                      "questionText": "Odd one out: which word does not take \"an\"?",
+                      "correctAnswer": "banana",
                       "type": "multiple-choice",
                       "options": [
+                        "apple",
+                        "orange",
+                        "banana",
+                        "umbrella"
+                      ]
+                    },
+                    {
+                      "questionId": "english-3-level-10-quiz-v3w1",
+                      "questionText": "Build the sentence about the ant.",
+                      "type": "order",
+                      "words": [
+                        "An",
+                        "ant",
+                        "sat",
+                        "on",
+                        "a",
+                        "leaf"
+                      ],
+                      "correctAnswer": "An ant sat on a leaf"
+                    },
+                    {
+                      "questionId": "english-3-level-10-quiz-v3w2",
+                      "questionText": "Build the sentence about lunch.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "ate",
                         "an",
-                        "or",
-                        "am",
-                        "a"
+                        "egg",
+                        "for",
+                        "lunch"
+                      ],
+                      "correctAnswer": "I ate an egg for lunch"
+                    },
+                    {
+                      "questionId": "english-3-level-10-quiz-v3t1",
+                      "questionText": "True or false: we say 'a hour'.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "False",
+                      "options": [
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-10-quiz-v2q6",
-                      "questionText": "Which food is written correctly?",
-                      "correctAnswer": "an ice cream",
+                      "questionId": "english-3-level-10-quiz-v3t2",
+                      "questionText": "True or false: we say 'a unicorn'.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "an ice cream",
-                        "an car",
-                        "an banana",
-                        "a ice cream"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-10-quiz-v2q7",
-                      "questionText": "Which vehicle is written correctly?",
-                      "correctAnswer": "a yellow bus",
-                      "type": "multiple-choice",
-                      "options": [
-                        "a apple",
-                        "a yellow bus",
-                        "a engine",
-                        "an yellow bus"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-10-quiz-v2q8",
-                      "questionText": "Which word needs \"an\" before it?",
-                      "correctAnswer": "island",
-                      "type": "multiple-choice",
-                      "options": [
-                        "pencil",
-                        "garden",
-                        "island",
-                        "house"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -46469,16 +46854,19 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-10-exam-v2q7",
-                      "questionText": "Why do we say \"an exciting day\"?",
-                      "correctAnswer": "exciting starts with a vowel sound",
-                      "type": "multiple-choice",
-                      "options": [
-                        "day starts with a vowel",
-                        "exciting starts with a vowel sound",
-                        "it is a long sentence",
-                        "exciting is a verb"
-                      ]
+                      "questionId": "english-3-level-10-exam-v3w1",
+                      "questionText": "Build the sentence about the zoo.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "saw",
+                        "an",
+                        "elephant",
+                        "at",
+                        "the",
+                        "zoo"
+                      ],
+                      "correctAnswer": "We saw an elephant at the zoo"
                     },
                     {
                       "questionId": "english-3-level-10-exam-v2t1",
@@ -46542,8 +46930,9 @@
                   "taskId": "english-3-level-11-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Invent a new word with super, anti or auto. Draw it and say what it means.",
                   "questions": [
                     {
                       "questionId": "english-3-level-11-quiz-v2q1",
@@ -46594,51 +46983,90 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-11-quiz-v2q5",
-                      "questionText": "Which word means the opposite direction to clockwise?",
-                      "correctAnswer": "anticlockwise",
+                      "questionId": "english-3-level-11-quiz-v3m1",
+                      "questionText": "Match each word to what it means.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "supermarket",
+                          "right": "a very big shop"
+                        },
+                        {
+                          "left": "anticlockwise",
+                          "right": "against the way a clock turns"
+                        },
+                        {
+                          "left": "autograph",
+                          "right": "your own name written by you"
+                        },
+                        {
+                          "left": "superstar",
+                          "right": "a very famous star"
+                        }
+                      ],
+                      "correctAnswer": "supermarket → a very big shop, anticlockwise → against the way a clock turns, autograph → your own name written by you, superstar → a very famous star"
+                    },
+                    {
+                      "questionId": "english-3-level-11-quiz-v3o1",
+                      "questionText": "Odd one out: which word does not start with a prefix?",
+                      "correctAnswer": "sugar",
                       "type": "multiple-choice",
                       "options": [
-                        "autoclockwise",
-                        "superclockwise",
-                        "clockwisely",
-                        "anticlockwise"
+                        "superman",
+                        "sugar",
+                        "autopilot",
+                        "antiseptic"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-11-quiz-v2q6",
-                      "questionText": "Which word means a very large shop?",
-                      "correctAnswer": "supermarket",
+                      "questionId": "english-3-level-11-quiz-v3w1",
+                      "questionText": "Build the sentence about the prefix.",
+                      "type": "order",
+                      "words": [
+                        "A",
+                        "prefix",
+                        "goes",
+                        "at",
+                        "the",
+                        "start",
+                        "of",
+                        "a",
+                        "word"
+                      ],
+                      "correctAnswer": "A prefix goes at the start of a word"
+                    },
+                    {
+                      "questionId": "english-3-level-11-quiz-v3w2",
+                      "questionText": "Build the sentence about the car.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "car",
+                        "can",
+                        "drive",
+                        "on",
+                        "autopilot"
+                      ],
+                      "correctAnswer": "The car can drive on autopilot"
+                    },
+                    {
+                      "questionId": "english-3-level-11-quiz-v3t1",
+                      "questionText": "True or false: 'anti' means 'against'.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "automarket",
-                        "marketing",
-                        "supermarket",
-                        "antimarket"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-11-quiz-v2q7",
-                      "questionText": "Which word means your own signature for a fan?",
-                      "correctAnswer": "autograph",
+                      "questionId": "english-3-level-11-quiz-v3t2",
+                      "questionText": "True or false: a prefix goes at the end of a word.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "supergraph",
-                        "antigraph",
-                        "autograph",
-                        "paragraph"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-11-quiz-v2q8",
-                      "questionText": "Which prefix makes a new word with \"hero\"?",
-                      "correctAnswer": "super",
-                      "type": "multiple-choice",
-                      "options": [
-                        "ing",
-                        "super",
-                        "auto",
-                        "graph"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -46723,16 +47151,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-11-exam-v2q7",
-                      "questionText": "Which prefix means \"against\"?",
-                      "correctAnswer": "anti",
-                      "type": "multiple-choice",
-                      "options": [
-                        "auto",
-                        "super",
-                        "anti",
-                        "pre"
-                      ]
+                      "questionId": "english-3-level-11-exam-v3w1",
+                      "questionText": "Build the sentence about meaning.",
+                      "type": "order",
+                      "words": [
+                        "A",
+                        "prefix",
+                        "changes",
+                        "the",
+                        "meaning",
+                        "of",
+                        "a",
+                        "word"
+                      ],
+                      "correctAnswer": "A prefix changes the meaning of a word"
                     },
                     {
                       "questionId": "english-3-level-11-exam-v2t1",
@@ -46796,8 +47228,9 @@
                   "taskId": "english-3-level-12-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Choose a root word such as jump or read. Write as many family words as you can.",
                   "questions": [
                     {
                       "questionId": "english-3-level-12-quiz-v2q1",
@@ -46848,51 +47281,88 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-12-quiz-v2q5",
-                      "questionText": "Which word means \"a person who teaches\"?",
-                      "correctAnswer": "teacher",
+                      "questionId": "english-3-level-12-quiz-v3m1",
+                      "questionText": "Match each word to its family.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "painter",
+                          "right": "paint"
+                        },
+                        {
+                          "left": "farming",
+                          "right": "farm"
+                        },
+                        {
+                          "left": "helpful",
+                          "right": "help"
+                        },
+                        {
+                          "left": "teacher",
+                          "right": "teach"
+                        }
+                      ],
+                      "correctAnswer": "painter → paint, farming → farm, helpful → help, teacher → teach"
+                    },
+                    {
+                      "questionId": "english-3-level-12-quiz-v3o1",
+                      "questionText": "Odd one out: which word is not in the same family?",
+                      "correctAnswer": "plate",
                       "type": "multiple-choice",
                       "options": [
-                        "teaches",
-                        "taught",
-                        "teacher",
-                        "teaching"
+                        "player",
+                        "playful",
+                        "replay",
+                        "plate"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-12-quiz-v2q6",
-                      "questionText": "Which group is one word family?",
-                      "correctAnswer": "paint, painter, painting",
+                      "questionId": "english-3-level-12-quiz-v3w1",
+                      "questionText": "Build the sentence about the player.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "player",
+                        "plays",
+                        "a",
+                        "playful",
+                        "game"
+                      ],
+                      "correctAnswer": "The player plays a playful game"
+                    },
+                    {
+                      "questionId": "english-3-level-12-quiz-v3w2",
+                      "questionText": "Build the sentence about families.",
+                      "type": "order",
+                      "words": [
+                        "Words",
+                        "in",
+                        "a",
+                        "family",
+                        "share",
+                        "a",
+                        "root"
+                      ],
+                      "correctAnswer": "Words in a family share a root"
+                    },
+                    {
+                      "questionId": "english-3-level-12-quiz-v3t1",
+                      "questionText": "True or false: 'helper' and 'helpless' share a root.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "paint, paid, pain",
-                        "paint, pant, point",
-                        "paint, painter, painting",
-                        "paint, brush, colour"
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-12-quiz-v2q7",
-                      "questionText": "Which word is the root of \"slowly\"?",
-                      "correctAnswer": "slow",
+                      "questionId": "english-3-level-12-quiz-v3t2",
+                      "questionText": "True or false: 'car' and 'carpet' are in the same word family.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "owl",
-                        "low",
-                        "slow",
-                        "slowl"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-12-quiz-v2q8",
-                      "questionText": "What do words in a family share?",
-                      "correctAnswer": "part of their meaning",
-                      "type": "multiple-choice",
-                      "options": [
-                        "the same number of letters",
-                        "part of their meaning",
-                        "a capital letter",
-                        "their first letter only"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -46977,16 +47447,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-12-exam-v2q7",
-                      "questionText": "The words \"decide\" and \"decision\" are both about...",
-                      "correctAnswer": "choosing",
-                      "type": "multiple-choice",
-                      "options": [
-                        "eating",
-                        "choosing",
-                        "sleeping",
-                        "counting"
-                      ]
+                      "questionId": "english-3-level-12-exam-v3w1",
+                      "questionText": "Build the sentence about the painter.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "painter",
+                        "painted",
+                        "a",
+                        "painting"
+                      ],
+                      "correctAnswer": "The painter painted a painting"
                     },
                     {
                       "questionId": "english-3-level-12-exam-v2t1",
@@ -47050,8 +47521,9 @@
                   "taskId": "english-3-level-13-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Pick three words from this unit. Look, say, cover, write and check each one.",
                   "questions": [
                     {
                       "questionId": "english-3-level-13-quiz-v2q1",
@@ -47102,51 +47574,87 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-13-quiz-v2q5",
-                      "questionText": "Which spelling names the chart that shows the months?",
-                      "correctAnswer": "calendar",
+                      "questionId": "english-3-level-13-quiz-v3m1",
+                      "questionText": "Match each word to its meaning.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "island",
+                          "right": "land with water all around"
+                        },
+                        {
+                          "left": "library",
+                          "right": "a place with books to borrow"
+                        },
+                        {
+                          "left": "calendar",
+                          "right": "it shows the days and months"
+                        },
+                        {
+                          "left": "centre",
+                          "right": "the middle"
+                        }
+                      ],
+                      "correctAnswer": "island → land with water all around, library → a place with books to borrow, calendar → it shows the days and months, centre → the middle"
+                    },
+                    {
+                      "questionId": "english-3-level-13-quiz-v3o1",
+                      "questionText": "Odd one out: which word is spelt wrongly?",
+                      "correctAnswer": "beleive",
                       "type": "multiple-choice",
                       "options": [
-                        "calendar",
-                        "callendar",
-                        "calandar",
-                        "calender"
+                        "different",
+                        "beleive",
+                        "bicycle",
+                        "breathe"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-13-quiz-v2q6",
-                      "questionText": "Which spelling means \"land with water all around\"?",
-                      "correctAnswer": "island",
-                      "type": "multiple-choice",
-                      "options": [
-                        "ilsand",
-                        "iland",
-                        "islend",
+                      "questionId": "english-3-level-13-quiz-v3w1",
+                      "questionText": "Build the sentence about the island.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "sailed",
+                        "to",
+                        "a",
+                        "small",
                         "island"
+                      ],
+                      "correctAnswer": "We sailed to a small island"
+                    },
+                    {
+                      "questionId": "english-3-level-13-quiz-v3w2",
+                      "questionText": "Build the sentence about the library.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "borrow",
+                        "books",
+                        "from",
+                        "the",
+                        "library"
+                      ],
+                      "correctAnswer": "I borrow books from the library"
+                    },
+                    {
+                      "questionId": "english-3-level-13-quiz-v3t1",
+                      "questionText": "True or false: 'favourite' is spelt correctly.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "True",
+                      "options": [
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-13-quiz-v2q7",
-                      "questionText": "Which spelling names the place where you borrow books?",
-                      "correctAnswer": "library",
+                      "questionId": "english-3-level-13-quiz-v3t2",
+                      "questionText": "True or false: 'seperate' is spelt correctly.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "library",
-                        "liberry",
-                        "librery",
-                        "libary"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-13-quiz-v2q8",
-                      "questionText": "Which spelling means \"sixty seconds\"?",
-                      "correctAnswer": "minute",
-                      "type": "multiple-choice",
-                      "options": [
-                        "minit",
-                        "minnute",
-                        "minute",
-                        "minutte"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -47231,16 +47739,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-13-exam-v2q7",
-                      "questionText": "Which spelling means \"how strong something is\"?",
-                      "correctAnswer": "strength",
-                      "type": "multiple-choice",
-                      "options": [
-                        "strenth",
-                        "strengh",
-                        "strength",
-                        "stregnth"
-                      ]
+                      "questionId": "english-3-level-13-exam-v3w1",
+                      "questionText": "Build the sentence about practice.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "practise",
+                        "my",
+                        "spellings",
+                        "every",
+                        "week"
+                      ],
+                      "correctAnswer": "I practise my spellings every week"
                     },
                     {
                       "questionId": "english-3-level-13-exam-v2t1",
@@ -47304,8 +47814,9 @@
                   "taskId": "english-3-level-14-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write one thing you did yesterday and one thing you do every day.",
                   "questions": [
                     {
                       "questionId": "english-3-level-14-quiz-v2q1",
@@ -47356,51 +47867,87 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-14-quiz-v2q5",
-                      "questionText": "Which sentence is in the present tense?",
-                      "correctAnswer": "The baby cries.",
+                      "questionId": "english-3-level-14-quiz-v3m1",
+                      "questionText": "Match each verb to its past tense.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "walk",
+                          "right": "walked"
+                        },
+                        {
+                          "left": "go",
+                          "right": "went"
+                        },
+                        {
+                          "left": "eat",
+                          "right": "ate"
+                        },
+                        {
+                          "left": "sing",
+                          "right": "sang"
+                        }
+                      ],
+                      "correctAnswer": "walk → walked, go → went, eat → ate, sing → sang"
+                    },
+                    {
+                      "questionId": "english-3-level-14-quiz-v3o1",
+                      "questionText": "Odd one out: which verb is not in the past tense?",
+                      "correctAnswer": "jumps",
                       "type": "multiple-choice",
                       "options": [
-                        "The baby cries.",
-                        "The baby will cry.",
-                        "The baby was crying.",
-                        "The baby cried."
+                        "jumps",
+                        "found",
+                        "swam",
+                        "played"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-14-quiz-v2q6",
-                      "questionText": "Choose: \"Yesterday I ___ a letter.\"",
-                      "correctAnswer": "wrote",
-                      "type": "multiple-choice",
-                      "options": [
-                        "writes",
-                        "write",
-                        "wrote",
-                        "writed"
-                      ]
+                      "questionId": "english-3-level-14-quiz-v3w1",
+                      "questionText": "Build the sentence about yesterday.",
+                      "type": "order",
+                      "words": [
+                        "Yesterday",
+                        "we",
+                        "went",
+                        "to",
+                        "the",
+                        "beach"
+                      ],
+                      "correctAnswer": "Yesterday we went to the beach"
                     },
                     {
-                      "questionId": "english-3-level-14-quiz-v2q7",
-                      "questionText": "Choose: \"Every day, Sam ___ to school.\"",
-                      "correctAnswer": "walks",
-                      "type": "multiple-choice",
-                      "options": [
-                        "to walk",
-                        "walk",
+                      "questionId": "english-3-level-14-quiz-v3w2",
+                      "questionText": "Build the sentence about Sam.",
+                      "type": "order",
+                      "words": [
+                        "Sam",
                         "walks",
-                        "walking"
+                        "to",
+                        "school",
+                        "every",
+                        "day"
+                      ],
+                      "correctAnswer": "Sam walks to school every day"
+                    },
+                    {
+                      "questionId": "english-3-level-14-quiz-v3t1",
+                      "questionText": "True or false: the past tense of 'go' is 'goed'.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "False",
+                      "options": [
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-14-quiz-v2q8",
-                      "questionText": "Choose: \"Last night we ___ pasta.\"",
-                      "correctAnswer": "ate",
+                      "questionId": "english-3-level-14-quiz-v3t2",
+                      "questionText": "True or false: 'She runs.' is in the present tense.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "eats",
-                        "ate",
-                        "eated",
-                        "eat"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -47485,16 +48032,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-14-exam-v2q7",
-                      "questionText": "Change to present: \"They swam.\"",
-                      "correctAnswer": "They swim.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "They swimmed.",
-                        "They will swim.",
-                        "They swim.",
-                        "They swum."
-                      ]
+                      "questionId": "english-3-level-14-exam-v3w1",
+                      "questionText": "Build the sentence about the apple.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "ate",
+                        "an",
+                        "apple",
+                        "this",
+                        "morning"
+                      ],
+                      "correctAnswer": "I ate an apple this morning"
                     },
                     {
                       "questionId": "english-3-level-14-exam-v2t1",
@@ -47558,8 +48107,9 @@
                   "taskId": "english-3-level-15-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write three things you have done today. Start each one with I have.",
                   "questions": [
                     {
                       "questionId": "english-3-level-15-quiz-v2q1",
@@ -47610,51 +48160,85 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-15-quiz-v2q5",
-                      "questionText": "Which sentence is in the present perfect?",
-                      "correctAnswer": "I have washed the car.",
+                      "questionId": "english-3-level-15-quiz-v3m1",
+                      "questionText": "Match each question to its answer.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "Why is she sad?",
+                          "right": "She has lost her toy."
+                        },
+                        {
+                          "left": "Why are you full?",
+                          "right": "I have eaten a big lunch."
+                        },
+                        {
+                          "left": "Why is the tree bare?",
+                          "right": "Its leaves have fallen."
+                        },
+                        {
+                          "left": "Why is the path wet?",
+                          "right": "It has been raining."
+                        }
+                      ],
+                      "correctAnswer": "Why is she sad? → She has lost her toy., Why are you full? → I have eaten a big lunch., Why is the tree bare? → Its leaves have fallen., Why is the path wet? → It has been raining."
+                    },
+                    {
+                      "questionId": "english-3-level-15-quiz-v3o1",
+                      "questionText": "Odd one out: which one does not use \"has\"?",
+                      "correctAnswer": "they",
                       "type": "multiple-choice",
                       "options": [
-                        "I will wash the car.",
-                        "I washed the car.",
-                        "I wash the car.",
-                        "I have washed the car."
+                        "they",
+                        "he",
+                        "she",
+                        "it"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-15-quiz-v2q6",
-                      "questionText": "Which sentence about the poem is correct?",
-                      "correctAnswer": "She has written a poem.",
+                      "questionId": "english-3-level-15-quiz-v3w1",
+                      "questionText": "Build the sentence about homework.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "have",
+                        "finished",
+                        "my",
+                        "homework"
+                      ],
+                      "correctAnswer": "I have finished my homework"
+                    },
+                    {
+                      "questionId": "english-3-level-15-quiz-v3w2",
+                      "questionText": "Build the sentence about the window.",
+                      "type": "order",
+                      "words": [
+                        "Someone",
+                        "has",
+                        "opened",
+                        "the",
+                        "window"
+                      ],
+                      "correctAnswer": "Someone has opened the window"
+                    },
+                    {
+                      "questionId": "english-3-level-15-quiz-v3t1",
+                      "questionText": "True or false: we say 'They has gone.'",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "She have written a poem.",
-                        "She has wrote a poem.",
-                        "She has writing a poem.",
-                        "She has written a poem."
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-15-quiz-v2q7",
-                      "questionText": "Which sentence about the sea is correct?",
-                      "correctAnswer": "We have been to the sea.",
+                      "questionId": "english-3-level-15-quiz-v3t2",
+                      "questionText": "True or false: we say 'She has gone.'",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "We has been to the sea.",
-                        "We have been to the sea.",
-                        "We have was to the sea.",
-                        "We have be to the sea."
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-15-quiz-v2q8",
-                      "questionText": "Change \"He went out.\" to the present perfect.",
-                      "correctAnswer": "He has gone out.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "He has went out.",
-                        "He is gone outing.",
-                        "He has gone out.",
-                        "He have gone out."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -47739,16 +48323,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-15-exam-v2q7",
-                      "questionText": "Change \"We do our jobs.\" to the present perfect.",
-                      "correctAnswer": "We have done our jobs.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "We have done our jobs.",
-                        "We has done our jobs.",
-                        "We have did our jobs.",
-                        "We done our jobs."
-                      ]
+                      "questionId": "english-3-level-15-exam-v3w1",
+                      "questionText": "Build the sentence about the film.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "have",
+                        "seen",
+                        "this",
+                        "film",
+                        "before"
+                      ],
+                      "correctAnswer": "We have seen this film before"
                     },
                     {
                       "questionId": "english-3-level-15-exam-v2t1",
@@ -47812,8 +48398,9 @@
                   "taskId": "english-3-level-16-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write three things that belong to people in your family, like Dad’s cup.",
                   "questions": [
                     {
                       "questionId": "english-3-level-16-quiz-v2q1",
@@ -47864,51 +48451,86 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-16-quiz-v2q5",
-                      "questionText": "Which shows the tail belonging to one cat?",
-                      "correctAnswer": "the cat's tail",
+                      "questionId": "english-3-level-16-quiz-v3m1",
+                      "questionText": "Match each long form to its short form.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "can not",
+                          "right": "can’t"
+                        },
+                        {
+                          "left": "it is",
+                          "right": "it’s"
+                        },
+                        {
+                          "left": "we are",
+                          "right": "we’re"
+                        },
+                        {
+                          "left": "I will",
+                          "right": "I’ll"
+                        }
+                      ],
+                      "correctAnswer": "can not → can’t, it is → it’s, we are → we’re, I will → I’ll"
+                    },
+                    {
+                      "questionId": "english-3-level-16-quiz-v3o1",
+                      "questionText": "Odd one out: which word uses the apostrophe wrongly?",
+                      "correctAnswer": "apple's for sale",
                       "type": "multiple-choice",
                       "options": [
-                        "the cats tail",
-                        "the cats' tail",
-                        "the cat tail's",
-                        "the cat's tail"
+                        "apple's for sale",
+                        "the dog's bone",
+                        "Meera's bag",
+                        "isn't"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-16-quiz-v2q6",
-                      "questionText": "Which sentence shows that the shoes belong to Ben?",
-                      "correctAnswer": "Ben's shoes are muddy.",
+                      "questionId": "english-3-level-16-quiz-v3w1",
+                      "questionText": "Build the sentence about the hat.",
+                      "type": "order",
+                      "words": [
+                        "Ravi's",
+                        "hat",
+                        "is",
+                        "on",
+                        "the",
+                        "chair"
+                      ],
+                      "correctAnswer": "Ravi's hat is on the chair"
+                    },
+                    {
+                      "questionId": "english-3-level-16-quiz-v3w2",
+                      "questionText": "Build the sentence about not knowing.",
+                      "type": "order",
+                      "words": [
+                        "I",
+                        "don't",
+                        "know",
+                        "the",
+                        "answer"
+                      ],
+                      "correctAnswer": "I don't know the answer"
+                    },
+                    {
+                      "questionId": "english-3-level-16-quiz-v3t1",
+                      "questionText": "True or false: 'don't' is short for 'do not'.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "Bens' shoes are muddy.",
-                        "Ben's shoes are muddy.",
-                        "Ben's shoe's are muddy.",
-                        "Bens shoes are muddy."
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-16-quiz-v2q7",
-                      "questionText": "Which is just a plural and needs no apostrophe?",
-                      "correctAnswer": "three apples",
+                      "questionId": "english-3-level-16-quiz-v3t2",
+                      "questionText": "True or false: we write 'three cat's' for three cats.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "three apples'",
-                        "three apples",
-                        "three appl'es",
-                        "three apple's"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-16-quiz-v2q8",
-                      "questionText": "What is the short form of \"cannot\"?",
-                      "correctAnswer": "can't",
-                      "type": "multiple-choice",
-                      "options": [
-                        "cann't",
-                        "cant",
-                        "ca'nt",
-                        "can't"
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -47993,16 +48615,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-16-exam-v2q7",
-                      "questionText": "In \"Dad's car\", the apostrophe shows...",
-                      "correctAnswer": "the car belongs to Dad",
-                      "type": "multiple-choice",
-                      "options": [
-                        "the car belongs to Dad",
-                        "a letter is silent",
-                        "there are many dads",
-                        "Dad is asking a question"
-                      ]
+                      "questionId": "english-3-level-16-exam-v3w1",
+                      "questionText": "Build the sentence about the kite.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "girl's",
+                        "kite",
+                        "can't",
+                        "fly"
+                      ],
+                      "correctAnswer": "The girl's kite can't fly"
                     },
                     {
                       "questionId": "english-3-level-16-exam-v2t1",
@@ -48066,8 +48689,9 @@
                   "taskId": "english-3-level-17-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write a shopping list as one sentence. Use commas and and.",
                   "questions": [
                     {
                       "questionId": "english-3-level-17-quiz-v2q1",
@@ -48118,51 +48742,90 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-17-quiz-v2q5",
-                      "questionText": "Which sentence lists three actions correctly?",
-                      "correctAnswer": "She sang, danced and clapped.",
+                      "questionId": "english-3-level-17-quiz-v3m1",
+                      "questionText": "Match each list to what it is a list of.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "red, blue and green",
+                          "right": "colours"
+                        },
+                        {
+                          "left": "cat, dog and rabbit",
+                          "right": "pets"
+                        },
+                        {
+                          "left": "apple, mango and grape",
+                          "right": "fruit"
+                        },
+                        {
+                          "left": "Monday, Tuesday and Friday",
+                          "right": "days"
+                        }
+                      ],
+                      "correctAnswer": "red, blue and green → colours, cat, dog and rabbit → pets, apple, mango and grape → fruit, Monday, Tuesday and Friday → days"
+                    },
+                    {
+                      "questionId": "english-3-level-17-quiz-v3o1",
+                      "questionText": "Odd one out: which list is punctuated wrongly?",
+                      "correctAnswer": "pens pencils, and, rulers",
                       "type": "multiple-choice",
                       "options": [
-                        "She sang, danced and clapped.",
-                        "She, sang danced and clapped.",
-                        "She sang danced and, clapped.",
-                        "She sang danced, and clapped."
+                        "pens pencils, and, rulers",
+                        "Sam, Ali and Jo",
+                        "pens, pencils and rulers",
+                        "milk, eggs and bread"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-17-quiz-v2q6",
-                      "questionText": "Which mark separates items in a list?",
-                      "correctAnswer": "comma",
-                      "type": "multiple-choice",
-                      "options": [
-                        "full stop",
-                        "question mark",
-                        "apostrophe",
-                        "comma"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-17-quiz-v2q7",
-                      "questionText": "Which word usually comes before the last item?",
-                      "correctAnswer": "and",
-                      "type": "multiple-choice",
-                      "options": [
-                        "is",
+                      "questionId": "english-3-level-17-quiz-v3w1",
+                      "questionText": "Build the rule about commas.",
+                      "type": "order",
+                      "words": [
+                        "Commas",
+                        "go",
+                        "between",
                         "the",
-                        "on",
-                        "and"
+                        "items",
+                        "in",
+                        "a",
+                        "list"
+                      ],
+                      "correctAnswer": "Commas go between the items in a list"
+                    },
+                    {
+                      "questionId": "english-3-level-17-quiz-v3w2",
+                      "questionText": "Build the rule about the last item.",
+                      "type": "order",
+                      "words": [
+                        "We",
+                        "write",
+                        "and",
+                        "before",
+                        "the",
+                        "last",
+                        "item"
+                      ],
+                      "correctAnswer": "We write and before the last item"
+                    },
+                    {
+                      "questionId": "english-3-level-17-quiz-v3t1",
+                      "questionText": "True or false: commas separate the items in a list.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "True",
+                      "options": [
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-17-quiz-v2q8",
-                      "questionText": "Which sentence lists the flag colours correctly?",
-                      "correctAnswer": "The flag is black, yellow and red.",
+                      "questionId": "english-3-level-17-quiz-v3t2",
+                      "questionText": "True or false: we put a comma after every word in a list.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "The flag, is black yellow and red.",
-                        "The flag is, black yellow and red.",
-                        "The flag is black, yellow and red.",
-                        "The flag is black yellow, and, red."
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -48247,16 +48910,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-17-exam-v2q7",
-                      "questionText": "Which sentence has a mistake?",
-                      "correctAnswer": "I can see a bus a taxi, and a van.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "I can see a bus and a van.",
-                        "I can see a bus a taxi, and a van.",
-                        "I can see a taxi.",
-                        "I can see a bus, a taxi and a van."
-                      ]
+                      "questionId": "english-3-level-17-exam-v3w1",
+                      "questionText": "Build the sentence about lists.",
+                      "type": "order",
+                      "words": [
+                        "Commas",
+                        "stop",
+                        "the",
+                        "items",
+                        "running",
+                        "into",
+                        "each",
+                        "other"
+                      ],
+                      "correctAnswer": "Commas stop the items running into each other"
                     },
                     {
                       "questionId": "english-3-level-17-exam-v2t1",
@@ -48320,8 +48987,9 @@
                   "taskId": "english-3-level-18-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Draw two people talking. Write what each one says with speech marks.",
                   "questions": [
                     {
                       "questionId": "english-3-level-18-quiz-v2q1",
@@ -48372,51 +49040,85 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-18-quiz-v2q5",
-                      "questionText": "Who is speaking? \"Look at me!\" cried Zara.",
-                      "correctAnswer": "Zara",
+                      "questionId": "english-3-level-18-quiz-v3m1",
+                      "questionText": "Match what was said to who might say it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "\"Open your books.\"",
+                          "right": "a teacher"
+                        },
+                        {
+                          "left": "\"Say aah.\"",
+                          "right": "a doctor"
+                        },
+                        {
+                          "left": "\"Fasten your seat belts.\"",
+                          "right": "a pilot"
+                        },
+                        {
+                          "left": "\"Your bread is fresh.\"",
+                          "right": "a baker"
+                        }
+                      ],
+                      "correctAnswer": "\"Open your books.\" → a teacher, \"Say aah.\" → a doctor, \"Fasten your seat belts.\" → a pilot, \"Your bread is fresh.\" → a baker"
+                    },
+                    {
+                      "questionId": "english-3-level-18-quiz-v3o1",
+                      "questionText": "Odd one out: which sentence is punctuated wrongly?",
+                      "correctAnswer": "Come here said Mum.",
                       "type": "multiple-choice",
                       "options": [
-                        "Look",
-                        "nobody",
-                        "me",
-                        "Zara"
+                        "Come here said Mum.",
+                        "\"I can swim,\" said Ali.",
+                        "\"Where is it?\" asked Jo.",
+                        "\"Come here,\" said Mum."
                       ]
                     },
                     {
-                      "questionId": "english-3-level-18-quiz-v2q6",
-                      "questionText": "Which shows a question being spoken?",
-                      "correctAnswer": "\"Is it far?\" asked Omar.",
+                      "questionId": "english-3-level-18-quiz-v3w1",
+                      "questionText": "Build the sentence Gran said.",
+                      "type": "order",
+                      "words": [
+                        "\"Time",
+                        "for",
+                        "tea,\"",
+                        "said",
+                        "Gran."
+                      ],
+                      "correctAnswer": "\"Time for tea,\" said Gran."
+                    },
+                    {
+                      "questionId": "english-3-level-18-quiz-v3w2",
+                      "questionText": "Build the question Tom asked.",
+                      "type": "order",
+                      "words": [
+                        "\"Can",
+                        "I",
+                        "play?\"",
+                        "asked",
+                        "Tom."
+                      ],
+                      "correctAnswer": "\"Can I play?\" asked Tom."
+                    },
+                    {
+                      "questionId": "english-3-level-18-quiz-v3t1",
+                      "questionText": "True or false: speech marks go around the words someone says.",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "Omar asked about it.",
-                        "\"Is it far?\" asked Omar.",
-                        "Omar said it was far.",
-                        "\"It is far,\" said Omar."
+                        "True",
+                        "False"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-18-quiz-v2q7",
-                      "questionText": "What starts when a different person speaks?",
-                      "correctAnswer": "a new line",
+                      "questionId": "english-3-level-18-quiz-v3t2",
+                      "questionText": "True or false: a new speaker stays on the same line.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "a new letter only",
-                        "a new book",
-                        "a new title",
-                        "a new line"
-                      ]
-                    },
-                    {
-                      "questionId": "english-3-level-18-quiz-v2q8",
-                      "questionText": "Which has the capital letter in the right place?",
-                      "correctAnswer": "He said, \"We won.\"",
-                      "type": "multiple-choice",
-                      "options": [
-                        "He said, \"We won.\"",
-                        "He said, \"we won.\"",
-                        "he said, \"we Won.\"",
-                        "He said, \"we Won.\""
+                        "True",
+                        "False"
                       ]
                     }
                   ]
@@ -48501,16 +49203,17 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-18-exam-v2q7",
-                      "questionText": "Another name for speech marks is...",
-                      "correctAnswer": "inverted commas",
-                      "type": "multiple-choice",
-                      "options": [
-                        "apostrophes",
-                        "full stops",
-                        "inverted commas",
-                        "brackets"
-                      ]
+                      "questionId": "english-3-level-18-exam-v3w1",
+                      "questionText": "Build the sentence Dad said.",
+                      "type": "order",
+                      "words": [
+                        "\"Wear",
+                        "your",
+                        "coat,\"",
+                        "said",
+                        "Dad."
+                      ],
+                      "correctAnswer": "\"Wear your coat,\" said Dad."
                     },
                     {
                       "questionId": "english-3-level-18-exam-v2t1",
@@ -48574,8 +49277,9 @@
                   "taskId": "english-3-level-19-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Find a page in a book. Skim it and tell someone what it is about in one sentence.",
                   "questions": [
                     {
                       "questionId": "english-3-level-19-quiz-v2q1",
@@ -48626,52 +49330,93 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-19-quiz-v2q5",
-                      "questionText": "Which should you look at first when skimming?",
-                      "correctAnswer": "the title and headings",
+                      "questionId": "english-3-level-19-quiz-v3m1",
+                      "questionText": "Match each reading job to the best way to do it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "Find a date",
+                          "right": "scan"
+                        },
+                        {
+                          "left": "Find what a page is about",
+                          "right": "skim"
+                        },
+                        {
+                          "left": "Find a name in a list",
+                          "right": "look for its first letter"
+                        },
+                        {
+                          "left": "Choose a library book",
+                          "right": "read the title and headings"
+                        }
+                      ],
+                      "correctAnswer": "Find a date → scan, Find what a page is about → skim, Find a name in a list → look for its first letter, Choose a library book → read the title and headings"
+                    },
+                    {
+                      "questionId": "english-3-level-19-quiz-v3o1",
+                      "questionText": "Odd one out: which one do you not look at when you skim?",
+                      "correctAnswer": "every single word",
                       "type": "multiple-choice",
                       "options": [
-                        "the page number only",
-                        "every comma",
-                        "the last word",
-                        "the title and headings"
+                        "the first lines",
+                        "every single word",
+                        "the title",
+                        "the headings"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-19-quiz-v2q6",
-                      "questionText": "You want to find a phone number on a poster. You should...",
-                      "correctAnswer": "scan for numbers",
-                      "type": "multiple-choice",
-                      "options": [
-                        "read every word twice",
-                        "close your eyes",
-                        "skim the pictures",
-                        "scan for numbers"
-                      ]
+                      "questionId": "english-3-level-19-quiz-v3w1",
+                      "questionText": "Build the sentence about scanning.",
+                      "type": "order",
+                      "words": [
+                        "Scan",
+                        "the",
+                        "page",
+                        "to",
+                        "find",
+                        "one",
+                        "fact"
+                      ],
+                      "correctAnswer": "Scan the page to find one fact"
                     },
                     {
-                      "questionId": "english-3-level-19-quiz-v2q7",
-                      "questionText": "Read: \"Maya planted beans on Monday. A shoot appeared on Friday.\" When did the shoot appear?",
-                      "correctAnswer": "Friday",
-                      "type": "multiple-choice",
-                      "options": [
-                        "Monday",
-                        "Sunday",
-                        "Friday",
-                        "Maya"
-                      ]
+                      "questionId": "english-3-level-19-quiz-v3w2",
+                      "questionText": "Build the sentence about skimming.",
+                      "type": "order",
+                      "words": [
+                        "Skim",
+                        "the",
+                        "page",
+                        "to",
+                        "find",
+                        "the",
+                        "main",
+                        "idea"
+                      ],
+                      "correctAnswer": "Skim the page to find the main idea"
                     },
                     {
-                      "questionId": "english-3-level-19-quiz-v2q8",
-                      "questionText": "Which heading would tell you what an animal eats?",
-                      "correctAnswer": "Food",
+                      "questionId": "english-3-level-19-quiz-v3t1",
+                      "questionText": "Read the text. True or false: elephants live alone.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "Size",
-                        "Babies",
-                        "Home",
-                        "Food"
-                      ]
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Elephants are the largest animals that live on land. An elephant uses its long trunk to pick up food and to drink water. Elephants live in groups. The oldest female usually leads the group."
+                    },
+                    {
+                      "questionId": "english-3-level-19-quiz-v3t2",
+                      "questionText": "Read the text. True or false: an elephant drinks with the help of its trunk.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "True",
+                      "options": [
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Elephants are the largest animals that live on land. An elephant uses its long trunk to pick up food and to drink water. Elephants live in groups. The oldest female usually leads the group."
                     }
                   ]
                 },
@@ -48755,16 +49500,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-19-exam-v2q7",
-                      "questionText": "Scanning is best for...",
-                      "correctAnswer": "finding one fact",
-                      "type": "multiple-choice",
-                      "options": [
-                        "writing a letter",
-                        "finding one fact",
-                        "learning a poem by heart",
-                        "enjoying a whole story"
-                      ]
+                      "questionId": "english-3-level-19-exam-v3w1",
+                      "questionText": "Build the sentence about headings.",
+                      "type": "order",
+                      "words": [
+                        "Headings",
+                        "tell",
+                        "us",
+                        "what",
+                        "a",
+                        "part",
+                        "is",
+                        "about"
+                      ],
+                      "correctAnswer": "Headings tell us what a part is about"
                     },
                     {
                       "questionId": "english-3-level-19-exam-v2t1",
@@ -48828,8 +49577,9 @@
                   "taskId": "english-3-level-20-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write a heading and three sentences about an animal you know.",
                   "questions": [
                     {
                       "questionId": "english-3-level-20-quiz-v2q1",
@@ -48880,52 +49630,92 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-20-quiz-v2q5",
-                      "questionText": "What does a heading tell the reader?",
-                      "correctAnswer": "what the section is about",
+                      "questionId": "english-3-level-20-quiz-v3m1",
+                      "questionText": "Match each heading to the sentence under it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "Food",
+                          "right": "Pandas eat bamboo."
+                        },
+                        {
+                          "left": "Home",
+                          "right": "Pandas live in mountain forests."
+                        },
+                        {
+                          "left": "Body",
+                          "right": "Pandas have black and white fur."
+                        },
+                        {
+                          "left": "Babies",
+                          "right": "A new panda cub is tiny."
+                        }
+                      ],
+                      "correctAnswer": "Food → Pandas eat bamboo., Home → Pandas live in mountain forests., Body → Pandas have black and white fur., Babies → A new panda cub is tiny."
+                    },
+                    {
+                      "questionId": "english-3-level-20-quiz-v3o1",
+                      "questionText": "Odd one out: which sentence does not belong in a paragraph about the sea?",
+                      "correctAnswer": "My pencil is yellow.",
                       "type": "multiple-choice",
                       "options": [
-                        "who owns the book",
-                        "what the section is about",
-                        "how to spell",
-                        "what time it is"
+                        "The water is salty.",
+                        "Many fish swim in the sea.",
+                        "Waves roll on to the sand.",
+                        "My pencil is yellow."
                       ]
                     },
                     {
-                      "questionId": "english-3-level-20-quiz-v2q6",
-                      "questionText": "Which is a good subheading in a text about the Sun?",
-                      "correctAnswer": "How Hot Is It?",
-                      "type": "multiple-choice",
-                      "options": [
-                        "The End of Term",
-                        "My Lunch Box",
-                        "Chapter Pencil",
-                        "How Hot Is It?"
-                      ]
+                      "questionId": "english-3-level-20-quiz-v3w1",
+                      "questionText": "Build the sentence about paragraphs.",
+                      "type": "order",
+                      "words": [
+                        "A",
+                        "paragraph",
+                        "is",
+                        "about",
+                        "one",
+                        "idea"
+                      ],
+                      "correctAnswer": "A paragraph is about one idea"
                     },
                     {
-                      "questionId": "english-3-level-20-quiz-v2q7",
-                      "questionText": "A story moves from the morning to the night. What should the writer do?",
-                      "correctAnswer": "start a new paragraph",
-                      "type": "multiple-choice",
-                      "options": [
-                        "write a list",
-                        "remove the verbs",
-                        "use a capital for every word",
-                        "start a new paragraph"
-                      ]
+                      "questionId": "english-3-level-20-quiz-v3w2",
+                      "questionText": "Build the sentence about a new paragraph.",
+                      "type": "order",
+                      "words": [
+                        "Start",
+                        "a",
+                        "new",
+                        "paragraph",
+                        "when",
+                        "the",
+                        "place",
+                        "changes"
+                      ],
+                      "correctAnswer": "Start a new paragraph when the place changes"
                     },
                     {
-                      "questionId": "english-3-level-20-quiz-v2q8",
-                      "questionText": "Which sentence would best begin a paragraph about rain?",
-                      "correctAnswer": "Rain is important for many reasons.",
+                      "questionId": "english-3-level-20-quiz-v3t1",
+                      "questionText": "Read the text. True or false: a good heading for it is \"Looking after a plant\".",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "Rain is important for many reasons.",
-                        "Also it does that.",
-                        "So there.",
-                        "Because of them."
-                      ]
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Looking after a plant. A plant needs water, light and air. Put it near a window so that it gets sunlight. Water it when the soil feels dry."
+                    },
+                    {
+                      "questionId": "english-3-level-20-quiz-v3t2",
+                      "questionText": "Read the text. True or false: the plant should be kept in a dark cupboard.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "False",
+                      "options": [
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Looking after a plant. A plant needs water, light and air. Put it near a window so that it gets sunlight. Water it when the soil feels dry."
                     }
                   ]
                 },
@@ -49009,16 +49799,18 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-20-exam-v2q7",
-                      "questionText": "Why do writers use paragraphs?",
-                      "correctAnswer": "to make ideas easier to follow",
-                      "type": "multiple-choice",
-                      "options": [
-                        "to avoid using verbs",
-                        "to make ideas easier to follow",
-                        "to hide information",
-                        "to make every sentence longer"
-                      ]
+                      "questionId": "english-3-level-20-exam-v3w1",
+                      "questionText": "Build the sentence about subheadings.",
+                      "type": "order",
+                      "words": [
+                        "A",
+                        "subheading",
+                        "names",
+                        "a",
+                        "smaller",
+                        "part"
+                      ],
+                      "correctAnswer": "A subheading names a smaller part"
                     },
                     {
                       "questionId": "english-3-level-20-exam-v2t1",
@@ -49082,8 +49874,9 @@
                   "taskId": "english-3-level-21-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Draw a story in three boxes: beginning, middle and end. Write one sentence under each.",
                   "questions": [
                     {
                       "questionId": "english-3-level-21-quiz-v2q1",
@@ -49134,52 +49927,93 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-21-quiz-v2q5",
-                      "questionText": "Which is the best ending?",
-                      "correctAnswer": "From then on, the friends shared the swing.",
+                      "questionId": "english-3-level-21-quiz-v3m1",
+                      "questionText": "Read the text. Match each part of the story to what happens.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "Characters",
+                          "right": "Nimal and his sister"
+                        },
+                        {
+                          "left": "Setting",
+                          "right": "a field on a windy day"
+                        },
+                        {
+                          "left": "Problem",
+                          "right": "the kite is stuck in a tree"
+                        },
+                        {
+                          "left": "Ending",
+                          "right": "the kite is set free"
+                        }
+                      ],
+                      "correctAnswer": "Characters → Nimal and his sister, Setting → a field on a windy day, Problem → the kite is stuck in a tree, Ending → the kite is set free"
+                    },
+                    {
+                      "questionId": "english-3-level-21-quiz-v3o1",
+                      "questionText": "Odd one out: which one is not a good way to start a story?",
+                      "correctAnswer": "And that is why we went home at last.",
                       "type": "multiple-choice",
                       "options": [
-                        "From then on, the friends shared the swing.",
-                        "Suddenly, the rope snapped.",
-                        "There lived two friends.",
-                        "Once upon a time, there was a swing."
+                        "Long ago, a girl found a golden key.",
+                        "Deep in the forest lived a tiny fox.",
+                        "And that is why we went home at last.",
+                        "One snowy morning, Leo opened the door."
                       ]
                     },
                     {
-                      "questionId": "english-3-level-21-quiz-v2q6",
-                      "questionText": "Which sentence introduces a problem?",
-                      "correctAnswer": "When he looked, the map had gone.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "When he looked, the map had gone.",
-                        "They all lived happily.",
-                        "The village was beside a lake.",
-                        "Ben was eight years old."
-                      ]
+                      "questionId": "english-3-level-21-quiz-v3w1",
+                      "questionText": "Build the story opening.",
+                      "type": "order",
+                      "words": [
+                        "One",
+                        "day",
+                        "a",
+                        "small",
+                        "dragon",
+                        "woke",
+                        "up"
+                      ],
+                      "correctAnswer": "One day a small dragon woke up"
                     },
                     {
-                      "questionId": "english-3-level-21-quiz-v2q7",
-                      "questionText": "Which sentence describes the setting?",
-                      "correctAnswer": "The forest was dark, cold and silent.",
-                      "type": "multiple-choice",
-                      "options": [
-                        "Kim solved the puzzle.",
-                        "The forest was dark, cold and silent.",
-                        "Kim liked her brother.",
-                        "\"Run!\" said Kim."
-                      ]
+                      "questionId": "english-3-level-21-quiz-v3w2",
+                      "questionText": "Build the sentence about the middle.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "middle",
+                        "of",
+                        "a",
+                        "story",
+                        "has",
+                        "a",
+                        "problem"
+                      ],
+                      "correctAnswer": "The middle of a story has a problem"
                     },
                     {
-                      "questionId": "english-3-level-21-quiz-v2q8",
-                      "questionText": "Which word helps move a story on in time?",
-                      "correctAnswer": "Later",
+                      "questionId": "english-3-level-21-quiz-v3t1",
+                      "questionText": "Read the text. True or false: the kite was blue.",
                       "type": "multiple-choice",
+                      "correctAnswer": "False",
                       "options": [
-                        "Chair",
-                        "Under",
-                        "Purple",
-                        "Later"
-                      ]
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Nimal took his red kite to the field. A strong wind pulled the string out of his hand, and the kite landed high in a tree. His sister held a long stick up to the branch and set the kite free."
+                    },
+                    {
+                      "questionId": "english-3-level-21-quiz-v3t2",
+                      "questionText": "Read the text. True or false: the sister solved the problem.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "True",
+                      "options": [
+                        "True",
+                        "False"
+                      ],
+                      "passage": "Nimal took his red kite to the field. A strong wind pulled the string out of his hand, and the kite landed high in a tree. His sister held a long stick up to the branch and set the kite free."
                     }
                   ]
                 },
@@ -49263,16 +50097,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-21-exam-v2q7",
-                      "questionText": "What should a good ending do?",
-                      "correctAnswer": "solve or settle the problem",
-                      "type": "multiple-choice",
-                      "options": [
-                        "list the spellings",
-                        "introduce five new characters",
-                        "start a new problem only",
-                        "solve or settle the problem"
-                      ]
+                      "questionId": "english-3-level-21-exam-v3w1",
+                      "questionText": "Build the sentence about the ending.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "end",
+                        "shows",
+                        "how",
+                        "the",
+                        "problem",
+                        "is",
+                        "solved"
+                      ],
+                      "correctAnswer": "The end shows how the problem is solved"
                     },
                     {
                       "questionId": "english-3-level-21-exam-v2t1",
@@ -49336,8 +50174,9 @@
                   "taskId": "english-3-level-22-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 300,
+                  "timeLimit": 480,
                   "content": "Let's practise what we just learned!",
+                  "yourTurn": "Write a simile about yourself, then a pair of lines that rhyme.",
                   "questions": [
                     {
                       "questionId": "english-3-level-22-quiz-v2q1",
@@ -49388,52 +50227,92 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-22-quiz-v2q5",
-                      "questionText": "Which two words often make a simile?",
-                      "correctAnswer": "like, as",
+                      "questionId": "english-3-level-22-quiz-v3m1",
+                      "questionText": "Match the words that rhyme.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "star",
+                          "right": "car"
+                        },
+                        {
+                          "left": "house",
+                          "right": "mouse"
+                        },
+                        {
+                          "left": "bell",
+                          "right": "shell"
+                        },
+                        {
+                          "left": "light",
+                          "right": "kite"
+                        }
+                      ],
+                      "correctAnswer": "star → car, house → mouse, bell → shell, light → kite"
+                    },
+                    {
+                      "questionId": "english-3-level-22-quiz-v3o1",
+                      "questionText": "Odd one out: which word does not rhyme with \"day\"?",
+                      "correctAnswer": "dog",
                       "type": "multiple-choice",
                       "options": [
-                        "in, on",
-                        "and, but",
-                        "like, as",
-                        "a, an"
+                        "grey",
+                        "dog",
+                        "way",
+                        "play"
                       ]
                     },
                     {
-                      "questionId": "english-3-level-22-quiz-v2q6",
-                      "questionText": "A group of lines in a poem is called a...",
-                      "correctAnswer": "verse",
-                      "type": "multiple-choice",
-                      "options": [
-                        "verse",
-                        "heading",
-                        "sentence",
-                        "chapter"
-                      ]
+                      "questionId": "english-3-level-22-quiz-v3w1",
+                      "questionText": "Build the simile about the moon.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "moon",
+                        "was",
+                        "like",
+                        "a",
+                        "silver",
+                        "coin"
+                      ],
+                      "correctAnswer": "The moon was like a silver coin"
                     },
                     {
-                      "questionId": "english-3-level-22-quiz-v2q7",
-                      "questionText": "Which finishes the simile: \"as cold as ___\"",
-                      "correctAnswer": "ice",
-                      "type": "multiple-choice",
-                      "options": [
-                        "fire",
-                        "soup",
-                        "toast",
+                      "questionId": "english-3-level-22-quiz-v3w2",
+                      "questionText": "Build the simile about hands.",
+                      "type": "order",
+                      "words": [
+                        "His",
+                        "hands",
+                        "were",
+                        "as",
+                        "cold",
+                        "as",
                         "ice"
-                      ]
+                      ],
+                      "correctAnswer": "His hands were as cold as ice"
                     },
                     {
-                      "questionId": "english-3-level-22-quiz-v2q8",
-                      "questionText": "Which finishes the simile: \"as busy as a ___\"",
-                      "correctAnswer": "bee",
+                      "questionId": "english-3-level-22-quiz-v3t1",
+                      "questionText": "Read the poem. True or false: \"sea\" rhymes with \"be\".",
                       "type": "multiple-choice",
+                      "correctAnswer": "True",
                       "options": [
-                        "wall",
-                        "sock",
-                        "bee",
-                        "stone"
-                      ]
+                        "True",
+                        "False"
+                      ],
+                      "passage": "The little boat went out to sea,\nas light as any leaf could be.\nIt danced upon the waves all day,\nand like a bird it flew away."
+                    },
+                    {
+                      "questionId": "english-3-level-22-quiz-v3t2",
+                      "questionText": "Read the poem. True or false: the boat is compared to a fish.",
+                      "type": "multiple-choice",
+                      "correctAnswer": "False",
+                      "options": [
+                        "True",
+                        "False"
+                      ],
+                      "passage": "The little boat went out to sea,\nas light as any leaf could be.\nIt danced upon the waves all day,\nand like a bird it flew away."
                     }
                   ]
                 },
@@ -49517,16 +50396,20 @@
                       ]
                     },
                     {
-                      "questionId": "english-3-level-22-exam-v2q7",
-                      "questionText": "Which finishes the rhyme: \"I saw a snail, it left a ___\"",
-                      "correctAnswer": "trail",
-                      "type": "multiple-choice",
-                      "options": [
-                        "mark",
-                        "line",
-                        "trail",
-                        "track"
-                      ]
+                      "questionId": "english-3-level-22-exam-v3w1",
+                      "questionText": "Build the simile about the baby.",
+                      "type": "order",
+                      "words": [
+                        "The",
+                        "baby",
+                        "was",
+                        "as",
+                        "quiet",
+                        "as",
+                        "a",
+                        "mouse"
+                      ],
+                      "correctAnswer": "The baby was as quiet as a mouse"
                     },
                     {
                       "questionId": "english-3-level-22-exam-v2t1",

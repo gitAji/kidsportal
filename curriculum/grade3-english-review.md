@@ -33,10 +33,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which word is a proper noun? → **Kavin** / boy / school / park
 3. Which word is a common noun? → **bridge** / Paris / Tuesday / Amara
 4. Find the noun: 'The cake smells sweet.' → **cake** / smells / sweet / The
-5. Which sentence uses capital letters correctly? → **We visited London in April.** / We visited london in April. / We visited London in april. / we visited London in april.
-6. Which group has only nouns? → **chair, lion, village** / chair, run, village / happy, lion, soft / sing, jump, clap
-7. Which noun names a place? 'My uncle drove a van to the market.' → **market** / uncle / van / drove
-8. A proper noun must always begin with... → **a capital letter** / a vowel / a full stop / a comma
+
+Match: Match each noun to what it names. nurse → a person; beach → a place; spoon → a thing; Paris → one special city
+
+Odd one out: which word is not a noun? → **quickly** / kitten / ladder / village
+
+Build: Build the sentence about Maya. → **Maya has a new bicycle**
+Build: Build the sentence about the boy. → **The boy found a shell on the beach**
+
+True or false: 'school' is a proper noun. → **False**
+True or false: 'Monday' needs a capital letter. → **True**
+
+Your turn: Write the names of three people, three places and three things. Which ones need a capital letter?
 
 **Exam**
 
@@ -46,7 +54,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which word could complete: "The ___ barked at the gate." → **puppy** / quickly / under / bright
 5. Which pair is a common noun and a matching proper noun? → **city and Chennai** / run and ran / big and small / Sam and Priya
 6. Which sentence is written correctly? → **My friend Ravi lives in Canada.** / My Friend ravi lives in canada. / My friend ravi lives in Canada. / my friend Ravi lives in canada.
-7. Which of these is NOT a noun? → **bravely** / pencil / kindness / island
+
+Build: Build the sentence about London. → **We went to London by train**
+
 8. (typed) Type the noun in this sentence: 'The baby laughed loudly.' → **baby**
 9. (typed) Type the proper noun: 'the girl called Asha reads.' → **Asha**
 10. (typed) Type the noun: 'She jumped over a puddle.' → **puddle**
@@ -80,10 +90,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Find the verb: 'The horse gallops across the hill.' → **gallops** / horse / across / hill
 3. Which word is the being verb in 'The soup is hot.'? → **is** / soup / hot / The
 4. Which verb completes: "Fish ___ in water." → **swim** / wet / pond / under
-5. Which verb matches: "She ___ a letter to Grandma." → **writes** / pencil / neat / paper
-6. Which group has only verbs? → **read, hop, shout** / read, happy, shout / tall, hop, red / bus, road, stop sign
-7. Which sentence is correct? → **The children are happy.** / The children is happy. / The children am happy. / The children be happy.
-8. Which sentence is missing a verb? → **The big brown bear.** / The bear sleeps. / The bear is big. / A bear ran away.
+
+Match: Match each animal to the verb it does. A bird → flies; A fish → swims; A frog → hops; A snake → slithers
+
+Odd one out: which word is not a verb? → **spoon** / climb / whisper / dance
+
+Build: Build the sentence about the baby. → **The baby is asleep**
+Build: Build the sentence about the goat. → **The goat eats green leaves**
+
+True or false: every sentence needs a verb. → **True**
+True or false: in 'We are tired.', the verb is 'tired'. → **False**
+
+Your turn: Act out three verbs. Ask someone to guess each one, then write them down.
 
 **Exam**
 
@@ -93,7 +111,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which being verb completes: "My shoes ___ under the bed." → **are** / is / am / was
 5. Which word in "Please close the door." is the verb? → **close** / Please / door / the
 6. Which verb is the strongest choice? "The lion ___ at the hunter." → **roared** / said / went / did
-7. Which sentence has a being verb and not a doing verb? → **My brother is tired.** / My brother kicks the ball. / My brother paints a fence. / My brother climbs trees.
+
+Build: Build the sentence about the children. → **The children were in the garden**
+
 8. (typed) Type the verb: 'The frog leaps into the pond.' → **leaps**
 9. (typed) Fill the gap with the right being verb (is, am or are): 'I ___ ready.' → **am**
 10. (typed) Type the verb: 'Grandpa snores loudly.' → **snores**
@@ -126,10 +146,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Find the adjective: 'She wore a red coat.' → **red** / wore / coat / She
 3. Which word does 'enormous' describe in 'An enormous whale swam past.'? → **whale** / swam / past / An
 4. Which adjective tells us about size? → **tiny** / purple / cheerful / noisy
-5. Which adjective tells us how someone feels? → **proud** / square / wooden / green
-6. Which is a noun phrase with an adjective? → **a sleepy puppy** / runs very fast / under the table / she is going
-7. Which adjective best describes ice? → **cold** / fluffy / spicy / loud
-8. Which sentence has two adjectives? → **The old man had a long beard.** / The man walked to the shop. / She sang and danced. / He saw a dog.
+
+Match: Match each thing to the adjective that fits it best. a lemon → sour; a feather → light; an oven → hot; a rock → hard
+
+Odd one out: which word is not an adjective? → **jumped** / shiny / gentle / enormous
+
+Build: Build the sentence about the ball. → **She kicked the red ball**
+Build: Build the sentence about the puppy. → **The puppy has soft ears**
+
+True or false: in 'a tall tree', the adjective is 'tree'. → **False**
+True or false: an adjective can tell us about colour. → **True**
+
+Your turn: Draw your favourite animal. Write three adjectives that describe it.
 
 **Exam**
 
@@ -139,7 +167,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which phrase gives the clearest picture? → **the tall, crooked tree** / the tree / a thing / that one
 5. Which two words are adjectives in 'the quick brown fox jumps'? → **quick and brown** / brown and fox / fox and jumps / the and quick
 6. Which phrase finishes the sentence with an adjective? "We climbed the ___ hill." → **steep** / slowly / climbing / top of
-7. Which noun would "juicy" best describe? → **orange** / brick / pencil / cloud
+
+Build: Build the sentence about the night. → **It was a cold night**
+
 8. (typed) Type the adjective: 'The hungry bird chirped.' → **hungry**
 9. (typed) Type the adjective: 'We found a golden coin.' → **golden**
 10. (typed) Type the noun that 'noisy' describes: 'The noisy lorry drove by.' → **lorry**
@@ -173,10 +203,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Find the adverb: 'The snail moved slowly.' → **slowly** / snail / moved / The
 3. In 'She sang beautifully.', the adverb tells us... → **how she sang** / when she sang / where she sang / who sang
 4. Which adverb tells us when? → **yesterday** / here / softly / neatly
-5. Which adverb tells us where? → **everywhere** / angrily / later / kindly
-6. Which adverb fits: "The baby slept ___." → **peacefully** / peaceful / peace / pieces
-7. Which word turns "careful" into an adverb? → **carefully** / carefulness / cared / caring
-8. Which adverb fits: "Finish your work, and ___ you can play." → **then** / green / happy / desk
+
+Match: Match each action to the adverb that fits it best. tiptoed → quietly; shouted → loudly; ran the race → quickly; smiled → happily
+
+Odd one out: which word does not tell us how? → **tomorrow** / gently / bravely / slowly
+
+Build: Build the sentence about the cat. → **The cat purred softly**
+Build: Build the sentence about the rain. → **The rain fell heavily on the roof**
+
+True or false: an adverb tells us more about a verb. → **True**
+True or false: 'soon' tells us where something happens. → **False**
+
+Your turn: Write two sentences about your morning. Use an adverb in each one.
 
 **Exam**
 
@@ -186,7 +224,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which sentence has an adverb telling us where? → **The children played outside.** / The children played happily. / The children played yesterday. / The children played a game.
 5. Which sentence uses an adverb correctly? → **He ran quickly to the bus.** / He ran quick to the bus. / He quick ran to the bus. / He ran quickness to the bus.
 6. Which of these is NOT an adverb? → **friend** / sadly / today / there
-7. Which adverb best fits: "The glass is thin, so hold it ___." → **gently** / roughly / wildly / carelessly
+
+Build: Build the sentence about the tortoise. → **The tortoise walked very slowly**
+
 8. (typed) Type the adverb: 'The tortoise walked slowly.' → **slowly**
 9. (typed) Type the adverb made from 'sad'. → **sadly**
 10. (typed) Type the adverb that tells us when: 'We will visit tomorrow.' → **tomorrow**
@@ -220,10 +260,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which pronoun can replace "my uncle"? "My uncle likes football." → **He** / It / They / She
 3. Which pronoun can replace "the apples"? "Wash the apples." → **them** / him / it / her
 4. Which pronoun can replace "my sister and I"? → **we** / they / them / she
-5. Which pronoun fits: "The kitten is lost. Can you find ___?" → **it** / they / we / I
-6. Which sentence about the book is correct? → **Mum gave the book to me.** / Mum gave the book to I. / Mum gave the book to we. / Mum gave the book to they.
-7. Which sentence about swimming is correct? → **She and I went swimming.** / Her and me went swimming. / Me and her went swimming. / Us went swimming.
-8. Why do writers use pronouns? → **to avoid repeating a noun** / to end a sentence / to show an action / to describe a colour
+
+Match: Match each noun to the pronoun that can replace it. the girl → she; the king → he; the pencil → it; the players → they
+
+Odd one out: which word is not a pronoun? → **lamp** / we / them / her
+
+Build: Build the sentence about the book. → **He gave the book to me**
+Build: Build the sentence about the park. → **We played with them in the park**
+
+True or false: a pronoun takes the place of a noun. → **True**
+True or false: we can use 'it' for Grandma. → **False**
+
+Your turn: Write three sentences about a friend. Use their name once, then use pronouns.
 
 **Exam**
 
@@ -233,7 +281,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which pronoun fits: "My grandad has a kite. The kite belongs to ___." → **him** / he / she / they
 5. Which word is NOT a pronoun? → **table** / we / her / it
 6. Which pronoun fits: "Dad and I are cooking. Come and help ___." → **us** / we / they / our
-7. Which pronoun shows something belongs to me? → **mine** / me / I / we
+
+Build: Build the sentence about helping. → **She asked us to help her**
+
 8. (typed) Type the pronoun: 'They are playing chess.' → **They**
 9. (typed) Replace 'the girl' with one pronoun: '___ is reading.' (The girl is reading.) → **She**
 10. (typed) Replace 'the two dogs' with one pronoun: 'I fed ___.' (I fed the two dogs.) → **them**
@@ -270,10 +320,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which sentence is a command? → **Wash your hands.** / Are your hands clean? / My hands are clean. / How clean they are!
 3. Which sentence is a statement? → **Owls hunt at night.** / Do owls hunt at night? / Look at the owl. / What a big owl!
 4. Which sentence is an exclamation? → **What a lovely day!** / Is it a lovely day? / Enjoy the day. / The day is lovely.
-5. Which mark ends this? "Can we go to the park" → **?** / . / ! / ,
-6. Which mark ends this? "My bag is on the chair" → **.** / ? / , / '
-7. Which sentence is punctuated correctly? → **How fast you run!** / How fast you run? / how fast you run! / How fast you run,
-8. Which sentence starts and ends correctly? → **The bell rang.** / the bell rang. / The bell rang / the bell rang
+
+Match: Match each sentence to its kind. The sun is a star. → statement; Where is my hat? → question; Sit down, please. → command; How tall you are! → exclamation
+
+Odd one out: which sentence is not a question? → **Close the window.** / Is it raining? / Who took my pen? / Can we go now?
+
+Build: Build the question about lunch. → **What did you eat for lunch**
+Build: Build the command about shoes. → **Please take off your shoes**
+
+True or false: a question ends with a question mark. → **True**
+True or false: 'Open your book.' is a question. → **False**
+
+Your turn: Write one statement, one question, one command and one exclamation about your home.
 
 **Exam**
 
@@ -283,7 +341,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which turns "You are ready." into a question? → **Are you ready?** / You are ready?. / Be ready. / How ready you are!
 5. Which turns "Can you sit down?" into a command? → **Sit down.** / Did you sit down? / You can sit down. / What a sit down!
 6. Which sentence has a mistake? → **where do you live.** / I live in Oslo. / Close the window. / What a tall tower!
-7. Which word often starts a command? → **a verb, such as Stop** / a name, such as Sam / the word Why / the word What
+
+Build: Build the exclamation about the cake. → **What a big cake that is**
+
 8. (typed) Type the mark that ends this sentence: 'Who took my pencil' → **?**
 9. (typed) Type the mark that ends this sentence: 'The train is late' → **.**
 10. (typed) Type the mark that ends this sentence: 'What a brilliant goal' → **!**
@@ -317,10 +377,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Choose the best word: "Would you like milk ___ juice?" → **or** / so / because / but
 3. Choose the best word: "He has a pencil ___ a ruler." → **and** / but / so / because
 4. Choose the best word: "The bag is small ___ very heavy." → **but** / or / so / because
-5. Choose the best word: "She was thirsty, ___ she drank some water." → **so** / or / because / but
-6. Choose the best word: "We clapped ___ the show was brilliant." → **because** / so / or / but
-7. Which sentence gives a reason? → **I smiled because I won.** / I smiled and waved. / I smiled or frowned. / I smiled but stayed quiet.
-8. Which sentence shows a difference? → **I ran fast, but I missed the bus.** / I ran fast and caught the bus. / I ran fast because I was late. / I was late, so I ran fast.
+
+Match: Match each start to its ending. I wore a coat → because it was cold.; It started to rain, → so we went inside.; You can have rice → or noodles.; The bag was small → but very heavy.
+
+Odd one out: which word is not a joining word? → **table** / and / but / because
+
+Build: Build the sentence about the dog. → **The dog barked because it was hungry**
+Build: Build the sentence about being tired. → **I was tired so I went to bed**
+
+True or false: 'because' gives a reason. → **True**
+True or false: 'or' shows the reason for something. → **False**
+
+Your turn: Write what you like and what you do not like. Join them with but.
 
 **Exam**
 
@@ -330,7 +398,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which best finishes: "Tom wanted to play, but..." → **he had a sore foot.** / he ran to the pitch happily. / so the ball. / and or because.
 5. Which best finishes: "The baby cried because..." → **she was hungry.** / so she was fed. / but the milk. / or a bottle.
 6. Which ending is correct? "I brushed my teeth..." → **and I went to bed.** / and because bed. / and or sleeping. / and but the bed.
-7. Which conjunction gives a choice? → **or** / and / so / because
+
+Build: Build the sentence about the hill. → **The hill was steep but we climbed it**
+
 8. (typed) Fill the gap with one joining word that gives a reason: 'She is happy ___ it is her birthday.' → **because**
 9. (typed) Fill the gap with one word that shows a difference: 'I can swim ___ I cannot dive.' → **but**
 10. (typed) Fill the gap with one word that offers a choice: 'Red ___ blue? Pick one.' → **or**
@@ -364,10 +434,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Choose the word: "Put on your socks ___ your shoes go on." → **before** / after / because / or
 3. Choose the word: "We went out ___ the rain had stopped." → **after** / during / or / but
 4. Choose the word: "Do not talk ___ your mouth is full." → **while** / or / so / but
-5. Which is a main clause? → **the dog barked** / when the dog barked / because the dog barked / after the dog barked
-6. Which is a subordinate clause? → **when the bell rings** / the bell rings / we go outside / the class is quiet
-7. In 'We cheered when she scored.', what is the subordinate clause? → **when she scored** / We cheered / she / cheered when
-8. Which sentence makes sense? → **I ate breakfast after I woke up.** / I ate breakfast while I was fast asleep. / I woke up after I ate breakfast in my sleep. / I put on my shoes before I had any feet.
+
+Match: Match each start to its ending. Wash your hands → before you eat.; We dried the dishes → after we washed them.; The phone rang → while I was in the bath.; Put up your umbrella → when it rains.
+
+Odd one out: which word does not tell us about time? → **under** / before / after / while
+
+Build: Build the sentence about teeth. → **Brush your teeth before you sleep**
+Build: Build the sentence about the bell. → **We went home after the bell rang**
+
+True or false: a main clause makes sense on its own. → **True**
+True or false: 'when I woke up' makes sense on its own. → **False**
+
+Your turn: Write what you do before school and after school.
 
 **Exam**
 
@@ -377,7 +455,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. How many clauses (parts with a verb) are in: "I smiled when I saw you."? → **2** / 1 / 0 / 4
 5. Which sentence is complete? → **When we arrived, it was dark.** / When we arrived. / Before the game. / While she was.
 6. In 'Because it snowed, school closed.', what is the main clause? → **school closed** / Because it snowed / it snowed / Because
-7. Which sentence means the same as "We ate, and then we played."? → **We played after we ate.** / We played before we ate. / We ate after we played. / We ate because we played.
+
+Build: Build the sentence about singing. → **Dad sings while he cooks**
+
 8. (typed) Fill the gap with one time word: 'Brush your teeth ___ you go to bed.' → **before**
 9. (typed) Type the time conjunction: 'We sang while we walked.' → **while**
 10. (typed) Type the verb in the subordinate clause: 'We left when it rained.' → **rained**
@@ -410,10 +490,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Choose the word: "The fish swim ___ the pond." → **in** / during / because / very
 3. Choose the word: "The picture hangs ___ the wall." → **on** / under of / while / so
 4. Choose the word: "No talking ___ the test." → **during** / under / between / behind
-5. Where is something that has a chair on one side and a desk on the other? → **between them** / under them / inside them / during them
-6. Find the preposition: 'The mouse hid behind the box.' → **behind** / mouse / hid / box
-7. Which phrase tells us when? → **after dinner** / near the shop / inside the tent / over the bridge
-8. Which sentence makes sense? → **The plane flew over the clouds.** / The plane flew during the clouds. / The plane flew because the clouds. / The plane flew while the clouds.
+
+Match: Match each thing to where you find it. A nest is → in a tree.; A rug is → on the floor.; Roots grow → under the ground.; The filling goes → between the bread.
+
+Odd one out: which word is not a preposition? → **jump** / behind / between / during
+
+Build: Build the sentence about the shoes. → **My shoes are under the bed**
+Build: Build the sentence about the bird. → **The bird sat on the fence**
+
+True or false: 'behind' tells us where something is. → **True**
+True or false: in 'under the table', the word 'table' is the preposition. → **False**
+
+Your turn: Put a toy in three places. Say where it is each time, then write the sentences.
 
 **Exam**
 
@@ -423,7 +511,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which fits: "The boat sailed ___ the bridge." → **under** / during / because / until
 5. Which sentence shows the cat is higher than the table? → **The cat is on the table.** / The cat is under the table. / The cat is beside the table. / The cat is behind the table.
 6. Which fits: "Lunch is ___ break and games." → **between** / into / through / onto
-7. Which group has only prepositions? → **in, under, after** / in, run, after / big, under, red / she, they, him
+
+Build: Build the sentence about hiding. → **He hid behind the door**
+
 8. (typed) Type the preposition: 'The keys are in my pocket.' → **in**
 9. (typed) Type the preposition: 'A spider crawled under the sofa.' → **under**
 10. (typed) Type the preposition that tells us when: 'We yawned during the speech.' → **during**
@@ -459,10 +549,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which letter is a consonant? → **r** / a / i / u
 3. Choose: "I saw ___ owl." → **an** / a / and / are
 4. Choose: "She has ___ pet rabbit." → **a** / an / at / as
-5. Choose: "He ate ___ orange." → **an** / a / am / or
-6. Which food is written correctly? → **an ice cream** / a ice cream / an banana / an car
-7. Which vehicle is written correctly? → **a yellow bus** / an yellow bus / a apple / a engine
-8. Which word needs "an" before it? → **island** / house / garden / pencil
+
+Match: Match "a" or "an" with the right words. an → goes before owl; a → goes before goat; a vowel → e; a consonant → t
+
+Odd one out: which word does not take "an"? → **banana** / apple / orange / umbrella
+
+Build: Build the sentence about the ant. → **An ant sat on a leaf**
+Build: Build the sentence about lunch. → **I ate an egg for lunch**
+
+True or false: we say 'a hour'. → **False**
+True or false: we say 'a unicorn'. → **True**
+
+Your turn: Find five things in your room. Write each one with a or an.
 
 **Exam**
 
@@ -472,7 +570,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Choose: "It was ___ big adventure." → **a** / an / am / at
 5. Which sentence is correct? → **I drew an ant and a bee.** / I drew a ant and a bee. / I drew an ant and an bee. / I drew a ant and an bee.
 6. Which word needs "a" before it? → **window** / egg / arrow / inch
-7. Why do we say "an exciting day"? → **exciting starts with a vowel sound** / day starts with a vowel / it is a long sentence / exciting is a verb
+
+Build: Build the sentence about the zoo. → **We saw an elephant at the zoo**
+
 8. (typed) Type a or an: '___ elephant' → **an**
 9. (typed) Type a or an: '___ tiger' → **a**
 10. (typed) Type a or an: '___ honest child' (the h is silent) → **an**
@@ -507,10 +607,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. What does "super" mean in "superhuman"? → **more than usual** / against / self / under
 3. What does "anti" mean in "antifreeze"? → **against** / bigger / self / again
 4. What does "auto" mean in "autobiography"? → **self** / against / above / half
-5. Which word means the opposite direction to clockwise? → **anticlockwise** / superclockwise / autoclockwise / clockwisely
-6. Which word means a very large shop? → **supermarket** / antimarket / automarket / marketing
-7. Which word means your own signature for a fan? → **autograph** / supergraph / antigraph / paragraph
-8. Which prefix makes a new word with "hero"? → **super** / auto / graph / ing
+
+Match: Match each word to what it means. supermarket → a very big shop; anticlockwise → against the way a clock turns; autograph → your own name written by you; superstar → a very famous star
+
+Odd one out: which word does not start with a prefix? → **sugar** / superman / antiseptic / autopilot
+
+Build: Build the sentence about the prefix. → **A prefix goes at the start of a word**
+Build: Build the sentence about the car. → **The car can drive on autopilot**
+
+True or false: 'anti' means 'against'. → **True**
+True or false: a prefix goes at the end of a word. → **False**
+
+Your turn: Invent a new word with super, anti or auto. Draw it and say what it means.
 
 **Exam**
 
@@ -520,7 +628,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. A door that opens by itself is... → **automatic** / antimatic / supermatic / matching
 5. Which word uses the prefix "anti"? → **antivirus** / ant / antelope / uncle
 6. What is the root word in "superstar"? → **star** / super / per / tar
-7. Which prefix means "against"? → **anti** / auto / super / pre
+
+Build: Build the sentence about meaning. → **A prefix changes the meaning of a word**
+
 8. (typed) Add a prefix to 'market' to make the name of a very big shop. → **supermarket**
 9. (typed) Add a prefix to 'clockwise' to mean the other way round. → **anticlockwise**
 10. (typed) Type the prefix in 'autograph'. → **auto**
@@ -554,10 +664,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which word is in the same family as "sign"? → **signal** / sing / sigh / sit
 3. Which word is the root of "unhappiness"? → **happy** / ness / un / pin
 4. Which word does NOT belong to the family of "kind"? → **king** / kindness / unkind / kindly
-5. Which word means "a person who teaches"? → **teacher** / teaching / taught / teaches
-6. Which group is one word family? → **paint, painter, painting** / paint, pant, point / paint, brush, colour / paint, paid, pain
-7. Which word is the root of "slowly"? → **slow** / low / slowl / owl
-8. What do words in a family share? → **part of their meaning** / their first letter only / the same number of letters / a capital letter
+
+Match: Match each word to its family. painter → paint; farming → farm; helpful → help; teacher → teach
+
+Odd one out: which word is not in the same family? → **plate** / player / playful / replay
+
+Build: Build the sentence about the player. → **The player plays a playful game**
+Build: Build the sentence about families. → **Words in a family share a root**
+
+True or false: 'helper' and 'helpless' share a root. → **True**
+True or false: 'car' and 'carpet' are in the same word family. → **False**
+
+Your turn: Choose a root word such as jump or read. Write as many family words as you can.
 
 **Exam**
 
@@ -567,7 +685,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which word completes: "Thank you for being so ___." (help) → **helpful** / helper / helping / helped
 5. Which word belongs to the family of "heart"? → **heartless** / hearing / heater / earth
 6. Which word means "without care"? → **careless** / careful / caring / carer
-7. The words "decide" and "decision" are both about... → **choosing** / sleeping / counting / eating
+
+Build: Build the sentence about the painter. → **The painter painted a painting**
+
 8. (typed) Type the root word of 'jumping'. → **jump**
 9. (typed) Type the root word of 'unhelpful'. → **help**
 10. (typed) Make a word meaning 'a person who sings'. → **singer**
@@ -601,10 +721,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which spelling means "to think something is true"? → **believe** / beleive / belive / beleave
 3. Which is the right spelling of the word for a two-wheeler you pedal? → **bicycle** / bycicle / bicicle / bycycle
 4. Which spelling means "to take in air"? → **breathe** / breeth / brethe / breatthe
-5. Which spelling names the chart that shows the months? → **calendar** / calender / calandar / callendar
-6. Which spelling means "land with water all around"? → **island** / iland / islend / ilsand
-7. Which spelling names the place where you borrow books? → **library** / libary / liberry / librery
-8. Which spelling means "sixty seconds"? → **minute** / minit / minnute / minutte
+
+Match: Match each word to its meaning. island → land with water all around; library → a place with books to borrow; calendar → it shows the days and months; centre → the middle
+
+Odd one out: which word is spelt wrongly? → **beleive** / different / bicycle / breathe
+
+Build: Build the sentence about the island. → **We sailed to a small island**
+Build: Build the sentence about the library. → **I borrow books from the library**
+
+True or false: 'favourite' is spelt correctly. → **True**
+True or false: 'seperate' is spelt correctly. → **False**
+
+Your turn: Pick three words from this unit. Look, say, cover, write and check each one.
 
 **Exam**
 
@@ -614,7 +742,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which spelling means "something you did not expect"? → **surprise** / suprise / surprize / surprice
 5. Which spelling completes "walk ___ the door"? → **through** / throug / throuh / thrugh
 6. Which spelling names the second month? → **February** / Febuary / Februry / Febrary
-7. Which spelling means "how strong something is"? → **strength** / strenth / strengh / stregnth
+
+Build: Build the sentence about practice. → **I practise my spellings every week**
+
 8. (typed) Spell the word for the number after seven. It starts with 'e'. → **eight**
 9. (typed) Type the name of the place where you borrow books. → **library**
 10. (typed) Spell the word for the middle of a circle. It starts with 'c' and ends with 're'. → **centre**
@@ -649,10 +779,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. What is the past tense of "run"? → **ran** / runned / runs / running
 3. What is the past tense of "see"? → **saw** / seed / sees / seeing
 4. Which sentence is in the past tense? → **We visited the farm.** / We visit the farm. / We are visiting the farm. / We will visit the farm.
-5. Which sentence is in the present tense? → **The baby cries.** / The baby cried. / The baby was crying. / The baby will cry.
-6. Choose: "Yesterday I ___ a letter." → **wrote** / write / writes / writed
-7. Choose: "Every day, Sam ___ to school." → **walks** / walk / to walk / walking
-8. Choose: "Last night we ___ pasta." → **ate** / eat / eated / eats
+
+Match: Match each verb to its past tense. walk → walked; go → went; eat → ate; sing → sang
+
+Odd one out: which verb is not in the past tense? → **jumps** / played / found / swam
+
+Build: Build the sentence about yesterday. → **Yesterday we went to the beach**
+Build: Build the sentence about Sam. → **Sam walks to school every day**
+
+True or false: the past tense of 'go' is 'goed'. → **False**
+True or false: 'She runs.' is in the present tense. → **True**
+
+Your turn: Write one thing you did yesterday and one thing you do every day.
 
 **Exam**
 
@@ -662,7 +800,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which sentence is correct? → **She took the bus yesterday.** / She taked the bus yesterday. / She take the bus yesterday. / She takes the bus yesterday.
 5. Which sentence keeps the same tense all the way? → **I opened the box and found a map.** / I opened the box and find a map. / I open the box and found a map. / I opening the box and found a map.
 6. Change to past: "He goes home." → **He went home.** / He goed home. / He gone home. / He going home.
-7. Change to present: "They swam." → **They swim.** / They swum. / They swimmed. / They will swim.
+
+Build: Build the sentence about the apple. → **I ate an apple this morning**
+
 8. (typed) Type the past tense of 'jump'. → **jumped**
 9. (typed) Type the past tense of 'give'. → **gave**
 10. (typed) Type the past tense of 'make'. → **made**
@@ -696,10 +836,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Choose: "They ___ gone home." → **have** / has / was / does
 3. Choose: "I have ___ that film." → **seen** / saw / see / sees
 4. Choose: "Mum has ___ a cake." → **baked** / bake / baking / bakes
-5. Which sentence is in the present perfect? → **I have washed the car.** / I washed the car. / I wash the car. / I will wash the car.
-6. Which sentence about the poem is correct? → **She has written a poem.** / She have written a poem. / She has wrote a poem. / She has writing a poem.
-7. Which sentence about the sea is correct? → **We have been to the sea.** / We has been to the sea. / We have be to the sea. / We have was to the sea.
-8. Change "He went out." to the present perfect. → **He has gone out.** / He has went out. / He have gone out. / He is gone outing.
+
+Match: Match each question to its answer. Why is she sad? → She has lost her toy.; Why are you full? → I have eaten a big lunch.; Why is the tree bare? → Its leaves have fallen.; Why is the path wet? → It has been raining.
+
+Odd one out: which one does not use "has"? → **they** / he / she / it
+
+Build: Build the sentence about homework. → **I have finished my homework**
+Build: Build the sentence about the window. → **Someone has opened the window**
+
+True or false: we say 'They has gone.' → **False**
+True or false: we say 'She has gone.' → **True**
+
+Your turn: Write three things you have done today. Start each one with I have.
 
 **Exam**
 
@@ -709,7 +857,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Choose: "She has ___ three books." → **read** / reads / readed / reading
 5. Which shows the window is still broken now? → **Someone has broken the window.** / Someone will break the window. / Someone breaks windows. / Someone is going to break it.
 6. Which sentence is NOT in the present perfect? → **They played chess.** / They have played chess. / He has played chess. / We have played chess.
-7. Change "We do our jobs." to the present perfect. → **We have done our jobs.** / We have did our jobs. / We has done our jobs. / We done our jobs.
+
+Build: Build the sentence about the film. → **We have seen this film before**
+
 8. (typed) Type has or have: 'My friends ___ arrived.' → **have**
 9. (typed) Type has or have: 'It ___ stopped raining.' → **has**
 10. (typed) Fill the gap with the right form of 'take': 'Someone has ___ my seat.' → **taken**
@@ -743,10 +893,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. What is the short form of "did not"? → **didn't** / did'nt / didnt / di'dnt
 3. What is the short form of "she is"? → **she's** / shes / sh'es / shes'
 4. What does "we'll" mean? → **we will** / we were / we have / we are
-5. Which shows the tail belonging to one cat? → **the cat's tail** / the cats tail / the cats' tail / the cat tail's
-6. Which sentence shows that the shoes belong to Ben? → **Ben's shoes are muddy.** / Bens shoes are muddy. / Bens' shoes are muddy. / Ben's shoe's are muddy.
-7. Which is just a plural and needs no apostrophe? → **three apples** / three apple's / three apples' / three appl'es
-8. What is the short form of "cannot"? → **can't** / ca'nt / cant / cann't
+
+Match: Match each long form to its short form. can not → can’t; it is → it’s; we are → we’re; I will → I’ll
+
+Odd one out: which word uses the apostrophe wrongly? → **apple's for sale** / Meera's bag / the dog's bone / isn't
+
+Build: Build the sentence about the hat. → **Ravi's hat is on the chair**
+Build: Build the sentence about not knowing. → **I don't know the answer**
+
+True or false: 'don't' is short for 'do not'. → **True**
+True or false: we write 'three cat's' for three cats. → **False**
+
+Your turn: Write three things that belong to people in your family, like Dad’s cup.
 
 **Exam**
 
@@ -756,7 +914,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which sentence shows that the bag belongs to one girl? → **The girl's bag is red.** / The girls bag is red. / The girl bag's is red. / The gir'ls bag is red.
 5. Which sentence writes "two pens" correctly? → **I bought two pens.** / I bought two pen's. / I bought two pens'. / I bought two pe'ns.
 6. Which sentence is missing its apostrophes? → **Its a sunny day, isnt it?** / It's a sunny day. / Sam's kite flew. / We're ready.
-7. In "Dad's car", the apostrophe shows... → **the car belongs to Dad** / there are many dads / a letter is silent / Dad is asking a question
+
+Build: Build the sentence about the kite. → **The girl's kite can't fly**
+
 8. (typed) Write the short form of 'is not'. → **isn't**
 9. (typed) Write the short form of 'we are'. → **we're**
 10. (typed) Write 'the toy of the baby' using an apostrophe: 'the ___ toy' → **baby's**
@@ -790,10 +950,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which shopping sentence is correct? → **We need flour, eggs and milk.** / We need flour eggs and milk. / We need, flour eggs and milk. / We need flour, eggs, and, milk.
 3. How many commas does this need? "I have a cat a dog and a fish." → **1** / 0 / 3 / 4
 4. Where does the comma go? "Tom Sam and Ali ran." → **after Tom** / after and / after Ali / after ran
-5. Which sentence lists three actions correctly? → **She sang, danced and clapped.** / She, sang danced and clapped. / She sang danced, and clapped. / She sang danced and, clapped.
-6. Which mark separates items in a list? → **comma** / full stop / question mark / apostrophe
-7. Which word usually comes before the last item? → **and** / the / is / on
-8. Which sentence lists the flag colours correctly? → **The flag is black, yellow and red.** / The flag is, black yellow and red. / The flag is black yellow, and, red. / The flag, is black yellow and red.
+
+Match: Match each list to what it is a list of. red, blue and green → colours; cat, dog and rabbit → pets; apple, mango and grape → fruit; Monday, Tuesday and Friday → days
+
+Odd one out: which list is punctuated wrongly? → **pens pencils, and, rulers** / pens, pencils and rulers / milk, eggs and bread / Sam, Ali and Jo
+
+Build: Build the rule about commas. → **Commas go between the items in a list**
+Build: Build the rule about the last item. → **We write and before the last item**
+
+True or false: commas separate the items in a list. → **True**
+True or false: we put a comma after every word in a list. → **False**
+
+Your turn: Write a shopping list as one sentence. Use commas and and.
 
 **Exam**
 
@@ -803,7 +971,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which list has one item more than "apples, figs and dates"? → **apples, figs, limes and dates** / apples and figs / apples, figs and dates / dates
 5. Which sentence about washing is correct? → **He washed, dried and folded the shirt.** / He washed dried and folded the shirt. / He, washed dried and folded the shirt. / He washed dried, and folded, the shirt.
 6. Why do we need the commas in "cheese, cake and juice"? → **to show cheese and cake are two things** / to ask a question / to show who is speaking / to end the sentence
-7. Which sentence has a mistake? → **I can see a bus a taxi, and a van.** / I can see a bus, a taxi and a van. / I can see a bus and a van. / I can see a taxi.
+
+Build: Build the sentence about lists. → **Commas stop the items running into each other**
+
 8. (typed) Type the mark that is missing: 'I ate rice___ dal and yoghurt.' → **,**
 9. (typed) Type the word that usually goes before the last item: 'pens, paper ___ glue' → **and**
 10. (typed) How many commas are needed? 'We need nails wood and a hammer.' Type a number. → **1**
@@ -837,10 +1007,18 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which sentence is punctuated correctly? → **"I am hungry," said Jo.** / I am hungry, "said Jo." / "I am hungry, said Jo. / I am hungry said "Jo".
 3. Which question from Dad is punctuated correctly? → **Dad asked, "Are you ready?"** / Dad asked, Are you ready? / "Dad asked, Are you ready?" / Dad asked, "Are you ready"?
 4. What are the spoken words in: "Sit here," said Gran. → **Sit here** / said Gran / Gran / here said
-5. Who is speaking? "Look at me!" cried Zara. → **Zara** / me / Look / nobody
-6. Which shows a question being spoken? → **"Is it far?" asked Omar.** / "It is far," said Omar. / Omar said it was far. / Omar asked about it.
-7. What starts when a different person speaks? → **a new line** / a new book / a new letter only / a new title
-8. Which has the capital letter in the right place? → **He said, "We won."** / He said, "we won." / he said, "we Won." / He said, "we Won."
+
+Match: Match what was said to who might say it. "Open your books." → a teacher; "Say aah." → a doctor; "Fasten your seat belts." → a pilot; "Your bread is fresh." → a baker
+
+Odd one out: which sentence is punctuated wrongly? → **Come here said Mum.** / "Come here," said Mum. / "I can swim," said Ali. / "Where is it?" asked Jo.
+
+Build: Build the sentence Gran said. → **"Time for tea," said Gran.**
+Build: Build the question Tom asked. → **"Can I play?" asked Tom.**
+
+True or false: speech marks go around the words someone says. → **True**
+True or false: a new speaker stays on the same line. → **False**
+
+Your turn: Draw two people talking. Write what each one says with speech marks.
 
 **Exam**
 
@@ -850,7 +1028,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. What is missing here? "I have finished said Leo. → **a comma and closing speech marks** / a capital letter / a question mark / nothing is missing
 5. Where does the comma go in: Amma said "Eat your greens." → **after said** / after Eat / after Amma / after greens
 6. Which word is a good choice instead of "said" for a very quiet voice? → **whispered** / yelled / roared / bellowed
-7. Another name for speech marks is... → **inverted commas** / apostrophes / brackets / full stops
+
+Build: Build the sentence Dad said. → **"Wear your coat," said Dad.**
+
 8. (typed) Type only the spoken words: "Wait for me," called Kim. (Leave out the comma.) → **Wait for me**
 9. (typed) Type the name of the speaker: "Good night," said Noah. → **Noah**
 10. (typed) Another name for speech marks is inverted ___. → **commas**
@@ -886,10 +1066,22 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Read: "Honey bees live in a hive." Where do honey bees live? → **in a hive** / in a nest of sticks / in a pond / in a burrow
 3. Read: "The museum opens at 10 and closes at 5. Entry is free." What time does it close? → **5** / 10 / 12 / 3
 4. Read: "Penguins cannot fly. They are strong swimmers." What is this mostly about? → **penguins** / aeroplanes / swimming pools / the weather
-5. Which should you look at first when skimming? → **the title and headings** / the last word / every comma / the page number only
-6. You want to find a phone number on a poster. You should... → **scan for numbers** / read every word twice / skim the pictures / close your eyes
-7. Read: "Maya planted beans on Monday. A shoot appeared on Friday." When did the shoot appear? → **Friday** / Monday / Sunday / Maya
-8. Which heading would tell you what an animal eats? → **Food** / Home / Size / Babies
+
+Match: Match each reading job to the best way to do it. Find a date → scan; Find what a page is about → skim; Find a name in a list → look for its first letter; Choose a library book → read the title and headings
+
+Odd one out: which one do you not look at when you skim? → **every single word** / the title / the headings / the first lines
+
+Build: Build the sentence about scanning. → **Scan the page to find one fact**
+Build: Build the sentence about skimming. → **Skim the page to find the main idea**
+
+Reading text:
+
+> Elephants are the largest animals that live on land. An elephant uses its long trunk to pick up food and to drink water. Elephants live in groups. The oldest female usually leads the group.
+
+Read the text. True or false: elephants live alone. → **False**
+Read the text. True or false: an elephant drinks with the help of its trunk. → **True**
+
+Your turn: Find a page in a book. Skim it and tell someone what it is about in one sentence.
 
 **Exam**
 
@@ -899,7 +1091,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Read: "Frogs begin as eggs. The eggs hatch into tadpoles. Tadpoles grow legs." What hatches from the eggs? → **tadpoles** / frogs with legs / fish / leaves
 5. Read: "Frogs begin as eggs. The eggs hatch into tadpoles. Tadpoles grow legs." Which title fits best? → **How a Frog Grows** / My Favourite Pond / Fishing for Beginners / Why Legs Are Useful
 6. Read: "Sports day is on 12 June. Bring water and a hat." What should you bring? → **water and a hat** / a book and a pen / lunch money / a coat and gloves
-7. Scanning is best for... → **finding one fact** / enjoying a whole story / learning a poem by heart / writing a letter
+
+Build: Build the sentence about headings. → **Headings tell us what a part is about**
+
 8. (typed) Read: 'Arun has a parrot called Kiki.' Type the parrot's name. → **Kiki**
 9. (typed) Read: 'The shop sells bread, jam and tea.' Type the drink the shop sells. → **tea**
 10. (typed) Read: 'Our class has 28 pupils.' Type the number of pupils. → **28**
@@ -932,10 +1126,22 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. When should you start a new paragraph? → **when the idea changes** / after every word / when the pencil is blunt / after every comma
 3. Which heading fits: "Elephants drink with their trunks. They eat leaves and fruit." → **What Elephants Eat and Drink** / Where Elephants Sleep / Elephants in Stories / Baby Elephants
 4. Which sentence does NOT belong in a paragraph about dogs? → **Volcanoes can erupt.** / Dogs wag their tails. / Puppies need sleep. / Some dogs herd sheep.
-5. What does a heading tell the reader? → **what the section is about** / who owns the book / how to spell / what time it is
-6. Which is a good subheading in a text about the Sun? → **How Hot Is It?** / My Lunch Box / The End of Term / Chapter Pencil
-7. A story moves from the morning to the night. What should the writer do? → **start a new paragraph** / use a capital for every word / remove the verbs / write a list
-8. Which sentence would best begin a paragraph about rain? → **Rain is important for many reasons.** / Also it does that. / So there. / Because of them.
+
+Match: Match each heading to the sentence under it. Food → Pandas eat bamboo.; Home → Pandas live in mountain forests.; Body → Pandas have black and white fur.; Babies → A new panda cub is tiny.
+
+Odd one out: which sentence does not belong in a paragraph about the sea? → **My pencil is yellow.** / Waves roll on to the sand. / Many fish swim in the sea. / The water is salty.
+
+Build: Build the sentence about paragraphs. → **A paragraph is about one idea**
+Build: Build the sentence about a new paragraph. → **Start a new paragraph when the place changes**
+
+Reading text:
+
+> Looking after a plant. A plant needs water, light and air. Put it near a window so that it gets sunlight. Water it when the soil feels dry.
+
+Read the text. True or false: a good heading for it is "Looking after a plant". → **True**
+Read the text. True or false: the plant should be kept in a dark cupboard. → **False**
+
+Your turn: Write a heading and three sentences about an animal you know.
 
 **Exam**
 
@@ -945,7 +1151,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. What is the job of a subheading? → **to name a smaller part of a text** / to end a story / to show someone speaking / to join two clauses
 5. Which pair belongs in the same paragraph? → **Owls have large eyes. They can see well in dim light.** / Owls have large eyes. I like pizza. / The bus was late. Fish have scales. / We play tennis. Paris is a city.
 6. A text has the headings Habitat, Diet and Babies. Where would you read what it eats? → **Diet** / Habitat / Babies / the title only
-7. Why do writers use paragraphs? → **to make ideas easier to follow** / to make every sentence longer / to avoid using verbs / to hide information
+
+Build: Build the sentence about subheadings. → **A subheading names a smaller part**
+
 8. (typed) A group of sentences about one idea is called a ___. → **paragraph**
 9. (typed) A title above a section of writing is called a ___. → **heading**
 10. (typed) Read the heading 'What Whales Eat'. Type the animal the section is about (one word, plural). → **whales**
@@ -979,10 +1187,22 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Who are the characters? → **the people or animals in the story** / the letters of the alphabet only / the page numbers / the headings
 3. Which part usually has the problem? → **the middle** / the title / the front cover / the contents page
 4. Which is the best story opening? → **One stormy night, Asha heard a knock.** / Then they all went home happy. / And that was that. / So she fixed it.
-5. Which is the best ending? → **From then on, the friends shared the swing.** / Once upon a time, there was a swing. / Suddenly, the rope snapped. / There lived two friends.
-6. Which sentence introduces a problem? → **When he looked, the map had gone.** / The village was beside a lake. / They all lived happily. / Ben was eight years old.
-7. Which sentence describes the setting? → **The forest was dark, cold and silent.** / "Run!" said Kim. / Kim solved the puzzle. / Kim liked her brother.
-8. Which word helps move a story on in time? → **Later** / Purple / Chair / Under
+
+Match: Read the text. Match each part of the story to what happens. Characters → Nimal and his sister; Setting → a field on a windy day; Problem → the kite is stuck in a tree; Ending → the kite is set free
+
+Odd one out: which one is not a good way to start a story? → **And that is why we went home at last.** / One snowy morning, Leo opened the door. / Deep in the forest lived a tiny fox. / Long ago, a girl found a golden key.
+
+Build: Build the story opening. → **One day a small dragon woke up**
+Build: Build the sentence about the middle. → **The middle of a story has a problem**
+
+Reading text:
+
+> Nimal took his red kite to the field. A strong wind pulled the string out of his hand, and the kite landed high in a tree. His sister held a long stick up to the branch and set the kite free.
+
+Read the text. True or false: the kite was blue. → **False**
+Read the text. True or false: the sister solved the problem. → **True**
+
+Your turn: Draw a story in three boxes: beginning, middle and end. Write one sentence under each.
 
 **Exam**
 
@@ -992,7 +1212,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which sentence shows how a character feels without using "sad"? → **Tears rolled down his cheeks.** / He had a blue shirt. / He walked to school. / His bag was full.
 5. Which makes the sentence more exciting? "The dragon came." → **With a mighty roar, the dragon swooped down.** / The dragon came here. / A dragon did come. / The dragon. Came.
 6. Which time phrase starts a new part of a story well? → **The next morning,** / Because of the, / Under very, / And but,
-7. What should a good ending do? → **solve or settle the problem** / introduce five new characters / start a new problem only / list the spellings
+
+Build: Build the sentence about the ending. → **The end shows how the problem is solved**
+
 8. (typed) The people and animals in a story are called the ___. → **characters**
 9. (typed) Where and when a story happens is called the ___. → **setting**
 10. (typed) A story has a beginning, a middle and an ___. → **end**
@@ -1026,10 +1248,25 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 2. Which word rhymes with "night"? → **kite** / nine / nest / neat
 3. Which pair of words rhyme? → **tree and bee** / tree and leaf / sun and sand / dog and dig
 4. Which sentence is a simile? → **The boy ran like the wind.** / The boy ran to the shop. / The boy likes running. / The wind was cold.
-5. Which two words often make a simile? → **like, as** / and, but / a, an / in, on
-6. A group of lines in a poem is called a... → **verse** / sentence / chapter / heading
-7. Which finishes the simile: "as cold as ___" → **ice** / toast / soup / fire
-8. Which finishes the simile: "as busy as a ___" → **bee** / stone / sock / wall
+
+Match: Match the words that rhyme. star → car; house → mouse; bell → shell; light → kite
+
+Odd one out: which word does not rhyme with "day"? → **dog** / play / way / grey
+
+Build: Build the simile about the moon. → **The moon was like a silver coin**
+Build: Build the simile about hands. → **His hands were as cold as ice**
+
+Reading text:
+
+> The little boat went out to sea,
+> as light as any leaf could be.
+> It danced upon the waves all day,
+> and like a bird it flew away.
+
+Read the poem. True or false: "sea" rhymes with "be". → **True**
+Read the poem. True or false: the boat is compared to a fish. → **False**
+
+Your turn: Write a simile about yourself, then a pair of lines that rhyme.
 
 **Exam**
 
@@ -1039,7 +1276,9 @@ The first answer shown in **bold** is the one marked correct; the app shuffles t
 4. Which sentence is NOT a simile? → **I would like some water.** / The water was like glass. / He is as strong as an ox. / The moon was like a coin.
 5. Which word rhymes with "bear"? → **chair** / beer / bean / bar
 6. Why do poets use similes? → **to help the reader picture something** / to make a list / to ask for help / to end a paragraph
-7. Which finishes the rhyme: "I saw a snail, it left a ___" → **trail** / line / track / mark
+
+Build: Build the simile about the baby. → **The baby was as quiet as a mouse**
+
 8. (typed) Type a word from this line that rhymes with 'rain': 'The train went by.' → **train**
 9. (typed) Fill the gap with one word to make a simile: 'as white ___ snow' → **as**
 10. (typed) A comparison using like or as is called a ___. → **simile**

@@ -35,6 +35,21 @@ export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, au
   );
 }
 
+// The text a reading question is about.
+export function Passage({ text, lang }) {
+  return (
+    <div className="mb-4 flex items-start gap-3 rounded-2xl border-2 border-sky-200 bg-sky-50 p-4">
+      <p className="flex-1 min-w-0 whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-800">{text}</p>
+      <AudioPlayer
+        text={text}
+        lang={lang}
+        icon={<FaVolumeUp />}
+        customClassName="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-white text-sky-700 hover:bg-sky-100"
+      />
+    </div>
+  );
+}
+
 // Multiple-choice tiles. `reveal` shows the right answer once no retry is left.
 export function Options({ options, correctAnswer, selected, answered, correct, reveal, lang, onSelect }) {
   const items = (options || []).filter(o => o !== null && o !== undefined && String(o).trim() !== '');
