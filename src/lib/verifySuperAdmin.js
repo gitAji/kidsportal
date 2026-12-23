@@ -19,7 +19,8 @@ export async function verifySuperAdmin(request) {
         const decoded = await adminAuth.verifyIdToken(idToken);
         const email = decoded.email?.toLowerCase();
 
-        if (email && SUPER_ADMIN_EMAILS.includes(email)) {
+        // Unverified addresses don't count: anyone can register one.
+        if (decoded.email_verified && email && SUPER_ADMIN_EMAILS.includes(email)) {
             return { uid: decoded.uid, email };
         }
 

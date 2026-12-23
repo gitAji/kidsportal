@@ -41,8 +41,8 @@ function remember(key, audio) {
 }
 
 function cacheFile(key) {
-    if (!adminDb) return null;
-    const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'kidsportal-afc7a.firebasestorage.app';
+    const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+    if (!adminDb || !bucket) return null;
     return getStorage().bucket(bucket).file(`tts/${key}.wav`);
 }
 
