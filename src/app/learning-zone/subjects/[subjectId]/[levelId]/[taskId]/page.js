@@ -22,7 +22,7 @@ import { db } from '@/firebase/config';
 import MinimalBackButton from '../../../../../components/child/MinimalBackButton';
 import { trackEvent } from '../../../../../utils/trackEvent';
 import { getNarrationLang } from '../../../../../utils/narrationLang';
-import { cleanLabel, isRightAnswer } from '../../../../../utils/lessonText';
+import { cleanLabel, isOpenAnswer, isRightAnswer } from '../../../../../utils/lessonText';
 import { isBonusLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 
@@ -273,6 +273,7 @@ export default function TaskContentPage() {
     // Spelling and punctuation answers are strict: the AI grader forgives them.
     if (currentQuestion.type === 'identification' && !currentQuestion.strict && !isCorrect && answerToCheck.length > 0) {
       setIsCheckingAnswer(true);
+      let graded = false;
       try {
         const aiRes = await fetch('/api/evaluate-answer', {
           method: 'POST',
@@ -286,6 +287,7 @@ export default function TaskContentPage() {
         const aiEvaluation = await aiRes.json();
 
         if (aiEvaluation && typeof aiEvaluation.isCorrect !== 'undefined') {
+          graded = true;
           isCorrect = aiEvaluation.isCorrect;
           message = aiEvaluation.feedback || (isCorrect ? 'Awesome! 🌟 +10 pts' : 'Oops! Try again 💪');
         }
@@ -293,13 +295,25 @@ export default function TaskContentPage() {
         console.error("AI Evaluation failed, falling back to basic check", err);
       }
       setIsCheckingAnswer(false);
+      // Without the grader, a sentence in the child's own words would always be
+      // marked wrong, so the child compares it with the model answer instead.
+      if (!graded && isOpenAnswer(currentQuestion)) {
+        setFeedbackMessage({ type: 'self', answer: answerToCheck });
+        setTimerActive(false);
+        return;
+      }
     }
 
+    recordAnswer(isCorrect, message, answerToCheck);
+  };
+
+  const recordAnswer = (isCorrect, message, answerToCheck) => {
     // Track how many times this question has been attempted (first try = 1),
     // and only offer one retry: a wrong second attempt moves on for good.
     const attemptNumber = attemptCount + 1;
     setAttemptCount(attemptNumber);
-    const canRetry = (taskData.type === 'quiz' || taskData.type === 'exam') && attemptNumber < 2;
+    // No second try once the child has seen the model answer.
+    const canRetry = (taskData.type === 'quiz' || taskData.type === 'exam') && attemptNumber < 2 && feedbackMessage?.type !== 'self';
 
     if (isCorrect) {
       setFeedbackMessage({ type: 'correct', message });
@@ -700,7 +714,7 @@ export default function TaskContentPage() {
     );
   }
 
-  const answered = feedbackMessage?.type === 'correct' || feedbackMessage?.type === 'wrong';
+  const answered = ['correct', 'wrong', 'self'].includes(feedbackMessage?.type);
   const lang = getNarrationLang(subjectId);
   const questionText = cleanLabel(currentQuestion.questionText);
   const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
@@ -710,7 +724,22 @@ export default function TaskContentPage() {
     ? currentQuestion.options : null;
 
   let footer = null;
-  if (answered) {
+  if (feedbackMessage?.type === 'self') {
+    const mine = feedbackMessage.answer;
+    footer = (
+      <div role="status" className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1 min-w-0 max-h-40 overflow-y-auto">
+          <p className="font-black text-lg leading-tight text-slate-800">{t('selfCheckTitle')}</p>
+          <p className="font-bold text-sm text-slate-700">{t('modelAnswer')}: <span className="font-black text-emerald-700">{cleanLabel(currentQuestion.correctAnswer)}</span></p>
+          <p className="font-bold text-sm text-slate-500">{t('selfCheckAsk')}</p>
+        </div>
+        <div className="flex gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
+          <PlayButton tone="plain" onClick={() => recordAnswer(false, t('selfCheckKeepGoing'), mine)}>{t('notYet')}</PlayButton>
+          <PlayButton tone="success" onClick={() => recordAnswer(true, t('feedbackGood'), mine)}>{t('gotIt')}</PlayButton>
+        </div>
+      </div>
+    );
+  } else if (answered) {
     const correct = feedbackMessage.type === 'correct';
     footer = (
       <Feedback
@@ -851,7 +880,8 @@ export default function TaskContentPage() {
                 disabled={answered}
                 busy={isCheckingAnswer || isRecognizingHandwriting}
                 tone={feedbackMessage?.type}
-                placeholder={isRecognizingHandwriting ? 'Reading your handwriting…' : 'Type your answer…'}
+                long={isOpenAnswer(currentQuestion)}
+                placeholder={isRecognizingHandwriting ? 'Reading your handwriting…' : isOpenAnswer(currentQuestion) ? 'Answer in your own words…' : 'Type your answer…'}
                 onKeyboard={canDrawOrType ? () => setShowKeyboard(v => !v) : undefined}
                 onDraw={canDrawOrType ? () => { setShowDrawingTool(true); trackEvent(childUser?.uid || childUser?.id, 'drawing_tool_opened', { taskId: taskData?.taskId }); } : undefined}
               />

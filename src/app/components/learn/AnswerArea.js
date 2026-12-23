@@ -110,22 +110,23 @@ export function CountingObjects({ imageUrl, count, clicked, onToggle }) {
   );
 }
 
-export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, placeholder = 'Type your answer…', onKeyboard, onDraw }) {
+export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, placeholder = 'Type your answer…', onKeyboard, onDraw, long }) {
+  const Field = long ? 'textarea' : 'input';
   const border = tone === 'correct' ? 'border-emerald-500 bg-emerald-50' : tone === 'wrong' ? 'border-rose-500 bg-rose-50' : 'border-slate-200 bg-white focus-within:border-sky-500';
   const tool = 'shrink-0 w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-700 disabled:opacity-40';
   return (
     <div className={`flex items-center gap-2 rounded-2xl border-2 border-b-[5px] p-2 ${border}`}>
       {onKeyboard && <button type="button" onClick={onKeyboard} disabled={disabled} aria-label="On-screen keyboard" className={tool}><FaKeyboard /></button>}
-      <input
-        type="text"
+      <Field
+        {...(long ? { rows: 3 } : { type: 'text' })}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter' && value.trim() && !disabled) onSubmit(); }}
+        onKeyDown={(e) => { if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return; e.preventDefault(); if (value.trim() && !disabled) onSubmit(); }}
         disabled={disabled || busy}
         aria-label="Your answer"
         placeholder={placeholder}
         autoComplete="off"
-        className="flex-1 min-w-0 bg-transparent py-2 text-center text-xl sm:text-2xl font-black text-slate-800 placeholder:text-slate-300 focus:outline-none"
+        className={`flex-1 min-w-0 bg-transparent py-2 font-black text-slate-800 placeholder:text-slate-300 focus:outline-none ${long ? 'resize-none text-left text-lg' : 'text-center text-xl sm:text-2xl'}`}
       />
       {onDraw && <button type="button" onClick={onDraw} disabled={disabled} aria-label="Write on screen" className={tool}><FaPaintBrush /></button>}
     </div>

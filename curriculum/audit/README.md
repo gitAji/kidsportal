@@ -1,5 +1,10 @@
 # Content audit, December 2026
 
+`npm run check:content` (also run in CI) catches empty levels, broken answer keys,
+repeated questions and level names, and, for grades 1 to 3, right answers that give
+themselves away by their length. Grades 4 to 10 still have many of those:
+`node scripts/check-content.mjs --list` names them.
+
 ## Fixed since these reports (2026-12-23)
 
 The reports describe the curriculum as it was before these fixes. Not yet checked by a teacher.

@@ -313,12 +313,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Why does a plant need its stem?",
             "options": [
-              "To attract insects",
-              "To produce seeds",
-              "To transport water and support the plant upright",
-              "To absorb sunlight only"
+              "To carry water and hold the plant up",
+              "To soak up water from deep in the soil",
+              "To make seeds that grow into new plants",
+              "To attract bees with its bright colours"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           },
           {
             "prompt": "Which of the following correctly describes the function of roots?",
@@ -348,12 +348,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "What is a program?",
             "options": [
-              "A picture drawn on paper",
-              "A password",
-              "A type of mouse",
-              "An algorithm written in a way a computer can understand and follow"
+              "An algorithm a computer can follow",
+              "A picture that is drawn on a screen",
+              "A part that lets you move the pointer",
+              "A secret word used to open a tablet"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "Can an algorithm be followed by a person, not just a computer?",
@@ -378,10 +378,10 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "In block-based coding, what do we do to turn an algorithm into a program?",
             "options": [
-              "Choose and connect the matching blocks in the correct order",
-              "Say the algorithm out loud",
-              "Draw a picture of the algorithm",
-              "Delete the algorithm"
+              "Join the matching blocks in order",
+              "Draw a picture of each of the steps",
+              "Say each step out loud to the screen",
+              "Join any blocks you like the colour of"
             ],
             "correctIndex": 0
           },
@@ -695,12 +695,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which of these is a shared feature of all amphibians, such as frogs?",
             "options": [
-              "They are all classed as fish",
-              "They all have fur",
-              "They all can fly",
-              "They usually live part of their life in water and part on land"
+              "They often live in water and on land",
+              "They are covered in thick warm fur",
+              "They have feathers and lay hard eggs",
+              "They breathe only with gills all their life"
             ],
-            "correctIndex": 3
+            "correctIndex": 0
           },
           {
             "prompt": "A classification key might first ask 'Does it have a backbone?' Which group of animals would answer no?",
@@ -780,12 +780,12 @@ export const GENERATED_GAMES_BY_GRADE = {
           {
             "prompt": "Which of these best describes a condition in an if block?",
             "options": [
-              "A sound played at the start",
-              "A colour chosen for the background",
-              "A question that is either true or false, checked by the program",
-              "A number saved permanently"
+              "A question that is true or false",
+              "A colour picked for the backdrop",
+              "A sound that plays at the start",
+              "A number that never changes"
             ],
-            "correctIndex": 2
+            "correctIndex": 0
           }
         ]
       }

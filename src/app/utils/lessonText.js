@@ -70,6 +70,13 @@ function keyWordOf(sentence) {
 
 // Tapped choices are compared exactly, because some questions differ only in
 // capitals or punctuation. Typed answers are forgiving about both.
+// A typed answer written as a phrase or sentence. A child can't be expected to
+// match it word for word, so it is graded on meaning or checked by the child.
+export function isOpenAnswer(question) {
+  return question?.type === 'identification' && !question.strict
+    && String(question.correctAnswer ?? '').trim().split(/\s+/).length >= 4;
+}
+
 export function isRightAnswer(question, given) {
   const exact = (v) => String(v ?? '').trim();
   const loose = (v) => {
