@@ -151,7 +151,8 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     useDevice();
   } else {
     const audio = getPlayer();
-    audio.src = `/api/tts?l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
+    // Browsers and the CDN keep audio for a year: raise v when the sound changes.
+    audio.src = `/api/tts?v=2&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
     audio.onplaying = () => onStart?.();
     audio.onended = done;
     audio.onerror = useDevice;

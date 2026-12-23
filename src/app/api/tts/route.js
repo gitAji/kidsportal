@@ -4,6 +4,9 @@
 //   GET /api/tts              -> { available }
 //   GET /api/tts?l=en&t=text  -> audio (cached)
 //
+// Only the text itself is sent to the speech model: it reads out whatever it is
+// given, so directions such as "read this like a teacher" would be spoken too.
+//
 // Children have no login session, so cost is bounded here instead: a length
 // cap, a daily character budget (TTS_DAILY_CHAR_LIMIT) and a permanent cache
 // so each line is only ever generated once.
@@ -26,11 +29,6 @@ const MODELS = process.env.GEMINI_TTS_MODEL
     : ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
 // Index of the first model that hasn't answered "not found".
 let firstModel = 0;
-const STYLE = {
-    en: 'Read this aloud in a warm, cheerful, natural voice, like a kind teacher talking to a child',
-    ta: 'Read this Tamil text aloud in a warm, cheerful, natural voice, like a kind Tamil teacher talking to a child',
-};
-
 const memoryCache = new Map();
 const MEMORY_LIMIT = 100;
 const memoryUsage = { day: '', chars: 0 };
@@ -103,14 +101,14 @@ function toWav(pcm, sampleRate) {
     return Buffer.concat([header, pcm]);
 }
 
-async function synthesize(text, lang) {
+async function synthesize(text) {
     for (let i = firstModel; i < MODELS.length; i++) {
         const model = MODELS[i];
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
             body: JSON.stringify({
-                contents: [{ parts: [{ text: `${STYLE[lang]}: ${text}` }] }],
+                contents: [{ parts: [{ text }] }],
                 generationConfig: {
                     responseModalities: ['AUDIO'],
                     speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
@@ -176,15 +174,14 @@ export async function GET(request) {
     if (!available) return fail(503, 'Narration is not configured.');
     if (request.headers.get('sec-fetch-site') === 'cross-site') return fail(403, 'Forbidden.');
 
-    const lang = searchParams.get('l') === 'ta' ? 'ta' : 'en';
     if (!text || text.length > MAX_CHARS) return fail(400, 'Invalid text.');
 
     try {
-        const key = createHash('sha256').update(`${VOICE}|${lang}|${text}`).digest('hex');
+        const key = createHash('sha256').update(`v2|${VOICE}|${text}`).digest('hex');
         let audio = await readCache(key);
         if (!audio) {
             if (!(await withinBudget(text.length))) return fail(429, 'Daily narration limit reached.');
-            audio = await synthesize(text, lang);
+            audio = await synthesize(text);
             if (!audio) return fail(502, 'Could not create audio.');
             await writeCache(key, audio);
         }
