@@ -10,10 +10,6 @@ import {
   FaEnvelope,
   FaChevronDown,
   FaRocket,
-  FaUserPlus,
-  FaChild,
-  FaTrophy,
-  FaLaptopCode,
 } from "react-icons/fa";
 import BackToTop from "@/app/components/ui/BackToTop";
 import { PageShell, Section, Path, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from "@/app/components/pages/PageKit";
@@ -27,10 +23,10 @@ const categories = [
 ];
 
 const steps = [
-  { title: "Create Account", text: "Parents sign up and set up the secure learning environment.", icon: FaUserPlus },
-  { title: "Add Learners", text: "Create unique profiles for each child with fun avatars and custom paths.", icon: FaChild },
-  { title: "Dive into Lessons", text: "Children explore interactive curriculum tailored to their level.", icon: FaLaptopCode },
-  { title: "Earn Rewards", text: "Watch them grow as they collect stickers, XP, and real mastery!", icon: FaTrophy },
+  { title: "Create Account", text: "Parents sign up and set up the secure learning environment." },
+  { title: "Add Learners", text: "Create unique profiles for each child with fun avatars and custom paths." },
+  { title: "Dive into Lessons", text: "Children explore interactive curriculum tailored to their level." },
+  { title: "Earn Rewards", text: "Watch them grow as they collect stickers, XP, and real mastery!" },
 ];
 
 function FAQItem({ faq, index, isOpen, onClick }) {
@@ -64,7 +60,7 @@ export default function HelpPage() {
   return (
     <PageShell
       current="/help"
-      label="Help Center"
+      label="Help Centre"
       icon={FaQuestionCircle}
       title={<>How can we <Highlight>help you today?</Highlight></>}
       heroExtra={
@@ -76,7 +72,7 @@ export default function HelpPage() {
             placeholder="Search for articles, guides, or subjects..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`${CARD} w-full py-4 pl-14 pr-5 text-lg font-bold text-wp-ink outline-none placeholder:text-slate-500 focus:border-wp-blue`}
+            className={`${CARD} w-full py-4 pl-14 pr-3 text-base sm:pr-5 sm:text-lg font-bold text-wp-ink outline-none placeholder:text-slate-500 focus:border-wp-blue`}
           />
         </label>
       }

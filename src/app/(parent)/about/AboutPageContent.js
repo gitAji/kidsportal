@@ -40,7 +40,7 @@ export default function AboutUsPage() {
             intro="WonderPupil was founded with a single, radical idea: that education should be as engaging as a child's favorite game."
         >
             <Section>
-                <div className="grid gap-8 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                     <div className={`${CARD} p-7 sm:p-10 lg:col-span-2`}>
                         <h2 className="font-learn text-3xl font-extrabold text-wp-ink sm:text-4xl">The Story Behind <Highlight>The Portal</Highlight></h2>
                         <p className="mt-6 text-lg font-semibold leading-relaxed text-slate-700">

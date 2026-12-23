@@ -54,7 +54,7 @@ export default function ContactForm() {
       {user ? (
         <p className="text-base text-slate-600">You are signed in as <strong>{user.email}</strong>. This opens a ticket you can follow under <Link href="/support" className="text-wp-blue underline">Support</Link>.</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block text-base font-bold text-slate-700">Your name
             <input required value={form.name} onChange={set('name')} maxLength={100} autoComplete="name" className={field} />
           </label>

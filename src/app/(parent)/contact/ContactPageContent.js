@@ -13,7 +13,7 @@ export default function ContactPage() {
       intro="Have a question about a lesson or your subscription? We're here to help you and your little learner every step of the way."
     >
       <Section>
-        <div className="grid items-start gap-8 lg:grid-cols-5">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
           <div className={`${CARD} p-6 sm:p-10 lg:col-span-3`}>
             <ContactForm />
           </div>
@@ -52,7 +52,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <ClosingPanel title="Looking for immediate answers?" text="Most questions are already answered in the Help Center.">
+      <ClosingPanel title="Looking for immediate answers?" text="Check our Help Center.">
         <Link href="/help" className={BUTTONS.sun}>Visit the Help Center</Link>
       </ClosingPanel>
     </PageShell>

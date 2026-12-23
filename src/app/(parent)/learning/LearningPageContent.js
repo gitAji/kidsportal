@@ -54,7 +54,7 @@ export default function LearningPage() {
         </dl>
       }
     >
-      <Section title="Six subjects, every grade">
+      <Section title="What We Teach">
         <SubjectsSection />
       </Section>
 
@@ -81,11 +81,11 @@ export default function LearningPage() {
           title="Download the Syllabus"
           intro="Prefer a document you can save, print or share? Here's a snapshot overview of each subject — the interactive browser above always reflects the live, up-to-date curriculum."
         >
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {db.syllabusDocuments.map((doc) => (
-              <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${CARD} group flex items-start gap-7 p-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
+              <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${CARD} group flex flex-col items-start gap-6 p-7 sm:flex-row sm:gap-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
                 <IconNode icon={FaFilePdf} tone="red" />
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 max-w-full flex-1 break-words">
                   <span className="block font-learn text-xl font-extrabold text-wp-ink">{doc.title}</span>
                   <span className="mt-1 block text-sm font-semibold leading-relaxed text-slate-600">{doc.description}</span>
                   <span className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-wp-blue">

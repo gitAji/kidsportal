@@ -33,7 +33,7 @@ const SPOKES = [0, 2, 3, 4, 6];
 
 export function Constellation({ icon: Icon = FaStar, className = "", faint = false }) {
   return (
-    <div aria-hidden="true" className={`relative aspect-[16/13] ${className}`}>
+    <div aria-hidden="true" className={`aspect-[16/13] ${faint ? "" : "relative"} ${className}`}>
       <svg viewBox="0 0 320 260" className={`h-full w-full ${faint ? "opacity-30" : ""}`} fill="none">
         {EDGES.map(([a, b]) => (
           <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} stroke={NODES[a][2]} strokeWidth="3" strokeLinecap="round" />

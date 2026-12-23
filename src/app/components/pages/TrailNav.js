@@ -20,7 +20,7 @@ export default function TrailNav({ current }) {
   // On a narrow screen the line scrolls sideways; bring this page into view.
   useEffect(() => {
     const box = list.current;
-    const here = box?.querySelector('[aria-current="page"]');
+    const here = box?.querySelector('[aria-current="page"]')?.parentElement; // the <li>, placed within the list
     if (here) box.scrollLeft = here.offsetLeft - (box.clientWidth - here.offsetWidth) / 2;
   }, [current]);
 
