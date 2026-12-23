@@ -1,8 +1,11 @@
 import OpenAI from "openai";
+import { guardAi } from '@/lib/aiGuard';
 
 const model = "grok-4.6";
 
 export const POST = async (req) => {
+    const refused = await guardAi(req, 'tutor', 100);
+    if (refused) return refused;
     try {
         const grok = new OpenAI({
             apiKey: process.env.GROK_API_KEY || process.env.XAI_API_KEY,

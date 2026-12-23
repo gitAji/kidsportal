@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { GoogleGenAI, Type } from "@google/genai";
 import { safeErrorResponse } from '@/lib/apiError';
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
+import { guardAi } from '@/lib/aiGuard';
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -10,6 +11,8 @@ const ai = new GoogleGenAI({
 const model = "gemini-2.5-flash-lite";
 
 export async function POST(request) {
+    const refused = await guardAi(request, 'translate', 100);
+    if (refused) return refused;
     const missingKey = missingGeminiKeyResponse();
     if (missingKey) return missingKey;
 

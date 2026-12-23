@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import OpenAI from "openai";
 import { safeErrorResponse } from '@/lib/apiError';
+import { guardAi } from '@/lib/aiGuard';
 
 const model = "grok-4.6";
 
 // AI grades an open-ended student answer
 export async function POST(request) {
+    const refused = await guardAi(request, 'evaluate-answer', 300);
+    if (refused) return refused;
     try {
         const grok = new OpenAI({
             apiKey: process.env.GROK_API_KEY || process.env.XAI_API_KEY,

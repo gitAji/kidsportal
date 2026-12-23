@@ -13,6 +13,16 @@ export async function childHeaders(childId) {
     return headers;
 }
 
+/** For the paid AI routes: also says which child is asking, so their token can be checked. */
+export async function aiHeaders() {
+    let child = null;
+    try { child = JSON.parse(localStorage.getItem('childUser') || sessionStorage.getItem('childUser')); } catch { }
+    const id = child?.id || child?.uid;
+    const headers = await childHeaders(id);
+    if (id && child.parentUid) Object.assign(headers, { 'x-child-id': id, 'x-parent-uid': child.parentUid });
+    return headers;
+}
+
 /** POST with those headers. */
 export async function postJson(url, body, childId) {
     const res = await fetch(url, { method: 'POST', headers: await childHeaders(childId), body: JSON.stringify(body) });

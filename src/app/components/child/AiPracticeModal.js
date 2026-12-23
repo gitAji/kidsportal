@@ -1,5 +1,5 @@
 "use client";
-import { childHeaders } from '@/app/utils/apiClient';
+import { aiHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FaRedo, FaSpinner, FaStar } from 'react-icons/fa';
@@ -34,7 +34,7 @@ export default function AiPracticeModal({ gradeId, subjectId, levelId, childId, 
     try {
       const res = await fetch('/api/generate-task', {
         method: 'POST',
-        headers: await childHeaders(childId),
+        headers: await aiHeaders(),
         body: JSON.stringify({ parentUid: JSON.parse(localStorage.getItem('childUser') || sessionStorage.getItem('childUser'))?.parentUid, gradeId, subjectId, levelId, taskId: `${levelId}-ai-practice-${Date.now()}`, childId }),
       });
       if (!res.ok) throw new Error('Generation failed');

@@ -67,6 +67,7 @@ function shuffleArray(arr) {
 import { collection, query, where, getDocs, orderBy } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import { fetchChildStats } from '@/app/utils/childData';
+import { aiHeaders } from '../../../utils/apiClient';
 
 export default function SubjectLevelsPage() {
   const { childUser } = useChild();
@@ -266,7 +267,7 @@ export default function SubjectLevelsPage() {
     try {
       const res = await fetch('/api/generate-level', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await aiHeaders(),
         body: JSON.stringify({ gradeId: childUser.gradeId, subjectId }),
       });
       if (!res.ok) throw new Error('Generation failed');

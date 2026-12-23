@@ -1,5 +1,5 @@
 "use client";
-import { childHeaders } from '@/app/utils/apiClient';
+import { aiHeaders, childHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import SkeletonLoader from '../../../../../components/ui/SkeletonLoader';
@@ -135,7 +135,7 @@ export default function TaskContentPage() {
         try {
           const aiRes = await fetch('/api/generate-task', {
             method: 'POST',
-            headers: await childHeaders(childUser.id),
+            headers: await aiHeaders(),
             body: JSON.stringify({
               parentUid: childUser.parentUid,
               gradeId: childUser.gradeId,
@@ -272,7 +272,7 @@ export default function TaskContentPage() {
       try {
         const aiRes = await fetch('/api/evaluate-answer', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: await aiHeaders(),
           body: JSON.stringify({
             questionText: currentQuestion.questionText,
             correctAnswer: currentQuestion.correctAnswer,
@@ -539,7 +539,7 @@ export default function TaskContentPage() {
     try {
       const res = await fetch('/api/recognize-handwriting', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await aiHeaders(),
         body: JSON.stringify({ imageData, language: contentLanguage }),
       });
       const data = await res.json();

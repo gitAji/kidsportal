@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from "@google/genai";
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
+import { guardAi } from '@/lib/aiGuard';
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -10,6 +11,8 @@ const ai = new GoogleGenAI({
 // "write on screen" tool can hand a real answer back to the identification
 // input instead of submitting the raw drawing as the answer itself.
 export async function POST(request) {
+    const refused = await guardAi(request, 'recognize-handwriting', 200);
+    if (refused) return refused;
     const missingKey = missingGeminiKeyResponse();
     if (missingKey) return missingKey;
 

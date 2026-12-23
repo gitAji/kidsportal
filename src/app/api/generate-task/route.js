@@ -4,6 +4,7 @@ import { authorizeChild } from '@/lib/childAccess';
 import { GoogleGenAI } from "@google/genai";
 import { safeErrorResponse } from '@/lib/apiError';
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
+import { guardAi } from '@/lib/aiGuard';
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -13,6 +14,8 @@ const model = "gemini-2.5-flash-lite";
 
 // Create a customized task based on child past performance using Vertex AI / Gemini
 export async function POST(request) {
+    const refused = await guardAi(request, 'generate-task', 40);
+    if (refused) return refused;
     const missingKey = missingGeminiKeyResponse();
     if (missingKey) return missingKey;
 

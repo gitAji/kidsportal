@@ -14,6 +14,7 @@ import { splitSentences, buildQuickCheck, cleanLabel } from '@/app/utils/lessonT
 import { unlockAudio } from '@/app/utils/narrator';
 import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
+import { aiHeaders } from '../../utils/apiClient';
 
 const SWIPE_THRESHOLD = 80;
 const AUTOREAD_KEY = 'kp_autoread';
@@ -118,7 +119,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         try {
             const res = await fetch('/api/translate', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: await aiHeaders(),
                 body: JSON.stringify({ text: taskData?.content || '', targetLanguage: 'en' }),
             });
             const data = await res.json();
@@ -139,7 +140,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         try {
             const res = await fetch('/api/tutor', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: await aiHeaders(),
                 body: JSON.stringify({ content: taskData.content, actionType, gradeId: childUser?.gradeId || 'elementary school', aiContext: taskData.aiContext }),
             });
             const data = await res.json();
