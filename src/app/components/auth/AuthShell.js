@@ -50,12 +50,17 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <Link href="/" className="relative block h-11 w-60">
+        <Link href="/" className="relative block h-11 w-full max-w-60">
           <Image src="/logo-horizontal.png" alt="WonderPupil home" fill sizes="240px" className="object-contain object-left" priority />
         </Link>
-        <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
-          <FaArrowLeft className="text-xs" /> Home
-        </Link>
+        <nav className="flex items-center gap-4">
+          <Link href="/cookies" className="py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
+            Cookies
+          </Link>
+          <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
+            <FaArrowLeft className="text-xs" /> Home
+          </Link>
+        </nav>
       </header>
 
       <main className="relative z-10 flex flex-1 items-start justify-center px-4 pb-10 pt-2 sm:items-center">

@@ -44,7 +44,7 @@ export default function DashboardFooter() {
                         <div>
                             <h4 className="text-sm font-black text-slate-700 tracking-tight">Family-Safe Guarantee</h4>
                             <p className="text-xs text-slate-400 font-medium leading-relaxed mt-1">
-                                Trusted by thousands of parents across the UK. Zero ads, zero trackers, 100% human-verified content.
+                                Trusted by thousands of parents across the UK. Zero ads, no ad tracking, 100% human-verified content.
                             </p>
                         </div>
                     </div>
@@ -54,11 +54,12 @@ export default function DashboardFooter() {
 
                 {/* ── Footer Bottom ── */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                         <Link href="/about" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-500 transition-colors">About Story</Link>
                         <Link href="/safety" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-emerald-500 transition-colors">Safety Hub</Link>
                         <Link href="/privacy" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-500 transition-colors">Privacy Policy</Link>
                         <Link href="/terms" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-500 transition-colors">Terms of Service</Link>
+                        <Link href="/cookies" className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-500 transition-colors">Cookie Settings</Link>
                     </div>
 
 

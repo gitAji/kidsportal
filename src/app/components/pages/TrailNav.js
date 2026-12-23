@@ -9,6 +9,7 @@ const PAGES = [
   ["/help", "Help Centre"],
   ["/safety", "Child Safety"],
   ["/privacy", "Privacy"],
+  ["/cookies", "Cookies"],
   ["/terms", "Terms"],
   ["/contact", "Contact"],
 ];
@@ -35,7 +36,7 @@ export default function TrailNav({ current }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex min-h-[64px] flex-col items-center gap-2 px-4 pt-3 pb-2 text-sm font-extrabold whitespace-nowrap ${active ? "text-wp-blue" : "text-slate-600 hover:text-wp-ink"}`}
+                className={`group relative flex min-h-[64px] flex-col items-center gap-2 px-4 lg:px-1 pt-3 pb-2 text-sm font-extrabold whitespace-nowrap ${active ? "text-wp-blue" : "text-slate-600 hover:text-wp-ink"}`}
               >
                 <span aria-hidden="true" className={`h-3 w-3 rounded-full border-2 transition ${active ? "scale-125 border-wp-blue bg-wp-blue ring-4 ring-wp-blue/20" : "border-wp-ink/30 bg-white group-hover:border-wp-blue"}`} />
                 {name}

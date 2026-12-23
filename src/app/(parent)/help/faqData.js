@@ -24,6 +24,6 @@ export const faqs = [
   {
     category: "safety",
     question: "Is the learning environment secure?",
-    answer: "Yes, 100%. WonderPupil is a digital safe-haven. There are no ads, no external chat, and no tracking. We focus entirely on providing a pure, distracted-free learning experience."
+    answer: "Yes, 100%. WonderPupil is a digital safe-haven. There are no ads, no external chat, and no ad tracking. We focus entirely on providing a pure, distracted-free learning experience."
   }
 ];
