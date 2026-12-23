@@ -1,0 +1,922 @@
+{
+ "english-3-level-1-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Sort the nouns",
+    "hint": "A proper noun is a special name and has a capital letter.",
+    "bins": [
+     {
+      "label": "Common noun",
+      "emoji": "📦"
+     },
+     {
+      "label": "Proper noun",
+      "emoji": "⭐"
+     }
+    ],
+    "items": [
+     {
+      "label": "teacher",
+      "emoji": "🧑‍🏫",
+      "binIndex": 0
+     },
+     {
+      "label": "Sam",
+      "emoji": "👦",
+      "binIndex": 1
+     },
+     {
+      "label": "river",
+      "emoji": "🏞️",
+      "binIndex": 0
+     },
+     {
+      "label": "India",
+      "emoji": "🗺️",
+      "binIndex": 1
+     },
+     {
+      "label": "book",
+      "emoji": "📘",
+      "binIndex": 0
+     },
+     {
+      "label": "Monday",
+      "emoji": "📅",
+      "binIndex": 1
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-2-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the verb that fits",
+    "sentence": "The birds ___ in the tree.",
+    "options": [
+     "sing",
+     "green",
+     "nest"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the being verb",
+    "sentence": "I ___ eight years old.",
+    "options": [
+     "chair",
+     "am",
+     "very"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the verb that fits",
+    "sentence": "Dad ___ the dinner.",
+    "options": [
+     "hot",
+     "kitchen",
+     "cooks"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-3-lesson": {
+  "kind": "build",
+  "rounds": [
+   {
+    "prompt": "Build the noun phrase",
+    "words": [
+     "the",
+     "tiny",
+     "blue",
+     "fish"
+    ]
+   },
+   {
+    "prompt": "Build the sentence",
+    "words": [
+     "A",
+     "hungry",
+     "fox",
+     "found",
+     "ripe",
+     "grapes"
+    ]
+   }
+  ]
+ },
+ "english-3-level-4-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "What does the adverb tell us?",
+    "hint": "Ask: does it say how, when or where?",
+    "bins": [
+     {
+      "label": "How",
+      "emoji": "🎭"
+     },
+     {
+      "label": "When",
+      "emoji": "⏰"
+     },
+     {
+      "label": "Where",
+      "emoji": "📍"
+     }
+    ],
+    "items": [
+     {
+      "label": "quietly",
+      "emoji": "🤫",
+      "binIndex": 0
+     },
+     {
+      "label": "tomorrow",
+      "emoji": "📅",
+      "binIndex": 1
+     },
+     {
+      "label": "outside",
+      "emoji": "🌳",
+      "binIndex": 2
+     },
+     {
+      "label": "bravely",
+      "emoji": "🦁",
+      "binIndex": 0
+     },
+     {
+      "label": "soon",
+      "emoji": "⌛",
+      "binIndex": 1
+     },
+     {
+      "label": "upstairs",
+      "emoji": "🪜",
+      "binIndex": 2
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-5-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the pronoun",
+    "sentence": "Mum is tired, so ___ is going to bed.",
+    "options": [
+     "she",
+     "it",
+     "they"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the pronoun",
+    "sentence": "The boys are hungry. Give ___ some bread.",
+    "options": [
+     "him",
+     "them",
+     "it"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the pronoun",
+    "sentence": "My bike is old, but ___ still works.",
+    "options": [
+     "he",
+     "they",
+     "it"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-6-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Pick the mark that ends the sentence",
+    "sentence": "Where is my shoe___",
+    "options": [
+     "?",
+     ".",
+     "!"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Pick the mark that ends the sentence",
+    "sentence": "The sun sets in the west___",
+    "options": [
+     "?",
+     ".",
+     ","
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Pick the mark that ends the sentence",
+    "sentence": "What a huge wave___",
+    "options": [
+     "?",
+     ",",
+     "!"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-7-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the joining word",
+    "sentence": "I wore a coat ___ it was cold.",
+    "options": [
+     "because",
+     "or",
+     "but"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the joining word",
+    "sentence": "I like mangoes ___ I do not like figs.",
+    "options": [
+     "so",
+     "but",
+     "because"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the joining word",
+    "sentence": "It was raining, ___ we stayed inside.",
+    "options": [
+     "or",
+     "because",
+     "so"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-8-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the time word",
+    "sentence": "Wash your hands ___ you eat.",
+    "options": [
+     "before",
+     "after",
+     "while"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the time word",
+    "sentence": "Dry the plates ___ you wash them.",
+    "options": [
+     "before",
+     "after",
+     "until"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the time word",
+    "sentence": "I hummed ___ I was painting.",
+    "options": [
+     "until",
+     "before",
+     "while"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-9-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Where or when?",
+    "hint": "Ask: does it show a place or a time?",
+    "bins": [
+     {
+      "label": "Where",
+      "emoji": "📍"
+     },
+     {
+      "label": "When",
+      "emoji": "⏰"
+     }
+    ],
+    "items": [
+     {
+      "label": "under the bed",
+      "emoji": "🛏️",
+      "binIndex": 0
+     },
+     {
+      "label": "during lunch",
+      "emoji": "🥪",
+      "binIndex": 1
+     },
+     {
+      "label": "behind the door",
+      "emoji": "🚪",
+      "binIndex": 0
+     },
+     {
+      "label": "after school",
+      "emoji": "🏫",
+      "binIndex": 1
+     },
+     {
+      "label": "between two trees",
+      "emoji": "🌳",
+      "binIndex": 0
+     },
+     {
+      "label": "before noon",
+      "emoji": "🕛",
+      "binIndex": 1
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-10-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Does it take a or an?",
+    "hint": "Say the word aloud. Does it start with a vowel sound?",
+    "bins": [
+     {
+      "label": "a",
+      "emoji": "🅰️"
+     },
+     {
+      "label": "an",
+      "emoji": "🔤"
+     }
+    ],
+    "items": [
+     {
+      "label": "banana",
+      "emoji": "🍌",
+      "binIndex": 0
+     },
+     {
+      "label": "apple",
+      "emoji": "🍎",
+      "binIndex": 1
+     },
+     {
+      "label": "kite",
+      "emoji": "🪁",
+      "binIndex": 0
+     },
+     {
+      "label": "elephant",
+      "emoji": "🐘",
+      "binIndex": 1
+     },
+     {
+      "label": "tent",
+      "emoji": "⛺",
+      "binIndex": 0
+     },
+     {
+      "label": "umbrella",
+      "emoji": "☂️",
+      "binIndex": 1
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-11-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Which prefix does it use?",
+    "hint": "Look at the first letters of the word.",
+    "bins": [
+     {
+      "label": "super",
+      "emoji": "🦸"
+     },
+     {
+      "label": "anti",
+      "emoji": "🛡️"
+     },
+     {
+      "label": "auto",
+      "emoji": "⚙️"
+     }
+    ],
+    "items": [
+     {
+      "label": "supermarket",
+      "emoji": "🛒",
+      "binIndex": 0
+     },
+     {
+      "label": "antiseptic",
+      "emoji": "🧴",
+      "binIndex": 1
+     },
+     {
+      "label": "autograph",
+      "emoji": "✍️",
+      "binIndex": 2
+     },
+     {
+      "label": "superstar",
+      "emoji": "🌟",
+      "binIndex": 0
+     },
+     {
+      "label": "anticlockwise",
+      "emoji": "🔄",
+      "binIndex": 1
+     },
+     {
+      "label": "autopilot",
+      "emoji": "✈️",
+      "binIndex": 2
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-12-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Which family does it belong to?",
+    "hint": "Find the root word hiding inside.",
+    "bins": [
+     {
+      "label": "help",
+      "emoji": "🤝"
+     },
+     {
+      "label": "care",
+      "emoji": "💗"
+     },
+     {
+      "label": "friend",
+      "emoji": "🧒"
+     }
+    ],
+    "items": [
+     {
+      "label": "helpful",
+      "emoji": "🙌",
+      "binIndex": 0
+     },
+     {
+      "label": "careless",
+      "emoji": "🤷",
+      "binIndex": 1
+     },
+     {
+      "label": "friendly",
+      "emoji": "😊",
+      "binIndex": 2
+     },
+     {
+      "label": "helper",
+      "emoji": "🧑‍🔧",
+      "binIndex": 0
+     },
+     {
+      "label": "careful",
+      "emoji": "🧐",
+      "binIndex": 1
+     },
+     {
+      "label": "friendship",
+      "emoji": "🫂",
+      "binIndex": 2
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-13-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the right spelling",
+    "sentence": "Please answer the ___ .",
+    "options": [
+     "question",
+     "qestion",
+     "questoin"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the right spelling",
+    "sentence": "My ___ book is about space.",
+    "options": [
+     "favrite",
+     "favourite",
+     "favorit"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the right spelling",
+    "sentence": "We must ___ the eggs from the milk.",
+    "options": [
+     "seperate",
+     "separite",
+     "separate"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-14-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Past or present?",
+    "hint": "Could you add yesterday? Then it is past.",
+    "bins": [
+     {
+      "label": "Present",
+      "emoji": "▶️"
+     },
+     {
+      "label": "Past",
+      "emoji": "⏪"
+     }
+    ],
+    "items": [
+     {
+      "label": "jumps",
+      "emoji": "🤸",
+      "binIndex": 0
+     },
+     {
+      "label": "jumped",
+      "emoji": "🏃",
+      "binIndex": 1
+     },
+     {
+      "label": "eats",
+      "emoji": "🍽️",
+      "binIndex": 0
+     },
+     {
+      "label": "ate",
+      "emoji": "🍏",
+      "binIndex": 1
+     },
+     {
+      "label": "sing",
+      "emoji": "🎤",
+      "binIndex": 0
+     },
+     {
+      "label": "sang",
+      "emoji": "🎶",
+      "binIndex": 1
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-15-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose has or have",
+    "sentence": "She ___ lost her glove.",
+    "options": [
+     "has",
+     "have",
+     "is"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose has or have",
+    "sentence": "We ___ made a den.",
+    "options": [
+     "has",
+     "have",
+     "are"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the verb form",
+    "sentence": "I have ___ my lunch.",
+    "options": [
+     "ate",
+     "eat",
+     "eaten"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-16-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the correct word",
+    "sentence": "I ___ know the answer.",
+    "options": [
+     "don't",
+     "dont",
+     "do'nt"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the correct word",
+    "sentence": "That is ___ bike.",
+    "options": [
+     "Lilys",
+     "Lily's",
+     "Lilys'"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the correct word",
+    "sentence": "We saw three ___ .",
+    "options": [
+     "duck's",
+     "ducks'",
+     "ducks"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-17-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Pick the mark that goes in the list",
+    "sentence": "I like plums___ pears and grapes.",
+    "options": [
+     ",",
+     ".",
+     "?"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Pick the word before the last item",
+    "sentence": "We saw a fox, a hare ___ a deer.",
+    "options": [
+     "but",
+     "and",
+     "so"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Pick the mark that goes in the list",
+    "sentence": "Bring a cup, a plate___ a spoon and a fork.",
+    "options": [
+     "!",
+     "?",
+     ","
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-18-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Choose the sentence that is right",
+    "sentence": "Mum said, ___",
+    "options": [
+     "\"Time for bed.\"",
+     "Time for bed.",
+     "\"Time for bed."
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Choose the mark that goes inside",
+    "sentence": "\"Where are you___\" asked Dev.",
+    "options": [
+     ".",
+     "?",
+     ","
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Choose the mark before the speech",
+    "sentence": "Lina shouted___ \"Watch out!\"",
+    "options": [
+     ".",
+     "?",
+     ","
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-19-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Skim or scan?",
+    "sentence": "To find the year a bridge was built, you should ___ the page.",
+    "options": [
+     "scan",
+     "skim",
+     "copy"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Skim or scan?",
+    "sentence": "To see what a new book is mostly about, you should ___ it.",
+    "options": [
+     "scan",
+     "skim",
+     "learn"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Read and find",
+    "sentence": "Text: The blue whale is the largest animal. It eats krill. The whale eats ___ .",
+    "options": [
+     "fish",
+     "sharks",
+     "krill"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ },
+ "english-3-level-20-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Which heading does the sentence belong under?",
+    "hint": "Ask what the sentence is about.",
+    "bins": [
+     {
+      "label": "Food",
+      "emoji": "🍃"
+     },
+     {
+      "label": "Home",
+      "emoji": "🏡"
+     }
+    ],
+    "items": [
+     {
+      "label": "Pandas chew bamboo.",
+      "emoji": "🎋",
+      "binIndex": 0
+     },
+     {
+      "label": "Rabbits dig burrows.",
+      "emoji": "🕳️",
+      "binIndex": 1
+     },
+     {
+      "label": "Lions hunt zebra.",
+      "emoji": "🦓",
+      "binIndex": 0
+     },
+     {
+      "label": "Birds build nests.",
+      "emoji": "🪺",
+      "binIndex": 1
+     },
+     {
+      "label": "Cows graze on grass.",
+      "emoji": "🌿",
+      "binIndex": 0
+     },
+     {
+      "label": "Bats rest in caves.",
+      "emoji": "🦇",
+      "binIndex": 1
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-21-lesson": {
+  "kind": "sort",
+  "rounds": [
+   {
+    "prompt": "Which part of the story is it?",
+    "hint": "Is it starting, going wrong, or being solved?",
+    "bins": [
+     {
+      "label": "Beginning",
+      "emoji": "🌅"
+     },
+     {
+      "label": "Middle",
+      "emoji": "🌩️"
+     },
+     {
+      "label": "End",
+      "emoji": "🌈"
+     }
+    ],
+    "items": [
+     {
+      "label": "Once, a girl lived by the sea.",
+      "emoji": "🏖️",
+      "binIndex": 0
+     },
+     {
+      "label": "Her kite got stuck in a tall tree.",
+      "emoji": "🪁",
+      "binIndex": 1
+     },
+     {
+      "label": "At last, she got it down.",
+      "emoji": "🎉",
+      "binIndex": 2
+     },
+     {
+      "label": "Tim had a small red boat.",
+      "emoji": "⛵",
+      "binIndex": 0
+     },
+     {
+      "label": "Suddenly, the boat began to leak.",
+      "emoji": "💧",
+      "binIndex": 1
+     },
+     {
+      "label": "They fixed it and sailed home.",
+      "emoji": "🏠",
+      "binIndex": 2
+     }
+    ]
+   }
+  ]
+ },
+ "english-3-level-22-lesson": {
+  "kind": "pick",
+  "rounds": [
+   {
+    "prompt": "Finish the rhyme",
+    "sentence": "The frog sat on a ___ .",
+    "options": [
+     "log",
+     "leaf",
+     "pond"
+    ],
+    "correctIndex": 0
+   },
+   {
+    "prompt": "Finish the simile",
+    "sentence": "He was as quiet as a ___ .",
+    "options": [
+     "drum",
+     "mouse",
+     "train"
+    ],
+    "correctIndex": 1
+   },
+   {
+    "prompt": "Finish the simile",
+    "sentence": "She swam like a ___ .",
+    "options": [
+     "rock",
+     "chair",
+     "fish"
+    ],
+    "correctIndex": 2
+   }
+  ]
+ }
+}

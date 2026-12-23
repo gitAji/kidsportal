@@ -78,7 +78,7 @@ export default function TapMatchGame({ game, onFinish, gradeId }) {
         </div>
 
         <div className="bg-white rounded-[2rem] shadow-xl p-8 sm:p-10 text-center mb-6">
-          <p className={`font-black text-slate-800 whitespace-pre-line ${round.prompt.length > 60 ? 'text-xl sm:text-2xl' : round.prompt.length > 24 ? 'text-2xl sm:text-4xl' : 'text-5xl sm:text-6xl'}`}>
+          <p className={`font-black text-slate-800 whitespace-pre-wrap ${round.prompt.includes('\n') ? 'text-left font-mono' : ''} ${round.prompt.length > 60 ? 'text-xl sm:text-2xl' : round.prompt.length > 24 ? 'text-2xl sm:text-4xl' : 'text-5xl sm:text-6xl'}`}>
             {round.prompt}
           </p>
         </div>

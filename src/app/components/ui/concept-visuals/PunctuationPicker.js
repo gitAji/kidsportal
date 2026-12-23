@@ -79,7 +79,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
         </p>
       </div>
 
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
         {round.options.map((opt, i) => (
           <motion.button
             key={i}
@@ -87,7 +87,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
             whileTap={{ scale: 0.92 }}
             animate={status === 'wrong' && chosen === i ? { x: [0, -6, 6, -6, 0] } : { x: 0 }}
             disabled={status === 'correct'}
-            className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center text-2xl font-black transition-colors ${status === 'correct' && chosen === i
+            className={`min-w-16 min-h-16 px-4 py-2 rounded-2xl border-2 flex items-center justify-center font-black transition-colors ${String(opt).length > 3 ? 'text-lg' : 'text-2xl'} ${status === 'correct' && chosen === i
               ? 'bg-emerald-50 border-emerald-400 text-emerald-600'
               : status === 'wrong' && chosen === i
                 ? 'bg-rose-50 border-rose-400 text-rose-500'

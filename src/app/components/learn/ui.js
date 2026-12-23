@@ -58,7 +58,7 @@ export function ChoiceTile({ index, state = 'idle', onClick, disabled, children,
         <span className="shrink-0 w-8 h-8 rounded-xl border-2 border-current/30 flex items-center justify-center text-sm font-black opacity-70">
           {state === 'correct' ? <FaCheck /> : state === 'wrong' ? <FaTimes /> : String.fromCharCode(65 + index)}
         </span>
-        <span className="break-words min-w-0">{children}</span>
+        <span className="break-words whitespace-pre-wrap min-w-0">{children}</span>
       </button>
       {after}
     </motion.div>

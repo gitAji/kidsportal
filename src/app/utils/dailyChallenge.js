@@ -36,8 +36,8 @@ function shuffle(arr, rand) {
 
 // Every quiz/exam question for a grade, tagged with its subject, pulled
 // from the same db.json shape used everywhere else (grades -> subjects ->
-// levels -> tasks -> questions). "writing" questions are skipped — they
-// need a drawing canvas, not a quick multiple-choice/typed answer.
+// levels -> tasks -> questions). Only quick multiple-choice and typed questions
+// are used: tracing, matching, sentence building and reading need their own screen.
 function collectQuestionPool(gradeId) {
   const grade = db.grades.find((g) => g.gradeId === gradeId);
   if (!grade) return [];
@@ -48,7 +48,7 @@ function collectQuestionPool(gradeId) {
       (level.tasks || []).forEach((task) => {
         if (task.type !== 'quiz' && task.type !== 'exam') return;
         (task.questions || []).forEach((q) => {
-          if (q.type === 'writing' || !q.correctAnswer) return;
+          if (['writing', 'match', 'order'].includes(q.type) || q.passage || !q.correctAnswer) return;
           pool.push({
             ...q,
             subjectId: subject.subjectId,

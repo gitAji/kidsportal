@@ -29,16 +29,6 @@ const COMMAS_IN_LISTS = [
   { prompt: 'Pick the mark that separates these list items', sentence: 'She bought pens___ pencils, and erasers', options: [',', '.', '!'], correctIndex: 0 },
 ];
 
-const FRONTED_ADVERBIALS = [
-  { prompt: 'Pick the mark that follows this fronted adverbial', sentence: 'Suddenly___ the lights went out', options: [',', '.', '!'], correctIndex: 0 },
-  { prompt: 'Pick the mark that follows this fronted adverbial', sentence: 'Later that day___ we went to the beach', options: [',', '.', '!'], correctIndex: 0 },
-];
-
-const POSSESSIVE_PRONOUNS = [
-  { prompt: "Pick the correct possessive — no apostrophe needed", sentence: 'The dog wagged ___ tail', options: ['its', "it's", "its'"], correctIndex: 0 },
-  { prompt: 'Pick the correct possessive pronoun', sentence: 'Is this pencil ___?', options: ['yours', "your's", "yours'"], correctIndex: 0 },
-];
-
 const TA = 'ta-IN';
 
 // Grade 3: the lesson's own worked examples (a statement, a question, an
@@ -73,8 +63,6 @@ export default {
   'english-1-level-20-lesson': entry(TYPES_OF_SENTENCES),
   'english-2-level-8-lesson': entry(APOSTROPHES_POSSESSION),
   'english-2-level-15-lesson': entry(COMMAS_IN_LISTS),
-  'english-3-level-3-lesson': entry(FRONTED_ADVERBIALS),
-  'english-3-level-8-lesson': entry(POSSESSIVE_PRONOUNS),
   'tamil-3-level-8-lesson': entryTamil(PUNCTUATION_TAMIL),
   'tamil-4-level-22-lesson': entry(PUNCTUATION_RULES),
 };

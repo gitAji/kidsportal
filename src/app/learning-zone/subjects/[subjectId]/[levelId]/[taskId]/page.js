@@ -9,7 +9,8 @@ import DrawingCanvas from '../../../../../components/ui/DrawingCanvas';
 import VirtualKeyboard from '../../../../../components/ui/VirtualKeyboard';
 import InteractiveLesson from '../../../../../components/ui/InteractiveLesson';
 import { LearnShell, PlayButton, Chip, Mascot, Feedback, ResultScreen, getProfessor, starsFor } from '../../../../../components/learn/ui';
-import { QuestionPrompt, Options, CountingObjects, TypedAnswer } from '../../../../../components/learn/AnswerArea';
+import { QuestionPrompt, Options, CountingObjects, TypedAnswer, Passage } from '../../../../../components/learn/AnswerArea';
+import { MatchPairs, WordOrder } from '../../../../../components/learn/ActivityAnswers';
 import { getSubjectTheme } from '../../../../../components/learn/theme';
 import { motion } from "framer-motion";
 import { useLanguage } from '@/app/providers/LanguageProvider';
@@ -78,6 +79,8 @@ export default function TaskContentPage() {
   const [sessionHistory, setSessionHistory] = useState([]);
   const [isCheckingAnswer, setIsCheckingAnswer] = useState(false);
   const [clickedCountingItems, setClickedCountingItems] = useState([]);
+  // Bumped on "Try again" so matching and sentence building start afresh.
+  const [tryRound, setTryRound] = useState(0);
   // The clock starts when the child presses Start, not while the page loads.
   const [started, setStarted] = useState(false);
   // Content always shows in its own subject's natural language (Tamil for
@@ -267,7 +270,8 @@ export default function TaskContentPage() {
     }
 
     // If it's a typed answer, have the AI tutor interactively grade it and give custom feedback
-    if (currentQuestion.type === 'identification' && answerToCheck.length > 0) {
+    // Spelling and punctuation answers are strict: the AI grader forgives them.
+    if (currentQuestion.type === 'identification' && !currentQuestion.strict && !isCorrect && answerToCheck.length > 0) {
       setIsCheckingAnswer(true);
       try {
         const aiRes = await fetch('/api/evaluate-answer', {
@@ -275,7 +279,7 @@ export default function TaskContentPage() {
           headers: await aiHeaders(),
           body: JSON.stringify({
             questionText: currentQuestion.questionText,
-            correctAnswer: currentQuestion.correctAnswer,
+            correctAnswer: [currentQuestion.correctAnswer, ...(currentQuestion.accept || [])].join(' | also accept: '),
             studentAnswer: answerToCheck
           })
         });
@@ -439,7 +443,7 @@ export default function TaskContentPage() {
   };
 
   const handleSkip = () => { setWrongAnswersCount(c => c + 1); handleNextQuestion(); };
-  const handleReview = () => { setUserAnswer(''); setFeedbackMessage(null); setShowReviewOption(false); setRetriedThisTask(true); setTimerActive(!!taskData.timeLimit); setClickedCountingItems([]); };
+  const handleReview = () => { setTryRound(n => n + 1); setUserAnswer(''); setFeedbackMessage(null); setShowReviewOption(false); setRetriedThisTask(true); setTimerActive(!!taskData.timeLimit); setClickedCountingItems([]); };
   const formatTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
   // Retake the exam / practice the quiz or lesson again — every attempt is logged for parents.
@@ -625,6 +629,12 @@ export default function TaskContentPage() {
         achievements={newAchievements}
         actions={backButtons(handleRetake, isExam ? t('retakeExam') : t('practiceAgain'))}
       >
+        {taskData.yourTurn && (
+          <section className="w-full rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-4">
+            <h2 className="text-lg font-black text-amber-900">✏️ Your turn</h2>
+            <p className="font-bold text-amber-900">{taskData.yourTurn}</p>
+          </section>
+        )}
         {sessionHistory.length > 0 && (
           <section className="w-full">
             <h2 className="text-xl font-black text-slate-800 mb-3">{t('detailedRecap')}</h2>
@@ -635,7 +645,7 @@ export default function TaskContentPage() {
                     <span className={`mt-1 shrink-0 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {item.isCorrect ? <FaCheckCircle aria-label={t('correctText')} /> : <FaTimesCircle aria-label={t('incorrectText')} />}
                     </span>
-                    {cleanLabel(item.question)}
+                    <span className="whitespace-pre-wrap">{cleanLabel(item.question)}</span>
                   </p>
                   {!item.isCorrect && (
                     <p className="text-sm font-bold text-slate-600 mt-1 pl-6">
@@ -696,7 +706,7 @@ export default function TaskContentPage() {
   const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
   // Typed and tracing questions have no tiles, even if empty choices were saved with them.
-  const choices = !['identification', 'writing'].includes(currentQuestion.type) && currentQuestion.options?.length
+  const choices = !['identification', 'writing', 'match', 'order'].includes(currentQuestion.type) && currentQuestion.options?.length
     ? currentQuestion.options : null;
 
   let footer = null;
@@ -781,6 +791,8 @@ export default function TaskContentPage() {
             />
           )}
 
+          {currentQuestion.passage && <Passage text={currentQuestion.passage} lang={lang} />}
+
           <QuestionPrompt
             theme={theme}
             text={questionText}
@@ -806,6 +818,27 @@ export default function TaskContentPage() {
                 setUserAnswer(option);
                 handleSubmitAnswer(option);
               }}
+            />
+          )}
+
+          {currentQuestion.type === 'match' && (
+            <MatchPairs
+              key={`${currentQuestion.questionId}-${tryRound}`}
+              pairs={currentQuestion.pairs || []}
+              onChange={setUserAnswer}
+              answered={answered}
+              lang={lang}
+            />
+          )}
+
+          {currentQuestion.type === 'order' && (
+            <WordOrder
+              key={`${currentQuestion.questionId}-${tryRound}`}
+              words={currentQuestion.words || []}
+              onChange={setUserAnswer}
+              answered={answered}
+              correct={feedbackMessage?.type === 'correct'}
+              lang={lang}
             />
           )}
 

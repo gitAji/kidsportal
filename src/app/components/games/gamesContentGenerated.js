@@ -404,7 +404,7 @@ export const GENERATED_GAMES_BY_GRADE = {
       "id": "english-3-quickcheck",
       "subjectId": "english-3",
       "subjectLabel": "English",
-      "title": "Skimming & Scanning",
+      "title": "Nouns: Common and Proper",
       "description": "Quick-fire questions from this level's English lesson!",
       "engine": "tap-match",
       "icon": "🔤",
@@ -413,54 +413,54 @@ export const GENERATED_GAMES_BY_GRADE = {
         "instruction": "Tap the correct answer for each question!",
         "rounds": [
           {
-            "prompt": "Skimming a text means...",
+            "prompt": "Which word is a noun?",
             "options": [
-              "only reading the last page",
-              "reading every word slowly",
-              "memorising the whole text",
-              "reading quickly to get the general idea"
+              "slowly",
+              "happy",
+              "garden",
+              "under"
             ],
-            "correctIndex": 3
+            "correctIndex": 2
           },
           {
-            "prompt": "If you need to find a specific date in a long text quickly, you should...",
+            "prompt": "Which word is a proper noun?",
             "options": [
-              "scan for key words or numbers",
-              "read from the beginning word by word",
-              "memorise the whole page",
-              "skip the text entirely"
+              "boy",
+              "school",
+              "Kavin",
+              "park"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "prompt": "Which word is a common noun?",
+            "options": [
+              "Paris",
+              "bridge",
+              "Tuesday",
+              "Amara"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "prompt": "Find the noun: 'The cake smells sweet.'",
+            "options": [
+              "cake",
+              "smells",
+              "sweet",
+              "The"
             ],
             "correctIndex": 0
           },
           {
-            "prompt": "Which is a good scanning strategy?",
+            "prompt": "Which sentence uses capital letters correctly?",
             "options": [
-              "Closing your eyes",
-              "Reading the text backwards",
-              "Reading every sentence aloud",
-              "Running your eyes down the page looking for a specific word"
+              "we visited London in april.",
+              "We visited London in april.",
+              "We visited london in April.",
+              "We visited London in April."
             ],
             "correctIndex": 3
-          },
-          {
-            "prompt": "You skim a chapter's title and first sentence of each paragraph mainly to...",
-            "options": [
-              "count the words",
-              "learn it by heart",
-              "find every comma",
-              "get a quick overview before reading in detail"
-            ],
-            "correctIndex": 3
-          },
-          {
-            "prompt": "Which of these is true about skimming and scanning?",
-            "options": [
-              "They are the same thing",
-              "They are both slower than careful reading",
-              "They help you find information quickly without reading every word",
-              "They only work on non-fiction texts"
-            ],
-            "correctIndex": 2
           }
         ]
       }
@@ -2276,7 +2276,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "What does this code print? def greet(name): print(\"Hello, \" + name)\ngreet(\"Amy\")",
+            "prompt": "What does this code print?\ndef greet(name):\n    print(\"Hello, \" + name)\n\ngreet(\"Amy\")",
             "options": [
               "Hello, name",
               "Hello, Amy",
@@ -2286,7 +2286,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 1
           },
           {
-            "prompt": "What does this code print? def square(n): return n * n\nprint(square(5))",
+            "prompt": "What does this code print?\ndef square(n):\n    return n * n\n\nprint(square(5))",
             "options": [
               "10",
               "25",
@@ -2780,7 +2780,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "Simplify sqrt(48).",
+            "prompt": "Simplify sqrt(48) fully.",
             "options": [
               "6sqrt(2)",
               "16sqrt(3)",
@@ -3412,7 +3412,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "What is printed by the following code? def add_numbers(a, b):\\n    total = a + b\\n    return total\\nresult = add_numbers(4, 7)\\nprint(result)",
+            "prompt": "What is printed by the following code?\ndef add_numbers(a, b):\n    total = a + b\n    return total\nresult = add_numbers(4, 7)\nprint(result)",
             "options": [
               "None",
               "47",

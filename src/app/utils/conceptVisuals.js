@@ -58,6 +58,7 @@ import wasteSortingBins from './conceptVisualRegistry/wasteSortingBins';
 // visual. Fixing that here while adding tamilScenarios for the same reason.
 import lifeSkillsScenarios from './conceptVisualRegistry/lifeSkillsScenarios';
 import tamilScenarios from './conceptVisualRegistry/tamilScenarios';
+import englishGrade3 from './conceptVisualRegistry/englishGrade3';
 
 const CONCEPT_VISUALS = {
   ...shapeExplorer,
@@ -95,6 +96,7 @@ const CONCEPT_VISUALS = {
   ...wasteSortingBins,
   ...lifeSkillsScenarios,
   ...tamilScenarios,
+  ...englishGrade3,
 };
 
 export function getConceptVisual(taskId) {
