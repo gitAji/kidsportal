@@ -3,6 +3,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
 import { getAccountStatus } from '@/lib/accountStatus';
+import { notConfigured } from '@/lib/notConfigured';
 
 // Child profiles are created here, never by the browser. Firestore rules treat
 // "this id is in your children list" as proof of ownership, which only holds if
@@ -11,9 +12,9 @@ const text = (v, max = 100) => (typeof v === 'string' ? v.trim().slice(0, max) :
 
 export async function POST(request) {
     try {
+        if (!adminDb) return notConfigured('children');
         const parentUid = await getVerifiedUid(request);
         if (!parentUid) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
-        if (!adminDb) return Response.json({ error: 'Internal Server Error' }, { status: 500 });
 
         if ((await getAccountStatus(parentUid)).state !== 'ok') {
             return Response.json({ error: 'Please verify your email first.' }, { status: 403 });

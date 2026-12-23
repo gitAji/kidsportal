@@ -2,11 +2,13 @@ import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { claimOnce, notifyUser, notifyAdmins } from '@/lib/notify';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 export const POST = async (req) => {
     try {
+        if (!adminDb) return notConfigured('notifications');
         const uid = await getVerifiedUid(req);
-        if (!uid || !adminDb) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
+        if (!uid) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
         const { action } = await req.json();
 
         if (action === 'markRead') {

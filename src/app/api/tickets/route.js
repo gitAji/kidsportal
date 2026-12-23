@@ -2,6 +2,7 @@ import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { cleanText, createTicket, replyToTicket, setTicketField, getTicket, ticketView } from '@/lib/tickets';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 const HOURLY_LIMIT = 10;
 const bad = (error, status = 400) => Response.json({ error }, { status });
@@ -9,8 +10,9 @@ const bad = (error, status = 400) => Response.json({ error }, { status });
 // A signed-in user's own support tickets.
 export const POST = async (req) => {
     try {
+        if (!adminDb) return notConfigured('tickets');
         const uid = await getVerifiedUid(req);
-        if (!uid || !adminDb) return bad('Please sign in.', 401);
+        if (!uid) return bad('Please sign in.', 401);
         const body = await req.json();
         const mine = async () => (await adminDb.collection('tickets').where('parentUid', '==', uid).get()).docs;
 
