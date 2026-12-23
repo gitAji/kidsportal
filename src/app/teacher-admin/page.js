@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
+import { mergeLevels } from '@/app/utils/levels';
 import dbData from '../data/db.json';
 import { collection, doc, getDocs, query, where, serverTimestamp, collectionGroup } from 'firebase/firestore';
 import { db } from '@/firebase/config';
@@ -189,14 +190,9 @@ function TeacherAdminPageContent() {
             const snap = await getDocs(query(qRef, where('gradeId', '==', selectedGrade), where('subjectId', '==', fullSubjectId)));
             let data = snap.docs.map(doc => ({ ...doc.data(), _docId: doc.id }));
 
-            // If No Firestore data, optionally show local db.json as starting point
-            if (data.length === 0) {
-                const gData = dbData.grades.find(g => g.gradeId === selectedGrade);
-                const sub = gData?.subjects?.find(s => s.subjectId === fullSubjectId);
-                if (sub?.levels) data = sub.levels;
-            }
-
-            const sorted = data.sort(byPosition);
+            // The same list children see: the built-in levels plus anything saved.
+            const builtIn = dbData.grades.find(g => g.gradeId === selectedGrade)?.subjects?.find(s => s.subjectId === fullSubjectId);
+            const sorted = mergeLevels(builtIn?.levels, data);
             setLevels(sorted);
             setSavedSnapshot(JSON.stringify(sorted));
         } catch (e) {

@@ -4,6 +4,7 @@ import { useParams, useRouter } from 'next/navigation';
 import dbData from '../../../data/db.json';
 import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
 import { getSubjectTheme } from '../../../components/learn/theme';
+import { mergeLevels } from '../../../utils/levels';
 import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaLanguage, FaRandom, FaArrowRight } from 'react-icons/fa';
 import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
@@ -140,51 +141,22 @@ export default function SubjectLevelsPage() {
 
       setLoading(true);
       setLevels([]);
+      const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
+      const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
+      const builtIn = gradeData?.subjects?.find(s =>
+        s.subjectId?.toLowerCase() === cleanSubjectId ||
+        s.subjectName?.toLowerCase() === cleanSubjectId
+      )?.levels || [];
       try {
-        const q = query(
-          collection(db, 'levels'),
-          where('subjectId', '==', subjectId)
-        );
-
-        const snap = await getDocs(q);
+        const snap = await getDocs(query(collection(db, 'levels'), where('subjectId', '==', subjectId)));
         if (cancelled) return;
-        const data = snap.docs
+        const saved = snap.docs
           .map(doc => ({ id: doc.id, ...doc.data() }))
           .filter(doc => doc.gradeId === childUser.gradeId);
-
-        if (data.length === 0) {
-          // Fallback to local db.json
-          const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
-          const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
-          const subject = gradeData?.subjects?.find(s =>
-            s.subjectId?.toLowerCase() === cleanSubjectId ||
-            s.subjectName?.toLowerCase() === cleanSubjectId
-          );
-          if (subject && subject.levels) {
-            setLevels(subject.levels);
-            return;
-          }
-        }
-
-        // The teacher's saved order wins; older levels fall back to the number
-        // in their id (math-1-level-X).
-        const position = (l) => l.order ?? ((parseInt(l.levelId?.split('-').pop(), 10) || 0) - 1);
-        const sortedData = data.sort((a, b) => position(a) - position(b));
-
-        setLevels(sortedData);
+        setLevels(mergeLevels(builtIn, saved));
       } catch (err) {
         console.error("Error fetching levels:", err);
-        if (cancelled) return;
-        // Fallback to local on error too
-        const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
-        const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
-        const subject = gradeData?.subjects?.find(s =>
-          s.subjectId?.toLowerCase() === cleanSubjectId ||
-          s.subjectName?.toLowerCase() === cleanSubjectId
-        );
-        if (subject && subject.levels) {
-          setLevels(subject.levels);
-        }
+        if (!cancelled) setLevels(builtIn);
       } finally {
         if (!cancelled) setLoading(false);
       }

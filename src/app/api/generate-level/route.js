@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { GoogleGenAI } from "@google/genai";
 import dbData from '@/app/data/db.json';
+import { mergeLevels, nextLevelNumber } from '@/app/utils/levels';
 import { safeErrorResponse } from '@/lib/apiError';
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
 
@@ -29,21 +30,13 @@ function getSubjectDisplayName(subjectId) {
 // mirrors the read pattern already used by the subject/level pages.
 async function getExistingLevels(gradeId, subjectId) {
     const snap = await adminDb.collection('levels').where('subjectId', '==', subjectId).get();
-    const fromFirestore = snap.docs
+    const saved = snap.docs
         .map(doc => doc.data())
         .filter(l => l.gradeId === gradeId);
 
-    if (fromFirestore.length > 0) {
-        return fromFirestore.sort((a, b) => {
-            const aNum = parseInt(a.levelId.split('-').pop(), 10) || 0;
-            const bNum = parseInt(b.levelId.split('-').pop(), 10) || 0;
-            return aNum - bNum;
-        });
-    }
-
     const gradeData = dbData.grades.find(g => g.gradeId === gradeId);
     const subject = gradeData?.subjects?.find(s => s.subjectId === subjectId);
-    return subject?.levels || [];
+    return mergeLevels(subject?.levels, saved);
 }
 
 // Generate a brand-new curriculum level (lesson + quiz + exam) once a
@@ -61,8 +54,7 @@ export async function POST(request) {
         }
 
         const existingLevels = await getExistingLevels(gradeId, subjectId);
-        const nextLevelNumber = existingLevels.length + 1;
-        const levelId = `${subjectId}-level-${nextLevelNumber}`;
+        const levelId = `${subjectId}-level-${nextLevelNumber(existingLevels)}`;
         const coveredTopics = existingLevels.map(l => l.levelName).filter(Boolean);
         const lastModule = existingLevels[existingLevels.length - 1]?.moduleName || null;
         const parsedGradeNumber = parseInt(gradeId.replace(/\D/g, ''), 10);

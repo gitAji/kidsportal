@@ -45,6 +45,16 @@ function keyWordOf(sentence) {
     .sort((a, b) => b[0].length - a[0].length)[0];
 }
 
+// Tapped choices are compared exactly, because some questions differ only in
+// capitals or punctuation. Typed answers are forgiving about both.
+export function isRightAnswer(question, given) {
+  const exact = (v) => String(v ?? '').trim();
+  const loose = (v) => exact(v).toLowerCase().replace(/[.!?,;:]+$/, '').replace(/\s+/g, ' ');
+  const answer = question?.correctAnswer;
+  if (question?.options?.includes(answer)) return exact(given) === exact(answer);
+  return loose(given) === loose(answer);
+}
+
 export function shuffled(list, random = Math.random) {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {

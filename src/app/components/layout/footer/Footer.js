@@ -77,7 +77,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1">
-                <Image src="/logo-mark.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+                <Image src="/logo-mark.png" alt="" width={36} height={36} className="h-10 w-10 rounded-xl bg-white p-0.5 object-contain" />
               </span>
               <span className="text-white font-black text-xl tracking-tight">WonderPupil</span>
             </div>
