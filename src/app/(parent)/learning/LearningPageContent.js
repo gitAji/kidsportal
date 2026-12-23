@@ -72,7 +72,7 @@ export default function LearningPage() {
       </Section>
 
       {/* Downloadable syllabus guides — real topic lists per grade, with
-          notes on how they align to real-world Tamil-language curricula
+          notes on the real-world curricula that informed them
           (Tamil Nadu, Sri Lanka, Malaysia), so parents can see exactly
           what's covered without browsing the interactive view above. */}
       {db.syllabusDocuments?.length > 0 && (
