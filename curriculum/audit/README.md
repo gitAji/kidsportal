@@ -1,5 +1,17 @@
 # Content audit, December 2026
 
+## Fixed since these reports (2026-12-23)
+
+The reports describe the curriculum as it was before these fixes. Not yet checked by a teacher.
+
+- Wrong, impossible and double-correct answers named in the maths, English, science and computing reports.
+- Code now keeps its lines, indentation and symbols; lists and symbols such as £ and ≤ are no longer stripped.
+- Marking notes such as "(or ...)" removed from answers; other accepted spellings are listed in `accept`.
+- Tamil: only unambiguous items (consonants with pulli, sandhi after -ஐ, a few wrong keys and definitions).
+
+Still open: level and syllabus fit, repeated and filler levels, missing topics, weak wrong options,
+and every Tamil item that needs a native speaker.
+
 Every lesson, quiz and exam question in `src/app/data/db.json`, grades 0 to 10,
 reviewed against England's National Curriculum and Cambridge stages.
 

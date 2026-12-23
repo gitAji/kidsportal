@@ -5,9 +5,13 @@ import { motion } from 'framer-motion';
 import { FaCheck, FaVolumeUp, FaKeyboard, FaPaintBrush } from 'react-icons/fa';
 import AudioPlayer from '../ui/AudioPlayer';
 import { ChoiceTile } from './ui';
-import { cleanLabel } from '../../utils/lessonText';
+import { cleanLabel, isCode } from '../../utils/lessonText';
 
 export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, autoPlay }) {
+  // Code questions are stored as the question, a new line, then the program.
+  const [first, ...rest] = String(text || '').split('\n');
+  const code = rest.join('\n').replace(/^\n+|\s+$/g, '');
+  const showCode = isCode(code);
   return (
     <div className="mb-4 sm:mb-6">
       {imageUrl && (
@@ -23,8 +27,9 @@ export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, au
           icon={<FaVolumeUp className="text-xl" />}
           customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25 active:translate-y-[3px] active:border-b-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400`}
         />
-        <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words self-center">{text}</h2>
+        <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words whitespace-pre-line self-center">{showCode ? first : text}</h2>
       </div>
+      {showCode && <pre className="mt-3 overflow-x-auto rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50">{code}</pre>}
       {hint && <p className="mt-2 font-bold text-slate-500">{hint}</p>}
     </div>
   );

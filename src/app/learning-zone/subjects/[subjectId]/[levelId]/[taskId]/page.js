@@ -268,7 +268,7 @@ export default function TaskContentPage() {
 
     // If it's a typed answer, have the AI tutor interactively grade it and give custom feedback
     // Spelling and punctuation answers are strict: the AI grader forgives them.
-    if (currentQuestion.type === 'identification' && !currentQuestion.strict && answerToCheck.length > 0) {
+    if (currentQuestion.type === 'identification' && !currentQuestion.strict && !isCorrect && answerToCheck.length > 0) {
       setIsCheckingAnswer(true);
       try {
         const aiRes = await fetch('/api/evaluate-answer', {
@@ -276,7 +276,7 @@ export default function TaskContentPage() {
           headers: await aiHeaders(),
           body: JSON.stringify({
             questionText: currentQuestion.questionText,
-            correctAnswer: currentQuestion.correctAnswer,
+            correctAnswer: [currentQuestion.correctAnswer, ...(currentQuestion.accept || [])].join(' | also accept: '),
             studentAnswer: answerToCheck
           })
         });
@@ -636,7 +636,7 @@ export default function TaskContentPage() {
                     <span className={`mt-1 shrink-0 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {item.isCorrect ? <FaCheckCircle aria-label={t('correctText')} /> : <FaTimesCircle aria-label={t('incorrectText')} />}
                     </span>
-                    {cleanLabel(item.question)}
+                    <span className="whitespace-pre-wrap">{cleanLabel(item.question)}</span>
                   </p>
                   {!item.isCorrect && (
                     <p className="text-sm font-bold text-slate-600 mt-1 pl-6">

@@ -2276,7 +2276,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "What does this code print? def greet(name): print(\"Hello, \" + name)\ngreet(\"Amy\")",
+            "prompt": "What does this code print?\ndef greet(name):\n    print(\"Hello, \" + name)\n\ngreet(\"Amy\")",
             "options": [
               "Hello, name",
               "Hello, Amy",
@@ -2286,7 +2286,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 1
           },
           {
-            "prompt": "What does this code print? def square(n): return n * n\nprint(square(5))",
+            "prompt": "What does this code print?\ndef square(n):\n    return n * n\n\nprint(square(5))",
             "options": [
               "10",
               "25",
@@ -2780,7 +2780,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "Simplify sqrt(48).",
+            "prompt": "Simplify sqrt(48) fully.",
             "options": [
               "6sqrt(2)",
               "16sqrt(3)",
@@ -3412,7 +3412,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 2
           },
           {
-            "prompt": "What is printed by the following code? def add_numbers(a, b):\\n    total = a + b\\n    return total\\nresult = add_numbers(4, 7)\\nprint(result)",
+            "prompt": "What is printed by the following code?\ndef add_numbers(a, b):\n    total = a + b\n    return total\nresult = add_numbers(4, 7)\nprint(result)",
             "options": [
               "None",
               "47",

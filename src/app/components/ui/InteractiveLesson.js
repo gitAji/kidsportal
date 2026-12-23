@@ -10,7 +10,7 @@ import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
-import { splitSentences, quickChecksFor, cleanLabel } from '@/app/utils/lessonText';
+import { splitSentences, quickChecksFor, cleanLabel, isCode } from '@/app/utils/lessonText';
 import { unlockAudio } from '@/app/utils/narrator';
 import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
@@ -337,7 +337,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             </motion.span>
                         </div>
                         <div className="p-5 sm:p-8 text-center">
-                            <p className={`font-black text-slate-800 leading-snug break-words ${isYoung ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
+                            <p className={isCode(step.sentence)
+                                ? 'whitespace-pre-wrap break-words rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50'
+                                : `font-black text-slate-800 leading-snug break-words whitespace-pre-line ${isYoung ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
                                 {readAlong(step.sentence)}
                             </p>
                             <div className="mt-5 flex justify-center">

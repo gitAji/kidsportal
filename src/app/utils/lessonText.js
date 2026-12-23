@@ -4,24 +4,47 @@
 export function cleanLabel(value) {
   if (value === null || value === undefined) return '';
   return String(value)
-    .replace(/^\[.*?\]\s*/i, '')
+    // Only authoring tags: a plain "[" starts a list in a coding answer.
+    .replace(/^\[\s*(quizz|quiz|exam|lesson|test|easy|medium|hard)\b[^\]]*\]\s*/i, '')
     .replace(/^(quizz|quiz|exam|lesson)\s*\d*\s*[:\-–]\s*/i, '')
     .replace(/^(quizz|quiz|exam|lesson)\s*\d+\s*/i, '')
     .replace(/^option\s*[a-z0-9]+\s*[:\-–]\s*/i, '')
     .trim();
 }
 
-// One card per full sentence. Decimals ("3.5") and "e.g. apples" stay whole.
+// A line of program code, as opposed to a sentence about it.
+const CODE_LINE = /^(#|@\w|(def|class|for|while|if|elif|with|except)\b.*:|(else|try|finally)\s*:|(return|from|import)\b|print\(|[\w.]+(\[[^\]]*\])?\s*[-+*/]?=\s*\S|[\w.]+\(.*\)\s*(#.*)?$)/;
+
+// True when every line is code (indented lines count as part of the block).
+export function isCode(text) {
+  const lines = String(text || '').split('\n').filter(l => l.trim());
+  const starts = (l) => CODE_LINE.test(l.trim()) && !/[.!?]$/.test(l.trim());
+  return lines.some(starts) && lines.every(l => /^\s{2,}/.test(l) || starts(l));
+}
+
+// One card per full sentence. Decimals ("3.5") and "e.g. apples" stay whole, and
+// a block of code stays on one card with its lines and indentation.
 export function splitSentences(content) {
   const sentences = [];
-  for (const line of String(content || '').replace(/[*#_]/g, '').split(/\n+/)) {
-    const parts = line.match(/(?:[^.!?]|[.!?](?![\s"')\]]|$))+[.!?]*["')\]]*/g) || [];
-    parts.forEach((part, i) => {
-      const text = part.trim();
-      if (!text) return;
-      if (i > 0 && /^[a-z]/.test(text) && sentences.length) sentences[sentences.length - 1] += ` ${text}`;
-      else sentences.push(cleanLabel(text));
-    });
+  for (const block of String(content || '').split(/\n[ \t]*\n/)) {
+    if (isCode(block)) {
+      const code = block.replace(/^\n+|\s+$/g, '');
+      // A blank line inside a program (between two methods) doesn't split it.
+      if (sentences.length && isCode(sentences[sentences.length - 1])) sentences[sentences.length - 1] += `\n\n${code}`;
+      else sentences.push(code);
+      continue;
+    }
+    for (const line of block.split('\n')) {
+      // Markdown bold and headings only: * # _ are meaningful in maths and code.
+      const prose = line.replace(/\*\*(\S(?:[^*]*\S)?)\*\*/g, '$1').replace(/^#{1,6}\s+/, '');
+      const parts = prose.match(/(?:[^.!?]|[.!?](?![\s"')\]]|$))+[.!?]*["')\]]*/g) || [];
+      parts.forEach((part, i) => {
+        const text = part.trim();
+        if (!text) return;
+        if (i > 0 && /^[a-z]/.test(text) && sentences.length) sentences[sentences.length - 1] += ` ${text}`;
+        else sentences.push(cleanLabel(text));
+      });
+    }
   }
   return sentences.filter(Boolean);
 }
@@ -56,7 +79,8 @@ export function isRightAnswer(question, given) {
   };
   const answer = question?.correctAnswer;
   if (question?.options?.includes(answer)) return exact(given) === exact(answer);
-  return loose(given) === loose(answer);
+  // `accept` lists other ways of writing the same answer ("3/6" for "1/2").
+  return [answer, ...(question?.accept || [])].some(a => loose(given) === loose(a));
 }
 
 export function shuffled(list, random = Math.random) {
@@ -71,6 +95,7 @@ export function shuffled(list, random = Math.random) {
 // "Fill the gap" warm-up built from the lesson's own sentences. Unscored.
 export function buildQuickCheck(sentences, max = 3) {
   const candidates = sentences
+    .filter(sentence => !isCode(sentence))
     .map(sentence => ({ sentence, match: keyWordOf(sentence) }))
     .filter(c => c.match && c.sentence.split(/\s+/).length >= 5);
   const pool = [...new Set(candidates.map(c => c.match[0]))];

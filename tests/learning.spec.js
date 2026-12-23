@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 import db from '../src/app/data/db.json';
-import { isRightAnswer } from '../src/app/utils/lessonText';
+import { isRightAnswer, cleanLabel, splitSentences } from '../src/app/utils/lessonText';
 
 const english = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('english'));
 const level = english.levels[0];
@@ -41,4 +41,16 @@ test('typed punctuation and apostrophes are not forgiven', () => {
     expect(marked("isn't", 'isnt')).toBe(false);
     expect(marked("isn't", 'Isn’t.')).toBe(true);
     expect(marked('an', 'a')).toBe(false);
+});
+
+test('code, lists and maths symbols survive the lesson and question text', () => {
+  expect(cleanLabel('[10, 99, 30]')).toBe('[10, 99, 30]');
+  expect(cleanLabel('[EXAM 2] What is 2 + 2?')).toBe('What is 2 + 2?');
+
+  const program = 'def __init__(self):\n    return n ** 2  # squared';
+  expect(splitSentences(`Look at this.\n\n${program}`)).toEqual(['Look at this.', program]);
+
+  const half = { correctAnswer: '1/2', accept: ['3/6'] };
+  expect(isRightAnswer(half, '3/6')).toBe(true);
+  expect(isRightAnswer(half, '2/6')).toBe(false);
 });
