@@ -15,6 +15,8 @@ To run the check by hand: **GitHub > Actions > Syllabus check > Run workflow**.
 
 - A `page` source is compared by the documents it links to, or by its text if it
   links none. A redesign of the page can therefore look like a change.
+- A `manual` source is never fetched, only listed. Open it yourself now and
+  then: Sri Lanka's NIE syllabus page is one, as it refuses automated requests.
 - Also named in the syllabus guides but not watched: CEFR, US Common Core,
   CBSE Tamil, Malaysia's Tamil-medium curriculum and Ennum Ezhuthum.
 - GitHub pauses scheduled jobs in a public repository after 60 days without any

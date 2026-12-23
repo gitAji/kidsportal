@@ -15,10 +15,12 @@
     "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/science/", "fingerprint": null, "checked": null },
   { "id": "cambridge-computing", "name": "Cambridge Primary Computing", "usedFor": "Computer Science", "type": "page",
     "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/computing/", "fingerprint": null, "checked": null },
-  { "id": "sri-lanka-nie", "name": "Sri Lanka NIE syllabuses", "usedFor": "Tamil, and Grade 1-3 Maths and Science", "type": "page",
+  { "id": "sri-lanka-nie", "name": "Sri Lanka NIE syllabuses", "usedFor": "Tamil, and Grade 1-3 Maths and Science", "type": "manual",
     "url": "https://nie.lk/selesyll", "fingerprint": null, "checked": null },
-  { "id": "tamil-nadu", "name": "Tamil Nadu school textbooks (Samacheer Kalvi)", "usedFor": "Tamil", "type": "page",
-    "url": "https://www.tnschools.gov.in/textbooks/", "fingerprint": null, "checked": null },
+  { "id": "sri-lanka-textbooks", "name": "Sri Lanka Educational Publications Department (textbooks)", "usedFor": "Tamil, Maths, Science", "type": "page",
+    "url": "http://www.edupub.gov.lk/", "fingerprint": null, "checked": null },
+  { "id": "tamil-nadu", "name": "Tamil Nadu SCERT", "usedFor": "Tamil", "type": "page",
+    "url": "https://scert.tnschools.gov.in/", "fingerprint": null, "checked": null },
   { "id": "csta", "name": "CSTA PK-12 computer science standards", "usedFor": "Computer Science, Coding", "type": "page",
     "url": "https://csteachers.org/pk12standards/", "fingerprint": null, "checked": null }
 ]

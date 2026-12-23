@@ -54,6 +54,8 @@ async function fingerprint({ type, url }) {
 
 const today = new Date().toISOString().slice(0, 10);
 const results = await Promise.all(sources.map(async (source) => {
+    // The site turns automated requests away, so a person has to open it.
+    if (source.type === 'manual') return { source, status: 'manual' };
     try {
         const now = await fingerprint(source);
         const status = !source.fingerprint ? 'new' : source.fingerprint === now ? 'same' : 'changed';
@@ -70,10 +72,10 @@ if (accept) {
     fs.writeFileSync(file, `${JSON.stringify(sources, null, 2)}\n`);
 }
 
-const headings = { changed: 'Changed', failed: 'Could not be checked', new: 'Not looked at yet', same: 'Unchanged' };
+const headings = { changed: 'Changed', failed: 'Could not be checked', new: 'Not looked at yet', manual: 'Check by hand', same: 'Unchanged' };
 const line = ({ source, status, now, reason }) =>
     `- **${source.name}** (${source.usedFor}): ${source.url}` +
-    (status === 'failed' ? `\n  ${reason}` : `\n  \`${source.id} ${now}\``);
+    (status === 'failed' ? `\n  ${reason}` : now ? `\n  \`${source.id} ${now}\`` : '');
 const report = Object.entries(headings)
     .map(([status, title]) => {
         const rows = results.filter(r => r.status === status);
@@ -85,9 +87,9 @@ const report = Object.entries(headings)
 console.log(report);
 if (arg('--report')) fs.writeFileSync(arg('--report'), report);
 if (process.env.GITHUB_ACTIONS) {
-    const summary = results.map(r => `${r.source.id} ${r.status} ${r.now || r.reason}`).join('%0A');
+    const summary = results.map(r => `${r.source.id} ${r.status} ${r.now || r.reason || ''}`).join('%0A');
     console.log(`::notice title=Syllabus check::${summary}`);
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
 }
 
-if (!accept && results.some(r => r.status !== 'same')) process.exitCode = 2;
+if (!accept && results.some(r => !['same', 'manual'].includes(r.status))) process.exitCode = 2;
