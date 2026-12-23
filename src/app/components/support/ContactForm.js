@@ -5,8 +5,9 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { FaPaperPlane } from 'react-icons/fa';
 import { auth } from '@/firebase/config';
 import { postJson } from '../../utils/apiClient';
+import { BUTTONS } from '../pages/PageKit';
 
-const field = 'mt-1 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-base font-normal text-slate-800 focus:border-blue-500 outline-none';
+const field = 'mt-1 w-full rounded-2xl border-2 border-wp-ink/15 bg-white px-4 py-3 text-base font-semibold text-wp-ink focus:border-wp-blue outline-none';
 
 // Visitors send a message; signed-in users get a ticket they can follow.
 export default function ContactForm() {
@@ -39,9 +40,9 @@ export default function ContactForm() {
   if (reference) {
     return (
       <div role="status" className="text-center py-8">
-        <h2 className="text-2xl font-black text-slate-800 mb-2">Message sent</h2>
+        <h2 className="font-learn text-2xl font-extrabold text-wp-ink mb-2">Message sent</h2>
         <p className="text-base text-slate-600">Your reference number is <strong>{reference}</strong>. We usually reply within one business day.</p>
-        {user && <p className="mt-2 text-base"><Link href="/support" className="font-bold text-blue-600 underline">See your messages</Link></p>}
+        {user && <p className="mt-2 text-base"><Link href="/support" className="font-bold text-wp-blue underline">See your messages</Link></p>}
         <button type="button" onClick={() => setReference('')} className="mt-5 rounded-2xl bg-slate-100 px-6 py-3 font-bold text-slate-700">Send another message</button>
       </div>
     );
@@ -49,9 +50,9 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <h2 className="text-2xl font-black text-slate-800">Send us a message</h2>
+      <h2 className="font-learn text-3xl font-extrabold text-wp-ink">Send us a message</h2>
       {user ? (
-        <p className="text-base text-slate-600">You are signed in as <strong>{user.email}</strong>. This opens a ticket you can follow under <Link href="/support" className="text-blue-600 underline">Support</Link>.</p>
+        <p className="text-base text-slate-600">You are signed in as <strong>{user.email}</strong>. This opens a ticket you can follow under <Link href="/support" className="text-wp-blue underline">Support</Link>.</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-base font-bold text-slate-700">Your name
@@ -71,7 +72,7 @@ export default function ContactForm() {
       {/* Hidden from people; catches form-filling bots. */}
       <input type="text" name="website" value={form.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {error && <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 font-bold text-rose-700">{error}</p>}
-      <button type="submit" disabled={sending} className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-4 text-lg font-bold text-white disabled:opacity-50">
+      <button type="submit" disabled={sending} className={`${BUTTONS.primary} w-full text-lg disabled:opacity-50`}>
         <FaPaperPlane /> {sending ? 'Sending...' : 'Send message'}
       </button>
     </form>
