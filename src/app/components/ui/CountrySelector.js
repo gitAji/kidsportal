@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { FaGlobe, FaChevronDown } from "react-icons/fa";
+import { useConsent } from "../../utils/consent";
 
 const COUNTRIES = [
   { code: "GLOBAL", name: "Global", currency: "USD", symbol: "$" },
@@ -35,32 +36,28 @@ const COUNTRIES = [
 ];
 
 export default function CountrySelector() {
-  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]); // Global is default
+  const [picked, setPicked] = useState(null);
+  const [detected, setDetected] = useState(null);
+  // The lookup sends the visitor's IP to a third party, so it needs consent.
+  const allowed = !!useConsent()?.location;
+  const selectedCountry = picked || (allowed && detected) || COUNTRIES[0]; // Global is default
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
-    // Auto-detect user country via IP
+    if (!allowed) return;
     const detectCountry = async () => {
       try {
         const res = await fetch("https://get.geojs.io/v1/ip/geo.json");
         const data = await res.json();
-        if (data.country_code) {
-          const matchedCountry = COUNTRIES.find(c => c.code === data.country_code);
-          if (matchedCountry) {
-            setSelectedCountry(matchedCountry);
-          } else {
-             // Anything not in the list, keep as global
-             setSelectedCountry(COUNTRIES.find(c => c.code === "GLOBAL"));
-          }
-        }
+        const match = COUNTRIES.find(c => c.code === data.country_code);
+        if (match) setDetected(match);
       } catch {
         // Ad blockers and strict networks block this lookup; keep the default.
       }
     };
-    
     detectCountry();
-  }, []);
+  }, [allowed]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -74,7 +71,7 @@ export default function CountrySelector() {
   }, []);
 
   const handleSelect = (country) => {
-    setSelectedCountry(country);
+    setPicked(country);
     setIsOpen(false);
     // TODO: In the future, this can update a global CurrencyContext 
     // or trigger a currency change in the pricing store.

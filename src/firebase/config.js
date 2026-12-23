@@ -3,43 +3,57 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import { getDatabase } from 'firebase/database';
-import { getAnalytics, isSupported } from "firebase/analytics";
+import { getAnalytics, isSupported, setAnalyticsCollectionEnabled } from "firebase/analytics";
 
-// Which Firebase project the app uses comes only from the environment (see
-// docs/FIREBASE-SETUP.md). The placeholders let a build finish without it;
-// signing in and saving fail until the real values are set.
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'not-configured',
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'not-configured.firebaseapp.com',
-  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'not-configured',
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyAoce0dLOVSq6QDiK9E4DtETtbTZAeAb9g",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "kidsportal-afc7a.firebaseapp.com",
+  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://kidsportal-afc7a-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "kidsportal-afc7a",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "kidsportal-afc7a.firebasestorage.app",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "608263508296",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:608263508296:web:42845851b1f2898a34a37d",
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-YHF3ZG66LX"
 };
 
-if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
-  console.warn('Firebase is not configured: set the NEXT_PUBLIC_FIREBASE_* variables.');
-}
-
 // Initialize Firebase
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-// The Realtime Database and Storage are optional.
-const realtimeDb = firebaseConfig.databaseURL ? getDatabase(app) : undefined;
-const storage = firebaseConfig.storageBucket ? getStorage(app) : undefined;
+let app;
+let auth;
+let db;
+let realtimeDb;
+let storage;
 let analytics;
 
-// Analytics loads Google's tracking script and sets cookies/identifiers, so
-// it must only start after the visitor has given cookie consent (see
-// CookieConsentBanner) — never on page load, unlike auth/db/storage above.
-function initAnalytics() {
-  if (analytics || typeof window === 'undefined' || !firebaseConfig.measurementId) return;
-  isSupported().then(supported => {
-    if (supported) analytics = getAnalytics(app);
-  });
+if (typeof window !== 'undefined' || Object.keys(firebaseConfig).every(key => firebaseConfig[key])) {
+  if (!getApps().length) {
+    app = initializeApp(firebaseConfig);
+  } else {
+    app = getApps()[0];
+  }
+
+  if (app) {
+    auth = getAuth(app);
+    db = getFirestore(app);
+    try {
+      realtimeDb = getDatabase(app);
+    } catch (e) { }
+    storage = getStorage(app);
+  }
 }
 
-export { app, auth, db, realtimeDb, storage, analytics, initAnalytics };
+// Analytics loads Google's tracking script and sets cookies, so it only starts
+// when CookieManager says the visitor allowed it, and can be paused again.
+let analyticsAllowed = false;
+function setAnalyticsAllowed(allowed) {
+  if (typeof window === 'undefined' || !app) return;
+  analyticsAllowed = allowed;
+  window[`ga-disable-${firebaseConfig.measurementId}`] = !allowed;
+  if (analytics) setAnalyticsCollectionEnabled(analytics, allowed);
+  else if (allowed) {
+    isSupported().then(supported => {
+      if (supported && analyticsAllowed && !analytics) analytics = getAnalytics(app);
+    });
+  }
+}
+
+export { app, auth, db, realtimeDb, storage, analytics, setAnalyticsAllowed };

@@ -154,7 +154,7 @@ export default function PrivacyPolicyPage() {
             <div className="mb-16 border-b border-slate-50 pb-16">
               <SectionHeader icon={FaCookieBite} title="5. Cookies &amp; Analytics" color="bg-sky-600" />
               <p className="text-slate-600 leading-relaxed text-lg mb-4">
-                We use essential cookies required for login and core site functionality &mdash; these can&apos;t be switched off, since the site can&apos;t work without them. We also use Google/Firebase Analytics to understand overall site usage, but <strong className="text-slate-900">only after you accept this in the cookie banner</strong> shown on your first visit. If you reject or ignore the banner, analytics never loads. You can change your choice at any time by clearing your browser&apos;s site data for WonderPupil.
+                Some browser storage is essential: it signs you in and saves learning progress, and the site can&apos;t work without it. Two things are optional and stay off <strong className="text-slate-900">until you allow them</strong>: Google/Firebase Analytics, and guessing your country from your IP address (geojs.io). Analytics never runs in the children&apos;s learning area. See the full list and change your choice any time in <Link href="/cookies" className="text-indigo-600 font-bold hover:underline">Cookie settings</Link>.
               </p>
             </div>
 

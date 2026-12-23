@@ -13,6 +13,7 @@ const LINKS = {
   Trust: [
     { href: "/safety", label: "Child Safety" },
     { href: "/privacy", label: "Privacy Policy" },
+    { href: "/cookies", label: "Cookie Settings" },
     { href: "/terms", label: "Terms of Service" },
     { href: "/contact", label: "Contact Us" },
   ],
