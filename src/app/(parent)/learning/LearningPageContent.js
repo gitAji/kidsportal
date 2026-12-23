@@ -71,10 +71,7 @@ export default function LearningPage() {
         <CurriculumShowcase grades={grades} themeColors={gradeColors} />
       </Section>
 
-      {/* Downloadable syllabus guides — real topic lists per grade, with
-          notes on the real-world curricula that informed them
-          (Tamil Nadu, Sri Lanka, Malaysia), so parents can see exactly
-          what's covered without browsing the interactive view above. */}
+      {/* Downloadable syllabus guides: a snapshot of the topics in each grade. */}
       {db.syllabusDocuments?.length > 0 && (
         <Section
           title="Download the Syllabus"
