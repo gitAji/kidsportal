@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "node scripts/check-environment.mjs",
     "build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
     "start": "next start",
+    "test": "playwright test",
     "lint": "next lint",
     "json-server": "json-server --watch db.json --host 0.0.0.0 --port 3001 --no-cors"
   },
@@ -57,6 +59,7 @@
   "devDependencies": {
     "@eslint/config-array": "^0.21.0",
     "@eslint/object-schema": "^2.1.6",
+    "@playwright/test": "^1.63.0",
     "@types/canvas-confetti": "^1.9.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^10.0.2",
