@@ -4,15 +4,14 @@
     "file": "english-curriculum-syllabus.pdf",
     "title": "English Curriculum & Syllabus Guide",
     "intro": [
-      "This document lists the topics in WonderPupil's English subject, grade by grade, so you can see what is taught and when. It is informed primarily by Cambridge Primary & Lower Secondary English (reading, writing, speaking and listening), and also by England's National Curriculum for English and the CEFR framework for English learners, with a roughly comparable US grade band for families who know the Common Core ELA standards.",
-      "These notes say what guided us. They are not a claim of accreditation or endorsement, and not a copy of any official programme of study.",
+      "This document lists the topics in WonderPupil's English subject, grade by grade, so you can see what is taught and when.",
+      "After careful research, we developed this syllabus by comparing several well-known curricula from around the world, such as Cambridge, England's National Curriculum and the US Common Core, among others. WonderPupil is not accredited or endorsed by any of them.",
       "The lessons are grouped into four learning bands (Seedlings, Explorers, Navigators, Pathfinders). This is a point-in-time copy: the Curriculum page on the website always shows the current topics."
     ],
     "grades": {
       "1": {
         "band": "B1 · Seedlings band",
         "description": "Phonics and early reading fluency, alongside the building blocks of a sentence — nouns, verbs, adjectives and basic punctuation.",
-        "notes": "Informed by the Key Stage 1 (Year 1) National Curriculum for English — phonics, word reading and simple sentence writing — broadly comparable to US Kindergarten early literacy expectations. This is our Seedlings band, informed primarily by Cambridge Primary English (reading, writing, speaking and listening).",
         "quotes": [
           "sound out new words",
           "write a sentence about my day",
@@ -22,7 +21,6 @@
       "2": {
         "band": "B1 · Seedlings band",
         "description": "Reading between the lines, organising ideas into paragraphs, and widening vocabulary with prefixes, suffixes and compound words.",
-        "notes": "Informed by the Key Stage 1 (Year 2) National Curriculum for English, where pupils move from single sentences to short, organised paragraphs — broadly comparable to US Grade 1 English Language Arts standards. This is our Seedlings band, informed primarily by Cambridge Primary English (reading, writing, speaking and listening).",
         "quotes": [
           "sound out new words",
           "write a sentence about my day",
@@ -32,7 +30,6 @@
       "3": {
         "band": "B2 · Explorers band",
         "description": "Skimming and scanning for information, expanding sentences with noun phrases and fronted adverbials, and first steps in persuasive writing.",
-        "notes": "Informed by the Key Stage 2 (Year 3) National Curriculum for English, including the statutory Years 3–4 spelling list — broadly comparable to US Grade 2 Common Core ELA standards for that band. This is our Explorers band, informed primarily by Cambridge Primary English (reading, writing, speaking and listening).",
         "quotes": [
           "write a story with a beginning, middle and end",
           "explain why a character acted that way",
@@ -42,7 +39,6 @@
       "4": {
         "band": "B2 · Explorers band",
         "description": "Comparing texts and themes, using relative clauses and modal verbs, and writing with tension, discussion and figurative language.",
-        "notes": "Informed by the Key Stage 2 (Year 4) National Curriculum for English, with growing sentence complexity and a wider range of text types — broadly comparable to US Grade 3 Common Core ELA standards. This is our Explorers band, informed primarily by Cambridge Primary English (reading, writing, speaking and listening).",
         "quotes": [
           "write a story with a beginning, middle and end",
           "explain why a character acted that way",
@@ -52,7 +48,6 @@
       "5": {
         "band": "B2 · Explorers band",
         "description": "Critical analysis and summarising, active and passive voice, cohesive extended writing, and oracy through debate.",
-        "notes": "Informed by the Key Stage 2 (Year 5) National Curriculum for English, where pupils are expected to sustain longer, more cohesive writing — broadly comparable to US Grade 4 Common Core ELA standards. This is our Explorers band, informed primarily by Cambridge Primary English (reading, writing, speaking and listening).",
         "quotes": [
           "write a story with a beginning, middle and end",
           "explain why a character acted that way",
@@ -62,7 +57,6 @@
       "6": {
         "band": "B3 · Navigators band",
         "description": "An introduction to literary analysis and Shakespeare, narrative structure, rhetoric, and writing in a distinct voice.",
-        "notes": "Informed by the Key Stage 2 (Year 6) National Curriculum for English, the final year of primary writing composition and grammar before secondary school — broadly comparable to US Grade 5 Common Core ELA standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary English, and by CEFR for English learners.",
         "quotes": [
           "explain how a writer makes me feel something",
           "debate politely and give reasons",
@@ -72,7 +66,6 @@
       "7": {
         "band": "B3 · Navigators band",
         "description": "Studying a full novel and a Shakespeare play, comparing viewpoints across texts, and building argumentative essay skills.",
-        "notes": "Informed by the Key Stage 3 (Year 7) National Curriculum for English, where secondary pupils first study a complete novel and a Shakespeare play in full — broadly comparable to US Grade 6 Common Core ELA standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary English, and by CEFR for English learners.",
         "quotes": [
           "explain how a writer makes me feel something",
           "debate politely and give reasons",
@@ -82,7 +75,6 @@
       "8": {
         "band": "B3 · Navigators band",
         "description": "Unseen poetry, 19th-century prose, analysing rhetoric, and transactional writing — early GCSE-style exam skills.",
-        "notes": "Informed by the Key Stage 3 (Year 8) National Curriculum for English; many schools begin introducing GCSE-style analysis skills at this stage, which this unit reflects — broadly comparable to US Grade 7 Common Core ELA standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary English, and by CEFR for English learners.",
         "quotes": [
           "explain how a writer makes me feel something",
           "debate politely and give reasons",
@@ -92,7 +84,6 @@
       "9": {
         "band": "B4 · Pathfinders band",
         "description": "GCSE-level non-fiction and fiction analysis, a poetry anthology, spoken language study, and exam technique practice.",
-        "notes": "Still within Key Stage 3 (Year 9) nationally, though schools commonly start GCSE English Language and Literature content here to spread the specification over three years, as this unit does — broadly comparable to US Grade 8 Common Core ELA standards. This is our Pathfinders band, informed primarily by Cambridge Lower Secondary English at IGCSE-adjacent standard, and by CEFR for English learners.",
         "quotes": [
           "write an analysis of a text I have not seen before",
           "summarise several sources in my own words",
@@ -102,7 +93,6 @@
       "10": {
         "band": "B4 · Pathfinders band",
         "description": "Advanced analysis and synthesis across fiction, non-fiction and poetry, with full exam-style practice and revision strategy.",
-        "notes": "Informed by Key Stage 4 (Year 10, the first GCSE year): the first year of GCSE English Language and Literature study, with exam technique now a core focus — broadly comparable to US Grade 9 (Freshman) Common Core ELA standards for that band. This is our Pathfinders band, informed primarily by Cambridge Lower Secondary English at IGCSE-adjacent standard, and by CEFR for English learners.",
         "quotes": [
           "write an analysis of a text I have not seen before",
           "summarise several sources in my own words",
@@ -116,15 +106,14 @@
     "file": "maths-curriculum-syllabus.pdf",
     "title": "Maths Curriculum & Syllabus Guide",
     "intro": [
-      "This document lists the topics in WonderPupil's Maths subject, grade by grade, so you can see what is taught and when. It is informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically), and also by England's National Curriculum for Mathematics, with a roughly comparable US grade band for families who know the Common Core Math standards.",
-      "These notes say what guided us. They are not a claim of accreditation or endorsement, and not a copy of any official programme of study.",
+      "This document lists the topics in WonderPupil's Maths subject, grade by grade, so you can see what is taught and when.",
+      "After careful research, we developed this syllabus by comparing several well-known curricula from around the world, such as Cambridge, England's National Curriculum and the US Common Core, among others. WonderPupil is not accredited or endorsed by any of them.",
       "The lessons are grouped into four learning bands (Seedlings, Explorers, Navigators, Pathfinders). This is a point-in-time copy: the Curriculum page on the website always shows the current topics."
     ],
     "grades": {
       "1": {
         "band": "B1 · Seedlings band",
         "description": "Counting and number bonds to 20, place value to 100, comparing and ordering numbers, sorting and matching, ordinal numbers, telling time to the hour and half hour, counting coins and simple money, position, and 2D and 3D shapes.",
-        "notes": "Informed by the Key Stage 1 (Year 1) National Curriculum for Mathematics — counting, number bonds and simple addition/subtraction — broadly comparable to US Kindergarten early-numeracy expectations. This is our Seedlings band, informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically).",
         "quotes": [
           "count to 100 and show tens and ones",
           "add and subtract in my head",
@@ -134,7 +123,6 @@
       "2": {
         "band": "B1 · Seedlings band",
         "description": "Place value to 1,000, formal addition and subtraction, the 3, 4 and 8 times tables, fractions of amounts, and simple data handling.",
-        "notes": "Informed by the Key Stage 1 (Year 2) National Curriculum for Mathematics, including the statutory 2, 5 and 10 times tables — broadly comparable to US Grade 1 Common Core Math standards. This is our Seedlings band, informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically).",
         "quotes": [
           "count to 100 and show tens and ones",
           "add and subtract in my head",
@@ -144,7 +132,6 @@
       "3": {
         "band": "B2 · Explorers band",
         "description": "Place value to 10,000, negative numbers, times tables to 12×12, decimals, area and perimeter, and multi-step word problems.",
-        "notes": "Informed by the Key Stage 2 (Year 3) National Curriculum for Mathematics and its full times-tables-to-12×12 expectation — broadly comparable to US Grade 2 Common Core Math standards. This is our Explorers band, informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically).",
         "quotes": [
           "read and write big numbers and decimals",
           "multiply and divide using written methods",
@@ -154,7 +141,6 @@
       "4": {
         "band": "B2 · Explorers band",
         "description": "Place value to a million, formal written multiplication and division, fractions and decimals, perimeter/area/volume, and line graphs.",
-        "notes": "Informed by the Key Stage 2 (Year 4) National Curriculum for Mathematics, where formal written methods for all four operations are introduced — broadly comparable to US Grade 3 Common Core Math standards. This is our Explorers band, informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically).",
         "quotes": [
           "read and write big numbers and decimals",
           "multiply and divide using written methods",
@@ -164,7 +150,6 @@
       "5": {
         "band": "B2 · Explorers band",
         "description": "Place value to 10 million, the four operations with larger numbers, ratio and proportion, introductory algebra, and compound shapes.",
-        "notes": "Informed by the Key Stage 2 (Year 5) National Curriculum for Mathematics, including the first introduction to algebraic notation — broadly comparable to US Grade 4 Common Core Math standards. This is our Explorers band, informed primarily by Cambridge Primary Maths (number, geometry and measure, statistics, thinking mathematically).",
         "quotes": [
           "read and write big numbers and decimals",
           "multiply and divide using written methods",
@@ -174,7 +159,6 @@
       "6": {
         "band": "B3 · Navigators band",
         "description": "Algebraic expressions, ratio and proportion, angle and shape properties, probability basics, and solving linear equations.",
-        "notes": "Informed by the Key Stage 2 (Year 6) National Curriculum for Mathematics, the final year of primary maths before secondary school — broadly comparable to US Grade 5 Common Core Math standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary Maths.",
         "quotes": [
           "work with negative numbers and powers",
           "solve an equation for x",
@@ -184,7 +168,6 @@
       "7": {
         "band": "B3 · Navigators band",
         "description": "Indices and standard form, Pythagoras' theorem, scatter graphs and correlation, transformations, and equations and inequalities.",
-        "notes": "Informed by the Key Stage 3 (Year 7) National Curriculum for Mathematics, where secondary pupils meet standard form and formal proof-style reasoning — broadly comparable to US Grade 6 Common Core Math standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary Maths.",
         "quotes": [
           "work with negative numbers and powers",
           "solve an equation for x",
@@ -194,7 +177,6 @@
       "8": {
         "band": "B3 · Navigators band",
         "description": "Surds, quadratic expressions, simultaneous equations, introductory trigonometry, circle theorems and vectors — GCSE foundations.",
-        "notes": "Informed by the Key Stage 3 (Year 8) National Curriculum for Mathematics; many schools begin GCSE-specification topics like circle theorems and vectors here, as this unit does — broadly comparable to US Grade 7 Common Core Math standards. This is our Navigators band, informed primarily by Cambridge Lower Secondary Maths.",
         "quotes": [
           "work with negative numbers and powers",
           "solve an equation for x",
@@ -204,7 +186,6 @@
       "9": {
         "band": "B4 · Pathfinders band",
         "description": "Standard form, quadratics, circle theorems, trigonometry beyond right angles, sampling and data, and functions and graphs.",
-        "notes": "Still within Key Stage 3 (Year 9) nationally, though schools commonly start GCSE Maths content here to spread the specification over three years, as this unit does — broadly comparable to US Grade 8 Common Core Math standards. This is our Pathfinders band, informed primarily by Cambridge Lower Secondary Maths at IGCSE-adjacent.",
         "quotes": [
           "solve a quadratic equation",
           "use trigonometry to solve triangles",
@@ -214,7 +195,6 @@
       "10": {
         "band": "B4 · Pathfinders band",
         "description": "Algebraic proof, 3D geometry, cumulative frequency and box plots, conditional probability, and an introduction to differentiation and integration.",
-        "notes": "Informed by Key Stage 4 (Year 10, the first GCSE year): GCSE Maths content including calculus foundations (differentiation and integration), usually reserved for higher-tier papers — broadly comparable to US Grade 9 (Freshman) Common Core Math standards for that band. This is our Pathfinders band, informed primarily by Cambridge Lower Secondary Maths at IGCSE-adjacent.",
         "quotes": [
           "solve a quadratic equation",
           "use trigonometry to solve triangles",
@@ -228,16 +208,15 @@
     "file": "tamil-curriculum-syllabus.pdf",
     "title": "Tamil Language Curriculum & Syllabus Guide",
     "intro": [
-      "This document lists the topics in WonderPupil's Tamil subject, grade by grade. Tamil is a Heritage track, for children who already hear Tamil at home. It is informed by Sri Lanka's NIE first-language Tamil syllabus and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum, and also by the Ennum Ezhuthum early-literacy goals, CBSE Tamil and Malaysia's Tamil-medium primary curriculum (SJK(T) / KSSR-DSKP).",
+      "This document lists the topics in WonderPupil's Tamil subject, grade by grade, so you can see what is taught and when. Tamil is a Heritage track, for children who already hear Tamil at home.",
+      "After careful research, we developed this syllabus by comparing several well-known Tamil curricula from around the world, such as those of Sri Lanka, Tamil Nadu and Malaysia, among others. WonderPupil is not accredited or endorsed by any of them.",
       "In Grades 1 and 2, lessons and questions are in Tamil script. From Grade 3 they are mostly in English, with Tamil words and examples.",
-      "These notes say what guided us. They are not a claim of accreditation or endorsement, and not a copy of any official programme of study.",
       "The lessons are grouped into four learning bands (Seedlings, Explorers, Navigators, Pathfinders). This is a point-in-time copy: the Curriculum page on the website always shows the current topics."
     ],
     "grades": {
       "1": {
         "band": "B1 · Seedlings band",
         "description": "Building the Tamil alphabet from scratch — vowels, consonants, everyday vocabulary and simple rhymes — taught and tested entirely in Tamil script.",
-        "notes": "Informed by the foundational-literacy stage common to Tamil Nadu's Std 1 (uyir/mei ezhuthu), Sri Lanka's Grade 1 Tamil-medium syllabus, and Malaysia's Tahun 1 Bahasa Tamil (DSKP) — all three begin with letter formation and everyday vocabulary. This is our Seedlings band, on the Heritage track — for children who already hear Tamil at home — informed by Sri Lanka's NIE first-language Tamil and Tamil Nadu's Ennum Ezhuthum early-literacy goals.",
         "quotes": [
           "read and write the Tamil vowels and consonants",
           "talk about my family in Tamil",
@@ -247,7 +226,6 @@
       "2": {
         "band": "B1 · Seedlings band",
         "description": "Moving from letters to full sentences, with compound letters, plurals and short conversations.",
-        "notes": "Informed by the letters-to-sentences progression seen in Tamil Nadu's Std 2 and Malaysia's Tahun 2 DSKP curricula. This is our Seedlings band, on the Heritage track — for children who already hear Tamil at home — informed by Sri Lanka's NIE first-language Tamil and Tamil Nadu's Ennum Ezhuthum early-literacy goals.",
         "quotes": [
           "read and write the Tamil vowels and consonants",
           "talk about my family in Tamil",
@@ -257,7 +235,6 @@
       "3": {
         "band": "B2 · Explorers band",
         "description": "First formal grammar terms (peyarchol, vinaichol), Tamil festivals, and Auvaiyar's Aathichudi.",
-        "notes": "Introducing peyarchol/vinaichol grammar terms and Aathichudi takes its cue from Tamil Nadu's Std 3-4 curriculum, where formal grammar vocabulary and the moral-verse tradition typically begin. This is our Explorers band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "read every Tamil letter",
           "write a paragraph in Tamil",
@@ -267,7 +244,6 @@
       "4": {
         "band": "B2 · Explorers band",
         "description": "Tenses, proverbs and idioms, paragraph writing, and an introduction to named Tamil poets.",
-        "notes": "Proverb study (pazhamozhi) and paragraph composition are staples of Tamil Nadu's Std 4-5 syllabus and Sri Lanka's mid-primary Tamil curriculum. This is our Explorers band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "read every Tamil letter",
           "write a paragraph in Tamil",
@@ -277,7 +253,6 @@
       "5": {
         "band": "B2 · Explorers band",
         "description": "Case markers (vetrumai), the first Thirukkural section (Aram Pal), and Chola/Pandya/Chera history.",
-        "notes": "Thirukkural typically enters the Tamil Nadu curriculum around this stage; Chola/Pandya/Chera history is shared heritage content taught across both Tamil Nadu and Sri Lankan Tamil-medium schools. This is our Explorers band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "read every Tamil letter",
           "write a paragraph in Tamil",
@@ -287,7 +262,6 @@
       "6": {
         "band": "B3 · Navigators band",
         "description": "Thirukkural: Porul Pal, the Chola Empire, Sangam anthologies, and an introduction to Silappathikaram.",
-        "notes": "Continues the Thirukkural progression and introduces Sangam literature and Silappathikaram, informed by Tamil Nadu's upper-primary sequence. This is our Navigators band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "find the main idea in a Tamil article",
           "write a Tamil essay",
@@ -297,7 +271,6 @@
       "7": {
         "band": "B3 · Navigators band",
         "description": "Completing the Thirukkural (Inbam Pal), the Jaffna Kingdom, Silappathikaram and Kamba Ramayanam.",
-        "notes": "Completing all three parts of the Thirukkural (Aram-Porul-Inbam) mirrors its real internal structure. The Jaffna Kingdom unit reflects Sri Lankan Tamil heritage, often underrepresented in India-only curricula. This is our Navigators band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "find the main idea in a Tamil article",
           "write a Tamil essay",
@@ -307,7 +280,6 @@
       "8": {
         "band": "B3 · Navigators band",
         "description": "A survey of Tamil literary history, literary criticism, comparative literature and Subramania Bharati.",
-        "notes": "Studying a major national poet (Subramania Bharati) and a literary-historical survey are typical of Tamil Nadu's Std 8-9 and Sri Lanka's pre-O-Level Tamil syllabi. This is our Navigators band, on the Heritage track, informed by Sri Lanka's NIE Tamil and Tamil Nadu's Samacheer Kalvi / TNSCERT curriculum.",
         "quotes": [
           "find the main idea in a Tamil article",
           "write a Tamil essay",
@@ -317,7 +289,6 @@
       "9": {
         "band": "B4 · Pathfinders band",
         "description": "Tholkappiyam (the classical grammar tradition), modern fiction, media literacy, and the Tamil diaspora.",
-        "notes": "Tholkappiyam is Tamil Nadu's classical grammar treatise, usually introduced at Std 9-10. The Tamil Diaspora unit reflects how Malaysia's SJK(T) schools and other diaspora communities frame Tamil as a heritage language once it is no longer the medium of instruction. This is our Pathfinders band, on the Heritage track, aimed towards the level of G.C.E. O-Level Tamil (Sri Lanka) and SSLC / CBSE Tamil (India).",
         "quotes": [
           "analyse a classical Tamil text",
           "compare Sri Lankan and Indian Tamil writers",
@@ -327,7 +298,6 @@
       "10": {
         "band": "B4 · Pathfinders band",
         "description": "Classical epic Manimekalai, advanced literary criticism, research writing and an independent capstone project.",
-        "notes": "Informed by the capstone, exam-preparation structure of Tamil Nadu's SSLC (Std 10) Tamil and Sri Lanka's O-Level Tamil, both of which culminate in classical-literature mastery and extended composition. This is our Pathfinders band, on the Heritage track, aimed towards the level of G.C.E. O-Level Tamil (Sri Lanka) and SSLC / CBSE Tamil (India).",
         "quotes": [
           "analyse a classical Tamil text",
           "compare Sri Lankan and Indian Tamil writers",

@@ -16,6 +16,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +39,6 @@ BAND = style('band', 10, BRAND, 'Helvetica-Bold', spaceAfter=6)
 TOPIC = style('topic', 10, leading=12.4)
 NUMBER = style('number', 10, BRAND, 'Helvetica-Bold', leading=12.4)
 LABEL = style('label', 8.5, BRAND, 'Helvetica-Bold', spaceAfter=4)
-NOTE = style('note', 9, colors.HexColor('#334155'))
 QUOTE = style('quote', 9, colors.HexColor('#334155'), 'Helvetica-Oblique')
 
 
@@ -71,8 +71,11 @@ def build(doc_content, db, today):
                             author='WonderPupil', subject='Curriculum and syllabus guide',
                             leftMargin=MARGIN, rightMargin=MARGIN, topMargin=52, bottomMargin=46)
     width = doc.width
+    # Shrink a long title to fit one line rather than strand its last word.
+    size = min(TITLE.fontSize, TITLE.fontSize * (width - 14) / stringWidth(doc_content['title'], TITLE.fontName, TITLE.fontSize))
+    title = ParagraphStyle('fitted', TITLE, fontSize=size, leading=size * 1.4)
     logo = Image(str(ROOT / 'public' / 'logo-horizontal.png'), width=190, height=190 * 185 / 1000)
-    story = [Spacer(1, 30), logo, Spacer(1, 22), Paragraph(clean(doc_content['title']), TITLE),
+    story = [Spacer(1, 30), logo, Spacer(1, 22), Paragraph(clean(doc_content['title']), title),
              Paragraph('Grades 1 – 10 · A reference for parents', SUBTITLE),
              Paragraph(f'Generated {today.day} {today:%B %Y}', SUBTITLE),
              Paragraph('About this guide', HEADING)]
@@ -88,8 +91,6 @@ def build(doc_content, db, today):
                                    ('TOPPADDING', (0, 0), (-1, -1), 1), ('BOTTOMPADDING', (0, 0), (-1, -1), 1)]))
         story += [PageBreak(), Paragraph(f'Grade {number}', GRADE), Paragraph(clean(grade['band']), BAND),
                   Paragraph(clean(grade['description']), BODY), table, Spacer(1, 12),
-                  boxed([Paragraph('CURRICULA THAT INFORMED THIS GRADE', LABEL),
-                         Paragraph(clean(grade['notes']), NOTE)], width), Spacer(1, 6),
                   boxed([Paragraph('BY THE END, WE AIM FOR', LABEL)]
                         + [Paragraph(f'“{clean(q)}”', QUOTE) for q in grade['quotes']], width)]
 
