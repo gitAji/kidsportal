@@ -178,10 +178,12 @@ function ShapeGlyph({ shape, active }) {
 }
 
 function ActivityPreviewCard() {
-  // Lazy initializer runs once on mount, client-side only (this card never
-  // appears in the server-rendered HTML — see the `loading` gate above —
-  // so there's no server/client random-pick mismatch to worry about).
-  const [quiz] = useState(() => GEOMETRY_QUESTIONS[Math.floor(Math.random() * GEOMETRY_QUESTIONS.length)]);
+  // Picked after mounting: this card is also rendered on the server, where a
+  // random question would not match the one chosen in the browser.
+  const [quiz, setQuiz] = useState(GEOMETRY_QUESTIONS[0]);
+  useEffect(() => {
+    setQuiz(GEOMETRY_QUESTIONS[Math.floor(Math.random() * GEOMETRY_QUESTIONS.length)]);
+  }, []);
   const [selected, setSelected] = useState(null);
 
   function handlePick(label) {
@@ -312,11 +314,10 @@ function ActivityPreviewCard() {
 
 export default function HeroSection() {
   const [user, setUser]       = useState(null);
-  const [loading, setLoading] = useState(true);
   const [activeSubject, setActiveSubject] = useState("Math");
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => { setUser(u); setLoading(false); });
+    const unsub = onAuthStateChanged(auth, setUser);
     return () => unsub();
   }, []);
 
@@ -335,11 +336,10 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 w-full container mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <AnimatePresence mode="wait">
-          {loading ? (
-            <div key="loading" className="h-48" />
-
-          ) : user ? (
+        {/* The public hero renders on the server, so search engines and first-time
+            visitors see it at once; signing in swaps it for the welcome back. */}
+        <AnimatePresence mode="wait" initial={false}>
+          {user ? (
             /* ── Logged-in ── */
             <motion.div key="in" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
               className="max-w-2xl mx-auto text-center"

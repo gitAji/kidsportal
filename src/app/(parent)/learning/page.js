@@ -1,15 +1,13 @@
 import LearningPage from "./LearningPageContent";
+import { pageMetadata } from "@/lib/seo";
 import db from "../../data/db.json";
-import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/learning",
   title: "Explore Our Subjects & Curriculum",
-  description: "Browse WonderPupil's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
-  openGraph: {
-    title: "Explore Our Subjects & Curriculum | WonderPupil",
-    description: "Browse WonderPupil's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for grades 1-10.",
-  },
-};
+  description: "Browse WonderPupil's full curriculum across Math, English, Science, Coding, Tamil, and more — fun, gamified lessons for Preschool to Grade 10.",
+});
 
 // Derived from the real curriculum data rather than a hand-maintained
 // list, so it can't silently go stale as subjects are added or renamed.
@@ -39,7 +37,7 @@ function buildCourseListJsonLd() {
       item: {
         "@type": "Course",
         name,
-        description: `${name} lessons, quizzes, and exams for grades 1-10 on ${SITE_NAME}.`,
+        description: `${name} lessons, quizzes, and exams for ${GRADE_RANGE} on ${SITE_NAME}.`,
         provider: {
           "@type": "EducationalOrganization",
           name: SITE_NAME,

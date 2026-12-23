@@ -14,7 +14,9 @@ import db from '../data/db.json'; // Import from src/app/data/db.json
 import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
-import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -22,7 +24,7 @@ const ORGANIZATION_JSON_LD = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  description: "WonderPupil is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.",
+  description: `Interactive learning from ${GRADE_RANGE}: gamified lessons, quizzes and exams, progress reports for parents, and an ad-free space built for kids.`,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",

@@ -12,6 +12,7 @@ import {
     ActivityEditor, MoveButtons, ACTIVITY_TYPES, newActivity, newId, questionProblem,
     field, labelText, button, plain, primary, danger,
 } from './LessonEditors';
+import { aiHeaders } from '@/app/utils/apiClient';
 
 // ── Static metadata ──────────────────────────────────────────────
 const ALL_GRADES = [{ id: 'grade-0', name: 'Preschool' }, ...Array.from({ length: 10 }, (_, i) => ({ id: `grade-${i + 1}`, name: `Grade ${i + 1}` }))];
@@ -218,7 +219,7 @@ function TeacherAdminPageContent() {
         try {
             const res = await fetch('/api/sync-research', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: await aiHeaders(),
                 body: JSON.stringify({ gradeId: selectedGrade, subjectId: selectedSubject })
             });
             setCopilotData((await res.json()).suggestedLevels || []);

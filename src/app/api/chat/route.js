@@ -2,6 +2,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
+import { guardAi } from '@/lib/aiGuard';
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -34,6 +35,8 @@ const chat = ai.chats.create({
 
 // Handle POST request
 export const POST = async (req) => {
+  const refused = await guardAi(req, 'chat', 50);
+  if (refused) return refused;
   const missingKey = missingGeminiKeyResponse();
   if (missingKey) return missingKey;
 

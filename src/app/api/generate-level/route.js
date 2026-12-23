@@ -5,6 +5,7 @@ import dbData from '@/app/data/db.json';
 import { mergeLevels, nextLevelNumber } from '@/app/utils/levels';
 import { safeErrorResponse } from '@/lib/apiError';
 import { missingGeminiKeyResponse } from '@/lib/geminiAuth';
+import { guardAi } from '@/lib/aiGuard';
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -43,6 +44,8 @@ async function getExistingLevels(gradeId, subjectId) {
 // student has finished every existing level in a subject, so there's
 // always somewhere further to go instead of a dead end.
 export async function POST(request) {
+    const refused = await guardAi(request, 'generate-level', 10);
+    if (refused) return refused;
     const missingKey = missingGeminiKeyResponse();
     if (missingKey) return missingKey;
 
@@ -51,6 +54,12 @@ export async function POST(request) {
 
         if (!gradeId || !subjectId) {
             return NextResponse.json({ error: 'Missing required parameters' }, { status: 400 });
+        }
+
+        // Only real grade and subject pairs may create levels.
+        const known = dbData.grades.find(g => g.gradeId === gradeId)?.subjects?.some(s => s.subjectId === subjectId);
+        if (!known) {
+            return NextResponse.json({ error: 'Unknown grade or subject' }, { status: 400 });
         }
 
         const existingLevels = await getExistingLevels(gradeId, subjectId);

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
 import SessionProviderWrapper from "./providers/SessionProviderWrapper";
-import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -15,8 +15,8 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const DEFAULT_TITLE = "WonderPupil — Fun, Safe Learning for Grades 1-10";
-const DEFAULT_DESCRIPTION = "WonderPupil is an interactive learning platform for grades 1-10, with an AI tutor, gamified lessons, real progress analytics, and a distraction-free, ad-free experience built for kids.";
+const DEFAULT_TITLE = `WonderPupil — Fun, Safe Learning, ${GRADE_RANGE}`;
+const DEFAULT_DESCRIPTION = `Interactive learning from ${GRADE_RANGE}: gamified lessons, quizzes and exams, progress reports for parents, and an ad-free space built for kids.`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

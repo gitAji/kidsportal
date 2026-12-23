@@ -1,13 +1,11 @@
 import PricingPage from "./PricingPageContent";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/pricing",
   title: "Pricing & Plans",
-  description: "Compare WonderPupil's Free and Premium plans for kids' online learning — AI tutor access, unlimited subjects, progress analytics, and family-friendly pricing.",
-  openGraph: {
-    title: "Pricing & Plans | WonderPupil",
-    description: "Compare WonderPupil's Free and Premium plans for kids' online learning — AI tutor access, unlimited subjects, progress analytics, and family-friendly pricing.",
-  },
-};
+  description: "WonderPupil pricing for families: a one-month free trial, a Premium plan with every level, and an optional AI Tutor add-on.",
+});
 
 export default function Page() {
   return <PricingPage />;
