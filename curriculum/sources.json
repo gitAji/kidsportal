@@ -19,8 +19,8 @@
     "url": "https://nie.lk/selesyll", "fingerprint": null, "checked": null },
   { "id": "sri-lanka-textbooks", "name": "Sri Lanka Educational Publications Department (textbooks)", "usedFor": "Tamil, Maths, Science", "type": "page",
     "url": "http://www.edupub.gov.lk/", "fingerprint": null, "checked": null },
-  { "id": "tamil-nadu", "name": "Tamil Nadu SCERT", "usedFor": "Tamil", "type": "page",
-    "url": "https://scert.tnschools.gov.in/", "fingerprint": null, "checked": null },
+  { "id": "tamil-nadu", "name": "Tamil Nadu Textbook Corporation, Class 1", "usedFor": "Tamil", "type": "page",
+    "url": "https://textbookcorp.tn.gov.in/Std1.php", "fingerprint": null, "checked": null },
   { "id": "csta", "name": "CSTA PK-12 computer science standards", "usedFor": "Computer Science, Coding", "type": "page",
     "url": "https://csteachers.org/pk12standards/", "fingerprint": null, "checked": null }
 ]
