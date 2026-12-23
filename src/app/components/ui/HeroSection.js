@@ -5,9 +5,10 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/auth";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaRocket, FaPlayCircle, FaCompass, FaTrophy, FaCheck, FaTimes,
+  FaRocket, FaPlayCircle, FaCompass,
   FaCalculator, FaMicroscope, FaBookOpen, FaCode, FaLanguage,
 } from "react-icons/fa";
+import ActivityWindow from "./ActivityWindow";
 
 // A bright, friendly solar system filling the whole right column behind the
 // activity card — a smiling sun, bold saturated planets (one with a
@@ -137,180 +138,6 @@ const SUBJECT_TABS = [
   { label: "Coding", icon: FaCode, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
   { label: "Tamil", icon: FaLanguage, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
 ];
-
-// Two questions, one picked at random per page load, so repeat visitors
-// (and anyone who refreshes) don't always see the same triangle question.
-const GEOMETRY_QUESTIONS = [
-  {
-    question: "Which shape has exactly 3 sides and 3 angles?",
-    options: [
-      { label: "Square", shape: "square" },
-      { label: "Triangle", shape: "triangle" },
-      { label: "Circle", shape: "circle" },
-    ],
-    answer: "Triangle",
-    explain: "A triangle has 3 sides and 3 angles.",
-  },
-  {
-    question: "Which shape has no corners at all, so it rolls smoothly?",
-    options: [
-      { label: "Square", shape: "square" },
-      { label: "Triangle", shape: "triangle" },
-      { label: "Circle", shape: "circle" },
-    ],
-    answer: "Circle",
-    explain: "A circle has no corners, so it rolls smoothly.",
-  },
-];
-
-function ShapeGlyph({ shape, active }) {
-  if (shape === "triangle") {
-    return (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-        <path d="M13 3 L24 23 L2 23 Z" stroke={active ? "#10b981" : "#94a3b8"} strokeWidth="3" strokeLinejoin="round" fill="none" />
-      </svg>
-    );
-  }
-  if (shape === "circle") {
-    return <div className={`w-7 h-7 rounded-full border-[3px] ${active ? "border-sky-400" : "border-slate-300"}`} />;
-  }
-  return <div className={`w-7 h-7 rounded-md border-[3px] ${active ? "border-amber-400" : "border-slate-300"}`} />;
-}
-
-function ActivityPreviewCard() {
-  // Picked after mounting: this card is also rendered on the server, where a
-  // random question would not match the one chosen in the browser.
-  const [quiz, setQuiz] = useState(GEOMETRY_QUESTIONS[0]);
-  useEffect(() => {
-    setQuiz(GEOMETRY_QUESTIONS[Math.floor(Math.random() * GEOMETRY_QUESTIONS.length)]);
-  }, []);
-  const [selected, setSelected] = useState(null);
-
-  function handlePick(label) {
-    if (selected) return; // lock in the first answer, same as the real quiz UI
-    setSelected(label);
-  }
-
-  function handleReset() {
-    setSelected(null);
-  }
-
-  const isCorrect = selected === quiz.answer;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay: 0.3, duration: 0.6 }}
-      className="relative bg-white rounded-[2rem] shadow-2xl shadow-indigo-200/50 border border-slate-100 p-6 sm:p-7 w-full max-w-md mx-auto lg:mx-0"
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 flex items-center justify-center text-xl flex-shrink-0">
-            🧮
-          </div>
-          <div className="min-w-0">
-            <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">Interactive Activity</p>
-            <p className="font-black text-slate-800 text-sm sm:text-base leading-snug">Math Wizards: Geometry Quest</p>
-          </div>
-        </div>
-        <span className="flex-shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">
-          Ages 6-10
-        </span>
-      </div>
-
-      {/* Question */}
-      <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 mb-5">
-        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Lesson 3 &bull; Level 12</p>
-        <p className="font-bold text-slate-800 text-base sm:text-lg leading-snug mb-5">
-          {quiz.question}
-        </p>
-
-        <div className="grid grid-cols-3 gap-3">
-          {quiz.options.map(({ label, shape }) => {
-            const isPicked = selected === label;
-            const showAsCorrect = selected && label === quiz.answer;
-            const showAsWrong = isPicked && label !== quiz.answer;
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => handlePick(label)}
-                aria-pressed={isPicked}
-                disabled={!!selected}
-                className={`relative flex flex-col items-center gap-2 py-4 rounded-2xl border-2 transition-all ${
-                  showAsCorrect
-                    ? "bg-emerald-50 border-emerald-300"
-                    : showAsWrong
-                    ? "bg-red-50 border-red-300"
-                    : "bg-white border-slate-100"
-                } ${!selected ? "hover:border-indigo-200 hover:-translate-y-0.5 cursor-pointer" : "cursor-default"}`}
-              >
-                <ShapeGlyph shape={shape} active={showAsCorrect || (!selected)} />
-                <span className={`text-xs font-bold ${showAsCorrect ? "text-emerald-700" : showAsWrong ? "text-red-600" : "text-slate-500"}`}>
-                  {label}
-                </span>
-                {showAsCorrect && (
-                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]">
-                    <FaCheck />
-                  </span>
-                )}
-                {showAsWrong && (
-                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px]">
-                    <FaTimes />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <AnimatePresence mode="wait">
-          {selected && (
-            <motion.div
-              key={isCorrect ? "correct" : "wrong"}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className={`mt-4 flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-sm font-bold ${
-                isCorrect ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"
-              }`}
-            >
-              <span>{isCorrect ? `🎉 Correct! ${quiz.explain}` : `Not quite — ${quiz.explain} Try again!`}</span>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="flex-shrink-0 underline underline-offset-2 hover:opacity-70"
-              >
-                Retry
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Progress + streak */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-bold text-slate-400 mb-2">Child Progress Tracking</p>
-          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-            <div className="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" style={{ width: "78%" }} />
-          </div>
-        </div>
-        <div className="flex-shrink-0 flex items-center gap-2 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
-          <span className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs">
-            <FaTrophy />
-          </span>
-          <div className="leading-tight">
-            <p className="text-[9px] font-black text-amber-600 uppercase tracking-wide">Daily Streak</p>
-            <p className="text-xs font-bold text-slate-700">7 Days!</p>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function HeroSection() {
   const [user, setUser]       = useState(null);
@@ -474,7 +301,7 @@ export default function HeroSection() {
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                   <SolarSystemDecoration />
                 </div>
-                <ActivityPreviewCard />
+                <ActivityWindow />
               </div>
             </motion.div>
           )}
