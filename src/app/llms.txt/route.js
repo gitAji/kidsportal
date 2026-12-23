@@ -15,7 +15,7 @@ function buildLlmsTxt() {
 - Covers grades 1-10 across multiple subjects, including Math, English, Science, Coding, and Tamil.
 - A built-in AI tutor explains concepts and answers questions in real time during lessons, quizzes, and exams.
 - Parents can set daily and weekly time limits per child from a parent dashboard; children can request more time, which a parent approves.
-- No advertisements, no third-party links, and no tracking anywhere in the product experience.
+- No advertisements, no third-party links, and no ad tracking. Optional analytics only runs with consent, and never in the children's learning area.
 - The free plan includes the first two levels of every subject. The Premium plan unlocks the full curriculum, advanced analytics, and deeper progress insights.
 - Children earn XP, stickers, and customizable avatars, and can download Gold/Silver/Bronze certificates as they complete levels.
 - Parents get real progress analytics: completed tasks, levels, XP, and weekly trends per child.

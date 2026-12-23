@@ -3,7 +3,7 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import { getDatabase } from 'firebase/database';
-import { getAnalytics, isSupported } from "firebase/analytics";
+import { getAnalytics, isSupported, setAnalyticsCollectionEnabled } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyAoce0dLOVSq6QDiK9E4DtETtbTZAeAb9g",
@@ -41,14 +41,19 @@ if (typeof window !== 'undefined' || Object.keys(firebaseConfig).every(key => fi
   }
 }
 
-// Analytics loads Google's tracking script and sets cookies/identifiers, so
-// it must only start after the visitor has given cookie consent (see
-// CookieConsentBanner) — never on page load, unlike auth/db/storage above.
-function initAnalytics() {
-  if (analytics || typeof window === 'undefined' || !app) return;
-  isSupported().then(supported => {
-    if (supported) analytics = getAnalytics(app);
-  });
+// Analytics loads Google's tracking script and sets cookies, so it only starts
+// when CookieManager says the visitor allowed it, and can be paused again.
+let analyticsAllowed = false;
+function setAnalyticsAllowed(allowed) {
+  if (typeof window === 'undefined' || !app) return;
+  analyticsAllowed = allowed;
+  window[`ga-disable-${firebaseConfig.measurementId}`] = !allowed;
+  if (analytics) setAnalyticsCollectionEnabled(analytics, allowed);
+  else if (allowed) {
+    isSupported().then(supported => {
+      if (supported && analyticsAllowed && !analytics) analytics = getAnalytics(app);
+    });
+  }
 }
 
-export { app, auth, db, realtimeDb, storage, analytics, initAnalytics };
+export { app, auth, db, realtimeDb, storage, analytics, setAnalyticsAllowed };

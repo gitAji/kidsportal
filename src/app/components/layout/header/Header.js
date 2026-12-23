@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, logout } from "@/firebase/auth";
-import { FaBell, FaUserCircle, FaCaretDown, FaQuestionCircle, FaHome, FaGraduationCap, FaEnvelope, FaInfoCircle, FaShieldAlt, FaStar } from "react-icons/fa";
+import { FaBell, FaUserCircle, FaCaretDown, FaQuestionCircle, FaHome, FaGraduationCap, FaEnvelope, FaInfoCircle, FaShieldAlt, FaStar, FaCookieBite } from "react-icons/fa";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "@/firebase/config";
 import { motion, AnimatePresence } from "framer-motion";
@@ -156,6 +156,9 @@ export default function Header({
               <span className="hidden md:flex items-center gap-1.5"><FaStar className="text-yellow-300 text-[10px]" /> 4.9 / 5 Rating</span>
             </div>
             <div className="flex items-center gap-4">
+              <Link href="/cookies" className="flex items-center gap-1.5 py-2 -my-2 !text-white hover:underline">
+                <FaCookieBite className="text-[10px]" /> Cookie settings
+              </Link>
               <button onClick={setIsHowItWorksOpen} className="flex items-center gap-1.5 py-2 -my-2 hover:underline">
                 <FaQuestionCircle className="text-[10px]" /> How It Works
               </button>
@@ -329,6 +332,7 @@ export default function Header({
                   { href: "/pricing", label: "Pricing", icon: <FaStar /> },
                   { href: "/help", label: "Help", icon: <FaQuestionCircle /> },
                   { href: "/contact", label: "Contact", icon: <FaEnvelope /> },
+                  { href: "/cookies", label: "Cookie settings", icon: <FaCookieBite /> },
                 ].map(({ href, label, icon }) => (
                   <Link
                     key={href}

@@ -41,7 +41,7 @@ export const metadata = {
 };
 
 import { UIProvider } from "./providers/UIProvider";
-import CookieConsentBanner from "./components/ui/CookieConsentBanner";
+import CookieManager from "./components/cookies/CookieManager";
 import SpeechGuard from "./components/ui/SpeechGuard";
 
 export default function RootLayout({ children }) {
@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
         <SessionProviderWrapper>
           <UIProvider>{children}</UIProvider>
         </SessionProviderWrapper>
-        <CookieConsentBanner />
+        <CookieManager />
         <SpeechGuard />
       </body>
     </html>

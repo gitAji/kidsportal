@@ -1,5 +1,13 @@
 @import 'animate.css/animate.min.css';
-@import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+/* Served from our own site: loading them from Google would share visitors' IP addresses. */
+@import '@fontsource/baloo-thambi-2/500.css';
+@import '@fontsource/baloo-thambi-2/600.css';
+@import '@fontsource/baloo-thambi-2/700.css';
+@import '@fontsource/baloo-thambi-2/800.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
 
 @tailwind base;
 @tailwind components;
