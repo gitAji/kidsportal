@@ -14,3 +14,14 @@ export function isEarlyGrade(gradeId) {
   if (!gradeId) return false;
   return gradeNumber(gradeId) <= 3;
 }
+
+// The headline "which grades" figure. Preschool is stored as grade 0, which
+// means nothing to a parent, so it is named instead of numbered.
+export function gradeRangeLabel(grades) {
+  if (!grades?.length) return '1-10';
+  const numbers = grades.map((g) => gradeNumber(g.gradeId));
+  const first = Math.min(...numbers);
+  const last = Math.max(...numbers);
+  // The non-breaking space keeps "to 10" together if this wraps.
+  return first === 0 ? `Preschool to\u00a0${last}` : `${first}-${last}`;
+}

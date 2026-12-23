@@ -8,6 +8,7 @@ import CurriculumShowcase from '../../components/ui/CurriculumShowcase';
 import Link from "next/link";
 import { FaBook, FaFilePdf, FaDownload } from "react-icons/fa";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "../../components/pages/PageKit";
+import { gradeRangeLabel } from "../../utils/gradeHelpers";
 import db from '../../data/db.json';
 
 // Same theme-color cycle used on the homepage's curriculum browser, so a
@@ -19,9 +20,7 @@ const gradeColors = [
 
 export default function LearningPage() {
   const grades = db.grades;
-  const gradeRange = grades.length
-    ? `${Math.min(...grades.map((g) => parseInt(g.gradeId.replace("grade-", ""), 10)))}-${Math.max(...grades.map((g) => parseInt(g.gradeId.replace("grade-", ""), 10)))}`
-    : "1-10";
+  const gradeRange = gradeRangeLabel(grades);
   const totalLevels = grades.reduce((sum, g) => {
     const seenNames = new Set();
     return sum + (g.subjects || []).reduce((s, subject) => {
