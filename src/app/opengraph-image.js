@@ -11,7 +11,7 @@ export const contentType = "image/png";
 // time instead of relying on the square app logo, which Facebook/X/etc.
 // crop awkwardly when used as a link preview.
 export default async function Image() {
-  const mark = await readFile(join(process.cwd(), "public/logo-mark.png"), "base64");
+  const logo = await readFile(join(process.cwd(), "public/logo-horizontal.png"), "base64");
   return new ImageResponse(
     (
       <div
@@ -26,25 +26,13 @@ export default async function Image() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/png;base64,${mark}`} alt="" width={220} height={220} style={{ marginBottom: 32 }} />
-        <div
-          style={{
-            display: "flex",
-            fontSize: 72,
-            fontWeight: 900,
-            color: "#1e293b",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {SITE_NAME}
-        </div>
+        <img src={`data:image/png;base64,${logo}`} alt="" width={1000} height={185} style={{ marginBottom: 40 }} />
         <div
           style={{
             display: "flex",
             fontSize: 32,
             fontWeight: 600,
             color: "#64748b",
-            marginTop: 20,
           }}
         >
           Fun, Safe Learning for Grades 1-10
