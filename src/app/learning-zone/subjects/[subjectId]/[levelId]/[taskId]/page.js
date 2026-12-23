@@ -21,7 +21,8 @@ import { db } from '@/firebase/config';
 import MinimalBackButton from '../../../../../components/child/MinimalBackButton';
 import { trackEvent } from '../../../../../utils/trackEvent';
 import { getNarrationLang } from '../../../../../utils/narrationLang';
-import { cleanLabel } from '../../../../../utils/lessonText';
+import { cleanLabel, isRightAnswer } from '../../../../../utils/lessonText';
+import { isBonusLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
@@ -97,7 +98,11 @@ export default function TaskContentPage() {
         // Try Firestore first
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const snap = await getDoc(docRef);
-        if (snap.exists()) {
+        // An AI bonus level never replaces a built-in one with the same id.
+        const { default: dbData } = await import('../../../../../data/db.json');
+        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
+          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        if (snap.exists() && !(builtIn && isBonusLevel(snap.data()))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
           if (found) {
@@ -113,7 +118,7 @@ export default function TaskContentPage() {
       } catch (e) { /* fall through to local */ }
 
       // Fallback: local db.json
-      const dbData = (await import('../../../../../data/db.json')).default;
+      const { default: dbData } = await import('../../../../../data/db.json');
       const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
       const cleanLevelId = decodeURIComponent(levelId)?.toLowerCase().replace(/ /g, '-');
       const cleanTaskId = decodeURIComponent(taskId)?.toLowerCase().replace(/ /g, '-');
@@ -251,17 +256,9 @@ export default function TaskContentPage() {
     const answerToCheck = typeof overrideAnswer !== 'undefined' ? overrideAnswer : userAnswer;
     if (answerToCheck === undefined || answerToCheck === null || answerToCheck === '') return;
 
-    // Standard string matching logic for multiple choice or as fallback for
-    // typed answers (used outright if the AI grader below doesn't run or
-    // fails). Collapses whitespace and strips trailing sentence punctuation
-    // so a correct typed answer like "Paris." or "paris " isn't marked wrong
-    // just for a missing/extra full stop or stray space.
-    const normalizeForComparison = (str) => String(str)
-      .toLowerCase()
-      .trim()
-      .replace(/[.!?,;:]+$/, '')
-      .replace(/\s+/g, ' ');
-    let isCorrect = normalizeForComparison(answerToCheck) === normalizeForComparison(currentQuestion.correctAnswer);
+    // Exact for tapped choices, forgiving for typed answers (and used outright
+    // if the AI grader below doesn't run or fails).
+    let isCorrect = isRightAnswer(currentQuestion, answerToCheck);
     let message = isCorrect ? t('feedbackGood') : t('feedbackBad');
 
     if (currentQuestion.type === 'writing') {

@@ -6,6 +6,7 @@ import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLoc
 import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
+import { isBonusLevel } from '../../../../utils/levels';
 import { useChild } from '../../../../providers/ChildProvider';
 import { loadStats } from '../../../../utils/achievements';
 import MinimalBackButton from '../../../../components/child/MinimalBackButton';
@@ -68,7 +69,10 @@ export default function LevelTasksPage() {
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const docSnap = await getDoc(docRef);
 
-        if (docSnap.exists()) {
+        // An AI bonus level never replaces a built-in one with the same id.
+        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
+          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        if (docSnap.exists() && !(builtIn && isBonusLevel(docSnap.data()))) {
           setLevelData(docSnap.data());
         } else {
           console.log("No such level document in Firestore! Falling back to local data...");

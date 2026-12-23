@@ -4452,7 +4452,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 1: Number Sense & Counting"
             },
             {
               "levelId": "math-1-level-5",
@@ -5173,7 +5174,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 2: Bigger Numbers"
             },
             {
               "levelId": "math-1-level-9",
@@ -5700,7 +5702,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 3: Measuring the World"
             },
             {
               "levelId": "math-1-level-12",
@@ -7106,7 +7109,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 6: Fractions, Position & Data"
             },
             {
               "levelId": "math-1-level-20",
@@ -7292,7 +7296,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 6: Fractions, Position & Data"
             },
             {
               "levelId": "math-1-level-21",
@@ -7467,7 +7472,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 6: Fractions, Position & Data"
             },
             {
               "levelId": "math-1-level-22",
@@ -12032,7 +12038,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 3: Seasons, Habitats & Change"
             },
             {
               "levelId": "science-1-level-8",
@@ -12762,7 +12769,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 5: Exploring Our World"
             },
             {
               "levelId": "science-1-level-13",
@@ -26767,7 +26775,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 3: Shape, Time & Position"
             },
             {
               "levelId": "math-2-level-8",
@@ -27224,7 +27233,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 4: Data & Problem Solving"
             },
             {
               "levelId": "math-2-level-11",
@@ -28879,7 +28889,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 7: Division & Fractions Intro"
             },
             {
               "levelId": "math-2-level-21",
@@ -33892,7 +33903,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 3: Seasons, Habitats & Change"
             },
             {
               "levelId": "science-2-level-10",
@@ -55653,7 +55665,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 4: Enquiry Project & Review"
             },
             {
               "levelId": "science-3-level-12",
@@ -56299,7 +56312,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 6: Plants, Magnets & Material Grouping"
             },
             {
               "levelId": "science-3-level-16",
@@ -57299,7 +57313,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "moduleName": "Module 8: Magnetism, States of Matter & The Skeleton"
             },
             {
               "levelId": "science-3-level-22",

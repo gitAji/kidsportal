@@ -11,11 +11,7 @@ import { LearnShell, PlayButton, Chip, Feedback, ResultScreen, getProfessor, sta
 import { QuestionPrompt, Options, TypedAnswer } from '../../../components/learn/AnswerArea';
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { getNarrationLang } from '../../../utils/narrationLang';
-import { cleanLabel } from '../../../utils/lessonText';
-
-function isCorrectAnswer(answer, correctAnswer) {
-  return String(answer).toLowerCase().trim() === String(correctAnswer).toLowerCase().trim();
-}
+import { cleanLabel, isRightAnswer } from '../../../utils/lessonText';
 
 export default function DailyChallengePlayPage() {
   const { childUser } = useChild();
@@ -71,14 +67,14 @@ export default function DailyChallengePlayPage() {
   }
 
   const isLast = index === questions.length - 1;
-  const correct = showResult && isCorrectAnswer(answer, question.correctAnswer);
+  const correct = showResult && isRightAnswer(question, answer);
   const lang = getNarrationLang(question.subjectId);
 
   const submit = (value) => {
     if (showResult || !String(value).trim()) return;
     setAnswer(value);
     setShowResult(true);
-    const right = isCorrectAnswer(value, question.correctAnswer);
+    const right = isRightAnswer(question, value);
     if (right) setCorrectCount((c) => c + 1);
     new Audio(`/sounds/${right ? 'correct' : 'incorrect'}.mp3`).play().catch(() => {});
   };
