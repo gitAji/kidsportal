@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 
-export const alt = `${SITE_NAME} — Fun, Safe Learning for Grades 1-10`;
+export const alt = `${SITE_NAME} — Fun, Safe Learning, ${GRADE_RANGE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default async function Image() {
             color: "#64748b",
           }}
         >
-          Fun, Safe Learning for Grades 1-10
+          {`Fun, Safe Learning, ${GRADE_RANGE}`}
         </div>
       </div>
     ),

@@ -12,7 +12,9 @@ export default function robots() {
   return {
     rules: [
       {
-        userAgent: "*",
+        // AI search and assistant crawlers share the same rules. To keep one
+        // out, move it to its own entry with disallow: "/".
+        userAgent: ["*", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended"],
         allow: "/",
         disallow: [
           "/api/",

@@ -1,14 +1,12 @@
 import HelpPage from "./HelpPageContent";
+import { pageMetadata } from "@/lib/seo";
 import { faqs } from "./faqData";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/help",
   title: "Help Center",
   description: "Find answers to common questions about WonderPupil accounts, billing, child profiles, and getting started — or contact our support team.",
-  openGraph: {
-    title: "Help Center | WonderPupil",
-    description: "Find answers to common questions about WonderPupil accounts, billing, child profiles, and getting started — or contact our support team.",
-  },
-};
+});
 
 // Marks up the same FAQ content already shown on this page, so it's
 // eligible for FAQ rich results and can be cited directly by AI answer
