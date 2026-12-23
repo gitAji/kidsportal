@@ -7,7 +7,7 @@ import { auth, db } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaTicketAlt, FaEnvelope, FaPhone, FaChevronDown, FaQuestionCircle, FaArrowRight
+  FaTicketAlt, FaEnvelope, FaChevronDown, FaQuestionCircle, FaArrowRight
 } from "react-icons/fa";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import SupportCenter from "@/app/components/support/SupportCenter";
@@ -39,14 +39,6 @@ const CONTACT_CHANNELS = [
     value: "support@wonderpupil.com",
     href: "mailto:support@wonderpupil.com",
     desc: "We typically reply within one business day.",
-  },
-  {
-    icon: <FaPhone />,
-    color: "bg-purple-50 text-purple-600",
-    label: "Call Us",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
-    desc: "Monday to Friday, 9am–6pm EST.",
   },
 ];
 

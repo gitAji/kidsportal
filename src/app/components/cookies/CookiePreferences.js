@@ -37,14 +37,14 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
                 onClick={() => setDraft(d => ({ ...d, [id]: !d[id] }))}
                 className="flex h-11 w-14 shrink-0 items-center justify-center rounded-full"
               >
-                <span className={`relative h-7 w-12 rounded-full transition-colors ${draft[id] ? "bg-indigo-600" : "bg-slate-300"}`}>
+                <span className={`relative h-7 w-12 rounded-full transition-colors ${draft[id] ? "bg-wp-blue" : "bg-slate-300"}`}>
                   <span className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${draft[id] ? "translate-x-5" : ""}`} />
                 </span>
               </button>
             )}
           </div>
           <details className="group mt-2">
-            <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 text-xs font-bold text-indigo-600">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 text-xs font-bold text-wp-blue">
               What is stored <FaChevronDown className="text-[10px] transition-transform group-open:rotate-180" />
             </summary>
             <ul className="space-y-2 border-t border-slate-100 pt-3">
@@ -72,7 +72,7 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
         <button type="button" onClick={() => { setDraft({ analytics: true, location: true }); save({ analytics: true, location: true }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
           Accept all
         </button>
-        <button type="button" onClick={() => save(draft)} className={`${BUTTON} basis-full bg-indigo-600 text-white hover:bg-indigo-700`}>
+        <button type="button" onClick={() => save(draft)} className={`${BUTTON} basis-full bg-wp-blue text-white hover:bg-wp-ink`}>
           Save my choices
         </button>
       </div>

@@ -5,8 +5,9 @@ import HowWeMakeLearningFunSection from '../../components/learning/HowWeMakeLear
 import LearningBandsSection from '../../components/learning/LearningBandsSection';
 import MasterySystemSection from '../../components/learning/MasterySystemSection';
 import CurriculumShowcase from '../../components/ui/CurriculumShowcase';
-import { motion } from "framer-motion";
-import { FaFilePdf, FaDownload } from "react-icons/fa";
+import Link from "next/link";
+import { FaBook, FaFilePdf, FaDownload } from "react-icons/fa";
+import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "../../components/pages/PageKit";
 import db from '../../data/db.json';
 
 // Same theme-color cycle used on the homepage's curriculum browser, so a
@@ -35,123 +36,76 @@ export default function LearningPage() {
   ).size;
 
   return (
-    <div className="relative min-h-screen bg-white overflow-hidden font-outfit">
-      {/* Background Decorations */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-50/50 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-cyan-50/50 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="container mx-auto px-6 py-20 relative z-10">
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <span className="text-blue-600 font-black uppercase tracking-[4px] text-xs mb-4 block">Curriculum Overview</span>
-          <h1 className="text-5xl md:text-7xl font-black text-slate-900 leading-tight tracking-tight mb-6">
-            Explore Our <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Subjects.</span>
-          </h1>
-          <p className="text-slate-500 text-xl font-medium max-w-2xl mx-auto leading-relaxed">
-            A world of fun and interactive learning is waiting for you! Discover how we make every subject an exciting adventure.
-          </p>
-
-          {/* Real numbers, pulled from the actual curriculum */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mt-12">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-indigo-500">{subjectCount}</div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">Subjects</div>
+    <PageShell
+      current="/learning"
+      label="Curriculum"
+      icon={FaBook}
+      title={<>Explore Our <Highlight>Subjects.</Highlight></>}
+      intro="A world of fun and interactive learning is waiting for you! Discover how we make every subject an exciting adventure."
+      heroExtra={
+        // Real numbers, pulled from the actual curriculum
+        <dl className="flex flex-wrap gap-4">
+          {[[subjectCount, "Subjects", "text-wp-blue"], [gradeRange, "Grades Covered", "text-wp-red"], [levelsDisplay, "Learning Levels", "text-wp-green"]].map(([value, name, colour]) => (
+            <div key={name} className={`${CARD} flex flex-col-reverse px-6 py-3 text-center`}>
+              <dt className="text-sm font-extrabold text-slate-600">{name}</dt>
+              <dd className={`font-learn text-3xl font-extrabold ${colour}`}>{value}</dd>
             </div>
-            <div className="w-px h-10 bg-slate-200 hidden sm:block" />
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-500 to-teal-400">{gradeRange}</div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">Grades Covered</div>
-            </div>
-            <div className="w-px h-10 bg-slate-200 hidden sm:block" />
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-purple-500 to-fuchsia-500">{levelsDisplay}</div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">Learning Levels</div>
-            </div>
-          </div>
-        </motion.header>
-
+          ))}
+        </dl>
+      }
+    >
+      <Section title="What We Teach">
         <SubjectsSection />
+      </Section>
 
-        <div className="mt-32">
-          <LearningBandsSection />
-        </div>
+      <Section tint title="Four Worlds, One Journey" intro="Every subject moves through the same four bands, so a lesson always matches what your child is ready for — not just their age.">
+        <LearningBandsSection />
+      </Section>
 
-        <div className="mt-32">
-          <MasterySystemSection />
-        </div>
+      <Section title="How We Track Mastery" intro="Every skill on the site is one trackable outcome. A badge only levels up when your child has actually shown they've got it.">
+        <MasterySystemSection />
+      </Section>
 
-        {/* Full grade-by-grade, subject-by-subject curriculum browser —
-            real levels and task counts, not marketing copy. */}
-        <motion.div
-          id="curriculum-browser"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-32 scroll-mt-24"
+      {/* Full grade-by-grade, subject-by-subject curriculum browser —
+          real levels and task counts, not marketing copy. */}
+      <Section tint id="curriculum-browser" title="Browse the Full Curriculum" intro="Pick a grade and a subject to see exactly what your child will learn, level by level.">
+        <CurriculumShowcase grades={grades} themeColors={gradeColors} />
+      </Section>
+
+      {/* Downloadable syllabus guides — real topic lists per grade, with
+          notes on how they align to real-world Tamil-language curricula
+          (Tamil Nadu, Sri Lanka, Malaysia), so parents can see exactly
+          what's covered without browsing the interactive view above. */}
+      {db.syllabusDocuments?.length > 0 && (
+        <Section
+          title="Download the Syllabus"
+          intro="Prefer a document you can save, print or share? Here's a snapshot overview of each subject — the interactive browser above always reflects the live, up-to-date curriculum."
         >
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
-              Browse the Full <span className="text-blue-600">Curriculum</span>
-            </h2>
-            <p className="text-slate-500 text-lg font-medium">
-              Pick a grade and a subject to see exactly what your child will learn, level by level.
-            </p>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {db.syllabusDocuments.map((doc) => (
+              <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${CARD} group flex flex-col items-start gap-6 p-7 sm:flex-row sm:gap-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
+                <IconNode icon={FaFilePdf} tone="red" />
+                <span className="min-w-0 max-w-full flex-1 break-words">
+                  <span className="block font-learn text-xl font-extrabold text-wp-ink">{doc.title}</span>
+                  <span className="mt-1 block text-sm font-semibold leading-relaxed text-slate-600">{doc.description}</span>
+                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-wp-blue">
+                    <FaDownload aria-hidden="true" /> {doc.gradeRange}
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
-          <CurriculumShowcase grades={grades} themeColors={gradeColors} />
-        </motion.div>
+        </Section>
+      )}
 
-        {/* Downloadable syllabus guides — real topic lists per grade, with
-            notes on how they align to real-world Tamil-language curricula
-            (Tamil Nadu, Sri Lanka, Malaysia), so parents can see exactly
-            what's covered without browsing the interactive view above. */}
-        {db.syllabusDocuments?.length > 0 && (
-          <div className="mt-24 max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">
-                Download the <span className="text-blue-600">Syllabus</span>
-              </h2>
-              <p className="text-slate-500 font-medium">
-                Prefer a document you can save, print or share? Here&apos;s a snapshot overview of each subject &mdash;
-                the interactive browser above always reflects the live, up-to-date curriculum.
-              </p>
-            </div>
-            <div className="space-y-4">
-              {db.syllabusDocuments.map((doc) => (
-                <a
-                  key={doc.id}
-                  href={doc.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-5 bg-white border border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-2xl flex-shrink-0">
-                    <FaFilePdf />
-                  </div>
-                  <div className="flex-grow min-w-0">
-                    <h3 className="font-black text-slate-800 tracking-tight">{doc.title}</h3>
-                    <p className="text-sm text-slate-500 font-medium mt-1 leading-relaxed">{doc.description}</p>
-                    <span className="text-[11px] font-black text-blue-500 uppercase tracking-widest mt-2 inline-block">{doc.gradeRange}</span>
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-600 text-slate-400 group-hover:text-white flex items-center justify-center flex-shrink-0 transition-all">
-                    <FaDownload className="text-sm" />
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+      <Section tint title="How We Make Learning Fun" intro="Our platform is more than just lessons; it's an immersive experience designed to keep kids engaged and excited.">
+        <HowWeMakeLearningFunSection />
+      </Section>
 
-        <div className="my-32">
-          <HowWeMakeLearningFunSection />
-        </div>
-      </div>
-    </div>
+      <ClosingPanel title="Want to know more about the curriculum?" text="Level 1 is free to try. See what each plan unlocks, or ask us.">
+        <Link href="/pricing" className={BUTTONS.sun}>See Pricing</Link>
+        <Link href="/contact" className={BUTTONS.ghost}>Ask a Question</Link>
+      </ClosingPanel>
+    </PageShell>
   );
 }

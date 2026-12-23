@@ -21,6 +21,8 @@ module.exports = {
         foreground: "var(--foreground)",
         "primary-blue": "var(--primary-blue)",
         "deep-ocean": "var(--deep-ocean)",
+        // From the logo. Blue, red, amber and green are deep enough for text.
+        wp: { ink: "#103070", blue: "#1d5bd0", red: "#c5301f", sun: "#f8b008", amber: "#8a5a00", green: "#1c7a3a" },
       },
     },
   },
