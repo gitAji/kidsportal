@@ -164,8 +164,10 @@ export default function HeroSection() {
 
       <div className="relative z-10 w-full container mx-auto px-4 sm:px-6 py-16 sm:py-24">
         {/* The public hero renders on the server, so search engines and first-time
-            visitors see it at once; signing in swaps it for the welcome back. */}
-        <AnimatePresence mode="wait" initial={false}>
+            visitors get it at once; signing in swaps it for the welcome back.
+            `initial={false}` goes on single elements only: set on AnimatePresence
+            it also freezes every looping animation inside. */}
+        <AnimatePresence mode="wait">
           {user ? (
             /* ── Logged-in ── */
             <motion.div key="in" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
@@ -193,13 +195,13 @@ export default function HeroSection() {
 
           ) : (
             /* ── Public ── */
-            <motion.div key="out" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+            <motion.div key="out" initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
               className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-10 items-center max-w-6xl mx-auto"
             >
               {/* Left: copy */}
               <div className="min-w-0 text-center lg:text-left">
                 {/* Headline */}
-                <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+                <motion.h1 initial={false}
                   className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-800 leading-[1.08] tracking-tight mb-5 text-balance"
                 >
                   Where Kids Fall in Love with{" "}
@@ -209,7 +211,7 @@ export default function HeroSection() {
                 </motion.h1>
 
                 {/* Subtitle */}
-                <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}
+                <motion.p initial={false}
                   className="text-slate-500 text-base sm:text-lg font-medium max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed"
                 >
                   Expert-designed curriculum, AI-guided tutoring, and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.
