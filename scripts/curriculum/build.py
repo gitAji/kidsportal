@@ -109,7 +109,7 @@ def check(level_id, lesson, spec):
 def lesson_text(task_id, lines):
     recap = ' '.join(lines)
     original = ORIGINALS.get(task_id)
-    if original and len(original.split()) >= 1.4 * len(recap.split()):
+    if original and len(original.split()) > len(recap.split()):
         return f'{original.strip()}\n\nNow the key points to remember.\n\n{recap}'
     return recap
 
