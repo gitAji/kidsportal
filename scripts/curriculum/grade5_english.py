@@ -374,7 +374,7 @@ UNITS[10] = {
         M('Which adds evidence?', 'A recent survey found…', 'I just feel it.', 'Obviously.', 'Because.'),
         M('“Do you want a dirty town?” is', 'a rhetorical question', 'a command', 'a fact', 'a greeting'),
         M('Which shows the rule of three?', 'safer, cleaner, greener', 'good, and nothing more at all', 'very very very very good', 'one single idea by itself'),
-        M('Formal address to start', 'Good morning, judges and friends.', 'Hey guys, sup.', 'Listen up you lot.', 'Um, so.'),
+        M('Formal address to start', 'Good morning, judges and friends.', 'Hey guys, what is up today?', 'Listen up, you lot over there.', 'Um, so, yeah, anyway then.'),
         M('Eye contact shows', 'confidence and engagement', 'boredom', 'that you forgot', 'rudeness always'),
         M('When another is speaking', 'note points to answer later', 'shout corrections', 'leave the room', 'chat to a friend'),
         M('A summary speech should', 'recap your main points', 'start a new topic', 'insult others', 'be silent'),
