@@ -87017,62 +87017,162 @@
                   "taskId": "lifeskills-2-level-1-lesson",
                   "taskName": "Lesson: Daily Routines & Time",
                   "type": "lesson",
-                  "content": "A daily routine is a set of things you do in the same order every day, like waking up, getting dressed, and brushing your teeth. Having a morning and bedtime routine helps your day feel organised and makes sure you don't forget important things. Looking at a clock or a daily planner can help you know what to do and when.",
-                  "questions": []
+                  "content": "A routine is what we do in the same order. Morning routines start the day well. Bedtime routines help us sleep. A clock tells us the time. A planner shows what comes next. Pack your bag the night before. Routines help us remember things. They make the day calmer.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "A routine is what we do in the same order.",
+                      "answer": "order",
+                      "options": [
+                        "colour",
+                        "corner",
+                        "order"
+                      ]
+                    },
+                    {
+                      "sentence": "Pack your bag the night before.",
+                      "answer": "before",
+                      "options": [
+                        "before",
+                        "during",
+                        "after"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-1-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-1-quiz-q1",
-                      "questionText": "What is a daily routine?",
-                      "correctAnswer": "Things you do in order each day",
+                      "questionId": "lifeskills-2-level-1-quiz-v2q1",
+                      "questionText": "Order a morning.",
+                      "type": "order",
+                      "words": [
+                        "wake up",
+                        "brush teeth",
+                        "eat breakfast",
+                        "go to school"
+                      ],
+                      "correctAnswer": "wake up brush teeth eat breakfast go to school"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q2",
+                      "questionText": "Which is part of a bedtime routine?",
+                      "correctAnswer": "brushing teeth",
                       "type": "multiple-choice",
                       "options": [
-                        "Things you do in order each day",
-                        "Things you do only on holidays",
-                        "Things you have never tried before",
-                        "Things that happen once a year"
+                        "brushing teeth",
+                        "loud games all night",
+                        "skipping sleep",
+                        "eating sweets in bed"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-quiz-q2",
-                      "questionText": "What can a morning routine help you remember?",
-                      "correctAnswer": "Important jobs like brushing your teeth",
+                      "questionId": "lifeskills-2-level-1-quiz-v2q3",
+                      "questionText": "What helps you know the time?",
+                      "correctAnswer": "a clock",
                       "type": "multiple-choice",
                       "options": [
-                        "Important jobs like brushing your teeth",
-                        "The colour you like the very most",
-                        "The words of a song on the radio",
-                        "The names of animals at the zoo"
+                        "a sock",
+                        "a clock",
+                        "a spoon",
+                        "a leaf"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-quiz-q3",
-                      "questionText": "What can help you know what to do and when?",
-                      "correctAnswer": "A clock or daily planner",
+                      "questionId": "lifeskills-2-level-1-quiz-v2q4",
+                      "questionText": "When should you pack your school bag?",
+                      "correctAnswer": "the night before",
                       "type": "multiple-choice",
                       "options": [
-                        "A clock or daily planner",
-                        "A toy",
-                        "A pillow",
-                        "A snack"
+                        "next month",
+                        "never",
+                        "the night before",
+                        "after school starts"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-quiz-q4",
-                      "questionText": "Name something that might be part of a bedtime routine.",
-                      "correctAnswer": "Brushing teeth",
+                      "questionId": "lifeskills-2-level-1-quiz-v2q5",
+                      "questionText": "Why are routines useful?",
+                      "correctAnswer": "they help us remember",
                       "type": "multiple-choice",
                       "options": [
-                        "Brushing teeth",
-                        "Playing outside",
-                        "Eating lunch",
-                        "Going to school"
+                        "they make us late",
+                        "they hide things",
+                        "they help us remember",
+                        "they stop sleep"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q6",
+                      "questionText": "School starts at 8. You wake at 7. How many hours before?",
+                      "correctAnswer": "1hour",
+                      "type": "multiple-choice",
+                      "options": [
+                        "11hour",
+                        "4hour",
+                        "1hour",
+                        "0hour"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q7",
+                      "questionText": "A planner is used to",
+                      "correctAnswer": "list what to do",
+                      "type": "multiple-choice",
+                      "options": [
+                        "list what to do",
+                        "cook rice",
+                        "draw a circle only",
+                        "wash clothes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q8",
+                      "questionText": "Match the time to the activity.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "morning",
+                          "right": "get dressed"
+                        },
+                        {
+                          "left": "noon",
+                          "right": "eat lunch"
+                        },
+                        {
+                          "left": "night",
+                          "right": "sleep"
+                        }
+                      ],
+                      "correctAnswer": "morning → get dressed, noon → eat lunch, night → sleep"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q9",
+                      "questionText": "If you are often late, you could",
+                      "correctAnswer": "get ready earlier",
+                      "type": "multiple-choice",
+                      "options": [
+                        "wake up later",
+                        "get ready earlier",
+                        "hide your shoes",
+                        "skip breakfast always"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-quiz-v2q10",
+                      "questionText": "Children your age usually need",
+                      "correctAnswer": "plenty of sleep",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sleep only at noon",
+                        "no sleep",
+                        "plenty of sleep",
+                        "one hour of sleep"
                       ]
                     }
                   ]
@@ -87081,67 +87181,127 @@
                   "taskId": "lifeskills-2-level-1-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-1-exam-q1",
-                      "questionText": "Why is having a routine helpful?",
-                      "correctAnswer": "It keeps your day organised",
+                      "questionId": "lifeskills-2-level-1-exam-v2q1",
+                      "questionText": "Order an evening.",
+                      "type": "order",
+                      "words": [
+                        "dinner",
+                        "wash",
+                        "brush teeth",
+                        "sleep"
+                      ],
+                      "correctAnswer": "dinner wash brush teeth sleep"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-exam-v2q2",
+                      "questionText": "Which makes mornings calmer?",
+                      "correctAnswer": "laying out clothes early",
                       "type": "multiple-choice",
                       "options": [
-                        "It keeps your day organised",
-                        "It makes your day messy",
-                        "It has no effect",
-                        "It wastes time"
+                        "sleeping late",
+                        "skipping washing",
+                        "searching for shoes late",
+                        "laying out clothes early"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-exam-q2",
-                      "questionText": "What are two routines mentioned in the lesson?",
-                      "correctAnswer": "Morning and bedtime routines",
+                      "questionId": "lifeskills-2-level-1-exam-v2q3",
+                      "questionText": "Half an hour is how many minutes?",
+                      "correctAnswer": "30minutes",
                       "type": "multiple-choice",
                       "options": [
-                        "Morning and bedtime routines",
-                        "Lunch and dinner routines",
-                        "Summer and winter routines",
-                        "Weekend and weekday routines"
+                        "30minutes",
+                        "28minutes",
+                        "31minutes",
+                        "32minutes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-exam-q3",
-                      "questionText": "What tool helps you know what time it is?",
-                      "correctAnswer": "A clock",
+                      "questionId": "lifeskills-2-level-1-exam-v2q4",
+                      "questionText": "The short hand of a clock shows",
+                      "correctAnswer": "hours",
                       "type": "multiple-choice",
                       "options": [
-                        "A clock",
-                        "A spoon",
-                        "A ball",
-                        "A blanket"
+                        "hours",
+                        "seconds",
+                        "days",
+                        "minutes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-exam-q4",
-                      "questionText": "What might you forget without a routine?",
-                      "correctAnswer": "Important daily tasks",
+                      "questionId": "lifeskills-2-level-1-exam-v2q5",
+                      "questionText": "A good time to drink water is",
+                      "correctAnswer": "through the day",
                       "type": "multiple-choice",
                       "options": [
-                        "Important daily tasks",
-                        "Your name",
-                        "How to walk",
-                        "Your favourite food"
+                        "never at school",
+                        "only once a week",
+                        "only at night",
+                        "through the day"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-1-exam-q5",
-                      "questionText": "Give an example of a daily routine step.",
-                      "correctAnswer": "Getting dressed",
+                      "questionId": "lifeskills-2-level-1-exam-v2q6",
+                      "questionText": "Which is a healthy habit after waking?",
+                      "correctAnswer": "washing your face",
                       "type": "multiple-choice",
                       "options": [
-                        "Getting dressed",
-                        "Flying a kite once a year",
-                        "Visiting the moon",
-                        "Winning a race"
+                        "eating only crisps",
+                        "washing your face",
+                        "shouting",
+                        "staying in bed all day"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-exam-v2q7",
+                      "questionText": "If homework is due, plan to",
+                      "correctAnswer": "do it before playing late",
+                      "type": "multiple-choice",
+                      "options": [
+                        "do it before playing late",
+                        "hide the book",
+                        "forget it",
+                        "leave it till midnight"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-exam-v2q8",
+                      "questionText": "Get ready for school.",
+                      "type": "order",
+                      "words": [
+                        "bath",
+                        "uniform",
+                        "breakfast",
+                        "bag"
+                      ],
+                      "correctAnswer": "bath uniform breakfast bag"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-exam-v2q9",
+                      "questionText": "A weekly chart helps you",
+                      "correctAnswer": "see what each day brings",
+                      "type": "multiple-choice",
+                      "options": [
+                        "change the weather",
+                        "skip school",
+                        "lose things",
+                        "see what each day brings"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-1-exam-v2q10",
+                      "questionText": "Which day comes after Friday?",
+                      "correctAnswer": "Saturday",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Monday",
+                        "Saturday",
+                        "Thursday",
+                        "Sunday"
                       ]
                     }
                   ]
@@ -87158,62 +87318,162 @@
                   "taskId": "lifeskills-2-level-2-lesson",
                   "taskName": "Lesson: Simple Chores & Responsibility",
                   "type": "lesson",
-                  "content": "A chore is a small job you help with at home, like setting the table, feeding a pet, or putting away your shoes. Doing chores shows you are responsible and helps your family, because everyone pitching in makes the work easier for everyone. Finishing a chore you started, even if it's hard, is an important part of being responsible.",
-                  "questions": []
+                  "content": "A chore is a small job at home. We can set the table or water plants. We put away toys and shoes. Doing chores shows responsibility. Everyone in the family can help. Finish the job you start. Ask before using sharp or hot things. Helping makes home happier.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Doing chores shows responsibility.",
+                      "answer": "responsibility",
+                      "options": [
+                        "noise",
+                        "responsibility",
+                        "tiredness"
+                      ]
+                    },
+                    {
+                      "sentence": "Finish the job you start.",
+                      "answer": "Finish",
+                      "options": [
+                        "Break",
+                        "Hide",
+                        "Finish"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-2-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-2-quiz-q1",
-                      "questionText": "What is a chore?",
-                      "correctAnswer": "A small job you help with at home",
+                      "questionId": "lifeskills-2-level-2-quiz-v2q1",
+                      "questionText": "Which is a chore a child can do?",
+                      "correctAnswer": "put away toys",
                       "type": "multiple-choice",
                       "options": [
-                        "A small job you help with at home",
-                        "A game you play with your friends",
-                        "A snack you eat after your lunch",
-                        "A show you watch before bedtime"
+                        "drive a car",
+                        "put away toys",
+                        "climb on the roof",
+                        "cook over a big fire"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-quiz-q2",
-                      "questionText": "Name an example of a chore.",
-                      "correctAnswer": "Setting the table",
+                      "questionId": "lifeskills-2-level-2-quiz-v2q2",
+                      "questionText": "Being responsible means",
+                      "correctAnswer": "doing your job",
                       "type": "multiple-choice",
                       "options": [
-                        "Setting the table",
-                        "Watching cartoons",
-                        "Sleeping all day",
-                        "Eating candy"
+                        "making a mess",
+                        "waiting for others",
+                        "blaming others",
+                        "doing your job"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-quiz-q3",
-                      "questionText": "What does doing chores show?",
-                      "correctAnswer": "That you are responsible",
+                      "questionId": "lifeskills-2-level-2-quiz-v2q3",
+                      "questionText": "If a chore is hard, you should",
+                      "correctAnswer": "try and ask for help",
                       "type": "multiple-choice",
                       "options": [
-                        "That you are responsible",
-                        "That you are tired",
-                        "That you dislike your family",
-                        "Nothing"
+                        "cry and leave",
+                        "try and ask for help",
+                        "throw it away",
+                        "blame the dog"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-quiz-q4",
-                      "questionText": "What should you do even if a chore is hard?",
-                      "correctAnswer": "Finish it",
+                      "questionId": "lifeskills-2-level-2-quiz-v2q4",
+                      "questionText": "Who should help at home?",
+                      "correctAnswer": "everyone who can",
                       "type": "multiple-choice",
                       "options": [
-                        "Finish it",
-                        "Give up",
-                        "Ignore it",
-                        "Complain forever"
+                        "nobody",
+                        "only visitors",
+                        "only one person",
+                        "everyone who can"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q5",
+                      "questionText": "Which needs an adult?",
+                      "correctAnswer": "using a sharp knife",
+                      "type": "multiple-choice",
+                      "options": [
+                        "folding a cloth",
+                        "stacking books",
+                        "picking up socks",
+                        "using a sharp knife"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q6",
+                      "questionText": "Set the table.",
+                      "type": "order",
+                      "words": [
+                        "wipe table",
+                        "place plates",
+                        "add spoons",
+                        "add water"
+                      ],
+                      "correctAnswer": "wipe table place plates add spoons add water"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q7",
+                      "questionText": "Match the job.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "plants",
+                          "right": "water them"
+                        },
+                        {
+                          "left": "pet",
+                          "right": "feed it"
+                        },
+                        {
+                          "left": "bed",
+                          "right": "tidy it"
+                        }
+                      ],
+                      "correctAnswer": "plants → water them, pet → feed it, bed → tidy it"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q8",
+                      "questionText": "After playing with blocks you should",
+                      "correctAnswer": "put them back",
+                      "type": "multiple-choice",
+                      "options": [
+                        "hide them under rugs",
+                        "throw them",
+                        "leave them on stairs",
+                        "put them back"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q9",
+                      "questionText": "A family that shares chores",
+                      "correctAnswer": "works together",
+                      "type": "multiple-choice",
+                      "options": [
+                        "loses things",
+                        "never rests",
+                        "argues more",
+                        "works together"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-quiz-v2q10",
+                      "questionText": "If you forget a chore, you can",
+                      "correctAnswer": "do it and say sorry",
+                      "type": "multiple-choice",
+                      "options": [
+                        "do it and say sorry",
+                        "blame your sister",
+                        "say it was not yours",
+                        "run away"
                       ]
                     }
                   ]
@@ -87222,67 +87482,127 @@
                   "taskId": "lifeskills-2-level-2-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-2-exam-q1",
-                      "questionText": "Why does doing chores help your family?",
-                      "correctAnswer": "Everyone pitching in makes the work easier",
+                      "questionId": "lifeskills-2-level-2-exam-v2q1",
+                      "questionText": "Which keeps the floor safe?",
+                      "correctAnswer": "picking up small toys",
                       "type": "multiple-choice",
                       "options": [
-                        "Everyone pitching in makes the work easier",
-                        "It makes more work for everyone",
-                        "It has no effect",
-                        "It makes the house messier"
+                        "leaving water spills",
+                        "picking up small toys",
+                        "spreading clothes",
+                        "dropping peels"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-exam-q2",
-                      "questionText": "What is an example of a pet-related chore?",
-                      "correctAnswer": "Feeding a pet",
+                      "questionId": "lifeskills-2-level-2-exam-v2q2",
+                      "questionText": "Wash your hands after",
+                      "correctAnswer": "taking out rubbish",
                       "type": "multiple-choice",
                       "options": [
-                        "Feeding a pet",
-                        "Watching TV with a pet",
-                        "Ignoring a pet",
-                        "Hiding from a pet"
+                        "looking at a clock",
+                        "taking out rubbish",
+                        "thinking",
+                        "reading a book only"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-exam-q3",
-                      "questionText": "What does 'being responsible' mean when doing a chore?",
-                      "correctAnswer": "Finishing what you started",
+                      "questionId": "lifeskills-2-level-2-exam-v2q3",
+                      "questionText": "Which chore helps a pet?",
+                      "correctAnswer": "filling its water bowl",
                       "type": "multiple-choice",
                       "options": [
-                        "Finishing what you started",
-                        "Starting but never finishing",
-                        "Avoiding all chores",
-                        "Doing chores only sometimes"
+                        "pulling its tail",
+                        "hiding its food",
+                        "filling its water bowl",
+                        "shouting at it"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-exam-q4",
-                      "questionText": "Is setting the table an example of a chore?",
-                      "correctAnswer": "Yes",
+                      "questionId": "lifeskills-2-level-2-exam-v2q4",
+                      "questionText": "Why finish what you start?",
+                      "correctAnswer": "others can rely on you",
                       "type": "multiple-choice",
                       "options": [
-                        "Yes",
-                        "No",
-                        "Only on Sundays",
-                        "Only for adults"
+                        "it causes a mess",
+                        "it is not allowed",
+                        "it wastes time",
+                        "others can rely on you"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-2-exam-q5",
-                      "questionText": "Who benefits when everyone helps with chores?",
-                      "correctAnswer": "The whole family",
+                      "questionId": "lifeskills-2-level-2-exam-v2q5",
+                      "questionText": "Sort the laundry.",
+                      "type": "order",
+                      "words": [
+                        "collect",
+                        "separate colours",
+                        "fold",
+                        "put away"
+                      ],
+                      "correctAnswer": "collect separate colours fold put away"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-exam-v2q6",
+                      "questionText": "A chore chart helps",
+                      "correctAnswer": "remember whose turn",
                       "type": "multiple-choice",
                       "options": [
-                        "The whole family",
-                        "No one",
-                        "Only one person",
-                        "Strangers"
+                        "make noise",
+                        "draw clouds",
+                        "remember whose turn",
+                        "change the date"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-exam-v2q7",
+                      "questionText": "Which is kind help?",
+                      "correctAnswer": "carrying a light bag for Grandma",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ignoring her",
+                        "taking her chair",
+                        "carrying a light bag for Grandma",
+                        "hiding her glasses"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-exam-v2q8",
+                      "questionText": "If an iron is on, you should",
+                      "correctAnswer": "keep away and tell an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "keep away and tell an adult",
+                        "play beside it",
+                        "pull the wire",
+                        "touch it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-exam-v2q9",
+                      "questionText": "Tidying up toys before sleep",
+                      "correctAnswer": "prevents trips and falls",
+                      "type": "multiple-choice",
+                      "options": [
+                        "breaks toys",
+                        "prevents trips and falls",
+                        "makes you late",
+                        "wakes everyone"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-2-exam-v2q10",
+                      "questionText": "Saying \"I can help\" shows",
+                      "correctAnswer": "care",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fear",
+                        "care",
+                        "laziness",
+                        "anger"
                       ]
                     }
                   ]
@@ -87299,62 +87619,162 @@
                   "taskId": "lifeskills-2-level-3-lesson",
                   "taskName": "Lesson: Saving vs Spending Money",
                   "type": "lesson",
-                  "content": "When you get pocket money, you can choose to spend it right away or save some of it for later. Saving a little bit each week adds up over time, so you can buy something bigger than you could afford all at once. Before spending money, it helps to ask yourself if you really need or want the thing you're buying.",
-                  "questions": []
+                  "content": "Money can be spent or saved. Saving means keeping it for later. Small savings add up. A money box can hold coins. A need is something we must have. A want is something we would like. Think before you buy. Sharing with others is kind too.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Saving means keeping it for later.",
+                      "answer": "later",
+                      "options": [
+                        "never",
+                        "lunch",
+                        "later"
+                      ]
+                    },
+                    {
+                      "sentence": "A need is something we must have.",
+                      "answer": "must",
+                      "options": [
+                        "never",
+                        "must",
+                        "might"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-3-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-3-quiz-q1",
-                      "questionText": "What are the two choices you have with pocket money?",
-                      "correctAnswer": "Spend it or save it",
+                      "questionId": "lifeskills-2-level-3-quiz-v2q1",
+                      "questionText": "Which is a need?",
+                      "correctAnswer": "food",
                       "type": "multiple-choice",
                       "options": [
-                        "Spend it or save it",
-                        "Eat it or wear it",
-                        "Hide it or lose it",
-                        "Burn it or bury it"
+                        "a toy robot",
+                        "food",
+                        "a balloon",
+                        "stickers"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-quiz-q2",
-                      "questionText": "What happens when you save a little each week?",
-                      "correctAnswer": "It adds up over time",
+                      "questionId": "lifeskills-2-level-3-quiz-v2q2",
+                      "questionText": "Which is a want?",
+                      "correctAnswer": "a video game",
                       "type": "multiple-choice",
                       "options": [
-                        "It adds up over time",
-                        "It disappears",
-                        "It shrinks",
-                        "Nothing happens"
+                        "drinking water",
+                        "clothes for cold",
+                        "a safe home",
+                        "a video game"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-quiz-q3",
-                      "questionText": "What question should you ask before spending money?",
-                      "correctAnswer": "Do I really need or want this?",
+                      "questionId": "lifeskills-2-level-3-quiz-v2q3",
+                      "questionText": "You save 5 each week for 4 weeks. Total?",
+                      "correctAnswer": "20coins",
                       "type": "multiple-choice",
                       "options": [
-                        "Do I really need or want this?",
-                        "What colour is it?",
-                        "Is it Tuesday?",
-                        "Is it heavy?"
+                        "21coins",
+                        "30coins",
+                        "22coins",
+                        "20coins"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-quiz-q4",
-                      "questionText": "Why might you save instead of spending right away?",
-                      "correctAnswer": "To buy something bigger later",
+                      "questionId": "lifeskills-2-level-3-quiz-v2q4",
+                      "questionText": "You have 10 coins and spend 6. Left?",
+                      "correctAnswer": "4coins",
                       "type": "multiple-choice",
                       "options": [
-                        "To buy something bigger later",
-                        "To throw the money away",
-                        "Because money is bad",
-                        "For no reason"
+                        "2coins",
+                        "3coins",
+                        "14coins",
+                        "4coins"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q5",
+                      "questionText": "Saving helps you",
+                      "correctAnswer": "buy bigger things later",
+                      "type": "multiple-choice",
+                      "options": [
+                        "need nothing",
+                        "lose all money",
+                        "spend instantly",
+                        "buy bigger things later"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q6",
+                      "questionText": "Before buying, ask",
+                      "correctAnswer": "Do I need it?",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Is it shiny?",
+                        "Who shouts loudest?",
+                        "Can I break it?",
+                        "Do I need it?"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q7",
+                      "questionText": "Sort into groups.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "rice",
+                          "right": "need"
+                        },
+                        {
+                          "left": "toy car",
+                          "right": "want"
+                        },
+                        {
+                          "left": "school shoes",
+                          "right": "need for school"
+                        }
+                      ],
+                      "correctAnswer": "rice → need, toy car → want, school shoes → need for school"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q8",
+                      "questionText": "A safe place for coins is",
+                      "correctAnswer": "a money box",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a money box",
+                        "the floor",
+                        "a pocket with a hole",
+                        "the road"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q9",
+                      "questionText": "Giving a little to help others is",
+                      "correctAnswer": "kind",
+                      "type": "multiple-choice",
+                      "options": [
+                        "wrong",
+                        "rude",
+                        "silly",
+                        "kind"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-quiz-v2q10",
+                      "questionText": "If you spend everything today",
+                      "correctAnswer": "nothing remains for later",
+                      "type": "multiple-choice",
+                      "options": [
+                        "nothing remains for later",
+                        "money doubles",
+                        "nothing changes",
+                        "you get more"
                       ]
                     }
                   ]
@@ -87363,67 +87783,127 @@
                   "taskId": "lifeskills-2-level-3-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-3-exam-q1",
-                      "questionText": "What does 'saving money' mean?",
-                      "correctAnswer": "Keeping some money instead of spending it",
+                      "questionId": "lifeskills-2-level-3-exam-v2q1",
+                      "questionText": "A book costs 30. You have 18. How much more?",
+                      "correctAnswer": "12coins",
                       "type": "multiple-choice",
                       "options": [
-                        "Keeping some money instead of spending it",
-                        "Spending all your money at once",
-                        "Giving away all your money",
-                        "Losing your money"
+                        "22coins",
+                        "12coins",
+                        "13coins",
+                        "11coins"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-exam-q2",
-                      "questionText": "Why does saving a little each week help?",
-                      "correctAnswer": "It adds up to more over time",
+                      "questionId": "lifeskills-2-level-3-exam-v2q2",
+                      "questionText": "Save 3 a day for 5 days. Total?",
+                      "correctAnswer": "15coins",
                       "type": "multiple-choice",
                       "options": [
-                        "It adds up to more over time",
-                        "It makes you poorer",
-                        "It has no effect",
-                        "It disappears over time"
+                        "15coins",
+                        "25coins",
+                        "14coins",
+                        "13coins"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-exam-q3",
-                      "questionText": "What should you think about before buying something?",
-                      "correctAnswer": "If you need or want it",
+                      "questionId": "lifeskills-2-level-3-exam-v2q3",
+                      "questionText": "Which should come first?",
+                      "correctAnswer": "needs before wants",
                       "type": "multiple-choice",
                       "options": [
-                        "If you need or want it",
-                        "What day it is",
-                        "The weather",
-                        "Nothing at all"
+                        "neither",
+                        "wants before needs",
+                        "needs before wants",
+                        "only toys"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-exam-q4",
-                      "questionText": "Can saving money help you buy bigger things later?",
-                      "correctAnswer": "Yes",
+                      "questionId": "lifeskills-2-level-3-exam-v2q4",
+                      "questionText": "An advertisement may",
+                      "correctAnswer": "make you want things",
                       "type": "multiple-choice",
                       "options": [
-                        "Yes",
-                        "No",
-                        "Only on holidays",
-                        "Never"
+                        "teach cooking only",
+                        "give free food always",
+                        "make you want things",
+                        "save money for you"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-3-exam-q5",
-                      "questionText": "Name one thing you can do with pocket money.",
-                      "correctAnswer": "Save it or spend it",
+                      "questionId": "lifeskills-2-level-3-exam-v2q5",
+                      "questionText": "Which is a good saving goal?",
+                      "correctAnswer": "a new school bag",
                       "type": "multiple-choice",
                       "options": [
-                        "Save it or spend it",
-                        "Eat it",
-                        "Plant it",
-                        "Throw it in the bin"
+                        "throwing money",
+                        "spending all now",
+                        "losing coins",
+                        "a new school bag"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-exam-v2q6",
+                      "questionText": "If a friend asks to borrow, you can",
+                      "correctAnswer": "decide kindly and ask a parent",
+                      "type": "multiple-choice",
+                      "options": [
+                        "hide from that friend for ever",
+                        "give them everything you have saved",
+                        "take some of their money instead",
+                        "decide kindly and ask a parent"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-exam-v2q7",
+                      "questionText": "Counting your coins helps you",
+                      "correctAnswer": "know how much you have",
+                      "type": "multiple-choice",
+                      "options": [
+                        "earn twice",
+                        "change the price",
+                        "know how much you have",
+                        "buy without paying"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-exam-v2q8",
+                      "questionText": "Save for a toy.",
+                      "type": "order",
+                      "words": [
+                        "choose goal",
+                        "put coins away",
+                        "count",
+                        "buy it"
+                      ],
+                      "correctAnswer": "choose goal put coins away count buy it"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-exam-v2q9",
+                      "questionText": "You had 20, saved 5 more, then spent 8. Left?",
+                      "correctAnswer": "17coins",
+                      "type": "multiple-choice",
+                      "options": [
+                        "17coins",
+                        "15coins",
+                        "16coins",
+                        "18coins"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-3-exam-v2q10",
+                      "questionText": "Money you find that is not yours should be",
+                      "correctAnswer": "given to an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "thrown away",
+                        "given to an adult",
+                        "kept quietly",
+                        "spent fast"
                       ]
                     }
                   ]
@@ -87440,62 +87920,162 @@
                   "taskId": "lifeskills-2-level-4-lesson",
                   "taskName": "Lesson: Working Together & Teamwork",
                   "type": "lesson",
-                  "content": "Teamwork means working with other people to reach a shared goal, like building something together or winning a game. Listening to other people's ideas, even if they're different from yours, makes a team stronger. When everyone does their part and helps each other, the whole team does better than just one person alone.",
-                  "questions": []
+                  "content": "A team works toward one goal. Everyone has a part to play. Listen when others speak. Share your own ideas politely. Take turns fairly. Encourage teammates. Say well done, even if you lose. Together we can do more.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "A team works toward one goal.",
+                      "answer": "goal",
+                      "options": [
+                        "game",
+                        "goal",
+                        "gate"
+                      ]
+                    },
+                    {
+                      "sentence": "Listen when others speak.",
+                      "answer": "Listen",
+                      "options": [
+                        "Leave",
+                        "Shout",
+                        "Listen"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-4-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-4-quiz-q1",
-                      "questionText": "What does teamwork mean?",
-                      "correctAnswer": "Working with others to reach a shared goal",
+                      "questionId": "lifeskills-2-level-4-quiz-v2q1",
+                      "questionText": "Teamwork means",
+                      "correctAnswer": "working together",
                       "type": "multiple-choice",
                       "options": [
-                        "Working with others to reach a shared goal",
-                        "Working alone always",
-                        "Competing against your friends",
-                        "Never helping anyone"
+                        "working together",
+                        "not working",
+                        "doing it all alone",
+                        "working against others"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-quiz-q2",
-                      "questionText": "What makes a team stronger?",
-                      "correctAnswer": "Listening to other people's ideas",
+                      "questionId": "lifeskills-2-level-4-quiz-v2q2",
+                      "questionText": "A good teammate",
+                      "correctAnswer": "listens to others",
                       "type": "multiple-choice",
                       "options": [
-                        "Listening to other people's ideas",
-                        "Ignoring everyone else",
-                        "Only using your own ideas",
-                        "Arguing constantly"
+                        "laughs at mistakes",
+                        "listens to others",
+                        "takes all the turns",
+                        "interrupts all the time"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-quiz-q3",
-                      "questionText": "What happens when everyone does their part?",
-                      "correctAnswer": "The whole team does better",
+                      "questionId": "lifeskills-2-level-4-quiz-v2q3",
+                      "questionText": "If a teammate makes a mistake",
+                      "correctAnswer": "help and encourage them",
                       "type": "multiple-choice",
                       "options": [
-                        "The whole team does better",
-                        "The team falls apart",
-                        "Nothing changes",
-                        "Only one person wins"
+                        "blame them loudly",
+                        "shout at them",
+                        "walk away",
+                        "help and encourage them"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-quiz-q4",
-                      "questionText": "Name an example of a teamwork activity.",
-                      "correctAnswer": "Building something together",
+                      "questionId": "lifeskills-2-level-4-quiz-v2q4",
+                      "questionText": "Sharing ideas politely sounds like",
+                      "correctAnswer": "\"May I suggest something?\"",
                       "type": "multiple-choice",
                       "options": [
-                        "Building something together",
-                        "Sitting alone",
-                        "Ignoring your classmates",
-                        "Watching TV by yourself"
+                        "\"My idea or nothing!\"",
+                        "\"May I suggest something?\"",
+                        "\"You are silly!\"",
+                        "\"Be quiet!\""
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q5",
+                      "questionText": "In a team everyone should",
+                      "correctAnswer": "do a part",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fight",
+                        "sleep",
+                        "do a part",
+                        "do nothing"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q6",
+                      "questionText": "Which needs teamwork?",
+                      "correctAnswer": "a relay race",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sleeping alone",
+                        "brushing your teeth",
+                        "a relay race",
+                        "reading silently"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q7",
+                      "questionText": "After losing a game",
+                      "correctAnswer": "say well done",
+                      "type": "multiple-choice",
+                      "options": [
+                        "say well done",
+                        "never play again",
+                        "call others cheats",
+                        "cry and throw things"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q8",
+                      "questionText": "Plan a group poster.",
+                      "type": "order",
+                      "words": [
+                        "talk",
+                        "choose jobs",
+                        "make",
+                        "show"
+                      ],
+                      "correctAnswer": "talk choose jobs make show"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q9",
+                      "questionText": "Match the action.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "listening",
+                          "right": "being respectful"
+                        },
+                        {
+                          "left": "sharing",
+                          "right": "giving a turn"
+                        },
+                        {
+                          "left": "cheering",
+                          "right": "encouraging"
+                        }
+                      ],
+                      "correctAnswer": "listening → being respectful, sharing → giving a turn, cheering → encouraging"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-quiz-v2q10",
+                      "questionText": "A team is stronger when members",
+                      "correctAnswer": "help each other",
+                      "type": "multiple-choice",
+                      "options": [
+                        "keep secrets from each other",
+                        "never talk",
+                        "work against plans",
+                        "help each other"
                       ]
                     }
                   ]
@@ -87504,67 +88084,127 @@
                   "taskId": "lifeskills-2-level-4-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-4-exam-q1",
-                      "questionText": "Why is listening to others' ideas important in a team?",
-                      "correctAnswer": "It makes the team stronger",
+                      "questionId": "lifeskills-2-level-4-exam-v2q1",
+                      "questionText": "One child does all the work. That is",
+                      "correctAnswer": "not fair teamwork",
                       "type": "multiple-choice",
                       "options": [
-                        "It makes the team stronger",
-                        "It wastes time",
-                        "It makes the team weaker",
-                        "It has no effect"
+                        "perfect teamwork",
+                        "a tie",
+                        "not fair teamwork",
+                        "a relay"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-exam-q2",
-                      "questionText": "What is a shared goal?",
-                      "correctAnswer": "Something a team works together to achieve",
+                      "questionId": "lifeskills-2-level-4-exam-v2q2",
+                      "questionText": "If two want the same job, they can",
+                      "correctAnswer": "take turns",
                       "type": "multiple-choice",
                       "options": [
-                        "Something a team works together to achieve",
-                        "A goal only one person wants",
-                        "A type of toy",
-                        "A snack everyone shares"
+                        "grab it",
+                        "quit",
+                        "argue all day",
+                        "take turns"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-exam-q3",
-                      "questionText": "Does a team do better when only one person helps?",
-                      "correctAnswer": "No, everyone helping does better",
+                      "questionId": "lifeskills-2-level-4-exam-v2q3",
+                      "questionText": "Which word shows encouragement?",
+                      "correctAnswer": "You can do it!",
                       "type": "multiple-choice",
                       "options": [
-                        "No, everyone helping does better",
-                        "Yes, always",
-                        "It makes no difference",
-                        "Teams do not need help"
+                        "Go away.",
+                        "Who cares.",
+                        "You can do it!",
+                        "You always fail."
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-exam-q4",
-                      "questionText": "Give an example of working as a team.",
-                      "correctAnswer": "Winning a game together",
+                      "questionId": "lifeskills-2-level-4-exam-v2q4",
+                      "questionText": "A leader in a team should",
+                      "correctAnswer": "include everyone",
                       "type": "multiple-choice",
                       "options": [
-                        "Winning a game together",
-                        "Playing alone in a corner",
-                        "Refusing to share ideas",
-                        "Ignoring your teammates"
+                        "include everyone",
+                        "shout orders",
+                        "do not listen",
+                        "choose only friends"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-4-exam-q5",
-                      "questionText": "What should you do with ideas that are different from yours?",
-                      "correctAnswer": "Listen to them",
+                      "questionId": "lifeskills-2-level-4-exam-v2q5",
+                      "questionText": "Quiet children in a group should",
+                      "correctAnswer": "get a chance to speak",
                       "type": "multiple-choice",
                       "options": [
-                        "Listen to them",
-                        "Ignore them completely",
-                        "Shout them down",
-                        "Walk away"
+                        "get a chance to speak",
+                        "be skipped",
+                        "leave",
+                        "sit apart"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-exam-v2q6",
+                      "questionText": "Solve a group problem.",
+                      "type": "order",
+                      "words": [
+                        "say the problem",
+                        "share ideas",
+                        "agree",
+                        "try it"
+                      ],
+                      "correctAnswer": "say the problem share ideas agree try it"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-exam-v2q7",
+                      "questionText": "Keeping your promise to a team shows",
+                      "correctAnswer": "you can be trusted",
+                      "type": "multiple-choice",
+                      "options": [
+                        "you can be trusted",
+                        "you are loud",
+                        "you are unkind",
+                        "you are lazy"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-exam-v2q8",
+                      "questionText": "Which game teaches teamwork?",
+                      "correctAnswer": "football",
+                      "type": "multiple-choice",
+                      "options": [
+                        "napping",
+                        "counting sheep",
+                        "solitaire alone",
+                        "football"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-exam-v2q9",
+                      "questionText": "Listening means",
+                      "correctAnswer": "looking and waiting to reply",
+                      "type": "multiple-choice",
+                      "options": [
+                        "looking and waiting to reply",
+                        "drumming the table",
+                        "looking away always",
+                        "talking over others"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-4-exam-v2q10",
+                      "questionText": "A shared goal is",
+                      "correctAnswer": "something all want to achieve",
+                      "type": "multiple-choice",
+                      "options": [
+                        "something all want to achieve",
+                        "one person’s secret",
+                        "a price",
+                        "a type of shoe"
                       ]
                     }
                   ]
@@ -87581,62 +88221,162 @@
                   "taskId": "lifeskills-2-level-5-lesson",
                   "taskName": "Lesson: Solving Small Problems",
                   "type": "lesson",
-                  "content": "When you disagree with a friend, it helps to calmly explain how you feel instead of shouting or getting angry. Listening to the other person's side helps you understand why they feel that way too. Finding a solution that works for both of you, like taking turns, is a fair way to solve a small problem.",
-                  "questions": []
+                  "content": "Problems happen to everyone. Stop and take a breath first. Say how you feel using \"I\". Listen to the other person. Think of ways to solve it. Choose a fair one. Say sorry if you were wrong. Ask an adult if it is too big.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Stop and take a breath first.",
+                      "answer": "breath",
+                      "options": [
+                        "bag",
+                        "biscuit",
+                        "breath"
+                      ]
+                    },
+                    {
+                      "sentence": "Choose a fair one.",
+                      "answer": "fair",
+                      "options": [
+                        "loud",
+                        "secret",
+                        "fair"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-5-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-5-quiz-q1",
-                      "questionText": "What should you do instead of shouting when you disagree?",
-                      "correctAnswer": "Calmly explain how you feel",
+                      "questionId": "lifeskills-2-level-5-quiz-v2q1",
+                      "questionText": "Which helps first when angry?",
+                      "correctAnswer": "take a deep breath",
                       "type": "multiple-choice",
                       "options": [
-                        "Calmly explain how you feel",
-                        "Walk away angrily",
-                        "Shout louder",
-                        "Ignore the other person"
+                        "throw a toy",
+                        "shout louder",
+                        "push someone",
+                        "take a deep breath"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-quiz-q2",
-                      "questionText": "What helps you understand the other person?",
-                      "correctAnswer": "Listening to their side",
+                      "questionId": "lifeskills-2-level-5-quiz-v2q2",
+                      "questionText": "Which is a kind \"I\" message?",
+                      "correctAnswer": "I feel sad when you take my pen.",
                       "type": "multiple-choice",
                       "options": [
-                        "Listening to their side",
-                        "Interrupting them",
-                        "Ignoring them",
-                        "Talking over them"
+                        "I feel sad when you take my pen.",
+                        "Go away!",
+                        "You never share!",
+                        "You are always bad."
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-quiz-q3",
-                      "questionText": "What is a fair way to solve a problem?",
-                      "correctAnswer": "Finding a solution that works for both",
+                      "questionId": "lifeskills-2-level-5-quiz-v2q3",
+                      "questionText": "Listening to the other side helps you",
+                      "correctAnswer": "understand them",
                       "type": "multiple-choice",
                       "options": [
-                        "Finding a solution that works for both",
-                        "Only one person getting their way",
-                        "Fighting about it",
-                        "Never speaking again"
+                        "forget the problem",
+                        "leave quickly",
+                        "win by force",
+                        "understand them"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-quiz-q4",
-                      "questionText": "Give an example of a fair solution.",
-                      "correctAnswer": "Taking turns",
+                      "questionId": "lifeskills-2-level-5-quiz-v2q4",
+                      "questionText": "A fair solution for one swing is",
+                      "correctAnswer": "take turns",
                       "type": "multiple-choice",
                       "options": [
-                        "Taking turns",
-                        "Grabbing it first",
-                        "Hiding it",
-                        "Breaking it"
+                        "break the swing",
+                        "push the other off",
+                        "take it all day",
+                        "take turns"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q5",
+                      "questionText": "If you hurt someone by accident",
+                      "correctAnswer": "say sorry and help",
+                      "type": "multiple-choice",
+                      "options": [
+                        "say sorry and help",
+                        "laugh",
+                        "run away",
+                        "blame them"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q6",
+                      "questionText": "When should you ask an adult?",
+                      "correctAnswer": "if someone may get hurt",
+                      "type": "multiple-choice",
+                      "options": [
+                        "if someone may get hurt",
+                        "for every small yawn",
+                        "never",
+                        "to choose a pencil colour"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q7",
+                      "questionText": "Solve a disagreement.",
+                      "type": "order",
+                      "words": [
+                        "calm down",
+                        "talk",
+                        "listen",
+                        "agree"
+                      ],
+                      "correctAnswer": "calm down talk listen agree"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q8",
+                      "questionText": "Match the feeling with action.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "angry",
+                          "right": "breathe slowly"
+                        },
+                        {
+                          "left": "sad",
+                          "right": "talk to someone"
+                        },
+                        {
+                          "left": "worried",
+                          "right": "tell an adult"
+                        }
+                      ],
+                      "correctAnswer": "angry → breathe slowly, sad → talk to someone, worried → tell an adult"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q9",
+                      "questionText": "Telling the truth about a mistake is",
+                      "correctAnswer": "brave and honest",
+                      "type": "multiple-choice",
+                      "options": [
+                        "brave and honest",
+                        "silly",
+                        "weak",
+                        "rude"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-quiz-v2q10",
+                      "questionText": "A compromise means",
+                      "correctAnswer": "each gives a little",
+                      "type": "multiple-choice",
+                      "options": [
+                        "someone leaves",
+                        "each gives a little",
+                        "one gets all",
+                        "nobody talks"
                       ]
                     }
                   ]
@@ -87645,67 +88385,126 @@
                   "taskId": "lifeskills-2-level-5-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-5-exam-q1",
-                      "questionText": "Why is listening important when solving a problem?",
-                      "correctAnswer": "It helps you understand the other person",
+                      "questionId": "lifeskills-2-level-5-exam-v2q1",
+                      "questionText": "Your friend took your turn. What is best?",
+                      "correctAnswer": "calmly tell them how you feel",
                       "type": "multiple-choice",
                       "options": [
-                        "It helps you understand the other person",
-                        "It helps you speak more loudly than them",
-                        "It helps you finish before they can start",
-                        "It helps you win the argument straight away"
+                        "hide their bag",
+                        "calmly tell them how you feel",
+                        "hit back",
+                        "stop talking forever"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-exam-q2",
-                      "questionText": "What should you avoid doing when you disagree?",
-                      "correctAnswer": "Shouting or getting angry",
+                      "questionId": "lifeskills-2-level-5-exam-v2q2",
+                      "questionText": "Which is NOT a good way?",
+                      "correctAnswer": "calling names",
                       "type": "multiple-choice",
                       "options": [
-                        "Shouting or getting angry",
-                        "Explaining calmly",
-                        "Listening",
-                        "Finding a solution"
+                        "calling names",
+                        "asking for help",
+                        "talking calmly",
+                        "taking turns"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-exam-q3",
-                      "questionText": "What makes a solution fair?",
-                      "correctAnswer": "It works for both people",
+                      "questionId": "lifeskills-2-level-5-exam-v2q3",
+                      "questionText": "Which word shows you care?",
+                      "correctAnswer": "Are you okay?",
                       "type": "multiple-choice",
                       "options": [
-                        "It works for both people",
-                        "It only helps one person",
-                        "It helps no one",
-                        "It's random"
+                        "Are you okay?",
+                        "Not my problem.",
+                        "Whatever.",
+                        "So what?"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-exam-q4",
-                      "questionText": "What is a good way to share something with a friend?",
-                      "correctAnswer": "Take turns",
+                      "questionId": "lifeskills-2-level-5-exam-v2q4",
+                      "questionText": "If two want one crayon, you could",
+                      "correctAnswer": "share or swap",
                       "type": "multiple-choice",
                       "options": [
-                        "Take turns",
-                        "Keep it all to yourself",
-                        "Hide it from them",
-                        "Throw it away"
+                        "keep it hidden",
+                        "start a fight",
+                        "snap it",
+                        "share or swap"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-5-exam-q5",
-                      "questionText": "How should you explain your feelings in a disagreement?",
-                      "correctAnswer": "Calmly",
+                      "questionId": "lifeskills-2-level-5-exam-v2q5",
+                      "questionText": "Counting to ten can",
+                      "correctAnswer": "help you calm down",
                       "type": "multiple-choice",
                       "options": [
-                        "Calmly",
-                        "By shouting",
-                        "By crying only",
-                        "By ignoring the person"
+                        "make you angrier",
+                        "break things",
+                        "add homework",
+                        "help you calm down"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-exam-v2q6",
+                      "questionText": "Say sorry well.",
+                      "type": "order",
+                      "words": [
+                        "say sorry",
+                        "say what happened",
+                        "make it better"
+                      ],
+                      "correctAnswer": "say sorry say what happened make it better"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-exam-v2q7",
+                      "questionText": "A big problem like bullying should be",
+                      "correctAnswer": "told to a trusted adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ignored",
+                        "told to a trusted adult",
+                        "answered with force",
+                        "kept secret"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-exam-v2q8",
+                      "questionText": "A good listener will",
+                      "correctAnswer": "not interrupt",
+                      "type": "multiple-choice",
+                      "options": [
+                        "walk off",
+                        "talk first",
+                        "not interrupt",
+                        "look at their phone"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-exam-v2q9",
+                      "questionText": "Forgiving a friend means",
+                      "correctAnswer": "letting go of anger",
+                      "type": "multiple-choice",
+                      "options": [
+                        "letting go of anger",
+                        "leaving school",
+                        "forgetting your name",
+                        "always agreeing"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-5-exam-v2q10",
+                      "questionText": "Which helps a sad friend?",
+                      "correctAnswer": "sit and listen",
+                      "type": "multiple-choice",
+                      "options": [
+                        "laugh at them",
+                        "sit and listen",
+                        "take their lunch",
+                        "turn your back"
                       ]
                     }
                   ]
@@ -87722,62 +88521,161 @@
                   "taskId": "lifeskills-2-level-6-lesson",
                   "taskName": "Lesson: Fire Safety Basics",
                   "type": "lesson",
-                  "content": "If you hear a smoke alarm, get out of the building straight away and tell a grown-up — never hide or go back inside for toys. Every home should have an escape plan with two ways out, in case one path is blocked by smoke or fire. 'Stop, Drop, and Roll' is what you do if your clothes ever catch fire, to put the flames out safely.",
-                  "questions": []
+                  "content": "Fire is hot and dangerous. Never play with matches or lighters. A smoke alarm warns us. Get out fast and stay out. Know two ways out of your home. Crawl low under smoke. If clothes catch fire: stop, drop and roll. Call for help from a safe place.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Never play with matches or lighters.",
+                      "answer": "matches",
+                      "options": [
+                        "pencils",
+                        "spoons",
+                        "matches"
+                      ]
+                    },
+                    {
+                      "sentence": "Crawl low under smoke.",
+                      "answer": "low",
+                      "options": [
+                        "low",
+                        "fast",
+                        "tall"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-6-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-6-quiz-q1",
-                      "questionText": "What should you do when you hear a smoke alarm?",
-                      "correctAnswer": "Get out straight away",
+                      "questionId": "lifeskills-2-level-6-quiz-v2q1",
+                      "questionText": "If you hear a smoke alarm you should",
+                      "correctAnswer": "get out at once",
                       "type": "multiple-choice",
                       "options": [
-                        "Get out straight away",
-                        "Hide under the bed",
-                        "Go back to sleep",
-                        "Look for toys first"
+                        "look for the fire",
+                        "finish your game",
+                        "hide under the bed",
+                        "get out at once"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-quiz-q2",
-                      "questionText": "Should you go back inside for toys during a fire?",
-                      "correctAnswer": "No, never",
+                      "questionId": "lifeskills-2-level-6-quiz-v2q2",
+                      "questionText": "Children should never play with",
+                      "correctAnswer": "matches and lighters",
                       "type": "multiple-choice",
                       "options": [
-                        "No, never",
-                        "Yes, always",
-                        "Only your favourite toy",
-                        "Only if it is quick"
+                        "matches and lighters",
+                        "crayons",
+                        "story books",
+                        "building blocks"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-quiz-q3",
-                      "questionText": "What should a home escape plan have?",
-                      "correctAnswer": "Two ways out",
+                      "questionId": "lifeskills-2-level-6-quiz-v2q3",
+                      "questionText": "In a smoky room you should",
+                      "correctAnswer": "crawl low",
                       "type": "multiple-choice",
                       "options": [
-                        "Two ways out",
-                        "Only one door",
-                        "No doors",
-                        "A secret tunnel"
+                        "open the oven",
+                        "crawl low",
+                        "stand on a chair",
+                        "take deep breaths high up"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-quiz-q4",
-                      "questionText": "What do you do if your clothes catch fire?",
-                      "correctAnswer": "Stop, Drop, and Roll",
+                      "questionId": "lifeskills-2-level-6-quiz-v2q4",
+                      "questionText": "If your clothes catch fire.",
+                      "type": "order",
+                      "words": [
+                        "stop",
+                        "drop",
+                        "roll"
+                      ],
+                      "correctAnswer": "stop drop roll"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q5",
+                      "questionText": "Once outside, you should",
+                      "correctAnswer": "stay outside",
                       "type": "multiple-choice",
                       "options": [
-                        "Stop, Drop, and Roll",
-                        "Run as fast as you can",
-                        "Wave your arms",
-                        "Jump up and down"
+                        "go back for toys",
+                        "run into the house",
+                        "stay outside",
+                        "hide in the car"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q6",
+                      "questionText": "Why have two ways out?",
+                      "correctAnswer": "one may be blocked",
+                      "type": "multiple-choice",
+                      "options": [
+                        "to make noise",
+                        "to play games",
+                        "one may be blocked",
+                        "to skip chores"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q7",
+                      "questionText": "Who should use the stove?",
+                      "correctAnswer": "adults or you with an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "nobody ever",
+                        "any child alone",
+                        "the baby",
+                        "adults or you with an adult"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q8",
+                      "questionText": "Match the warning.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "alarm sound",
+                          "right": "leave now"
+                        },
+                        {
+                          "left": "hot pan",
+                          "right": "do not touch"
+                        },
+                        {
+                          "left": "smoke",
+                          "right": "stay low"
+                        }
+                      ],
+                      "correctAnswer": "alarm sound → leave now, hot pan → do not touch, smoke → stay low"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q9",
+                      "questionText": "A meeting place outside helps",
+                      "correctAnswer": "count everyone safe",
+                      "type": "multiple-choice",
+                      "options": [
+                        "play longer",
+                        "hide from rain",
+                        "cook food",
+                        "count everyone safe"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-quiz-v2q10",
+                      "questionText": "For a small burn, first",
+                      "correctAnswer": "cool it with water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "rub hard",
+                        "cool it with water",
+                        "cover with mud",
+                        "put butter on it"
                       ]
                     }
                   ]
@@ -87786,67 +88684,127 @@
                   "taskId": "lifeskills-2-level-6-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-6-exam-q1",
-                      "questionText": "What is 'Stop, Drop, and Roll' used for?",
-                      "correctAnswer": "Putting out flames on your clothes",
+                      "questionId": "lifeskills-2-level-6-exam-v2q1",
+                      "questionText": "Which is safe near a candle?",
+                      "correctAnswer": "keeping away",
                       "type": "multiple-choice",
                       "options": [
-                        "Putting out flames on your clothes",
-                        "Playing a game",
-                        "Exercising",
-                        "Cooling down when hot"
+                        "holding paper near",
+                        "keeping away",
+                        "playing tag",
+                        "blowing it at curtains"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-exam-q2",
-                      "questionText": "Why does an escape plan need two ways out?",
-                      "correctAnswer": "In case one is blocked by smoke or fire",
+                      "questionId": "lifeskills-2-level-6-exam-v2q2",
+                      "questionText": "Before opening a hot door, you should",
+                      "correctAnswer": "not open it, use another way",
                       "type": "multiple-choice",
                       "options": [
-                        "In case one is blocked by smoke or fire",
-                        "Because one door is too small",
-                        "For fun",
-                        "It does not need two ways out"
+                        "kick it open",
+                        "push hard",
+                        "not open it, use another way",
+                        "wait inside and play"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-exam-q3",
-                      "questionText": "What should you never do during a fire?",
-                      "correctAnswer": "Hide or go back inside",
+                      "questionId": "lifeskills-2-level-6-exam-v2q3",
+                      "questionText": "If trapped, you should",
+                      "correctAnswer": "shout and signal from a window",
                       "type": "multiple-choice",
                       "options": [
-                        "Hide or go back inside",
-                        "Leave the building",
-                        "Tell a grown-up",
-                        "Call for help"
+                        "hide in a cupboard",
+                        "go under the bed",
+                        "lie still silently",
+                        "shout and signal from a window"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-exam-q4",
-                      "questionText": "Who should you tell when you hear a smoke alarm?",
-                      "correctAnswer": "A grown-up",
+                      "questionId": "lifeskills-2-level-6-exam-v2q4",
+                      "questionText": "A firefighter’s job is to",
+                      "correctAnswer": "put out fires and rescue",
                       "type": "multiple-choice",
                       "options": [
-                        "A grown-up",
-                        "No one",
-                        "Your pet",
-                        "Your toys"
+                        "put out fires and rescue",
+                        "deliver letters",
+                        "sell ice cream",
+                        "cut hair"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-6-exam-q5",
-                      "questionText": "What sound warns you about a fire?",
-                      "correctAnswer": "A smoke alarm",
+                      "questionId": "lifeskills-2-level-6-exam-v2q5",
+                      "questionText": "Emergency numbers should be",
+                      "correctAnswer": "learned with your family",
                       "type": "multiple-choice",
                       "options": [
-                        "A smoke alarm",
-                        "A doorbell",
-                        "Music",
-                        "A phone ringing"
+                        "kept secret from you",
+                        "learned with your family",
+                        "guessed",
+                        "forgotten"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-exam-v2q6",
+                      "questionText": "Escape a fire.",
+                      "type": "order",
+                      "words": [
+                        "hear alarm",
+                        "leave",
+                        "go to meeting place",
+                        "call for help"
+                      ],
+                      "correctAnswer": "hear alarm leave go to meeting place call for help"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-exam-v2q7",
+                      "questionText": "Which can start a fire?",
+                      "correctAnswer": "clothes on a heater",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a leaf in rain",
+                        "clothes on a heater",
+                        "a glass of water",
+                        "a stone"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-exam-v2q8",
+                      "questionText": "At festival time, fireworks should be",
+                      "correctAnswer": "lit only by adults",
+                      "type": "multiple-choice",
+                      "options": [
+                        "thrown by children",
+                        "lit indoors",
+                        "lit only by adults",
+                        "kept in pockets"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-exam-v2q9",
+                      "questionText": "If you find a lighter, you should",
+                      "correctAnswer": "give it to an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "hide it",
+                        "give it to an adult",
+                        "put it in your bag",
+                        "try it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-6-exam-v2q10",
+                      "questionText": "Do not use a lift in a fire because",
+                      "correctAnswer": "it may stop or fill with smoke",
+                      "type": "multiple-choice",
+                      "options": [
+                        "it is too slow to sing",
+                        "it is pretty",
+                        "it may stop or fill with smoke",
+                        "it has mirrors"
                       ]
                     }
                   ]
@@ -87863,62 +88821,161 @@
                   "taskId": "lifeskills-2-level-7-lesson",
                   "taskName": "Lesson: Internet & Screen Safety Basics",
                   "type": "lesson",
-                  "content": "You should never share your name, address, or school with someone you only know online. If something online makes you feel uncomfortable or scared, tell a trusted grown-up straight away instead of keeping it a secret. Taking breaks from screens to play outside or read a book is good for your eyes and your body.",
-                  "questions": []
+                  "content": "Keep your name and address private online. Do not share your school name with strangers. Not everyone online is who they say. Tell an adult if something worries you. Ask before downloading or buying. Be kind in messages. Take breaks from screens. Sleep without screens.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Tell an adult if something worries you.",
+                      "answer": "adult",
+                      "options": [
+                        "puppy",
+                        "adult",
+                        "robot"
+                      ]
+                    },
+                    {
+                      "sentence": "Take breaks from screens.",
+                      "answer": "breaks",
+                      "options": [
+                        "breaks",
+                        "snacks",
+                        "naps"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-7-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-7-quiz-q1",
-                      "questionText": "What should you never share with someone you only know online?",
-                      "correctAnswer": "Your name, address, or school",
+                      "questionId": "lifeskills-2-level-7-quiz-v2q1",
+                      "questionText": "Which should stay private online?",
+                      "correctAnswer": "your home address",
                       "type": "multiple-choice",
                       "options": [
-                        "Your name, address, or school",
-                        "Your favourite colour",
-                        "A drawing",
-                        "A joke"
+                        "your home address",
+                        "a drawing of a sun",
+                        "the name of a fruit",
+                        "your favourite colour"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-quiz-q2",
-                      "questionText": "What should you do if something online scares you?",
-                      "correctAnswer": "Tell a trusted grown-up",
+                      "questionId": "lifeskills-2-level-7-quiz-v2q2",
+                      "questionText": "A stranger online asks for your photo. You",
+                      "correctAnswer": "say no and tell an adult",
                       "type": "multiple-choice",
                       "options": [
-                        "Tell a trusted grown-up",
-                        "Keep it a secret",
-                        "Ignore it",
-                        "Tell no one"
+                        "send it",
+                        "ask them for theirs",
+                        "keep it a secret",
+                        "say no and tell an adult"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-quiz-q3",
-                      "questionText": "Why should you take breaks from screens?",
-                      "correctAnswer": "It's good for your eyes and body",
+                      "questionId": "lifeskills-2-level-7-quiz-v2q3",
+                      "questionText": "A scary message should be",
+                      "correctAnswer": "shown to a trusted adult",
                       "type": "multiple-choice",
                       "options": [
-                        "It's good for your eyes and body",
-                        "It is bad for you",
-                        "It wastes time",
-                        "There is no reason"
+                        "answered alone",
+                        "shown to a trusted adult",
+                        "forwarded to friends",
+                        "hidden"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-quiz-q4",
-                      "questionText": "Should you keep uncomfortable online messages a secret?",
-                      "correctAnswer": "No, tell a grown-up",
+                      "questionId": "lifeskills-2-level-7-quiz-v2q4",
+                      "questionText": "Before buying something in a game",
+                      "correctAnswer": "ask a parent",
                       "type": "multiple-choice",
                       "options": [
-                        "No, tell a grown-up",
-                        "Yes, always",
-                        "Only sometimes",
-                        "Only from your parents"
+                        "click buy",
+                        "ask a parent",
+                        "use any card",
+                        "type passwords"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q5",
+                      "questionText": "Kind online behaviour is",
+                      "correctAnswer": "polite words",
+                      "type": "multiple-choice",
+                      "options": [
+                        "spreading rumours",
+                        "name calling",
+                        "polite words",
+                        "sharing secrets"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q6",
+                      "questionText": "Too much screen time can",
+                      "correctAnswer": "tire your eyes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "help you sleep",
+                        "make you taller",
+                        "grow your hair",
+                        "tire your eyes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q7",
+                      "questionText": "Screens before bed may",
+                      "correctAnswer": "keep you awake",
+                      "type": "multiple-choice",
+                      "options": [
+                        "make you sleepier",
+                        "brush your teeth",
+                        "cool your room",
+                        "keep you awake"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q8",
+                      "questionText": "If something odd happens.",
+                      "type": "order",
+                      "words": [
+                        "stop",
+                        "close the page",
+                        "tell an adult"
+                      ],
+                      "correctAnswer": "stop close the page tell an adult"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q9",
+                      "questionText": "Match safe choice.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "password",
+                          "right": "keep secret"
+                        },
+                        {
+                          "left": "new app",
+                          "right": "ask first"
+                        },
+                        {
+                          "left": "long play",
+                          "right": "take a break"
+                        }
+                      ],
+                      "correctAnswer": "password → keep secret, new app → ask first, long play → take a break"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-quiz-v2q10",
+                      "questionText": "Someone online who says they are 8",
+                      "correctAnswer": "may not really be 8",
+                      "type": "multiple-choice",
+                      "options": [
+                        "is surely 8",
+                        "may not really be 8",
+                        "is your friend",
+                        "is your teacher"
                       ]
                     }
                   ]
@@ -87927,67 +88984,127 @@
                   "taskId": "lifeskills-2-level-7-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-7-exam-q1",
-                      "questionText": "Why shouldn't you share personal information online?",
-                      "correctAnswer": "It can be unsafe",
+                      "questionId": "lifeskills-2-level-7-exam-v2q1",
+                      "questionText": "Which is safe to share?",
+                      "correctAnswer": "a made-up game nickname",
                       "type": "multiple-choice",
                       "options": [
-                        "It can be unsafe",
-                        "It is required",
-                        "It is always fun",
-                        "It makes you famous safely"
+                        "your phone number",
+                        "your address",
+                        "your school uniform photo",
+                        "a made-up game nickname"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-exam-q2",
-                      "questionText": "Who should you tell if something online upsets you?",
-                      "correctAnswer": "A trusted grown-up",
+                      "questionId": "lifeskills-2-level-7-exam-v2q2",
+                      "questionText": "A pop-up says \"Click to win\". You should",
+                      "correctAnswer": "close it",
                       "type": "multiple-choice",
                       "options": [
-                        "A trusted grown-up",
-                        "A stranger online",
-                        "No one",
-                        "Your pet"
+                        "click fast",
+                        "close it",
+                        "print it",
+                        "type your name"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-exam-q3",
-                      "questionText": "What can you do instead of using screens?",
-                      "correctAnswer": "Play outside or read",
+                      "questionId": "lifeskills-2-level-7-exam-v2q3",
+                      "questionText": "If a friend online asks to meet",
+                      "correctAnswer": "tell a parent, do not meet",
                       "type": "multiple-choice",
                       "options": [
-                        "Play outside or read",
-                        "Stare at the wall",
-                        "Nothing",
-                        "Use two screens at once"
+                        "go alone",
+                        "tell a parent, do not meet",
+                        "keep it quiet",
+                        "send directions"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-exam-q4",
-                      "questionText": "Is it safe to tell an online stranger your address?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-2-level-7-exam-v2q4",
+                      "questionText": "A good screen rule is",
+                      "correctAnswer": "screens off at mealtimes",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes",
-                        "Only on weekends",
-                        "Only if they ask nicely"
+                        "screens off at mealtimes",
+                        "no talking",
+                        "no sleeping",
+                        "screens all night"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-7-exam-q5",
-                      "questionText": "What is a good screen safety habit?",
-                      "correctAnswer": "Taking regular breaks",
+                      "questionId": "lifeskills-2-level-7-exam-v2q5",
+                      "questionText": "Playing outside is good because",
+                      "correctAnswer": "bodies need movement",
                       "type": "multiple-choice",
                       "options": [
-                        "Taking regular breaks",
-                        "Never stopping",
-                        "Sharing your address",
-                        "Talking to strangers online"
+                        "it stops learning",
+                        "bodies need movement",
+                        "screens get bored",
+                        "it hides chores"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-exam-v2q6",
+                      "questionText": "Which is cyber-bullying?",
+                      "correctAnswer": "sending mean messages",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sharing homework help",
+                        "saying good luck",
+                        "thanking a friend",
+                        "sending mean messages"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-exam-v2q7",
+                      "questionText": "Balance your day.",
+                      "type": "order",
+                      "words": [
+                        "study",
+                        "screen break",
+                        "play outside",
+                        "rest"
+                      ],
+                      "correctAnswer": "study screen break play outside rest"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-exam-v2q8",
+                      "questionText": "If you accidentally see something bad",
+                      "correctAnswer": "turn away and tell an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "stay silent forever",
+                        "share it",
+                        "watch more",
+                        "turn away and tell an adult"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-exam-v2q9",
+                      "questionText": "Updates and passwords are",
+                      "correctAnswer": "handled with a grown-up",
+                      "type": "multiple-choice",
+                      "options": [
+                        "for strangers",
+                        "never needed",
+                        "handled with a grown-up",
+                        "done by pets"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-7-exam-v2q10",
+                      "questionText": "Saying \"I need help\" online worry is",
+                      "correctAnswer": "a sensible step",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a sensible step",
+                        "a weakness",
+                        "a mistake",
+                        "rude"
                       ]
                     }
                   ]
@@ -88004,62 +89121,162 @@
                   "taskId": "lifeskills-2-level-8-lesson",
                   "taskName": "Lesson: Caring for the Environment",
                   "type": "lesson",
-                  "content": "Recycling paper, plastic, and glass instead of throwing them in the bin helps protect the environment and reduces waste. Turning off lights and taps when you're not using them saves water and electricity. Planting trees and picking up litter are simple ways children can help take care of the planet.",
-                  "questions": []
+                  "content": "The environment is the world around us. Reduce waste by buying less. Reuse bags and bottles. Recycle paper, plastic and glass. Turn off lights and taps. Plant trees and care for plants. Pick up litter safely. Small actions help a lot.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Reuse bags and bottles.",
+                      "answer": "Reuse",
+                      "options": [
+                        "Bury",
+                        "Reuse",
+                        "Burn"
+                      ]
+                    },
+                    {
+                      "sentence": "Turn off lights and taps.",
+                      "answer": "taps",
+                      "options": [
+                        "taps",
+                        "toys",
+                        "tops"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-2-level-8-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-8-quiz-q1",
-                      "questionText": "What does recycling help protect?",
-                      "correctAnswer": "The environment",
+                      "questionId": "lifeskills-2-level-8-quiz-v2q1",
+                      "questionText": "Which saves water?",
+                      "correctAnswer": "turning off the tap",
                       "type": "multiple-choice",
                       "options": [
-                        "The environment",
-                        "Nothing",
-                        "Only your house",
-                        "Your toys"
+                        "washing with a hose for hours",
+                        "turning off the tap",
+                        "spilling it",
+                        "leaving it running"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-quiz-q2",
-                      "questionText": "What does turning off lights and taps save?",
-                      "correctAnswer": "Water and electricity",
+                      "questionId": "lifeskills-2-level-8-quiz-v2q2",
+                      "questionText": "Which can often be recycled?",
+                      "correctAnswer": "a clean glass bottle",
                       "type": "multiple-choice",
                       "options": [
-                        "Water and electricity",
-                        "Nothing",
-                        "Time only",
-                        "Toys"
+                        "a banana skin",
+                        "food leftovers",
+                        "a used tissue",
+                        "a clean glass bottle"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-quiz-q3",
-                      "questionText": "Name a simple way children can help the planet.",
-                      "correctAnswer": "Planting trees",
+                      "questionId": "lifeskills-2-level-8-quiz-v2q3",
+                      "questionText": "Reusing means",
+                      "correctAnswer": "using something again",
                       "type": "multiple-choice",
                       "options": [
-                        "Planting trees",
-                        "Littering",
-                        "Wasting water",
-                        "Leaving lights on"
+                        "buying a new one daily",
+                        "burning it",
+                        "using something again",
+                        "throwing it at once"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-quiz-q4",
-                      "questionText": "What three materials are mentioned as recyclable?",
-                      "correctAnswer": "Paper, plastic, and glass",
+                      "questionId": "lifeskills-2-level-8-quiz-v2q4",
+                      "questionText": "Sort the waste.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "paper",
+                          "right": "recycle"
+                        },
+                        {
+                          "left": "peels",
+                          "right": "compost"
+                        },
+                        {
+                          "left": "broken battery",
+                          "right": "give an adult"
+                        }
+                      ],
+                      "correctAnswer": "paper → recycle, peels → compost, broken battery → give an adult"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q5",
+                      "questionText": "Turning off unused lights saves",
+                      "correctAnswer": "electricity",
                       "type": "multiple-choice",
                       "options": [
-                        "Paper, plastic, and glass",
-                        "Food, sand, and rocks",
-                        "Clouds, rain, and wind",
-                        "Toys, games, and books"
+                        "electricity",
+                        "air",
+                        "sunshine",
+                        "sand"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q6",
+                      "questionText": "Trees help by giving",
+                      "correctAnswer": "clean air and shade",
+                      "type": "multiple-choice",
+                      "options": [
+                        "plastic bags",
+                        "more smoke",
+                        "noise only",
+                        "clean air and shade"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q7",
+                      "questionText": "A cloth bag is better than plastic because",
+                      "correctAnswer": "it can be used again",
+                      "type": "multiple-choice",
+                      "options": [
+                        "it is heavier only",
+                        "it flies",
+                        "it can be used again",
+                        "it melts"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q8",
+                      "questionText": "Litter on the ground can",
+                      "correctAnswer": "harm animals",
+                      "type": "multiple-choice",
+                      "options": [
+                        "harm animals",
+                        "make water clean",
+                        "help flowers",
+                        "feed fish safely"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q9",
+                      "questionText": "Put rubbish in the right place.",
+                      "type": "order",
+                      "words": [
+                        "pick up",
+                        "sort",
+                        "put in bin",
+                        "wash hands"
+                      ],
+                      "correctAnswer": "pick up sort put in bin wash hands"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-quiz-v2q10",
+                      "questionText": "Which saves paper?",
+                      "correctAnswer": "using both sides",
+                      "type": "multiple-choice",
+                      "options": [
+                        "tearing new sheets",
+                        "drawing one dot",
+                        "using both sides",
+                        "throwing books"
                       ]
                     }
                   ]
@@ -88068,67 +89285,127 @@
                   "taskId": "lifeskills-2-level-8-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-2-level-8-exam-q1",
-                      "questionText": "Why should you turn off a tap you're not using?",
-                      "correctAnswer": "To save water",
+                      "questionId": "lifeskills-2-level-8-exam-v2q1",
+                      "questionText": "The \"3 Rs\" are",
+                      "correctAnswer": "reduce, reuse, recycle",
                       "type": "multiple-choice",
                       "options": [
-                        "To save water",
-                        "To waste water",
-                        "For no reason",
-                        "To make noise"
+                        "reduce, reuse, recycle",
+                        "run, rest, read",
+                        "rain, river, rock",
+                        "red, rose, ring"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-exam-q2",
-                      "questionText": "What happens when you recycle instead of throwing things away?",
-                      "correctAnswer": "It reduces waste",
+                      "questionId": "lifeskills-2-level-8-exam-v2q2",
+                      "questionText": "Which makes least waste?",
+                      "correctAnswer": "a refillable bottle",
                       "type": "multiple-choice",
                       "options": [
-                        "It reduces waste",
-                        "It increases waste",
-                        "Nothing changes",
-                        "It creates more pollution"
+                        "a new plastic bottle daily",
+                        "paper cups for each sip",
+                        "disposable straws",
+                        "a refillable bottle"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-exam-q3",
-                      "questionText": "Name something you can recycle.",
-                      "correctAnswer": "Paper",
+                      "questionId": "lifeskills-2-level-8-exam-v2q3",
+                      "questionText": "Food scraps in compost become",
+                      "correctAnswer": "rich soil",
                       "type": "multiple-choice",
                       "options": [
-                        "Paper",
-                        "Rainwater",
-                        "Sunlight",
-                        "Air"
+                        "glass",
+                        "rich soil",
+                        "plastic",
+                        "metal"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-exam-q4",
-                      "questionText": "What can picking up litter help do?",
-                      "correctAnswer": "Take care of the planet",
+                      "questionId": "lifeskills-2-level-8-exam-v2q4",
+                      "questionText": "Walking or cycling instead of driving",
+                      "correctAnswer": "makes less smoke",
                       "type": "multiple-choice",
                       "options": [
-                        "Take care of the planet",
-                        "Make more mess",
-                        "Harm the environment",
-                        "Nothing"
+                        "makes less smoke",
+                        "wastes water",
+                        "adds litter",
+                        "uses more petrol"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-2-level-8-exam-q5",
-                      "questionText": "Give an example of saving electricity.",
-                      "correctAnswer": "Turning off lights when not needed",
+                      "questionId": "lifeskills-2-level-8-exam-v2q5",
+                      "questionText": "Which is unkind to nature?",
+                      "correctAnswer": "throwing plastic into a river",
                       "type": "multiple-choice",
                       "options": [
-                        "Turning off lights when not needed",
-                        "Leaving all lights on all day",
-                        "Using more electricity",
-                        "Ignoring the lights"
+                        "throwing plastic into a river",
+                        "planting a tree",
+                        "fixing a tap",
+                        "feeding soil"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-exam-v2q6",
+                      "questionText": "Plant a sapling.",
+                      "type": "order",
+                      "words": [
+                        "dig hole",
+                        "place plant",
+                        "cover roots",
+                        "water"
+                      ],
+                      "correctAnswer": "dig hole place plant cover roots water"
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-exam-v2q7",
+                      "questionText": "Dripping taps waste",
+                      "correctAnswer": "many litres over time",
+                      "type": "multiple-choice",
+                      "options": [
+                        "only air",
+                        "no water",
+                        "just sound",
+                        "many litres over time"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-exam-v2q8",
+                      "questionText": "Sharing old toys helps by",
+                      "correctAnswer": "reducing waste",
+                      "type": "multiple-choice",
+                      "options": [
+                        "breaking them",
+                        "losing space",
+                        "reducing waste",
+                        "adding rubbish"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-exam-v2q9",
+                      "questionText": "Before picking litter wear",
+                      "correctAnswer": "gloves",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sunglasses only",
+                        "a swimming hat",
+                        "a tie",
+                        "gloves"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-2-level-8-exam-v2q10",
+                      "questionText": "A good class job for the Earth is",
+                      "correctAnswer": "a recycling corner",
+                      "type": "multiple-choice",
+                      "options": [
+                        "leaving lights on",
+                        "burning paper",
+                        "a plastic pile",
+                        "a recycling corner"
                       ]
                     }
                   ]
