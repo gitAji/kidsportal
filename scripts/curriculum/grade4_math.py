@@ -838,3 +838,22 @@ UNITS[10] = {
         N('5 children share $47.50. Each gets $9 and how many cents?', 50),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    1: ['In 1,234,567 the 1 is worth one million and the 2 is worth 200,000.',
+        'To round, look at the digit to the right of the rounding place.',
+        'Worked example: round 482,650 to the nearest hundred thousand.',
+        'The next digit is 8, so it rounds up to 500,000.'],
+    2: ['When a smaller letter comes after a bigger one, we add it.',
+        'So XI is 10 add 1, which is 11.',
+        'IV is 5 take away 1, which is 4.',
+        'Worked example: XIV is X and then IV, so it is 10 add 4, which is 14.',
+        'The letters I, X and C are not repeated more than three times in a row.'],
+    6: ['The area of a rectangle is length times width, in square units.',
+        'Worked example: a rectangle 6 cm by 4 cm has an area of 24 square cm.',
+        'Its perimeter is 6 + 4 + 6 + 4, which is 20 cm.',
+        'A cuboid 4 cm by 3 cm by 2 cm has a volume of 24 cubic cm.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

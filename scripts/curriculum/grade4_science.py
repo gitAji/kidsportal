@@ -838,3 +838,22 @@ UNITS[10] = {
         M('Scientists share results to', 'let others check', 'keep secret', 'win games', 'end research'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    20: ['Melting changes a solid into a liquid.',
+         'Freezing changes a liquid into a solid when it cools.',
+         'Evaporating changes a liquid into a gas, often slowly.',
+         'A puddle drying in the sun is evaporation.',
+         'Water freezes and ice melts at 0 degrees Celsius.',
+         'Worked example: an ice cube on a warm plate melts into water, and later the water dries away.'],
+    22: ['Our teeth help us to bite and chew food.',
+         'Incisors at the front cut food.',
+         'Pointed canines tear it.',
+         'Flat molars at the back grind it.',
+         'Limit sugary food and drinks, especially between meals.',
+         'Without care, decay can make holes called cavities.',
+         'Worked example: after a sweet snack, choose water, and brush well before bed.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

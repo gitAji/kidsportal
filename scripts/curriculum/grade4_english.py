@@ -853,3 +853,16 @@ UNITS[22] = {
         ORDER('Write a haiku.', 'choose a moment', 'count syllables', 'pick vivid words', 'read aloud'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    6: ['A discussion text is not the same as persuasive writing.',
+        'Persuasive writing argues for one side only.',
+        'A discussion keeps a fair balance and often uses the word however.',
+        'Worked example: the question is whether schools should have longer breaks.',
+        'For: children can rest and play.',
+        'However, against: lessons may finish later.',
+        'Ending: a slightly longer break could help if the school day stays the same length.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

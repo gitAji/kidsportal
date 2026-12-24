@@ -838,3 +838,12 @@ UNITS[22] = {
         M('Digital signals are', 'on/off patterns', 'smooth curves only', 'colours', 'liquids'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    20: ['Worked example: an animal quiz has five questions.',
+         'Each right answer adds one point, and the last screen shows the score.'],
+    22: ['Worked example: a mercury thermometer changes smoothly, but a digital one shows 36.8 as separate digits.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

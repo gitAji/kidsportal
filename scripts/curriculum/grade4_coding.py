@@ -838,3 +838,16 @@ UNITS[22] = {
         M('Text coding suits', 'bigger programs', 'no computers', 'only art', 'only games on paper'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    18: ['Worked example: give a ball a speed, then make the speed grow each time it falls, like gravity.'],
+    20: ['Make a paddle sprite that moves with the arrow keys.',
+         'Make the ball move again and again inside a forever loop.',
+         'Use a touching test to see when the ball hits the paddle.',
+         'Worked example: if the ball touches the paddle, turn it around and change the score by 1.',
+         'Test slowly first, then raise the speed.'],
+    21: ['Worked example: the list holds 40, 75 and 60, so the highest score is 75.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

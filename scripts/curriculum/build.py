@@ -106,10 +106,11 @@ def check(level_id, lesson, spec):
     return {'sentence': sentence, 'answer': answer, 'options': shuffle(f'{level_id}-{answer}', [answer, *wrong])}
 
 
-def lesson_text(task_id, lines):
+def lesson_text(task_id, lines, current=''):
     recap = ' '.join(lines)
     original = ORIGINALS.get(task_id)
-    if original and len(original.split()) > len(recap.split()):
+    # A lesson that already shows its original keeps it, however long the added detail grows.
+    if original and (current.startswith(original.strip()) or len(original.split()) > len(recap.split())):
         return f'{original.strip()}\n\nNow the key points to remember.\n\n{recap}'
     return recap
 
@@ -131,7 +132,7 @@ def main(path):
             continue
         for task in level['tasks']:
             if task['type'] == 'lesson':
-                task['content'] = lesson_text(task['taskId'], unit['lesson'])
+                task['content'] = lesson_text(task['taskId'], unit['lesson'], task.get('content', ''))
                 if 'checks' in unit:
                     task['checks'] = [check(level_id, unit['lesson'], c) for c in unit['checks']]
                 if 'english' in unit:

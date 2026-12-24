@@ -134346,7 +134346,7 @@
                   "taskId": "english-4-level-6-lesson",
                   "taskName": "Lesson: Discussion Texts",
                   "type": "lesson",
-                  "content": "A discussion text looks at more than one view. It begins by introducing the question. Then it gives reasons for one side. Next it gives reasons for the other side. It uses linking words such as on the other hand. Each point is supported by a reason or example. The ending sums up and may give an opinion. It stays polite and fair.",
+                  "content": "A discussion text looks at more than one view. It begins by introducing the question. Then it gives reasons for one side. Next it gives reasons for the other side. It uses linking words such as on the other hand. Each point is supported by a reason or example. The ending sums up and may give an opinion. It stays polite and fair. A discussion text is not the same as persuasive writing. Persuasive writing argues for one side only. A discussion keeps a fair balance and often uses the word however. Worked example: the question is whether schools should have longer breaks. For: children can rest and play. However, against: lessons may finish later. Ending: a slightly longer break could help if the school day stays the same length.",
                   "questions": [],
                   "checks": [
                     {
@@ -139288,7 +139288,7 @@
                   "taskId": "math-4-level-1-lesson",
                   "taskName": "Lesson: Place Value to 1,000,000",
                   "type": "lesson",
-                  "content": "Large numbers are read in groups of three digits. The places go up in tens: thousands, ten thousands, hundred thousands. A million is one thousand thousands. In 352,718 the 5 stands for 50,000. We write it as 300,000 + 50,000 + 2,000 + 700 + 10 + 8. Compare the largest place first. In India and Sri Lanka, 100,000 is also called one lakh. Zeros hold empty places.",
+                  "content": "Large numbers are read in groups of three digits. The places go up in tens: thousands, ten thousands, hundred thousands. A million is one thousand thousands. In 352,718 the 5 stands for 50,000. We write it as 300,000 + 50,000 + 2,000 + 700 + 10 + 8. Compare the largest place first. In India and Sri Lanka, 100,000 is also called one lakh. Zeros hold empty places. In 1,234,567 the 1 is worth one million and the 2 is worth 200,000. To round, look at the digit to the right of the rounding place. Worked example: round 482,650 to the nearest hundred thousand. The next digit is 8, so it rounds up to 500,000.",
                   "questions": [],
                   "checks": [
                     {
@@ -140161,7 +140161,7 @@
                   "taskId": "math-4-level-2-lesson",
                   "taskName": "Lesson: Roman Numerals",
                   "type": "lesson",
-                  "content": "Roman numerals use letters. I is 1, V is 5, X is 10. L is 50, C is 100. D is 500 and M is 1,000. A smaller letter before a bigger one is subtracted. XL is 40 and XC is 90. CD is 400 and CM is 900. Years on buildings are often in Roman numerals.",
+                  "content": "Roman numerals use letters. I is 1, V is 5, X is 10. L is 50, C is 100. D is 500 and M is 1,000. A smaller letter before a bigger one is subtracted. XL is 40 and XC is 90. CD is 400 and CM is 900. Years on buildings are often in Roman numerals. When a smaller letter comes after a bigger one, we add it. So XI is 10 add 1, which is 11. IV is 5 take away 1, which is 4. Worked example: XIV is X and then IV, so it is 10 add 4, which is 14. The letters I, X and C are not repeated more than three times in a row.",
                   "questions": [],
                   "checks": [
                     {
@@ -143997,7 +143997,7 @@
                   "taskId": "math-4-level-6-lesson",
                   "taskName": "Lesson: Perimeter, Area & Volume",
                   "type": "lesson",
-                  "content": "Perimeter measures the edge, area measures the inside. Volume measures the space a solid takes up. Volume of a cuboid = length × width × height. A cube of side 3 cm has volume 27 cm³. Volume uses cubic units. One litre fills 1,000 cm³. Keep units the same before multiplying. Label your answer.",
+                  "content": "Perimeter measures the edge, area measures the inside. Volume measures the space a solid takes up. Volume of a cuboid = length × width × height. A cube of side 3 cm has volume 27 cm³. Volume uses cubic units. One litre fills 1,000 cm³. Keep units the same before multiplying. Label your answer. The area of a rectangle is length times width, in square units. Worked example: a rectangle 6 cm by 4 cm has an area of 24 square cm. Its perimeter is 6 + 4 + 6 + 4, which is 20 cm. A cuboid 4 cm by 3 cm by 2 cm has a volume of 24 cubic cm.",
                   "questions": [],
                   "checks": [
                     {
@@ -155533,7 +155533,7 @@
                   "taskId": "science-4-level-22-lesson",
                   "taskName": "Lesson: Looking After Our Teeth",
                   "type": "lesson",
-                  "content": "Teeth need daily care. Plaque is a sticky film of germs. Sugar feeds germs that make acid. Acid wears away enamel. Brush for two minutes, twice a day. Use fluoride toothpaste. Floss between teeth. Visit a dentist regularly.",
+                  "content": "Teeth need daily care. Plaque is a sticky film of germs. Sugar feeds germs that make acid. Acid wears away enamel. Brush for two minutes, twice a day. Use fluoride toothpaste. Floss between teeth. Visit a dentist regularly. Our teeth help us to bite and chew food. Incisors at the front cut food. Pointed canines tear it. Flat molars at the back grind it. Limit sugary food and drinks, especially between meals. Without care, decay can make holes called cavities. Worked example: after a sweet snack, choose water, and brush well before bed.",
                   "questions": [],
                   "checks": [
                     {
@@ -156411,7 +156411,7 @@
                   "taskId": "science-4-level-20-lesson",
                   "taskName": "Lesson: Melting, Freezing and Evaporating",
                   "type": "lesson",
-                  "content": "Melting needs heat. Freezing gives heat out. Both can be reversed. Ice, water and steam are the same material. Wax, butter and chocolate melt easily. Evaporation is faster when warm. A larger surface dries faster. Wind carries vapour away.",
+                  "content": "Melting needs heat. Freezing gives heat out. Both can be reversed. Ice, water and steam are the same material. Wax, butter and chocolate melt easily. Evaporation is faster when warm. A larger surface dries faster. Wind carries vapour away. Melting changes a solid into a liquid. Freezing changes a liquid into a solid when it cools. Evaporating changes a liquid into a gas, often slowly. A puddle drying in the sun is evaporation. Water freezes and ice melts at 0 degrees Celsius. Worked example: an ice cube on a warm plate melts into water, and later the water dries away.",
                   "questions": [],
                   "checks": [
                     {
@@ -165216,7 +165216,7 @@
                   "taskId": "computerscience-4-level-20-lesson",
                   "taskName": "Lesson: Designing a Simple Quiz App (Planning Stage)",
                   "type": "lesson",
-                  "content": "Before writing any code, designers plan an app by deciding its purpose, what screens or questions it needs, and how a user will move through it. Planning first, often by sketching or writing a list, makes building the app much easier.\n\nNow the key points to remember.\n\nPlan an app before coding. Choose a topic for the quiz. Write questions and answers. Decide how to score. Sketch each screen. Say what happens on right or wrong. Think about who will use it. Test with a friend.",
+                  "content": "Before writing any code, designers plan an app by deciding its purpose, what screens or questions it needs, and how a user will move through it. Planning first, often by sketching or writing a list, makes building the app much easier.\n\nNow the key points to remember.\n\nPlan an app before coding. Choose a topic for the quiz. Write questions and answers. Decide how to score. Sketch each screen. Say what happens on right or wrong. Think about who will use it. Test with a friend. Worked example: an animal quiz has five questions. Each right answer adds one point, and the last screen shows the score.",
                   "questions": [],
                   "checks": [
                     {
@@ -165782,7 +165782,7 @@
                   "taskId": "computerscience-4-level-22-lesson",
                   "taskName": "Lesson: Comparing Analogue and Digital Information",
                   "type": "lesson",
-                  "content": "Analogue information changes smoothly, like the hands moving around a clock face or the volume knob on an old radio. Digital information is stored as separate, exact values, like the numbers on a digital clock. Computers store and process information digitally.\n\nNow the key points to remember.\n\nAnalogue information changes smoothly. Digital information is in steps. A clock with hands is analogue. A clock with numbers is digital. Sound waves are analogue. Computers store sound digitally. Sampling measures a wave many times. More samples give better quality.",
+                  "content": "Analogue information changes smoothly, like the hands moving around a clock face or the volume knob on an old radio. Digital information is stored as separate, exact values, like the numbers on a digital clock. Computers store and process information digitally.\n\nNow the key points to remember.\n\nAnalogue information changes smoothly. Digital information is in steps. A clock with hands is analogue. A clock with numbers is digital. Sound waves are analogue. Computers store sound digitally. Sampling measures a wave many times. More samples give better quality. Worked example: a mercury thermometer changes smoothly, but a digital one shows 36.8 as separate digits.",
                   "questions": [],
                   "checks": [
                     {
@@ -170848,7 +170848,7 @@
                   "taskId": "coding-4-level-18-lesson",
                   "taskName": "Lesson: Simple Simulations",
                   "type": "lesson",
-                  "content": "A simulation project in Scratch can model a simplified real-world system, like bouncing balls affected by gravity, or a simple predator-and-prey scenario where one sprite chases another. Building simulations combines many coding skills together, like variables, loops and conditions, to create believable, rule-based behaviour.\n\nNow the key points to remember.\n\nA simulation imitates something real. Choose what to model. Pick variables such as speed. Write rules that update them. Repeat in a loop. Watch what happens. Change values to test ideas. Compare with real life.",
+                  "content": "A simulation project in Scratch can model a simplified real-world system, like bouncing balls affected by gravity, or a simple predator-and-prey scenario where one sprite chases another. Building simulations combines many coding skills together, like variables, loops and conditions, to create believable, rule-based behaviour.\n\nNow the key points to remember.\n\nA simulation imitates something real. Choose what to model. Pick variables such as speed. Write rules that update them. Repeat in a loop. Watch what happens. Change values to test ideas. Compare with real life. Worked example: give a ball a speed, then make the speed grow each time it falls, like gravity.",
                   "questions": [],
                   "checks": [
                     {
@@ -171388,7 +171388,7 @@
                   "taskId": "coding-4-level-20-lesson",
                   "taskName": "Lesson: Building a Simple Pong Game",
                   "type": "lesson",
-                  "content": "Pong has a ball and a paddle. The ball moves in a loop. It bounces off edges. The paddle follows the mouse or keys. Touching the paddle turns the ball. Missing the ball ends or loses a life. Add a score for each hit. Increase speed to make it harder.",
+                  "content": "Pong has a ball and a paddle. The ball moves in a loop. It bounces off edges. The paddle follows the mouse or keys. Touching the paddle turns the ball. Missing the ball ends or loses a life. Add a score for each hit. Increase speed to make it harder. Make a paddle sprite that moves with the arrow keys. Make the ball move again and again inside a forever loop. Use a touching test to see when the ball hits the paddle. Worked example: if the ball touches the paddle, turn it around and change the score by 1. Test slowly first, then raise the speed.",
                   "questions": [],
                   "checks": [
                     {
@@ -171669,7 +171669,7 @@
                   "taskId": "coding-4-level-21-lesson",
                   "taskName": "Lesson: Using Lists to Store High Scores",
                   "type": "lesson",
-                  "content": "A list can store multiple values together, like several players' high scores, instead of using a separate variable for each one. You can add new scores to a list, and later look through the list to find the highest score.\n\nNow the key points to remember.\n\nA list can store many scores. Add each new score. Sort to find the best. Show the top three. Store a name with each score. Keep lists in step. Delete the lowest when full. Check the list before showing.",
+                  "content": "A list can store multiple values together, like several players' high scores, instead of using a separate variable for each one. You can add new scores to a list, and later look through the list to find the highest score.\n\nNow the key points to remember.\n\nA list can store many scores. Add each new score. Sort to find the best. Show the top three. Store a name with each score. Keep lists in step. Delete the lowest when full. Check the list before showing. Worked example: the list holds 40, 75 and 60, so the highest score is 75.",
                   "questions": [],
                   "checks": [
                     {
