@@ -116,7 +116,7 @@ export default function HowItWorksContent({ onClose }) {
           </div>
           <h4 className="text-xl font-black text-slate-800 mb-3">Ready to transform learning?</h4>
           <p className="text-slate-600 font-medium mb-8 max-w-sm mx-auto">
-            Join thousands of happy families who make learning an adventure every single day.
+            Be one of our first 100 families and make learning an adventure.
           </p>
           <button
             onClick={getStarted}

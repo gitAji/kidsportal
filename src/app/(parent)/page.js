@@ -44,8 +44,8 @@ const WEBSITE_JSON_LD = {
 const FEATURES = [
   {
     icon: FaRobot,
-    title: "AI Learning Assistant",
-    description: "A built-in AI tutor guides every lesson, quiz, and exam — explaining concepts and answering questions in real time, whenever your child gets stuck.",
+    title: "Optional AI Tutor",
+    description: "A paid add-on: on any lesson, your child can ask for a simpler explanation, an example or a challenge question.",
     color: "indigo",
   },
   {
@@ -83,32 +83,6 @@ const FEATURES = [
     title: "Built for Kids",
     description: "Playful, gamified, and safe by design — stickers, XP, avatars, and a friendly professor guide.",
     color: "rose",
-  },
-];
-
-// Short, compact reviews — shown as small avatar-icon + name/role cards
-// rather than one large pull-quote, so several can be scanned at once.
-const REVIEWS = [
-  {
-    quote: "My son used to struggle with math, but since joining WonderPupil, he asks to 'play math' every single day. The progress is night and day!",
-    name: "Sarah Jenkins",
-    role: "Parent of a 3rd Grader",
-    initial: "S",
-    color: "from-blue-500 to-indigo-500",
-  },
-  {
-    quote: "The time controls are a lifesaver — I set the limit once and never have to argue about screen time again. My daughter still begs to finish 'one more level'.",
-    name: "Marcus Odei",
-    role: "Parent of a 1st Grader",
-    initial: "M",
-    color: "from-emerald-500 to-teal-500",
-  },
-  {
-    quote: "No ads, no random links to click — I can finally hand over the tablet without watching over her shoulder. The certificates keep her motivated too.",
-    name: "Priya Raman",
-    role: "Parent of a 5th Grader",
-    initial: "P",
-    color: "from-rose-500 to-orange-500",
   },
 ];
 
@@ -153,6 +127,7 @@ export default async function HomePage() {
     }, 0);
   }, 0);
   const levelsDisplay = `${Math.floor(totalLevels / 50) * 50}+`;
+  const subjectCount = new Set(grades.flatMap((g) => (g.subjects || []).map((s) => s.subjectName))).size;
 
   const gradeColors = [
     "#FF5722", // Deep Orange
@@ -184,8 +159,8 @@ export default async function HomePage() {
             {[
               { num: gradeRange,    label: "Active Grades",    grad: "from-sky-500 to-indigo-500",    hover: "hover:border-sky-100" },
               { num: levelsDisplay, label: "Learning Levels",   grad: "from-teal-400 to-emerald-500",  hover: "hover:border-teal-100" },
-              { num: "10K+",        label: "Happy Families",    grad: "from-violet-500 to-purple-500", hover: "hover:border-violet-100" },
-              { num: "4.9★",        label: "Average Rating",    grad: "from-amber-400 to-orange-400",  hover: "hover:border-amber-100" },
+              { num: subjectCount,  label: "Subjects",          grad: "from-violet-500 to-purple-500", hover: "hover:border-violet-100" },
+              { num: "0",           label: "Adverts",           grad: "from-amber-400 to-orange-400",  hover: "hover:border-amber-100" },
             ].map(({ num, label, grad, hover }) => (
               <div key={label} className={`text-center group px-2 py-6 sm:px-6 rounded-2xl bg-white border-2 border-slate-100 shadow-sm hover:shadow-md ${hover} hover:-translate-y-1 transition-all duration-300`}>
                 <div className={`${String(num).length > 6 ? "flex items-center justify-center min-h-9 md:min-h-10 lg:min-h-12 leading-tight text-xl sm:text-2xl xl:text-3xl" : "text-3xl md:text-4xl lg:text-5xl"} font-black text-transparent bg-clip-text bg-gradient-to-br ${grad} mb-2 group-hover:scale-105 transition-transform`}>{num}</div>
@@ -209,53 +184,13 @@ export default async function HomePage() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500"> to thrive</span>
             </h2>
             <p className="text-slate-500 text-lg font-medium leading-relaxed">
-              Designed by educators. Loved by kids. Trusted by parents.
+              Learning tools for children, with the controls kept in your hands.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {FEATURES.map((feature) => (
               <FeatureTile key={feature.title} feature={feature} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Parent Reviews Section */}
-      <section className="py-24 bg-white border-t border-slate-100">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-amber-50 text-amber-600 rounded-full text-sm font-semibold border border-amber-100">
-              <span>⭐</span> Loved by Families
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4 tracking-tight">
-              Trusted by Parents Worldwide
-            </h2>
-            <p className="text-slate-500 text-lg font-medium">Real stories from real families.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {REVIEWS.map((review) => (
-              <div
-                key={review.name}
-                className="bg-white rounded-2xl p-6 border-2 border-slate-100 hover:border-sky-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col"
-              >
-                <div className="flex gap-0.5 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-amber-400 text-base">★</span>
-                  ))}
-                </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-grow italic">&ldquo;{review.quote}&rdquo;</p>
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-50">
-                  <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${review.color} text-white flex items-center justify-center font-bold text-sm shrink-0`}>
-                    {review.initial}
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm text-slate-800">{review.name}</div>
-                    <div className="text-slate-400 text-xs">{review.role}</div>
-                  </div>
-                </div>
-              </div>
             ))}
           </div>
         </div>

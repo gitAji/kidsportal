@@ -22,8 +22,6 @@ const LINKS = {
 const TRUST_BADGES = [
   { icon: "🔒", label: "Safe & Secure" },
   { icon: "🚫", label: "Zero Ads" },
-  { icon: "🏅", label: "10K+ Families" },
-  { icon: "⭐", label: "4.9 / 5 Stars" },
 ];
 
 export default function Footer() {
@@ -81,7 +79,6 @@ export default function Footer() {
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
               A safe, engaging, and ad-free learning platform built for kids aged 5–16.
-              Trusted by 10,000+ families worldwide to make education fun.
             </p>
           </div>
 
