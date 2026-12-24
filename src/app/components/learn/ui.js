@@ -3,7 +3,9 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaTimes, FaCheck, FaStar } from 'react-icons/fa';
+import { FaTimes, FaCheck, FaStar, FaFire } from 'react-icons/fa';
+import { useChild } from '../../providers/ChildProvider';
+import { useLanguage } from '../../providers/LanguageProvider';
 import CountUpNumber from '../ui/CountUpNumber';
 
 const BUTTON_TONES = {
@@ -132,7 +134,7 @@ export function Chip({ children, className = 'bg-amber-50 text-amber-700 border-
 export function Mascot({ professor, children, size = 'w-16 h-16' }) {
   return (
     <div className="flex items-center gap-3">
-      <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }} className={`shrink-0 relative ${size} rounded-full bg-white border-4 border-white shadow-lg overflow-hidden`}>
+      <motion.div animate={{ y: [0, -5, 0] }} whileTap={{ rotate: -14, scale: 1.12 }} transition={{ y: { repeat: Infinity, duration: 3, ease: 'easeInOut' } }} className={`shrink-0 relative ${size} rounded-full bg-white border-4 border-white shadow-lg overflow-hidden`}>
         <Image src={professor.img} alt={professor.name} fill sizes="128px" className="object-contain p-1" style={{ transform: `scale(${professor.scale || 1})` }} />
       </motion.div>
       {children && (
@@ -151,20 +153,44 @@ export function getProfessor(childUser, t) {
     : { id: 'owl', name: t('owl_name'), img: '/images/professor-owl.png', scale: 1, greeting: t('owl_default_msg') };
 }
 
-// Right/wrong banner that takes over the action area.
-export function Feedback({ type, title, message, answer, answerLabel, children }) {
+// Right/wrong banner that takes over the action area. The child's own professor
+// cheers or shakes their head; `run` counts right answers in a row.
+export function Feedback({ type, title, message, answer, answerLabel, run = 0, children }) {
   const ok = type === 'correct';
+  const childUser = useChild()?.childUser;
+  const { t } = useLanguage();
+  const professor = childUser ? getProfessor(childUser, t) : null;
   const next = useRef(null);
   useEffect(() => { next.current?.focus({ preventScroll: true }); }, []);
   return (
     <motion.div ref={next} tabIndex={-1} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col sm:flex-row sm:items-center gap-3 focus:outline-none" role="status">
       <div className="flex items-start gap-3 flex-1 min-w-0">
-        <span className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white text-xl ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`}>
-          {ok ? <FaCheck /> : <FaTimes />}
-        </span>
+        {professor ? (
+          <span className="relative shrink-0">
+            <motion.span
+              className={`relative block w-14 h-14 rounded-full bg-white border-[3px] overflow-hidden ${ok ? 'border-emerald-600' : 'border-rose-500'}`}
+              animate={ok ? { y: [0, -12, 0, -6, 0], rotate: [0, -8, 8, 0, 0] } : { rotate: [0, -12, 10, -6, 0] }}
+              transition={{ duration: 0.8 }}
+            >
+              <Image src={professor.img} alt={professor.name} fill sizes="64px" className="object-contain" style={{ transform: `scale(${(professor.scale || 1) * 1.3})` }} />
+            </motion.span>
+            <span aria-hidden className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-white text-xs ring-2 ring-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+              {ok ? <FaCheck /> : <FaTimes />}
+            </span>
+          </span>
+        ) : (
+          <span className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white text-xl ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+            {ok ? <FaCheck /> : <FaTimes />}
+          </span>
+        )}
         <div className="min-w-0">
           <p className={`font-black text-lg leading-tight ${ok ? 'text-emerald-800' : 'text-rose-800'}`}>{title}</p>
           {message && <p className={`font-bold text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>{message}</p>}
+          {ok && run >= 2 && (
+            <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-0.5 text-sm font-black text-orange-800">
+              <FaFire aria-hidden className="text-orange-500" /> {t('in_a_row').replace('{n}', run)}
+            </motion.p>
+          )}
           {answer && <p className="font-bold text-sm text-rose-900">{answerLabel}: <span className="font-black">{answer}</span></p>}
         </div>
       </div>

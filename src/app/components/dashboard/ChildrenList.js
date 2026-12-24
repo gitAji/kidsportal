@@ -5,28 +5,12 @@ import { collection, doc, getDoc, setDoc, query, getDocs, onSnapshot, updateDoc 
 import { db } from '../../../firebase/config';
 import { auth } from '../../../firebase/auth';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import CustomAvatar from '../ui/CustomAvatar';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaChartBar, FaCog, FaClock, FaTimes, FaPlay, FaUserCircle } from 'react-icons/fa';
+import LearnerCard, { SHELL } from './LearnerCard';
+import { motion } from 'framer-motion';
+import { FaClock, FaTimes, FaPlus, FaLock } from 'react-icons/fa';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
 import { postJson } from '@/app/utils/apiClient';
-import ChildPassword from './ChildPassword';
-
-function formatLastActive(ts) {
-  if (!ts) return null;
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
-  const diffMs = Date.now() - d.getTime();
-  const diffMins = Math.round(diffMs / 60000);
-  if (diffMins < 1) return 'Active now';
-  if (diffMins < 60) return `Active ${diffMins}m ago`;
-  const diffHours = Math.round(diffMins / 60);
-  if (diffHours < 24) return `Active ${diffHours}h ago`;
-  const diffDays = Math.round(diffHours / 24);
-  if (diffDays < 7) return `Active ${diffDays}d ago`;
-  return `Active ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
-}
 
 // Shown on a child's card when they've hit their screen-time limit and
 // asked for more. A quick preset grant (or dismiss) is one click away —
@@ -49,12 +33,12 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
       initial={{ opacity: 0, height: 0 }}
       animate={{ opacity: 1, height: 'auto' }}
       exit={{ opacity: 0, height: 0 }}
-      className="mt-3 bg-amber-50 border border-amber-200 rounded-xl p-3"
+      className="bg-amber-50 border border-amber-200 rounded-2xl p-4"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-2 mb-2">
         <FaClock className="text-amber-500 text-xs flex-shrink-0" />
-        <p className="text-xs font-bold text-amber-700">{child.name} is asking for more time!</p>
+        <p className="text-sm font-extrabold text-amber-800">{child.name} is asking for more time</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {[15, 30, 60].map((minutes) => (
@@ -63,7 +47,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
             type="button"
             disabled={busy}
             onClick={() => handleGrant(minutes)}
-            className="text-[11px] font-black uppercase tracking-wide bg-amber-500 text-white px-3 py-1.5 rounded-full hover:bg-amber-600 transition-colors disabled:opacity-50"
+            className="min-h-11 px-4 rounded-full bg-amber-700 text-white text-sm font-extrabold hover:bg-amber-800 transition-colors disabled:opacity-50"
           >
             +{minutes} min
           </button>
@@ -72,7 +56,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
           type="button"
           disabled={busy}
           onClick={() => onDismiss(child)}
-          className="text-[11px] font-bold uppercase tracking-wide text-amber-600 px-2 py-1.5 hover:text-amber-800 transition-colors flex items-center gap-1 disabled:opacity-50"
+          className="min-h-11 px-3 text-sm font-bold text-amber-800 transition-colors flex items-center gap-1 disabled:opacity-50"
         >
           <FaTimes className="text-[10px]" /> Not now
         </button>
@@ -81,8 +65,6 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
   );
 }
 
-const SECOND_BUTTON = 'flex items-center justify-center gap-2 min-h-12 rounded-lg border-2 border-slate-200 bg-white text-slate-700 text-sm font-semibold hover:border-blue-300 hover:text-blue-700 transition-colors';
-
 // Profiles made before passwords moved to the server may still carry one. It is
 // never kept in the browser's state or storage.
 function profile(snap, parentUid) {
@@ -90,7 +72,7 @@ function profile(snap, parentUid) {
   return { id: snap.id, ...data, parentUid };
 }
 
-const ChildrenList = ({ refreshKey } = {}) => {
+const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -181,6 +163,14 @@ const ChildrenList = ({ refreshKey } = {}) => {
     router.push('/child-dashboard');
   };
 
+  const handleStartLearning = (child) => {
+    // See handleManageChild above — clear a sibling's stale
+    // localStorage session so it can't outrank this one.
+    localStorage.removeItem('childUser');
+    sessionStorage.setItem('childUser', JSON.stringify(child));
+    router.push('/learning-zone');
+  };
+
   const handleGrantTime = async (child, minutes) => {
     try {
       await grantBonusTime(child.id, getDateKey(), minutes);
@@ -204,99 +194,52 @@ const ChildrenList = ({ refreshKey } = {}) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center p-12">
-        <div className="w-8 h-8 border-2 border-slate-200 border-t-blue-500 rounded-full animate-spin" />
+      <div className="grid gap-5 md:grid-cols-2" aria-busy="true">
+        {[0, 1].map((i) => <div key={i} className={`h-96 animate-pulse ${SHELL}`} />)}
       </div>
     );
   }
 
   if (error) {
-    return <p className="text-red-500 font-black bg-red-50 p-6 rounded-[2rem] border-2 border-red-100">Error: {error}</p>;
-  }
-
-  if (children.length === 0) {
-    return (
-      <div className="text-center p-16 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200">
-        <div className="text-6xl mb-6 text-slate-300">👋</div>
-        <p className="text-xl text-slate-800 font-bold">Your explorers are waiting!</p>
-        <p className="text-slate-500 mt-2 font-medium max-w-xs mx-auto text-sm">Click &quot;Add Child&quot; to launch their first learning adventure.</p>
-      </div>
-    );
+    return <p role="alert" className="rounded-3xl border-2 border-red-100 bg-red-50 p-6 font-bold text-red-700">{error}</p>;
   }
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        {children.map((child, index) => {
-          const lastActive = formatLastActive(child.lastActive);
-          return (
-            <motion.div
-              key={child.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
-              className="relative bg-white rounded-xl border border-slate-200 p-4 sm:p-5"
-            >
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0">
-                  <CustomAvatar child={child} size="text-2xl" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-semibold text-slate-800 truncate">{child.name}</h3>
-                  <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                    <span className="text-[11px] font-medium text-blue-600">{child.grade} Explorer</span>
-                    {lastActive && (
-                      <span className="text-[11px] text-slate-400">• {lastActive}</span>
-                    )}
-                  </div>
-                  <details className="mt-1">
-                    <summary className="cursor-pointer py-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600">Login details</summary>
-                    <div className="flex items-center gap-2 mt-1 flex-wrap">
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
-                        <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
-                      </div>
-                      <ChildPassword childId={child.id} name={child.name} />
-                    </div>
-                  </details>
-                </div>
-              </div>
+    <div className="grid gap-5 md:grid-cols-2">
+      {children.map((child, index) => (
+        <motion.div
+          key={child.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.05 }}
+          className="grid"
+        >
+          <LearnerCard
+            child={child}
+            index={index}
+            onStart={() => handleStartLearning(child)}
+            onManage={() => handleManageChild(child)}
+            notice={child.timeExtensionRequest?.status === 'pending' && (
+              <TimeRequestBanner child={child} onGrant={handleGrantTime} onDismiss={handleDismissTimeRequest} />
+            )}
+          />
+        </motion.div>
+      ))}
 
-              {/* Words on every button: a parent who isn't comfortable with
-                  apps shouldn't have to guess what an icon does. */}
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => {
-                    // See handleManageChild above — clear a sibling's stale
-                    // localStorage session so it can't outrank this one.
-                    localStorage.removeItem('childUser');
-                    sessionStorage.setItem('childUser', JSON.stringify(child));
-                    router.push('/learning-zone');
-                  }}
-                  className="col-span-2 flex items-center justify-center gap-2 min-h-12 rounded-lg bg-emerald-600 text-white text-base font-semibold hover:bg-emerald-700 transition-colors"
-                >
-                  <FaPlay className="text-sm" /> Start Learning
-                </button>
-                <button onClick={() => handleManageChild(child)} className={SECOND_BUTTON}>
-                  <FaCog /> Manage
-                </button>
-                <Link href={`/analytics/${child.id}`} className={SECOND_BUTTON}>
-                  <FaChartBar /> Report
-                </Link>
-              </div>
-
-              <AnimatePresence>
-                {child.timeExtensionRequest?.status === 'pending' && (
-                  <TimeRequestBanner
-                    child={child}
-                    onGrant={handleGrantTime}
-                    onDismiss={handleDismissTimeRequest}
-                  />
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
-      </div>
+      <button
+        type="button"
+        onClick={onAdd}
+        // Beside an odd card it fills the gap; after a full row it is a slim strip.
+        className={`flex min-h-48 flex-col items-center justify-center gap-3 rounded-[28px] border-2 border-dashed border-wp-ink/20 bg-white/60 p-6 text-center transition hover:border-wp-blue hover:bg-white ${children.length % 2 === 0 ? 'md:col-span-2 md:min-h-0 md:flex-row md:text-left' : ''}`}
+      >
+        <span aria-hidden className={`flex h-14 w-14 items-center justify-center rounded-full text-xl ${atLimit ? 'bg-slate-100 text-slate-500' : 'bg-wp-blue text-white'}`}>
+          {atLimit ? <FaLock /> : <FaPlus />}
+        </span>
+        <span className="font-learn text-xl font-extrabold text-wp-ink">Add another learner</span>
+        <span className="max-w-56 text-sm font-semibold text-slate-600">
+          {atLimit ? `Your plan covers ${childLimit} learner${childLimit === 1 ? '' : 's'}.` : 'Each child gets their own sign-in and progress.'}
+        </span>
+      </button>
     </div>
   );
 };

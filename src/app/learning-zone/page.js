@@ -15,6 +15,7 @@ import {
 } from 'react-icons/fa';
 import { fetchChildHistory } from '@/app/utils/childData';
 import ReviewReminderCard from '../components/child/ReviewReminderCard';
+import { Mascot, getProfessor } from '../components/learn/ui';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../utils/subjectStyles';
 import { loadStats, computeStreak, getWeekActivity } from '../utils/achievements';
 
@@ -191,11 +192,13 @@ export default function LearningZonePage() {
               <h1 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight leading-tight">
                 {greeting}, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-500">{childUser.name}</span>!
               </h1>
-              <p className="text-sm sm:text-base font-bold text-slate-500 mt-0.5">
-                Ready for today&apos;s adventure? 🚀
-              </p>
             </div>
           </div>
+
+          {/* Their own professor says hello. Tap for a wiggle. */}
+          <Mascot professor={getProfessor(childUser, t)} size="w-16 h-16 sm:w-20 sm:h-20">
+            {stats.streak >= 2 ? `${stats.streak} days in a row! Let's make it one more.` : getProfessor(childUser, t).greeting}
+          </Mascot>
 
           {/* This week's streak calendar — Su-Sat, a filled check for any
               day this child completed something, so "X-day streak" above

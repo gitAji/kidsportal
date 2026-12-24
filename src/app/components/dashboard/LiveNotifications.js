@@ -6,8 +6,8 @@ import { auth, db } from '@/firebase/config';
 import Notifications from './Notifications';
 import { postJson } from '../../utils/apiClient';
 
-// `onlyUnread` with a `frame` shows nothing at all until something is new.
-export default function LiveNotifications({ onlyUnread = false, frame }) {
+// `render` draws only the unread ones its own way, and nothing until one arrives.
+export default function LiveNotifications({ render }) {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -27,18 +27,19 @@ export default function LiveNotifications({ onlyUnread = false, frame }) {
 
   const markRead = () => postJson('/api/notifications', { action: 'markRead' }).catch((err) => console.error(err));
 
-  const shown = onlyUnread ? items.filter((n) => !n.read) : items;
-  if (onlyUnread && !shown.length) return null;
+  if (render) {
+    const unread = items.filter((n) => !n.read);
+    return unread.length ? render(unread, markRead) : null;
+  }
 
-  const list = (
+  return (
     <>
       {items.some((n) => !n.read) && (
         <button type="button" onClick={markRead} className="block ml-auto px-3 pt-2 text-xs font-bold text-blue-600 hover:underline">
           Mark all as read
         </button>
       )}
-      <Notifications notifications={shown} />
+      <Notifications notifications={items} />
     </>
   );
-  return frame ? frame(list) : list;
 }

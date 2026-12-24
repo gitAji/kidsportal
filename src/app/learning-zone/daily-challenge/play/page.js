@@ -15,6 +15,7 @@ import { cleanLabel, isRightAnswer } from '../../../utils/lessonText';
 import AutoReadToggle from '../../../components/ui/AutoReadToggle';
 import { useAutoRead } from '../../../utils/autoRead';
 import { playSfx } from '../../../utils/sfx';
+import { celebrate } from '../../../utils/celebrate';
 
 export default function DailyChallengePlayPage() {
   const { childUser } = useChild();
@@ -33,6 +34,7 @@ export default function DailyChallengePlayPage() {
   const [showResult, setShowResult] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [run, setRun] = useState(0);
 
   if (!childUser) return null;
 
@@ -61,7 +63,7 @@ export default function DailyChallengePlayPage() {
         actions={
           <>
             <PlayButton tone={theme.solid} onClick={leave} className="w-full"><FaHome /> Back</PlayButton>
-            <PlayButton tone="plain" onClick={() => { setIndex(0); setAnswer(''); setShowResult(false); setCorrectCount(0); setFinished(false); }}>
+            <PlayButton tone="plain" onClick={() => { setIndex(0); setAnswer(''); setShowResult(false); setCorrectCount(0); setRun(0); setFinished(false); }}>
               <FaRedo /> Play again
             </PlayButton>
           </>
@@ -80,6 +82,7 @@ export default function DailyChallengePlayPage() {
     setShowResult(true);
     const right = isRightAnswer(question, value);
     if (right) setCorrectCount((c) => c + 1);
+    setRun((n) => (right ? n + 1 : 0));
     playSfx(right ? 'correct' : 'incorrect');
   };
 
@@ -87,6 +90,8 @@ export default function DailyChallengePlayPage() {
     if (isLast) {
       recordDailyChallengeCompletion(childId, correctCount, questions.length);
       setFinished(true);
+      playSfx('completed');
+      celebrate();
     } else {
       setIndex((i) => i + 1);
       setAnswer('');
@@ -99,6 +104,7 @@ export default function DailyChallengePlayPage() {
     footer = (
       <Feedback
         type={correct ? 'correct' : 'wrong'}
+        run={run}
         title={correct ? t('correctText') : t('incorrectText')}
         answerLabel={t('correctAnswer')}
         answer={correct ? null : cleanLabel(question.correctAnswer)}
