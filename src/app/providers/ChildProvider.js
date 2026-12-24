@@ -9,6 +9,7 @@ import { getFirestore } from 'firebase/firestore';
 import { app } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
 import { applyChildTheme } from './ChildThemeProvider';
+import { themeIdFor } from '../utils/kidProfile';
 
 const ChildContext = createContext();
 
@@ -30,7 +31,7 @@ export function ChildProvider({ children }) {
 
       if (storedChildUser) {
         const parsedUser = JSON.parse(storedChildUser);
-        applyChildTheme(parsedUser.theme); // so the loader already has their colour
+        applyChildTheme(themeIdFor(parsedUser)); // so the loader already has their colour
         try {
           // Fetch Child and Parent data via API to avoid permission issues
           const response = await fetch('/api/child-profile', {

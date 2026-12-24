@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fa';
 import { useChild } from '@/app/providers/ChildProvider';
 import { motion } from 'framer-motion';
+import { themeIdFor } from '@/app/utils/kidProfile';
 
 const themes = [
   { id: 'default', name: 'Sky Blue', primary: '#3B82F6', bg: '#DBEAFE', gradient: 'from-blue-400 to-blue-600' },
@@ -51,7 +52,7 @@ export default function SettingsTabContent() {
   useEffect(() => {
     if (childUser) {
       setSelectedAvatar(childUser.avatar || 'default');
-      setSelectedTheme(childUser.theme || 'default');
+      setSelectedTheme(themeIdFor(childUser));
       setSoundEnabled(childUser.soundEnabled !== false);
     }
   }, [childUser]);

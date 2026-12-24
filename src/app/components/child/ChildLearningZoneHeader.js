@@ -7,7 +7,8 @@ import { useChild } from '@/app/providers/ChildProvider';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
+import { FaUserCircle, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
+import { AVATAR_ICONS } from '@/app/utils/avatarIcons';
 import { loadStats } from '@/app/utils/achievements';
 
 export default function ChildLearningZoneHeader() {
@@ -84,14 +85,8 @@ export default function ChildLearningZoneHeader() {
 
     const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center child-accent text-white shadow-lg border-2 border-white/50`;
 
-    switch (childUser?.avatar) {
-      case 'paw': return <div className={iconClass}><FaPaw /></div>;
-      case 'rocket': return <div className={iconClass}><FaRocket /></div>;
-      case 'car': return <div className={iconClass}><FaCar /></div>;
-      case 'tree': return <div className={iconClass}><FaTree /></div>;
-      case 'smile': return <div className={iconClass}><FaSmile /></div>;
-      default: return <div className={iconClass}><FaUserCircle /></div>;
-    }
+    const AvatarIcon = AVATAR_ICONS[childUser?.avatar] || FaUserCircle;
+    return <div className={iconClass}><AvatarIcon /></div>;
   };
 
   return (
