@@ -5,9 +5,11 @@ import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import SkeletonLoader from '../ui/SkeletonLoader';
 import AddChildForm from './AddChildForm';
+import ChildPassword from './ChildPassword';
+import { postJson } from '@/app/utils/apiClient';
 import {
   FaEdit, FaChartLine, FaTasks, FaCog, FaSignInAlt,
-  FaKey, FaEye, FaEyeSlash, FaUserLock,
+  FaKey, FaUserLock,
   FaExclamationTriangle, FaArrowLeft,
   FaCheck,
   FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown,
@@ -57,7 +59,8 @@ const ChildDashboard = ({ child, onClose }) => {
   const [usernameStatus, setUsernameStatus] = useState({ status: 'idle', message: '' });
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  // Bumped on each password change, so a revealed old one is cleared.
+  const [passwordVersion, setPasswordVersion] = useState(0);
   const [loginEnabled, setLoginEnabled] = useState(child?.loginEnabled ?? true);
   const [professorCharacter, setProfessorCharacter] = useState(child?.professorCharacter || 'owl');
   const [timeAlertsEnabled, setTimeAlertsEnabled] = useState(child?.timeAlertsEnabled ?? true);
@@ -220,7 +223,6 @@ const ChildDashboard = ({ child, onClose }) => {
         learningSchedule: { enabled: scheduleEnabled, days: scheduleDays, startTime, endTime },
       };
       if (autoRead !== undefined) updates.autoRead = autoRead;
-      if (newPassword.trim()) updates.password = newPassword.trim();
       if (username !== childData.username) {
         await renameChild(db, {
           parentUid: childData.parentUid, childId: childData.id, childRef: childDocRef,
@@ -230,6 +232,10 @@ const ChildDashboard = ({ child, onClose }) => {
         await updateDoc(childDocRef, updates);
       }
       setChildData({ ...childData, ...updates });
+      if (newPassword.trim()) {
+        await postJson('/api/child-password', { action: 'set', childId: childData.id, password: newPassword });
+        setPasswordVersion((v) => v + 1);
+      }
       setSaveStatus('success');
       setErrorMessage('Settings updated successfully!');
       setNewPassword('');
@@ -468,22 +474,8 @@ const ChildDashboard = ({ child, onClose }) => {
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 mb-2">Current Password</label>
-                        <div className="relative">
-                          <input
-                            type={showCurrentPassword ? 'text' : 'password'}
-                            value={childData.password || 'Not Set'}
-                            readOnly
-                            className={`${inputCls} bg-slate-50`}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                            className="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-600"
-                          >
-                            {showCurrentPassword ? <FaEyeSlash /> : <FaEye />}
-                          </button>
-                        </div>
+                        <p className="block text-xs font-bold text-slate-500 mb-2">Current Password</p>
+                        <ChildPassword key={`${childData.id}-${passwordVersion}`} childId={childData.id} name={childData.name} />
                       </div>
                       <div>
                         <label className="block text-xs font-bold text-slate-500 mb-2">New Password</label>

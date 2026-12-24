@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import AccountSecurity from "@/app/components/ui/AccountSecurity";
+import ParentPin from "@/app/components/ui/ParentPin";
 import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
 
 // ── Shared input style ─────────────────────────────────────────────
@@ -308,6 +309,8 @@ export default function SettingsPage() {
                 </Card>
 
                 <AccountSecurity defaultPhone={phoneNumber} />
+
+                <ParentPin />
 
                 {/* Danger Zone */}
                 <div className="bg-white rounded-2xl border-2 border-red-100 overflow-hidden">

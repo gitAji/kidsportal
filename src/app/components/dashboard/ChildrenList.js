@@ -8,9 +8,11 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import CustomAvatar from '../ui/CustomAvatar';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaChartBar, FaCog, FaClock, FaTimes, FaPlay, FaUserCircle, FaKey } from 'react-icons/fa';
+import { FaChartBar, FaCog, FaClock, FaTimes, FaPlay, FaUserCircle } from 'react-icons/fa';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
+import { postJson } from '@/app/utils/apiClient';
+import ChildPassword from './ChildPassword';
 
 function formatLastActive(ts) {
   if (!ts) return null;
@@ -81,6 +83,13 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
 
 const SECOND_BUTTON = 'flex items-center justify-center gap-2 min-h-12 rounded-lg border-2 border-slate-200 bg-white text-slate-700 text-sm font-semibold hover:border-blue-300 hover:text-blue-700 transition-colors';
 
+// Profiles made before passwords moved to the server may still carry one. It is
+// never kept in the browser's state or storage.
+function profile(snap, parentUid) {
+  const { password: _password, ...data } = snap.data();
+  return { id: snap.id, ...data, parentUid };
+}
+
 const ChildrenList = ({ refreshKey } = {}) => {
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -102,11 +111,13 @@ const ChildrenList = ({ refreshKey } = {}) => {
 
         const querySnapshot = await getDocs(q);
 
-        const childrenData = querySnapshot.docs.map(childDoc => ({
-          id: childDoc.id,
-          ...childDoc.data(),
-          parentUid: parentUid,
-        }));
+        const childrenData = querySnapshot.docs.map(childDoc => profile(childDoc, parentUid));
+
+        // Have the server move any such password out of the profile.
+        if (querySnapshot.docs.some(childDoc => childDoc.data().password !== undefined)) {
+          postJson('/api/child-password', { action: 'secure' })
+            .catch((err) => console.error('Could not secure the passwords:', err));
+        }
 
         setChildren(childrenData);
 
@@ -153,7 +164,7 @@ const ChildrenList = ({ refreshKey } = {}) => {
       onSnapshot(doc(db, 'users', parentUid, 'children', child.id), (snap) => {
         if (!snap.exists()) return;
         setChildren((prev) => prev.map((c) => (
-          c.id === child.id ? { id: child.id, ...snap.data(), parentUid } : c
+          c.id === child.id ? profile(snap, parentUid) : c
         )));
       })
     );
@@ -244,11 +255,7 @@ const ChildrenList = ({ refreshKey } = {}) => {
                       <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
                         <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
                       </div>
-                      {child.password && (
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Password">
-                          <FaKey className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.password}</span>
-                        </div>
-                      )}
+                      <ChildPassword childId={child.id} name={child.name} />
                     </div>
                   </details>
                 </div>
