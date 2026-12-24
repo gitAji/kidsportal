@@ -4,10 +4,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useChild } from '../../providers/ChildProvider';
 import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
+import GrownUpUnlock from './GrownUpUnlock';
 
 const POLL_MS = 10000;
+const MORE_TIME = [15, 30, 60].map((minutes) => ({ label: minutes === 60 ? '+1 hour' : `+${minutes} min`, extra: { minutes } }));
+const OPEN_FOR = [30, 60].map((minutes) => ({ label: minutes === 60 ? 'Open for 1 hour' : `Open for ${minutes} min`, extra: { minutes } }));
 
-export default function TimeLimitBlockedScreen({ status }) {
+export default function TimeLimitBlockedScreen({ status, onUnlocked }) {
   const { childUser, setChildUser } = useChild();
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -50,12 +53,21 @@ export default function TimeLimitBlockedScreen({ status }) {
     }
   };
 
+  // The gate reads the profile and the day's minutes again after a PIN unlock.
+  const handleUnlocked = ({ openUntil }) => {
+    setChildUser((prev) => (prev ? {
+      ...prev,
+      ...(openUntil ? { learningSchedule: { ...prev.learningSchedule, openUntil } } : { timeExtensionRequest: null }),
+    } : prev));
+    onUnlocked();
+  };
+
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-8">
+    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-2 pb-28 sm:p-8">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-200 max-w-md w-full"
+        className="bg-white px-6 py-8 sm:p-10 rounded-[2.5rem] shadow-xl border border-slate-200 max-w-md w-full"
       >
         <div className="text-6xl mb-4">⏰</div>
         {status.limitType === 'schedule' ? (
@@ -90,6 +102,11 @@ export default function TimeLimitBlockedScreen({ status }) {
         )}
           </>
         )}
+        <div className="mt-6 border-t border-slate-100 pt-4">
+          {status.limitType === 'schedule'
+            ? <GrownUpUnlock childUser={childUser} action="hours" choices={OPEN_FOR} onDone={handleUnlocked} />
+            : <GrownUpUnlock childUser={childUser} action="time" choices={MORE_TIME} onDone={handleUnlocked} />}
+        </div>
       </motion.div>
     </div>
   );

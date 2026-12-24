@@ -71,7 +71,8 @@ export default function ParentPin() {
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">Parent PIN</h3>
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="max-w-md text-xs text-slate-500">
-                    Your children&apos;s passwords stay hidden until you enter this 4-digit PIN. Keep it to yourself.
+                    Use this 4-digit PIN to see your children&apos;s passwords, and in the learning zone to give more
+                    time or unlock a level. Keep it to yourself.
                     {isSet && <span className="mt-1 block font-bold text-emerald-700">A PIN is set.</span>}
                 </p>
                 {isSet && !open && (

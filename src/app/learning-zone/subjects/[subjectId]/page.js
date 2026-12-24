@@ -9,6 +9,7 @@ import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaLanguage, FaRandom
 import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
+import GrownUpUnlock from '../../../components/child/GrownUpUnlock';
 import { loadStats, saveStats } from '../../../utils/achievements';
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -70,11 +71,14 @@ import { fetchChildStats } from '@/app/utils/childData';
 import { aiHeaders } from '../../../utils/apiClient';
 
 export default function SubjectLevelsPage() {
-  const { childUser } = useChild();
+  const { childUser, setChildUser } = useChild();
   const { t, language, toggleLanguage, languageLoaded } = useLanguage();
   const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [alertMessage, setAlertMessage] = useState(null);
+  const [lockedLevel, setLockedLevel] = useState(null); // one a grown-up's PIN can open
+  const [unlocking, setUnlocking] = useState(null);
+  const alertTimer = useRef(null);
   const [shakeId, setShakeId] = useState(null);
   const [childStats, setChildStats] = useState({});
   const [generatingMore, setGeneratingMore] = useState(false);
@@ -181,7 +185,8 @@ export default function SubjectLevelsPage() {
 
       // The real progression gate: has the previous level actually been finished?
       const isSequential = childUser?.sequentialProgression !== false; // Default to true if not set
-      const sequentialLocked = isSequential && !previousCompleted;
+      const sequentialLocked = isSequential && !previousCompleted
+        && !childUser?.unlockedLevels?.includes(`${subjectId}/${level.levelId}`);
 
       // Free accounts can always try level 1 of every subject, but every
       // level after that requires an active subscription — subscribing
@@ -229,7 +234,7 @@ export default function SubjectLevelsPage() {
         steps,
       };
     });
-  }, [levels, childStats, subjectId, childUser?.isSubscriptionActive, childUser?.sequentialProgression]);
+  }, [levels, childStats, subjectId, childUser?.isSubscriptionActive, childUser?.sequentialProgression, childUser?.unlockedLevels]);
 
   // Once every level in the subject is finished, offer a shuffled "Replay
   // Round" for review practice. This only reorders what's displayed —
@@ -312,12 +317,20 @@ export default function SubjectLevelsPage() {
   const handleLevelClick = (level) => {
     if (level.isLocked) {
       setAlertMessage(level.lockMessage || t('locked'));
+      setLockedLevel(level.requiresPreviousLevel ? level : null);
       setShakeId(level.levelId);
       setTimeout(() => setShakeId(null), 500);
-      setTimeout(() => setAlertMessage(null), 3500);
+      clearTimeout(alertTimer.current);
+      alertTimer.current = setTimeout(() => setAlertMessage(null), 6000);
     } else {
       router.push(`/learning-zone/subjects/${subjectId}/${level.levelId}`);
     }
+  };
+
+  // Straight into the level: the grown-up asked for it to be opened.
+  const handleUnlocked = ({ level }) => {
+    setChildUser((prev) => ({ ...prev, unlockedLevels: [...(prev.unlockedLevels || []), level] }));
+    router.push(`/learning-zone/subjects/${subjectId}/${unlocking.levelId}`);
   };
 
   const theme = getSubjectTheme(subjectId);
@@ -339,9 +352,27 @@ export default function SubjectLevelsPage() {
           >
             <FaLock className="shrink-0 text-xl text-amber-300" />
             <p className="font-black leading-snug">{alertMessage}</p>
+            {lockedLevel && (
+              <button type="button" onClick={() => { setUnlocking(lockedLevel); setAlertMessage(null); }} className="ml-auto min-h-11 shrink-0 rounded-xl bg-white/15 px-3 text-xs font-black hover:bg-white/25">
+                Grown-up?
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
+
+      {unlocking && (
+        <div role="dialog" aria-modal="true" aria-label="Unlock this level" className="fixed inset-0 z-[400] flex items-center justify-center bg-slate-900/60 p-4"
+          onKeyDown={(e) => { if (e.key === 'Escape') setUnlocking(null); }}>
+          <div className="w-full max-w-sm rounded-[2rem] bg-white p-6 text-center shadow-2xl">
+            <h2 className="mb-1 text-xl font-black text-slate-800">Unlock this level</h2>
+            <p className="mb-4 text-sm font-bold text-slate-500">{unlocking.levelName}</p>
+            <GrownUpUnlock startOpen childUser={childUser} action="level" onDone={handleUnlocked}
+              choices={[{ label: 'Unlock', extra: { level: `${subjectId}/${unlocking.levelId}` } }]} />
+            <button type="button" onClick={() => setUnlocking(null)} className="mt-2 min-h-11 px-4 text-sm font-bold text-slate-500 underline">Cancel</button>
+          </div>
+        </div>
+      )}
 
       <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
         <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
