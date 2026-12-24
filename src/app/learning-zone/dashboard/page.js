@@ -29,11 +29,11 @@ function DashboardTabs() {
       <MinimalBackButton />
 
       <div className="max-w-3xl mx-auto px-4 py-8 w-full relative z-10">
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-800 text-center mb-6">
+        <h1 className="mb-5 text-center font-learn text-2xl font-bold text-slate-900">
           My Dashboard
         </h1>
 
-        <div className="flex gap-2 mb-8 bg-slate-100 rounded-2xl p-1.5">
+        <div className="mb-6 flex gap-1 rounded-2xl border border-slate-200 bg-white p-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -42,10 +42,10 @@ function DashboardTabs() {
                 key={tab.id}
                 aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl font-black text-sm transition-all ${
+                className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-bold transition-colors ${
                   isActive
-                    ? "bg-white child-accent-text shadow-md"
-                    : "text-slate-400 hover:text-slate-600"
+                    ? "child-solid text-white"
+                    : "text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 <Icon className="text-sm" />
