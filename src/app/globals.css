@@ -158,6 +158,11 @@ button {
 .child-accent {
   background: linear-gradient(135deg, var(--child-primary), color-mix(in srgb, var(--child-primary) 70%, black));
 }
+/* Flat version, dark enough for white text on every theme. */
+.child-solid {
+  background: color-mix(in srgb, var(--child-primary) 70%, black);
+}
+
 .child-accent-text {
   color: color-mix(in srgb, var(--child-primary) 70%, black);
 }
