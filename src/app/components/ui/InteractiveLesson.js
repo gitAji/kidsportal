@@ -159,7 +159,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         ];
         return (
             <LearnShell {...shell} footer={
-                <PlayButton tone={theme.solid} className="w-full" onClick={() => { if (!plan.length) return finish(); unlockAudio(); setPos(0); }}>
+                <PlayButton data-guide="lesson-start" tone={theme.solid} className="w-full" onClick={() => { if (!plan.length) return finish(); unlockAudio(); setPos(0); }}>
                     {/* A video-only lesson has no cards, so this button completes it. */}
                     <FaPlay /> {plan.length ? 'Start lesson' : 'I have finished'}
                 </PlayButton>
@@ -186,9 +186,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     if (step?.kind === 'visual') {
         return (
             <LearnShell {...shell} footer={<PlayButton tone="plain" onClick={back}><FaArrowLeft /> Back</PlayButton>}>
-                <p className={`font-black uppercase tracking-widest text-xs mb-3 text-center ${theme.text}`}>Play and explore</p>
+                {!conceptVisual.compact && <p className={`font-black uppercase tracking-widest text-xs mb-3 text-center ${theme.text}`}>Play and explore</p>}
                 <div className="rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden">
-                    <conceptVisual.Component {...conceptVisual.props} onComplete={next} />
+                    <conceptVisual.Component {...conceptVisual.props} english={isTamil && wantsEnglish} onComplete={next} />
                 </div>
             </LearnShell>
         );
@@ -203,7 +203,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 footerTone={solved ? 'bg-emerald-50' : 'bg-white'}
                 footer={solved ? (
                     <Feedback type="correct" title={t('correctText')} message={tried.length ? 'You got there!' : 'First try — brilliant!'}>
-                        <PlayButton onClick={next}>{last ? t('finish') : t('next')}</PlayButton>
+                        <PlayButton data-guide={`check-${pos}`} onClick={next}>{last ? t('finish') : t('next')}</PlayButton>
                     </Feedback>
                 ) : (
                     <div className="flex justify-between">
@@ -220,7 +220,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             lang={lang}
                             customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25`}
                         />
-                        <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words">
+                        <h2 className={`flex-1 min-w-0 font-black text-slate-800 leading-snug break-words ${check.prompt.length > 120 ? 'text-base sm:text-2xl' : 'text-xl sm:text-3xl'}`}>
                             <ReadAlong text={solved ? check.sentence : check.prompt} as={solved ? undefined : check.prompt.replace('_____', lang === 'ta-IN' ? '…' : 'blank')} />
                         </h2>
                     </div>
@@ -257,7 +257,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 footer={
                     <div className="flex gap-3">
                         <PlayButton tone="plain" onClick={back} aria-label="Back"><FaArrowLeft /> <span className="hidden sm:inline">Back</span></PlayButton>
-                        <PlayButton tone={last ? 'success' : theme.solid} onClick={next} className="flex-1">
+                        <PlayButton data-guide={`card-${pos}`} data-guide-delay="2500" tone={last ? 'success' : theme.solid} onClick={next} className="flex-1">
                             {last ? t('finish') : t('next')} <FaArrowRight />
                         </PlayButton>
                     </div>
@@ -284,33 +284,26 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                         }}
                         className="touch-pan-y rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden"
                     >
-                        {picture ? (
-                            <div className={`bg-gradient-to-br ${theme.hero} py-6 sm:py-8 flex justify-center`}>
-                                <span className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center">
-                                    {/* eslint-disable-next-line @next/next/no-img-element -- small local SVG, nothing to optimise */}
-                                    <img src={`/images/lesson/${picture}.svg`} alt="" className="w-20 h-20 sm:w-24 sm:h-24" />
-                                </span>
-                            </div>
-                        ) : (
-                            // Nothing on this card to picture, so the words get the room.
-                            <div className={`bg-gradient-to-br ${theme.hero} h-3`} />
-                        )}
-                        <div className="p-5 sm:p-8 text-center">
+                        {/* Listen sits with the picture, so it is never below the fold on a small phone. */}
+                        <div className={`bg-gradient-to-br ${theme.hero} py-3 sm:py-8 px-3 flex sm:flex-col items-center justify-center gap-4`}>
+                            <motion.span aria-hidden="true" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }} className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center text-5xl sm:text-7xl">
+                                {getConceptEmoji(step.sentence, taskData?.taskId)}
+                            </motion.span>
+                            <AudioPlayer
+                                text={step.sentence}
+                                lang={lang}
+                                label="Listen"
+                                autoPlay={read.auto}
+                                onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: step.i + 1 })}
+                                customClassName={`inline-flex items-center gap-2 min-h-12 px-6 rounded-full bg-white ${theme.text} border-2 ${theme.border} border-b-[5px] font-black text-lg active:translate-y-[3px] active:border-b-2`}
+                            />
+                        </div>
+                        <div className="p-4 sm:p-8 text-center">
                             <p className={isCode(step.sentence)
                                 ? 'whitespace-pre-wrap break-words rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50'
-                                : `font-black text-slate-800 leading-snug break-words whitespace-pre-line ${isYoung ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
+                                : `font-black text-slate-800 leading-snug break-words whitespace-pre-line ${step.sentence.length > 140 ? 'text-lg sm:text-2xl' : isYoung && step.sentence.length <= 80 ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
                                 <ReadAlong text={step.sentence} />
                             </p>
-                            <div className="mt-5 flex justify-center">
-                                <AudioPlayer
-                                    text={step.sentence}
-                                    lang={lang}
-                                    label="Listen"
-                                    autoPlay={read.auto}
-                                    onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: step.i + 1 })}
-                                    customClassName={`inline-flex items-center gap-2 min-h-12 px-6 rounded-full ${theme.soft} ${theme.text} border-2 ${theme.border} border-b-[5px] font-black text-lg active:translate-y-[3px] active:border-b-2`}
-                                />
-                            </div>
                         </div>
                     </motion.article>
                 </AnimatePresence>

@@ -55,8 +55,11 @@ export function Passage({ text, lang }) {
 // `labels` shows an option in another language; the option itself is still what's chosen.
 export function Options({ options, labels, correctAnswer, selected, answered, correct, reveal, lang, onSelect }) {
   const items = (options || []).filter(o => o !== null && o !== undefined && String(o).trim() !== '');
+  // Numbers and single words sit two to a row on phones too, so that all the
+  // answers stay above the bottom bar.
+  const short = items.every(o => (labels?.[o] || cleanLabel(o) || String(o)).length <= 6);
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className={`grid gap-3 ${short ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
       {items.map((option, index) => {
         const label = labels?.[option] || cleanLabel(option) || String(option);
         const isSelected = selected === option;
@@ -93,13 +96,13 @@ export function Options({ options, labels, correctAnswer, selected, answered, co
 // Tap each object to count it, then pick the number.
 export function CountingObjects({ imageUrl, count, clicked, onToggle }) {
   return (
-    <div className="mb-5 flex justify-center gap-4 flex-wrap">
+    <div className="mb-3 sm:mb-5 flex justify-center gap-3 sm:gap-4 flex-wrap">
       {Array.from({ length: count }).map((_, i) => {
         const on = clicked.includes(i);
         return (
-          <motion.button key={i} type="button" aria-label={`Item ${i + 1}`} aria-pressed={on} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * 0.08, type: 'spring' }} whileTap={{ scale: 0.9 }} onClick={() => onToggle(i)} className="relative">
+          <motion.button key={i} type="button" aria-label={`Item ${i + 1}`} aria-pressed={on} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * 0.08, type: 'spring' }} whileTap={{ scale: 0.9 }} onClick={() => onToggle(i)} data-guide={i === 0 && !clicked.length ? `count-${imageUrl}-${count}` : undefined} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageUrl} alt="" draggable={false} className={`h-24 w-24 sm:h-32 sm:w-32 object-contain transition ${on ? 'opacity-50 saturate-50' : 'drop-shadow-lg'}`} />
+            <img src={imageUrl} alt="" draggable={false} className={`${count > 8 ? 'h-11 w-11' : 'h-16 w-16'} sm:h-32 sm:w-32 object-contain transition ${on ? 'opacity-50 saturate-50' : 'drop-shadow-lg'}`} />
             {on && (
               <span className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center font-black">
                 {clicked.indexOf(i) + 1 || <FaCheck />}

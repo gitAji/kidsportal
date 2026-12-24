@@ -7,6 +7,7 @@ import { ChildThemeProvider } from "../providers/ChildThemeProvider";
 import { themeIdFor } from "../utils/kidProfile";
 import { LanguageProvider } from "../providers/LanguageProvider";
 import LearningGate from "../components/child/LearningGate";
+import GuideHand from "../components/learn/GuideHand";
 
 function LearningZoneCore({ children }) {
     const { childUser } = useChild(); // Now gets user from context
@@ -27,11 +28,12 @@ function LearningZoneCore({ children }) {
                 
                 <div className="relative z-10 flex flex-col min-h-screen w-full">
                   <ChildLearningZoneHeader />
-                  <main className="flex-grow p-2 sm:p-4 md:p-6 pb-24 sm:pb-28">
+                  <main className="flex-grow px-2 pt-2 sm:px-4 sm:pt-4 md:px-6 md:pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
                       <LearningGate>{children}</LearningGate>
                   </main>
                   <BottomNav />
                 </div>
+                <GuideHand childUser={childUser} />
             </div>
         </ChildThemeProvider>
     );
