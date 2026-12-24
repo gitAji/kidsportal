@@ -1,6 +1,15 @@
 // Dutch. The English text is the key; `node scripts/check-translations.mjs`
 // fails when a page translates something that is missing here.
 const nl = {
+    "Optional AI Tutor": "Optionele AI-tutor",
+    "A paid add-on: on any lesson, your child can ask for a simpler explanation, an example or a challenge question.": "Een betaalde uitbreiding: bij elke les kan je kind om een eenvoudigere uitleg, een voorbeeld of een uitdagende vraag vragen.",
+    "Adverts": "Advertenties",
+    "Learning tools for children, with the controls kept in your hands.": "Leermiddelen voor kinderen, met de regie in jouw handen.",
+    "Be one of our first 100 families and make learning an adventure.": "Wees een van onze eerste 100 gezinnen en maak van leren een avontuur.",
+    "Analysis and exam readiness (senior exam standard)": "Analyse en examenvoorbereiding (bovenbouwniveau)",
+    "Interactive lessons, quizzes and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.": "Interactieve lessen, quizzen en spelbeloningen — allemaal op een veilig platform zonder reclame, waar je kind elke dag naar uitkijkt.",
+    "Be one of our first 100 families": "Wees een van onze eerste 100 gezinnen",
+    "A safe, engaging, and ad-free learning platform built for kids aged 5–16.": "Een veilig, boeiend en reclamevrij leerplatform voor kinderen van 5 tot 16 jaar.",
     "Close": "Sluiten",
     "Welcome to WonderPupil": "Welkom bij WonderPupil",
     "Thanks for signing up. Add a learner from your dashboard to get started.": "Bedankt voor je aanmelding. Voeg vanaf je overzicht een leerling toe om te beginnen.",
