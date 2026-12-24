@@ -241,7 +241,10 @@ export default function SubjectLevelsPage() {
   const tests = useMemo(() => {
     const done = new Set(childStats?.completedTasks_list || []);
     const free = childUser?.sequentialProgression === false;
-    return assessmentsFor({ subjectId, levels }).map((test) => {
+    // Built-in levels only, the same ones the paper is made from: a bonus level
+    // added later must not lock a final that was already open.
+    const builtIn = dbData.grades.find(g => g.gradeId === childUser?.gradeId)?.subjects?.find(s => s.subjectId === subjectId);
+    return assessmentsFor(builtIn).map((test) => {
       const covered = new Set(test.levels.map(l => l.levelId));
       const mine = processedLevels.filter(l => covered.has(l.levelId));
       const left = mine.filter(l => !l.isCompleted).length;
@@ -254,7 +257,7 @@ export default function SubjectLevelsPage() {
         after: test.levels[test.levels.length - 1]?.moduleName || 'Standard Lessons',
       };
     });
-  }, [levels, processedLevels, childStats, subjectId, childUser]);
+  }, [processedLevels, childStats, subjectId, childUser]);
 
   const testCard = (test) => (
     <button
