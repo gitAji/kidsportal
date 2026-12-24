@@ -40,6 +40,9 @@ export async function POST(request) {
             const sent = await sendMail({
                 to,
                 subject: `${fresh} is your WonderPupil sign-in code`,
+                heading: 'Your sign-in code',
+                code: fresh,
+                action: null,
                 text: `Your sign-in code is ${fresh}. It works for 10 minutes.\n\nIf you did not try to sign in, change your password.`,
             });
             if (!sent) return fail('Email sending is not set up yet, so a code cannot be sent.', 503);
