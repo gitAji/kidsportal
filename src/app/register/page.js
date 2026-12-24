@@ -7,9 +7,11 @@ import { signUpWithEmail, signInWithGoogle } from "@/firebase/auth";
 import { auth } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
+import { useT } from '@/app/i18n';
 
 // Sign-up asks for as little as possible; the child is added on the next screen.
 export default function RegisterPage() {
+  const tr = useT();
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,36 +51,36 @@ export default function RegisterPage() {
     <AuthShell
       accent="blue"
       icon={<FaRocket />}
-      title="Create your free account"
-      subtitle="Set up your child in about a minute."
-      footer={<p>Already have an account? <Link href="/login" className={accentLink("blue")}>Parent log in</Link></p>}
+      title={tr("Create your free account")}
+      subtitle={tr("Set up your child in about a minute.")}
+      footer={<p>{tr("Already have an account?")}{' '}<Link href="/login" className={accentLink("blue")}>{tr("Parent log in")}</Link></p>}
     >
       {error === "TEACHER_PROHIBITED" ? (
-        <AuthNotice tone="warning" title="This is a teacher account">
-          <Link href="/teacher-admin/login" className="underline">Go to the teacher login</Link>
+        <AuthNotice tone="warning" title={tr("This is a teacher account")}>
+          <Link href="/teacher-admin/login" className="underline">{tr("Go to the teacher login")}</Link>
         </AuthNotice>
-      ) : error && <AuthNotice>{error}</AuthNotice>}
+      ) : error && <AuthNotice>{tr(error)}</AuthNotice>}
 
       <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading} />
-      <AuthDivider>or use email</AuthDivider>
+      <AuthDivider>{tr("or use email")}</AuthDivider>
       <form onSubmit={handleSubmit} className="space-y-4">
         <AuthField
-          label="Your name" id="name" autoComplete="name" required
+          label={tr("Your name")} id="name" autoComplete="name" required
           value={name} onChange={(e) => setName(e.target.value)}
         />
         <AuthField
-          label="Email" id="email" type="email" autoComplete="email" required
+          label={tr("Email")} id="email" type="email" autoComplete="email" required
           placeholder="parent@example.com" value={email} onChange={(e) => setEmail(e.target.value)}
         />
         <AuthField
-          label="Password" id="password" type="password" autoComplete="new-password" required minLength={6}
-          hint="At least 6 characters." value={password} onChange={(e) => setPassword(e.target.value)}
+          label={tr("Password")} id="password" type="password" autoComplete="new-password" required minLength={6}
+          hint={tr("At least 6 characters.")} value={password} onChange={(e) => setPassword(e.target.value)}
         />
-        <AuthButton busy={loading}>Create account</AuthButton>
+        <AuthButton busy={loading}>{tr("Create account")}</AuthButton>
       </form>
       <p className="mt-4 text-center text-xs text-slate-500">
-        By creating an account you agree to the <Link href="/terms" className="underline">Terms</Link> and{" "}
-        <Link href="/privacy" className="underline">Privacy Policy</Link>.
+        {tr("By creating an account you agree to the")}{' '}<Link href="/terms" className="underline">{tr("Terms")}</Link>{' '}{tr("and")}{" "}
+        <Link href="/privacy" className="underline">{tr("Privacy Policy")}</Link>.
       </p>
     </AuthShell>
   );

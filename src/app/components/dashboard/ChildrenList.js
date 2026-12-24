@@ -11,11 +11,14 @@ import { FaClock, FaTimes, FaPlus, FaLock } from 'react-icons/fa';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
 import { postJson } from '@/app/utils/apiClient';
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 // Shown on a child's card when they've hit their screen-time limit and
 // asked for more. A quick preset grant (or dismiss) is one click away —
 // no need to dig into that child's settings.
 function TimeRequestBanner({ child, onGrant, onDismiss }) {
+  const tr = useT();
   const [busy, setBusy] = useState(false);
 
   const handleGrant = async (minutes) => {
@@ -38,7 +41,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
     >
       <div className="flex items-center gap-2 mb-2">
         <FaClock className="text-amber-500 text-xs flex-shrink-0" />
-        <p className="text-sm font-bold text-amber-800">{child.name} is asking for more time</p>
+        <p className="text-sm font-bold text-amber-800">{child.name}{' '}{tr("is asking for more time")}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {[15, 30, 60].map((minutes) => (
@@ -49,7 +52,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
             onClick={() => handleGrant(minutes)}
             className="min-h-11 px-4 rounded-lg bg-amber-700 text-white text-sm font-bold hover:bg-amber-800 transition-colors disabled:opacity-50"
           >
-            +{minutes} min
+            +{minutes}{' '}{tr("min")}
           </button>
         ))}
         <button
@@ -58,7 +61,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
           onClick={() => onDismiss(child)}
           className="min-h-11 px-3 text-sm font-bold text-amber-800 transition-colors flex items-center gap-1 disabled:opacity-50"
         >
-          <FaTimes className="text-[10px]" /> Not now
+          <FaTimes className="text-[10px]" />{' '}{tr("Not now")}
         </button>
       </div>
     </motion.div>
@@ -73,6 +76,7 @@ function profile(snap, parentUid) {
 }
 
 const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
+  const tr = useT();
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -81,7 +85,7 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
   useEffect(() => {
     const fetchChildren = async () => {
       if (!auth.currentUser) {
-        setError("No user logged in.");
+        setError(msg("No user logged in."));
         setLoading(false);
         return;
       }
@@ -126,7 +130,7 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
         });
       } catch (err) {
         console.error("Error fetching children:", err);
-        setError("Failed to load children data.");
+        setError(msg("Failed to load children data."));
       } finally {
         setLoading(false);
       }
@@ -201,7 +205,7 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
   }
 
   if (error) {
-    return <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 font-bold text-red-700">{error}</p>;
+    return <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 font-bold text-red-700">{tr(error)}</p>;
   }
 
   return (
@@ -235,9 +239,9 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
         <span aria-hidden className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${atLimit ? 'bg-slate-100 text-slate-500' : 'bg-wp-blue/10 text-wp-blue'}`}>
           {atLimit ? <FaLock /> : <FaPlus />}
         </span>
-        <span className="text-base font-bold text-slate-900">Add another learner</span>
+        <span className="text-base font-bold text-slate-900">{tr("Add another learner")}</span>
         <span className="max-w-56 text-sm text-slate-500 md:max-w-none">
-          {atLimit ? `Your plan covers ${childLimit} learner${childLimit === 1 ? '' : 's'}.` : 'Each child gets their own sign-in and progress.'}
+          {atLimit ? tr(childLimit === 1 ? 'Your plan covers {count} learner.' : 'Your plan covers {count} learners.', { count: childLimit }) : tr("Each child gets their own sign-in and progress.")}
         </span>
       </button>
     </div>

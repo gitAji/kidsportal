@@ -5,6 +5,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { fetchAccountState } from "@/app/utils/accountStatus";
+import { useT } from '@/app/i18n';
 
 // Routes that require a logged-in parent account. /pricing is intentionally
 // excluded: it's linked from the public marketing site (CurriculumShowcase,
@@ -31,6 +32,7 @@ const WORKSPACE_PATHS = [
  * spinner until a client-side Firebase check resolves.
  */
 export default function ParentGuard({ children }) {
+  const tr = useT();
     const router = useRouter();
     const pathname = usePathname();
     const isWorkspace = WORKSPACE_PATHS.some(path => pathname?.startsWith(path));
@@ -87,7 +89,7 @@ export default function ParentGuard({ children }) {
             <div className="flex items-center justify-center min-h-screen bg-slate-50">
                 <div className="flex flex-col items-center gap-4">
                     <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-                    <p className="text-slate-500 font-bold animate-pulse text-sm uppercase tracking-widest">Verifying Parent Access...</p>
+                    <p className="text-slate-500 font-bold animate-pulse text-sm uppercase tracking-widest">{tr("Verifying Parent Access...")}</p>
                 </div>
             </div>
         );

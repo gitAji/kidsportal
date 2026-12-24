@@ -2,40 +2,43 @@
 import { useState, useEffect, useRef } from "react";
 import { FaGlobe, FaChevronDown } from "react-icons/fa";
 import { useConsent } from "../../utils/consent";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 const COUNTRIES = [
-  { code: "GLOBAL", name: "Global", currency: "USD", symbol: "$" },
-  { code: "US", name: "United States", currency: "USD", symbol: "$" },
-  { code: "GB", name: "United Kingdom", currency: "GBP", symbol: "£" },
-  { code: "CA", name: "Canada", currency: "CAD", symbol: "C$" },
-  { code: "AU", name: "Australia", currency: "AUD", symbol: "A$" },
-  { code: "IN", name: "India", currency: "INR", symbol: "₹" },
-  { code: "LK", name: "Sri Lanka", currency: "INR", symbol: "₹" },
-  { code: "AE", name: "UAE", currency: "AED", symbol: "د.إ" },
+  { code: "GLOBAL", name: msg("Global"), currency: "USD", symbol: "$" },
+  { code: "US", name: msg("United States"), currency: "USD", symbol: "$" },
+  { code: "GB", name: msg("United Kingdom"), currency: "GBP", symbol: "£" },
+  { code: "CA", name: msg("Canada"), currency: "CAD", symbol: "C$" },
+  { code: "AU", name: msg("Australia"), currency: "AUD", symbol: "A$" },
+  { code: "IN", name: msg("India"), currency: "INR", symbol: "₹" },
+  { code: "LK", name: msg("Sri Lanka"), currency: "INR", symbol: "₹" },
+  { code: "AE", name: msg("UAE"), currency: "AED", symbol: "د.إ" },
   
   // Scandinavia
-  { code: "NO", name: "Norway", currency: "NOK", symbol: "kr" },
-  { code: "SE", name: "Sweden", currency: "SEK", symbol: "kr" },
-  { code: "DK", name: "Denmark", currency: "DKK", symbol: "kr" },
-  { code: "FI", name: "Finland", currency: "EUR", symbol: "€" },
-  { code: "IS", name: "Iceland", currency: "ISK", symbol: "kr" },
+  { code: "NO", name: msg("Norway"), currency: "NOK", symbol: "kr" },
+  { code: "SE", name: msg("Sweden"), currency: "SEK", symbol: "kr" },
+  { code: "DK", name: msg("Denmark"), currency: "DKK", symbol: "kr" },
+  { code: "FI", name: msg("Finland"), currency: "EUR", symbol: "€" },
+  { code: "IS", name: msg("Iceland"), currency: "ISK", symbol: "kr" },
   
   // Europe
-  { code: "FR", name: "France", currency: "EUR", symbol: "€" },
-  { code: "DE", name: "Germany", currency: "EUR", symbol: "€" },
-  { code: "IT", name: "Italy", currency: "EUR", symbol: "€" },
-  { code: "ES", name: "Spain", currency: "EUR", symbol: "€" },
-  { code: "NL", name: "Netherlands", currency: "EUR", symbol: "€" },
-  { code: "BE", name: "Belgium", currency: "EUR", symbol: "€" },
-  { code: "AT", name: "Austria", currency: "EUR", symbol: "€" },
-  { code: "PT", name: "Portugal", currency: "EUR", symbol: "€" },
-  { code: "GR", name: "Greece", currency: "EUR", symbol: "€" },
-  { code: "IE", name: "Ireland", currency: "EUR", symbol: "€" },
-  { code: "CH", name: "Switzerland", currency: "CHF", symbol: "CHF" },
-  { code: "PL", name: "Poland", currency: "PLN", symbol: "zł" },
+  { code: "FR", name: msg("France"), currency: "EUR", symbol: "€" },
+  { code: "DE", name: msg("Germany"), currency: "EUR", symbol: "€" },
+  { code: "IT", name: msg("Italy"), currency: "EUR", symbol: "€" },
+  { code: "ES", name: msg("Spain"), currency: "EUR", symbol: "€" },
+  { code: "NL", name: msg("Netherlands"), currency: "EUR", symbol: "€" },
+  { code: "BE", name: msg("Belgium"), currency: "EUR", symbol: "€" },
+  { code: "AT", name: msg("Austria"), currency: "EUR", symbol: "€" },
+  { code: "PT", name: msg("Portugal"), currency: "EUR", symbol: "€" },
+  { code: "GR", name: msg("Greece"), currency: "EUR", symbol: "€" },
+  { code: "IE", name: msg("Ireland"), currency: "EUR", symbol: "€" },
+  { code: "CH", name: msg("Switzerland"), currency: "CHF", symbol: "CHF" },
+  { code: "PL", name: msg("Poland"), currency: "PLN", symbol: "zł" },
 ];
 
 export default function CountrySelector() {
+  const tr = useT();
   const [picked, setPicked] = useState(null);
   const [detected, setDetected] = useState(null);
   // The lookup sends the visitor's IP to a third party, so it needs consent.
@@ -84,7 +87,7 @@ export default function CountrySelector() {
         className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-xs font-semibold bg-slate-800/50 px-3 py-1.5 rounded-lg border border-slate-700/50"
       >
         <FaGlobe /> 
-        {selectedCountry.name} ({selectedCountry.currency})
+        {tr(selectedCountry.name)} ({selectedCountry.currency})
         <FaChevronDown className="text-[10px] ml-1 opacity-70" />
       </button>
 
@@ -98,7 +101,7 @@ export default function CountrySelector() {
                   className={`w-full text-left px-4 py-2 text-xs hover:bg-slate-700 transition-colors ${selectedCountry.code === country.code ? 'text-white font-bold bg-slate-700/50' : 'text-slate-400'}`}
                 >
                   <span className="inline-block w-6 text-slate-500">{country.symbol}</span>
-                  {country.name}
+                  {tr(country.name)}
                 </button>
               </li>
             ))}

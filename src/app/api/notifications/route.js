@@ -3,6 +3,7 @@ import { getVerifiedUid } from '@/lib/verifyAuth';
 import { claimOnce, notifyUser, notifyAdmins } from '@/lib/notify';
 import { safeErrorResponse } from '@/lib/apiError';
 import { notConfigured } from '@/lib/notConfigured';
+import { msg } from '@/app/i18n/msg';
 
 export const POST = async (req) => {
     try {
@@ -27,10 +28,10 @@ export const POST = async (req) => {
                 const isTeacher = !!user.email && (await adminDb.doc(`teachers/${user.email.toLowerCase()}`).get()).exists;
                 await Promise.all([
                     notifyUser(uid, {
-                        title: 'Welcome to WonderPupil',
+                        title: msg('Welcome to WonderPupil'),
                         message: isTeacher
                             ? 'We have your teacher application. We will review it before you can add content.'
-                            : 'Thanks for signing up. Add a learner from your dashboard to get started.',
+                            : msg('Thanks for signing up. Add a learner from your dashboard to get started.'),
                     }),
                     notifyAdmins(isTeacher
                         ? { title: 'New teacher application', message: `${user.email} applied to be a teacher and is waiting for approval.` }

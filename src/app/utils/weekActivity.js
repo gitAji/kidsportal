@@ -1,3 +1,5 @@
+import { translate } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 import { getDateKey, getWeekDateKeys } from './timeLimits';
 
 /**
@@ -24,4 +26,4 @@ export function weekActivity(child, now = new Date()) {
   return { days, today: week.indexOf(getDateKey(now)), count: finished.size, latest };
 }
 
-export const activities = (n) => `${n} ${n === 1 ? 'activity' : 'activities'}`;
+export const activities = (n) => translate(n === 1 ? msg('{count} activity') : msg('{count} activities'), { count: n });

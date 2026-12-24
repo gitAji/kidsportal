@@ -1,6 +1,8 @@
 "use client";
 import Link from 'next/link';
 import { FaShieldAlt, FaUserLock, FaDatabase, FaEye, FaHandshake, FaEdit, FaLock, FaGlobeEurope, FaCookieBite, FaBalanceScale } from 'react-icons/fa';
+import { useLocale } from '@/app/i18n';
+import PrivacyPageContentNb from './PrivacyPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight } from '../../components/pages/PageKit';
 
@@ -20,6 +22,8 @@ const CONTENTS = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const locale = useLocale();
+  if (locale === 'nb') return <PrivacyPageContentNb />;
   return (
     <PageShell
       current="/privacy"

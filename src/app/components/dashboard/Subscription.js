@@ -6,11 +6,13 @@ import Link from 'next/link';
 import { FaCrown, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
 import { SHELL } from './LearnerCard';
+import { useT, dateLocale } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 function formatDate(ts) {
   if (!ts) return "—";
   const d = ts.toDate ? ts.toDate() : new Date(ts);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString(dateLocale(), { day: "numeric", month: "short", year: "numeric" });
 }
 
 function daysLeft(ts) {
@@ -21,14 +23,15 @@ function daysLeft(ts) {
 
 function getPlanLabel(plan) {
   switch (plan) {
-    case 'premium_monthly': return "Premium Monthly";
-    case 'premium_yearly': return "Premium Yearly";
-    case 'trial': return "Free Trial";
-    default: return "Free";
+    case 'premium_monthly': return msg("Premium Monthly");
+    case 'premium_yearly': return msg("Premium Yearly");
+    case 'trial': return msg("Free Trial");
+    default: return msg("Free");
   }
 }
 
 const Subscription = () => {
+  const tr = useT();
   const [sub, setSub] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -56,24 +59,24 @@ const Subscription = () => {
 
   const endsSoon = isTrial && isActive && days !== null && days <= 7;
   return (
-    <section aria-label="Subscription" className={`flex flex-wrap items-center gap-3 p-4 sm:px-5 ${SHELL}`}>
+    <section aria-label={tr("Subscription")} className={`flex flex-wrap items-center gap-3 p-4 sm:px-5 ${SHELL}`}>
       <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50 text-wp-amber">
         {isExpired || endsSoon ? <FaExclamationTriangle /> : <FaCrown />}
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-base font-bold leading-tight text-slate-900">
-          {isPaid ? getPlanLabel(sub?.plan) : (isStripeSubscription ? 'Premium Trial' : 'Free Trial')}
+          {isPaid ? tr(getPlanLabel(sub?.plan)) : (isStripeSubscription ? tr("Premium Trial") : tr("Free Trial"))}
         </p>
         <p className={`text-sm ${isExpired || endsSoon ? 'font-semibold text-wp-red' : 'text-slate-500'}`}>
           {endsSoon
-            ? `Your free trial ends in ${days} day${days !== 1 ? 's' : ''}.`
+            ? tr(days === 1 ? 'Your free trial ends in {days} day.' : 'Your free trial ends in {days} days.', { days })
             : isActive
-              ? `${isPaid ? 'Renews' : 'Ends'} ${formatDate(sub?.currentPeriodEnd)}`
-              : `Expired ${formatDate(sub?.currentPeriodEnd)}`}
+              ? tr(isPaid ? 'Renews {date}' : 'Ends {date}', { date: formatDate(sub?.currentPeriodEnd) })
+              : tr('Expired {date}', { date: formatDate(sub?.currentPeriodEnd) })}
         </p>
       </div>
       <Link href="/billing" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold !text-slate-700 transition-colors hover:bg-slate-50">
-        {isExpired ? 'Renew now' : isPaid ? 'Manage billing' : 'Upgrade to Premium'}
+        {isExpired ? tr("Renew now") : isPaid ? tr("Manage billing") : tr("Upgrade to Premium")}
         <FaArrowRight aria-hidden className="text-xs" />
       </Link>
     </section>

@@ -2,8 +2,10 @@
 import { useEffect, useRef } from "react";
 import { FaTimes } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { useT } from '@/app/i18n';
 
 export default function RightSidePanel({ children, isOpen, onClose, panelName }) {
+  const tr = useT();
   const panelRef = useRef(null);
 
   // Close on escape key
@@ -41,7 +43,7 @@ export default function RightSidePanel({ children, isOpen, onClose, panelName })
             <button
               className="absolute top-6 right-8 w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-md border border-slate-100 text-slate-400 hover:text-red-500 hover:border-red-100 hover:shadow-lg hover:scale-105 transition-all z-[1001] flex items-center justify-center shadow-sm"
               onClick={onClose}
-              aria-label="Close Panel"
+              aria-label={tr("Close Panel")}
             >
               <FaTimes size={20} />
             </button>

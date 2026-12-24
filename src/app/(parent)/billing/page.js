@@ -13,12 +13,14 @@ import { collection, query, orderBy, limit } from "firebase/firestore";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
 import { postJson } from "@/app/utils/apiClient";
+import { useT, dateLocale } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 // ── Helpers ────────────────────────────────────────────────────────
 function formatDate(ts) {
     if (!ts) return "—";
     const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    return d.toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 function daysLeft(ts) {
@@ -30,13 +32,13 @@ function daysLeft(ts) {
 function getPlanInfo(plan) {
     switch (plan) {
         case "premium_monthly":
-            return { label: "Premium Monthly", cycle: "Monthly", children: 4, color: "blue" };
+            return { label: msg("Premium Monthly"), cycle: msg("Monthly"), children: 4, color: "blue" };
         case "premium_yearly":
-            return { label: "Premium Yearly", cycle: "Yearly", children: 4, color: "indigo" };
+            return { label: msg("Premium Yearly"), cycle: msg("Yearly"), children: 4, color: "indigo" };
         case "trial":
-            return { label: "Free Trial", cycle: "Trial", children: 2, color: "amber" };
+            return { label: msg("Free Trial"), cycle: msg("Trial"), children: 2, color: "amber" };
         default:
-            return { label: "Free", cycle: "—", children: 2, color: "slate" };
+            return { label: msg("Free"), cycle: "—", children: 2, color: "slate" };
     }
 }
 
@@ -62,6 +64,7 @@ function BillingRow({ icon, label, value, valueClass = "text-slate-800" }) {
 
 // ── Main Page ──────────────────────────────────────────────────────
 export default function BillingPage() {
+  const tr = useT();
     const [sub, setSub] = useState(null);
     const [loading, setLoading] = useState(true);
     const [portalLoading, setPortalLoading] = useState(false);
@@ -85,11 +88,11 @@ export default function BillingPage() {
                 body: JSON.stringify({ uid: auth.currentUser?.uid }),
             });
             const data = await res.json();
-            if (!data.success) alert(data.error || "Sync failed.");
+            if (!data.success) alert(tr(data.error || msg("Sync failed.")));
             await loadBilling();
         } catch (err) {
             console.error("Sync error:", err);
-            alert("Network error during sync.");
+            alert(tr("Network error during sync."));
         } finally {
             setSyncing(false);
         }
@@ -138,9 +141,9 @@ export default function BillingPage() {
             });
             const data = await res.json();
             if (data.url) window.location.href = data.url;
-            else setPortalError(data.error || "Could not open billing portal.");
+            else setPortalError(data.error || msg("Could not open billing portal."));
         } catch {
-            setPortalError("Network error. Please try again.");
+            setPortalError(msg("Network error. Please try again."));
         } finally {
             setPortalLoading(false);
         }
@@ -176,13 +179,13 @@ export default function BillingPage() {
             <div className="bg-white border-b border-slate-100 px-8 py-6">
                 <div className="max-w-3xl mx-auto flex items-center justify-between">
                     <div>
-                        <h1 className="text-xl font-black text-slate-800 tracking-tight">Billing & Subscription</h1>
-                        <p className="text-sm text-slate-400 font-medium mt-0.5">Manage your family&apos;s membership and billing history</p>
+                        <h1 className="text-xl font-black text-slate-800 tracking-tight">{tr("Billing & Subscription")}</h1>
+                        <p className="text-sm text-slate-400 font-medium mt-0.5">{tr("Manage your family's membership and billing history")}</p>
                     </div>
                     <button
                         onClick={syncWithStripe}
                         disabled={syncing || loading}
-                        title="Sync with Stripe"
+                        title={tr("Sync with Stripe")}
                         className={`p-3 rounded-xl border border-slate-100 text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all ${syncing ? 'animate-spin' : ''}`}
                     >
                         <FaSyncAlt className="text-sm" />
@@ -205,8 +208,8 @@ export default function BillingPage() {
                                     <FaCrown />
                                 </div>
                                 <div>
-                                    <h2 className="text-base font-black text-slate-800">{granted ? "Premium (free access)" : planInfo.label}</h2>
-                                    <p className="text-xs text-slate-400 font-medium mt-0.5">Up to {granted ? 4 : planInfo.children} children accounts</p>
+                                    <h2 className="text-base font-black text-slate-800">{granted ? tr("Premium (free access)") : tr(planInfo.label)}</h2>
+                                    <p className="text-xs text-slate-400 font-medium mt-0.5">{tr("Up to")}{' '}{granted ? 4 : planInfo.children}{' '}{tr("children accounts")}</p>
                                 </div>
                             </div>
                             <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${isActive && isPaid ? "bg-green-100 text-green-600" :
@@ -214,43 +217,43 @@ export default function BillingPage() {
                                     isExpired ? "bg-red-100 text-red-500" :
                                         "bg-slate-100 text-slate-400"
                                 }`}>
-                                {granted ? "Active" : isExpired ? "Expired" : isActive ? "Active" : sub?.status || "—"}
+                                {granted ? tr("Active") : isExpired ? tr("Expired") : isActive ? tr("Active") : sub?.status || "—"}
                             </span>
                         </div>
 
                         <div className="divide-y divide-slate-50">
-                            {promo && <BillingRow icon={<FaCheckCircle />} label="Promo code" value={promo.code} valueClass="text-green-600" />}
+                            {promo && <BillingRow icon={<FaCheckCircle />} label={tr("Promo code")} value={promo.code} valueClass="text-green-600" />}
                             {!granted && <>
-                            <BillingRow icon={<FaSyncAlt />} label="Billing cycle" value={planInfo.cycle} />
+                            <BillingRow icon={<FaSyncAlt />} label={tr("Billing cycle")} value={tr(planInfo.cycle)} />
                             <BillingRow
                                 icon={<FaCalendarAlt />}
-                                label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? "Renews on" : "Next payment") : "Expires on"}
+                                label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? tr("Renews on") : tr("Next payment")) : tr("Expires on")}
                                 value={formatDate(sub?.currentPeriodEnd || (billing?.access === "paid" && billing.renewsAt))}
                                 valueClass={isExpired ? "text-red-500" : "text-slate-800"}
                             />
                             {isPaid && (
                                 <BillingRow
                                     icon={<FaCheckCircle />}
-                                    label="Status"
-                                    value={isActive ? "Subscription active" : "Subscription inactive"}
+                                    label={tr("Status")}
+                                    value={isActive ? tr("Subscription active") : tr("Subscription inactive")}
                                     valueClass={isActive ? "text-green-600" : "text-red-500"}
                                 />
                             )}
                             </>}
-                            {granted && <BillingRow icon={<FaCheckCircle />} label="To pay" value="Nothing" valueClass="text-green-600" />}
+                            {granted && <BillingRow icon={<FaCheckCircle />} label={tr("To pay")} value={tr("Nothing")} valueClass="text-green-600" />}
                         </div>
 
                         {!granted && isTrial && isActive && days !== null && days <= 10 && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-amber-50 border border-amber-100 rounded-xl text-xs font-bold text-amber-600">
                                 <FaExclamationTriangle className="flex-shrink-0" />
-                                Your free trial expires in {days} day{days !== 1 ? "s" : ""}.
+                                {tr("Your free trial expires in")}{' '}{days}{' '}{tr("day")}{days !== 1 ? "s" : ""}.
                             </div>
                         )}
 
                         {isExpired && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-red-50 border border-red-100 rounded-xl text-xs font-bold text-red-500">
                                 <FaExclamationTriangle className="flex-shrink-0" />
-                                Your plan has expired. Upgrade to restore access.
+                                {tr("Your plan has expired. Upgrade to restore access.")}
                             </div>
                         )}
                     </div>
@@ -265,27 +268,27 @@ export default function BillingPage() {
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
                         <FaCreditCard className="text-blue-400 text-base" />
-                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">How you pay</h2>
+                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("How you pay")}</h2>
                     </div>
                     <div className="p-6 space-y-4">
                         {granted && (
                             <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
-                                The WonderPupil team gave your family free premium access{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}. There is nothing to pay.
+                                {tr("The WonderPupil team gave your family free premium access")}{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}{tr(". There is nothing to pay.")}
                             </p>
                         )}
                         {promo && (
                             <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
-                                Promo code applied: {promo.label}{promo.free ? ". You are not being charged." : ""}
+                                {tr("Promo code applied:")}{' '}{promo.label}{promo.free ? tr(". You are not being charged.") : ""}
                             </p>
                         )}
                         {billing?.method && <p className="text-sm font-black text-slate-800">{billing.method}</p>}
                         {billing?.addOn && (billing.addOn.method || billing.addOn.promo) && (
                             <p className="text-sm font-medium text-slate-500">
-                                AI Tutor Pack: {[billing.addOn.method, billing.addOn.promo && `promo code ${billing.addOn.promo.label}`].filter(Boolean).join(", ")}
+                                {tr("AI Tutor Pack:")}{' '}{[billing.addOn.method, billing.addOn.promo && tr("promo code {code}", { code: billing.addOn.promo.label })].filter(Boolean).join(", ")}
                             </p>
                         )}
                         {billing?.method ? (
-                            isPaid && <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">Change payment method</button>
+                            isPaid && <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">{tr("Change payment method")}</button>
                         ) : granted || promo?.free ? null : cardLast4 ? (
                             <div className="flex items-center gap-5">
                                 <div className="w-16 h-10 bg-gradient-to-br from-slate-800 to-slate-700 rounded-lg flex items-end pb-1.5 px-2 shadow-md flex-shrink-0">
@@ -294,11 +297,11 @@ export default function BillingPage() {
                                     </div>
                                 </div>
                                 <div className="flex-grow">
-                                    <p className="text-sm font-black text-slate-800 capitalize">{cardBrand || "Card"} ending in {cardLast4}</p>
-                                    {cardExpiry && <p className="text-xs text-slate-400 font-medium mt-0.5">Expires {cardExpiry}</p>}
+                                    <p className="text-sm font-black text-slate-800 capitalize">{cardBrand || tr("Card")}{' '}{tr("ending in")}{' '}{cardLast4}</p>
+                                    {cardExpiry && <p className="text-xs text-slate-400 font-medium mt-0.5">{tr("Expires")}{' '}{cardExpiry}</p>}
                                 </div>
                                 {isPaid && (
-                                    <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">Update</button>
+                                    <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">{tr("Update")}</button>
                                 )}
                             </div>
                         ) : (
@@ -306,7 +309,7 @@ export default function BillingPage() {
                                 <div className="w-16 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
                                     <FaLock className="text-slate-300 text-lg" />
                                 </div>
-                                <p className="text-sm font-black text-slate-500">{billing?.access === "trial" ? "Free trial. Nothing has been charged." : "No card on file"}</p>
+                                <p className="text-sm font-black text-slate-500">{billing?.access === "trial" ? tr("Free trial. Nothing has been charged.") : tr("No card on file")}</p>
                             </div>
                         )}
                     </div>
@@ -321,7 +324,7 @@ export default function BillingPage() {
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
                         <FaFileInvoiceDollar className="text-green-400 text-base" />
-                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">Invoice History</h2>
+                        <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("Invoice History")}</h2>
                     </div>
                     <div className="p-6">
                         {paymentsLoading && !billing ? (
@@ -331,20 +334,20 @@ export default function BillingPage() {
                                 {history.map((p) => (
                                     <div key={p.id} className="flex items-center justify-between gap-3 py-4 border-b border-slate-50 last:border-0 px-2 -mx-2 rounded-xl hover:bg-slate-50 transition-all">
                                         <div>
-                                            <p className="text-base font-black text-slate-800">{p.currency} {p.amount.toFixed(2)}{p.status === "open" ? " (not paid yet)" : ""}</p>
-                                            <p className="text-xs text-slate-400 font-medium mt-0.5">{[p.date ? formatDate(p.date) : "Recent Payment", p.how].filter(Boolean).join(" · ")}</p>
-                                            {p.promo && <p className="text-xs text-green-600 font-bold mt-0.5">Promo code: {p.promo}</p>}
+                                            <p className="text-base font-black text-slate-800">{p.currency} {p.amount.toFixed(2)}{p.status === "open" ? tr(" (not paid yet)") : ""}</p>
+                                            <p className="text-xs text-slate-400 font-medium mt-0.5">{[p.date ? formatDate(p.date) : tr("Recent Payment"), p.how].filter(Boolean).join(" · ")}</p>
+                                            {p.promo && <p className="text-xs text-green-600 font-bold mt-0.5">{tr("Promo code:")}{' '}{p.promo}</p>}
                                         </div>
                                         {p.url && (
                                             <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-black transition-all">
-                                                View invoice <FaExternalLinkAlt className="text-[10px]" />
+                                                {tr("View invoice")}{' '}<FaExternalLinkAlt className="text-[10px]" />
                                             </a>
                                         )}
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <p className="text-xs text-slate-400 font-medium text-center py-4 italic">No invoices found</p>
+                            <p className="text-xs text-slate-400 font-medium text-center py-4 italic">{tr("No invoices found")}</p>
                         )}
                     </div>
                 </motion.div>
@@ -353,24 +356,24 @@ export default function BillingPage() {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="space-y-3">
                     {granted && !isPaid ? null : isPaid && isActive ? (
                         <button onClick={openPortal} disabled={portalLoading} className="w-full py-4 bg-blue-600 text-white text-sm font-black rounded-2xl hover:bg-blue-700 shadow-md shadow-blue-100 flex items-center justify-center gap-2">
-                            {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />} Manage Subscription
+                            {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />}{' '}{tr("Manage Subscription")}
                         </button>
                     ) : (
                         <a href="/pricing" className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-black rounded-2xl hover:scale-[1.01] shadow-lg shadow-blue-200 block text-center transition-all">
-                            {isExpired ? "Renew Subscription" : "Upgrade Plan"}
+                            {isExpired ? tr("Renew Subscription") : tr("Upgrade Plan")}
                         </a>
                     )}
                     <div className="flex items-center justify-center gap-2 text-slate-300">
                         <FaShieldAlt className="text-[10px]" />
-                        <p className="text-[10px] font-bold">Payments secured by Stripe</p>
+                        <p className="text-[10px] font-bold">{tr("Payments secured by Stripe")}</p>
                     </div>
-                    {portalError && <p className="text-xs text-red-500 font-bold text-center">{portalError}</p>}
+                    {portalError && <p className="text-xs text-red-500 font-bold text-center">{tr(portalError)}</p>}
                 </motion.div>
 
                 {isPaid && isActive && (
                     <div className="text-center pt-2">
                         <button onClick={openPortal} className="text-[11px] text-slate-300 hover:text-red-400 transition-colors underline underline-offset-4 decoration-dashed font-bold">
-                            Cancel membership
+                            {tr("Cancel membership")}
                         </button>
                     </div>
                 )}
