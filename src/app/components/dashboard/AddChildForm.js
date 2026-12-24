@@ -1,13 +1,14 @@
 import { postJson } from '@/app/utils/apiClient';
 import { GRADE_OPTIONS, gradeForAge, generatePassword } from '@/app/utils/childDefaults';
 import React, { useState, useEffect, useRef } from 'react';
-import { doc, getDoc, updateDoc, runTransaction } from 'firebase/firestore';
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { debounce } from 'lodash';
 import { motion } from 'framer-motion';
+import { cleanUsername, renameChild } from '@/app/utils/childUsername';
 
 const avatars = [
   { id: 'paw', label: 'Paw', icon: <FaPaw />, color: 'from-orange-400 to-red-400' },
@@ -52,7 +53,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       try {
         const usernameDoc = await getDoc(usernameDocRef);
         setUsernameStatus(
-          usernameDoc.exists()
+          usernameDoc.exists() && usernameDoc.data().childId !== currentChildToEdit?.id
             ? { status: 'taken', message: 'That username is taken. Try another.' }
             : { status: 'available', message: 'Username is free.' }
         );
@@ -110,23 +111,14 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
 
     try {
       let childRef;
-      let usernameDocRef = doc(db, 'child_usernames', username);
-
       if (childToEdit) {
         // Update existing
         childRef = doc(db, "users", parentUid, "children", childToEdit.id);
         const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, grade, username, avatar: selectedAvatar, sequentialProgression };
-        if (password) updates.password = password;
+        if (password.trim()) updates.password = password.trim();
 
         if (username !== childToEdit.username) {
-          const oldUsernameDocRef = doc(db, 'child_usernames', childToEdit.username);
-          await runTransaction(db, async (t) => {
-            const newUsernameDoc = await t.get(usernameDocRef);
-            if (newUsernameDoc.exists()) throw new Error("This username is already taken.");
-            t.delete(oldUsernameDocRef);
-            t.set(usernameDocRef, { parentUid, childId: childToEdit.id });
-            t.update(childRef, updates);
-          });
+          await renameChild(db, { parentUid, childId: childToEdit.id, childRef, from: childToEdit.username, to: username, updates });
         } else {
           await updateDoc(childRef, updates);
         }
@@ -232,7 +224,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
               <label htmlFor="childUsername" className={label}>Username</label>
               <div className="relative">
                 <input type="text" id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${input('childUsername')} pr-11`} value={username}
-                  onChange={(e) => { setUsername(e.target.value.toLowerCase().replace(/\s+/g, '')); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
+                  onChange={(e) => { setUsername(cleanUsername(e.target.value)); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
                 <span aria-hidden className="absolute right-4 top-1/2 -translate-y-1/2 text-lg">
                   {usernameStatus.status === 'checking' && <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />}
                   {usernameStatus.status === 'taken' && <FaTimesCircle className="text-rose-500" />}

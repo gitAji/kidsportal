@@ -19,6 +19,7 @@ export function useChild() {
 export function ChildProvider({ children }) {
   const [childUser, setChildUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [problem, setProblem] = useState('');
   const router = useRouter();
   const db = getFirestore(app);
 
@@ -115,6 +116,9 @@ export function ChildProvider({ children }) {
             } else {
               sessionStorage.setItem("childUser", JSON.stringify(storageData));
             }
+          } else if (response.status >= 500) {
+            const body = await response.json().catch(() => ({}));
+            setProblem(body.error && body.error !== 'Internal Server Error' ? body.error : 'Our server had a problem. Please try again.');
           } else {
             localStorage.removeItem("childUser");
             sessionStorage.removeItem("childUser");
@@ -129,9 +133,7 @@ export function ChildProvider({ children }) {
           }
         } catch (error) {
           console.error("Error fetching child/parent data for provider:", error);
-          localStorage.removeItem("childUser");
-          sessionStorage.removeItem("childUser");
-          router.push("/child-login");
+          setProblem("We couldn't reach the server. Check your connection and try again.");
         }
       } else {
         router.push("/child-login");
@@ -148,6 +150,16 @@ export function ChildProvider({ children }) {
         <div className="w-full max-w-4xl">
           <SkeletonLoader variant="page" />
         </div>
+      </div>
+    );
+  }
+
+  if (problem) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <h1 className="text-2xl font-black text-slate-800">We couldn&apos;t open your learning zone</h1>
+        <p role="alert" className="max-w-md font-semibold text-slate-600">{problem}</p>
+        <button type="button" onClick={() => window.location.reload()} className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700">Try again</button>
       </div>
     );
   }

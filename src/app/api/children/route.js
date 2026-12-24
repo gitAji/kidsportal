@@ -22,8 +22,8 @@ export async function POST(request) {
 
         const body = await request.json();
         const name = text(body.name);
-        const username = text(body.username);
-        const password = typeof body.password === 'string' ? body.password : '';
+        const username = text(body.username).toLowerCase().replace(/\s+/g, '');
+        const password = typeof body.password === 'string' ? body.password.trim() : '';
         if (!name || !username || username.includes('/') || !password) {
             return Response.json({ error: 'A name, username and password are required.' }, { status: 400 });
         }

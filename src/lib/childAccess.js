@@ -1,6 +1,7 @@
 import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { verifyChildToken } from '@/lib/childSession';
+import { notConfigured } from '@/lib/notConfigured';
 
 const isId = (v) => typeof v === 'string' && v.length > 0 && !v.includes('/');
 
@@ -11,7 +12,7 @@ const isId = (v) => typeof v === 'string' && v.length > 0 && !v.includes('/');
 export async function authorizeChild(request, parentUid, childId) {
     const deny = (error, status) => ({ denied: Response.json({ error }, { status }) });
     if (!isId(parentUid) || !isId(childId)) return deny('Invalid request.', 400);
-    if (!adminDb) return deny('Internal Server Error', 500);
+    if (!adminDb) return { denied: notConfigured('child access') };
 
     const isParent = (await getVerifiedUid(request)) === parentUid;
     if (!isParent && !verifyChildToken(request.headers.get('x-child-token'), parentUid, childId)) {

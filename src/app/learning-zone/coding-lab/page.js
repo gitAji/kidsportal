@@ -26,7 +26,7 @@ export default function CodingLabPage() {
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-16 right-[8%] text-violet-100 opacity-60 text-7xl rotate-12"><FaRobot /></div>
-        <div className="absolute bottom-16 left-[9%] text-cyan-100 opacity-60 text-7xl rotate-[-10deg] font-black">{'{ }'}</div>
+        <div className="absolute bottom-16 left-[9%] text-violet-100 opacity-60 text-7xl rotate-[-10deg] font-black">{'{ }'}</div>
       </div>
       <MinimalBackButton />
 
@@ -38,7 +38,7 @@ export default function CodingLabPage() {
         <div className="inline-flex items-center gap-2 bg-violet-100 text-violet-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
           <FaCode /> Build Lab
         </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600 drop-shadow-sm">
+        <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-purple-700 drop-shadow-sm">
           Snap Blocks, Build Things!
         </h1>
         <p className="text-slate-500 font-medium mt-3 max-w-xl mx-auto">

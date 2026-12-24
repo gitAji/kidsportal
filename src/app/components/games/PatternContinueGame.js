@@ -7,11 +7,14 @@ import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
+import ReadAlong from '../ui/ReadAlong';
+import { useAutoRead } from '../../utils/autoRead';
 
 // Shows a repeating/growing sequence as a row of tiles with one blank tile
 // at the end, then lets the kid tap an option to fill it in — tests
 // recognizing a pattern's rule and predicting what comes next.
 export default function PatternContinueGame({ game, onFinish, gradeId }) {
+  const read = useAutoRead();
   const { instruction, rounds } = game.data;
   const showVoice = isEarlyGrade(gradeId);
   const [roundIndex, setRoundIndex] = useState(0);
@@ -76,9 +79,9 @@ export default function PatternContinueGame({ game, onFinish, gradeId }) {
           {game.title} — {roundIndex + 1} / {rounds.length}
         </p>
         <div className="flex items-center justify-center gap-2 mb-8">
-          <p className="text-center text-slate-500 font-bold">{instruction}</p>
+          <p className="text-center text-slate-500 font-bold"><ReadAlong text={instruction} /></p>
           {showVoice && instruction && (
-            <AudioPlayer text={instruction} lang="en-GB" customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
+            <AudioPlayer text={instruction} lang="en-GB" autoPlay={read.auto} customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
           )}
         </div>
 

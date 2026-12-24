@@ -28,8 +28,9 @@ export default function SuperAdminGuard({ children }) {
 
             const email = user.email?.toLowerCase();
 
-            // Check if super admin by whitelist
-            if (SUPER_ADMIN_EMAILS.includes(email)) {
+            // Check if super admin by whitelist. The server only accepts a
+            // confirmed address, so don't open screens it will refuse.
+            if (user.emailVerified && SUPER_ADMIN_EMAILS.includes(email)) {
                 setAdminRoles(["super_admin"]);
                 setChecking(false);
                 return;

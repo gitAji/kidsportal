@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -61,7 +62,7 @@ export default function ClockExplorer({ times, onComplete }) {
   const isLastTime = timeIndex === TIMES.length - 1;
 
   useEffect(() => {
-    const timer = setTimeout(() => speak(`Let's read a clock! Tap the hour hand — the short, thick one.`), 300);
+    const timer = setTimeout(() => { if (autoReadNow()) speak(`Let's read a clock! Tap the hour hand — the short, thick one.`); }, 300);
     return () => clearTimeout(timer);
   }, [timeIndex]);
 

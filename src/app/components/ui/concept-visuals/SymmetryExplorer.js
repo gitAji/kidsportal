@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -65,7 +66,7 @@ export default function SymmetryExplorer({ shapes, onComplete }) {
   const isLast = index === SHAPES.length - 1;
 
   useEffect(() => {
-    const timer = setTimeout(() => speak(`Tap each line to find every line of symmetry on this ${shape.name.toLowerCase()}.`), 300);
+    const timer = setTimeout(() => { if (autoReadNow()) speak(`Tap each line to find every line of symmetry on this ${shape.name.toLowerCase()}.`); }, 300);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once per shape change
   }, [index]);

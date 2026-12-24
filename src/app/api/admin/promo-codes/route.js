@@ -7,8 +7,11 @@ import { NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
+import { adminDb } from '@/lib/firebaseAdmin';
 
 export async function GET(request) {
+    if (!adminDb) return notConfigured('admin/promo-codes');
     const admin = await verifySuperAdmin(request);
     if (!admin) {
         return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
@@ -44,6 +47,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+    if (!adminDb) return notConfigured('admin/promo-codes');
     const admin = await verifySuperAdmin(request);
     if (!admin) {
         return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });

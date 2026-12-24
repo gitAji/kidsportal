@@ -4,6 +4,7 @@ import { getVerifiedUid } from '@/lib/verifyAuth';
 import { verifyChildToken } from '@/lib/childSession';
 import { notifyUser } from '@/lib/notify';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 const MAX_LENGTH = 500;
 const CHILD_HOURLY_LIMIT = 30;
@@ -17,7 +18,7 @@ export const POST = async (req) => {
         if (!isId(parentUid) || !isId(childId) || !['parent', 'child'].includes(as) || !['list', 'unread', 'send'].includes(action)) {
             return Response.json({ error: 'Invalid request' }, { status: 400 });
         }
-        if (!adminDb) return Response.json({ error: 'Internal Server Error' }, { status: 500 });
+        if (!adminDb) return notConfigured('messages');
 
         const isParent = (await getVerifiedUid(req)) === parentUid;
         const isChild = as === 'child' && verifyChildToken(req.headers.get('x-child-token'), parentUid, childId);

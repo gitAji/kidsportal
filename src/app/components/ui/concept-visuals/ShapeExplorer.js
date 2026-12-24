@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 
 // Speaks a short phrase in a clear English voice — same "always en-GB,
 // never mismatched with translated text" rule established for AudioPlayer
@@ -52,7 +53,7 @@ export default function ShapeExplorer({ onComplete }) {
   const isLastShape = shapeIndex === SHAPES.length - 1;
 
   useEffect(() => {
-    const timer = setTimeout(() => speak(`Let's explore a ${shape.name}! Tap each side to count it.`), 300);
+    const timer = setTimeout(() => { if (autoReadNow()) speak(`Let's explore a ${shape.name}! Tap each side to count it.`); }, 300);
     return () => clearTimeout(timer);
   }, [shapeIndex, shape.name]);
 

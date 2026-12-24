@@ -7,6 +7,8 @@ import { FaCheckCircle } from 'react-icons/fa';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
+import ReadAlong from '../ui/ReadAlong';
+import { useAutoRead } from '../../utils/autoRead';
 
 // Fisher-Yates, same pattern used by the other game engines.
 function shuffle(arr) {
@@ -39,6 +41,7 @@ function DiagramShape({ shape }) {
 }
 
 export default function LabelDropGame({ game, onFinish, gradeId }) {
+  const read = useAutoRead();
   const { instruction, viewBox = '0 0 100 100', background, shapes = [], zones } = game.data;
   const showVoice = isEarlyGrade(gradeId);
 
@@ -138,9 +141,9 @@ export default function LabelDropGame({ game, onFinish, gradeId }) {
           {game.title} — {Object.keys(placed).length} / {zones.length} labelled
         </p>
         <div className="flex items-center justify-center gap-2 mb-6">
-          <p className="text-center text-slate-500 font-bold">{instruction}</p>
+          <p className="text-center text-slate-500 font-bold"><ReadAlong text={instruction} /></p>
           {showVoice && instruction && (
-            <AudioPlayer text={instruction} lang="en-GB" customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
+            <AudioPlayer text={instruction} lang="en-GB" autoPlay={read.auto} customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
           )}
         </div>
 

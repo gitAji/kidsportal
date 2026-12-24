@@ -7,7 +7,13 @@ const position = (l) => l.order ?? ((parseInt(l.levelId?.split('-').pop(), 10) |
 
 export const isBonusLevel = (l) => !!l?.isAiGenerated && l.order === undefined;
 
-export function mergeLevels(builtIn = [], saved = []) {
+// An old seed script saved ten filler maths levels per grade, all with the same
+// name. Nobody wrote them as lessons, so they must never hide the real ones.
+export const isPlaceholderLevel = (l) => l?.order === undefined
+  && /^Level \d+: (Foundational Math|Advanced Operators)$/.test(l?.levelName);
+
+export function mergeLevels(builtIn = [], savedDocs = []) {
+  const saved = savedDocs.filter(l => !isPlaceholderLevel(l));
   const ids = new Set(builtIn.map(l => l.levelId));
   const complete = saved.some(l => !isBonusLevel(l));
   const levels = complete ? [...saved] : [...builtIn, ...saved.filter(l => !ids.has(l.levelId))];

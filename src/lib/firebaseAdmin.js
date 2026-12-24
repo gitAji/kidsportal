@@ -5,16 +5,18 @@ import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 
+// Values pasted into a settings page often carry spaces or quotes.
+const setting = (name) => process.env[name]?.trim().replace(/^["']|["'],?$/g, '');
+
+/** The project the web app signs people into. Same default as src/firebase/config.js. */
+export const WEB_PROJECT_ID = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'kidsportal-afc7a';
+
 function initAdmin() {
     if (getApps().length > 0) return getApps()[0];
 
-    const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID;
-    const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL;
-    let privateKeyRaw = process.env.FIREBASE_ADMIN_PRIVATE_KEY;
-    if (privateKeyRaw && privateKeyRaw.startsWith('"') && privateKeyRaw.endsWith('"')) {
-        privateKeyRaw = privateKeyRaw.substring(1, privateKeyRaw.length - 1);
-    }
-    const privateKey = privateKeyRaw?.replace(/\\n/g, '\n');
+    const projectId = setting('FIREBASE_ADMIN_PROJECT_ID');
+    const clientEmail = setting('FIREBASE_ADMIN_CLIENT_EMAIL');
+    const privateKey = setting('FIREBASE_ADMIN_PRIVATE_KEY')?.replace(/\\n/g, '\n');
 
     if (!projectId || !clientEmail || !privateKey ||
         clientEmail.startsWith('REPLACE') || privateKey.startsWith('REPLACE')) {
@@ -32,9 +34,21 @@ function initAdmin() {
         return null;
     }
 
-    return initializeApp({
-        credential: cert({ projectId, clientEmail, privateKey }),
-    });
+    // A key for another project can never work: every sign-in would be refused
+    // as if the password were wrong. Say the server is not set up instead.
+    if (projectId !== WEB_PROJECT_ID) {
+        console.error(`[Firebase Admin] The key is for project "${projectId}" but the app uses "${WEB_PROJECT_ID}".`);
+        return null;
+    }
+
+    try {
+        return initializeApp({
+            credential: cert({ projectId, clientEmail, privateKey }),
+        });
+    } catch (error) {
+        console.error('[Firebase Admin] The service account key could not be read:', error.message);
+        return null;
+    }
 }
 
 const app = initAdmin();

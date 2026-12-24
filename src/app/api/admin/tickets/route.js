@@ -4,13 +4,15 @@ import {
     cleanText, createTicket, replyToTicket, setTicketField, getTicket, ticketView, ticketLog, STATUSES, PRIORITIES,
 } from '@/lib/tickets';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 const bad = (error, status = 400) => Response.json({ error }, { status });
 
 export const POST = async (req) => {
     try {
+        if (!adminDb) return notConfigured('admin/tickets');
         const admin = await verifySuperAdmin(req);
-        if (!admin || !adminDb) return bad('Unauthorized.', 401);
+        if (!admin) return bad('Unauthorized.', 401);
         const body = await req.json();
 
         if (body.action === 'list') {
