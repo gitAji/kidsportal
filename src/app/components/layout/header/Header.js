@@ -157,8 +157,7 @@ export default function Header({
           <div className="container mx-auto px-4 py-2 flex flex-wrap justify-between items-center gap-x-4">
             <div className="flex items-center gap-4 sm:gap-6">
               <span className="flex items-center gap-1.5"><FaShieldAlt className="text-[10px]" />{' '}{tr("Safe & Ad-Free")}</span>
-              <span className="hidden sm:flex items-center gap-1.5"><span>🏅</span>{' '}{tr("Trusted by 10,000+ Families")}</span>
-              <span className="hidden md:flex items-center gap-1.5"><FaStar className="text-yellow-300 text-[10px]" />{' '}{tr("4.9 / 5 Rating")}</span>
+              <span className="hidden sm:flex items-center gap-1.5"><span>🌱</span>{' '}{tr("Be one of our first 100 families")}</span>
             </div>
             <div className="flex items-center gap-4">
               <Link href="/cookies" className="flex items-center gap-1.5 py-2 -my-2 !text-white hover:underline">

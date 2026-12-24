@@ -219,7 +219,7 @@ export default function HeroSection() {
                 <motion.p initial={false}
                   className="text-slate-500 text-base sm:text-lg font-medium max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed"
                 >
-                  {tr("Expert-designed curriculum, AI-guided tutoring, and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.")}
+                  {tr("Interactive lessons, quizzes and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.")}
                 </motion.p>
 
                 {/* Subject tabs */}
@@ -279,27 +279,11 @@ export default function HeroSection() {
 
                 <p className="mb-8 text-sm font-semibold text-slate-500">{tr("No credit card required")}</p>
 
-                {/* Social proof */}
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
-                  className="flex items-center justify-center lg:justify-start gap-3"
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
                 >
-                  <div className="flex -space-x-2 flex-shrink-0">
-                    {["🧒", "👦", "👧", "🧑"].map((e, i) => (
-                      <span key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-indigo-400 flex items-center justify-center text-sm border-2 border-white shadow-sm">
-                        {e}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="text-left">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-amber-400 text-sm tracking-tight">★★★★★</span>
-                      <span className="text-slate-700 font-bold text-sm">4.9/5</span>
-                    </div>
-                    <p className="text-slate-400 text-xs sm:text-sm font-medium">
-                      {tr("Trusted by")}{' '}<span className="font-bold text-slate-600">10,000+</span>{' '}{tr("happy families worldwide")}
-                    </p>
-                  </div>
-                </motion.div>
+                  <span aria-hidden="true">🌱</span> {tr("Be one of our first 100 families")}
+                </motion.p>
               </div>
 
               {/* Right: solar system animation filling the column, with the
