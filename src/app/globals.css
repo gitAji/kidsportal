@@ -195,3 +195,66 @@ button {
     animation: none;
   }
 }
+
+/* The heart over the "i" in the logo. It beats and sends up two small hearts
+   when the logo, or the link around it, is hovered or focused. */
+.kp-logo-heart {
+  position: absolute;
+  left: 50%;
+  top: -0.02em;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: -0.2em;
+  color: #f43f5e;
+}
+
+.kp-logo-heart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kp-logo-float {
+  opacity: 0;
+}
+
+:is(.kp-logo:hover, a:hover .kp-logo, a:focus-visible .kp-logo) .kp-logo-beat {
+  animation: kp-heartbeat 1.1s ease-in-out infinite;
+}
+
+:is(.kp-logo:hover, a:hover .kp-logo, a:focus-visible .kp-logo) .kp-logo-float {
+  animation: kp-heart-float 1.1s ease-out infinite;
+  --drift: -0.45em;
+}
+
+:is(.kp-logo:hover, a:hover .kp-logo, a:focus-visible .kp-logo) .kp-logo-float + .kp-logo-float {
+  animation-delay: 0.45s;
+  --drift: 0.45em;
+}
+
+@keyframes kp-heartbeat {
+  0%, 45%, 100% { transform: scale(1); }
+  15% { transform: scale(1.45); }
+  30% { transform: scale(1.15); }
+}
+
+@keyframes kp-heart-float {
+  from { opacity: 0.9; transform: translate(0, 0) scale(0.6); }
+  to { opacity: 0; transform: translate(var(--drift), -0.75em) scale(0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-logo-beat {
+    transition: none;
+  }
+
+  :is(.kp-logo:hover, a:hover .kp-logo, a:focus-visible .kp-logo) .kp-logo-beat {
+    animation: none;
+    transform: scale(1.3);
+  }
+
+  :is(.kp-logo:hover, a:hover .kp-logo, a:focus-visible .kp-logo) .kp-logo-float {
+    animation: none;
+  }
+}

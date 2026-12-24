@@ -22,6 +22,7 @@ import {
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
+import Logo from "@/app/components/ui/Logo";
 
 const menuItems = [
     { name: "Dashboard", icon: <FaHome />, path: "/dashboard" },
@@ -75,14 +76,7 @@ export default function ParentSidebar() {
                                 className="flex items-center gap-3"
                             >
                                 <div className="p-2 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
-                                    <Image
-                                        src="/logo-horizontal.png"
-                                        alt="WonderPupil"
-                                        width={173}
-                                        height={32}
-                                        className="w-auto h-8 object-contain"
-                                        priority
-                                    />
+                                    <Logo className="text-xl" priority />
                                 </div>
                             </motion.div>
                         ) : (

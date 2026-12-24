@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { doc, getDoc } from "firebase/firestore";
 import { app } from "../../../firebase/config";
 import { getFirestore } from "firebase/firestore";
-import Image from 'next/image';
+import Logo from "@/app/components/ui/Logo";
 
 export default function ChildLoginForm() {
   const db = getFirestore(app);
@@ -77,7 +77,7 @@ export default function ChildLoginForm() {
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-200 to-cyan-200 p-4">
       <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-2xl shadow-xl transform transition-all duration-300 hover:scale-105">
         <div className="text-center mb-6">
-          <Image src="/logo.png" alt="Logo" width={60} height={60} className="mx-auto mb-4" />
+          <div className="mb-4"><Logo className="text-2xl" /></div>
           <h1 className="text-4xl font-extrabold text-center text-gray-800">
             Student Login
           </h1>
