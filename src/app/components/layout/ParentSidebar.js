@@ -25,6 +25,7 @@ import { signOut } from "firebase/auth";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
+import Logo from "@/app/components/ui/Logo";
 
 const menuItems = [
     { name: msg("Dashboard"), icon: <FaHome />, path: "/dashboard" },
@@ -79,14 +80,7 @@ export default function ParentSidebar() {
                                 className="flex items-center gap-3"
                             >
                                 <div className="p-2 bg-slate-50 rounded-xl group-hover:bg-blue-50 transition-colors">
-                                    <Image
-                                        src="/logo-horizontal.png"
-                                        alt="WonderPupil"
-                                        width={173}
-                                        height={32}
-                                        className="w-auto h-8 object-contain"
-                                        priority
-                                    />
+                                    <Logo className="text-xl" priority />
                                 </div>
                             </motion.div>
                         ) : (

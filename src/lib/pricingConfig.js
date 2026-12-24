@@ -8,17 +8,17 @@ import { msg } from '../app/i18n/msg';
  * All others are displayed for convenience but charged in USD.
  */
 export const CURRENCY_PRICES = {
-    USD: { symbol: "$", monthly: "$5.49", yearly: "$49", flag: "🇺🇸", name: msg("US Dollar") },
+    USD: { symbol: "$", monthly: "$7.99", yearly: "$49", flag: "🇺🇸", name: msg("US Dollar") },
     EUR: { symbol: "€", monthly: "€4.99", yearly: "€44.99", flag: "🇪🇺", name: msg("Euro") },
     GBP: { symbol: "£", monthly: "£4.29", yearly: "£38.99", flag: "🇬🇧", name: msg("British Pound") },
     NOK: { symbol: "kr", monthly: "kr 59", yearly: "kr 539", flag: "🇳🇴", name: msg("Norwegian Krone") },
     SEK: { symbol: "kr", monthly: "kr 59", yearly: "kr 539", flag: "🇸🇪", name: msg("Swedish Krona") },
     DKK: { symbol: "kr", monthly: "kr 39", yearly: "kr 359", flag: "🇩🇰", name: msg("Danish Krone") },
     // Display-only — charged in USD via Stripe
-    AED: { symbol: "د.إ", monthly: "د.إ 20.15", yearly: "د.إ 179.95", flag: "🇦🇪", name: msg("UAE Dirham") },
-    AUD: { symbol: "A$", monthly: "A$8.50", yearly: "A$75.90", flag: "🇦🇺", name: msg("Australian Dollar") },
-    CAD: { symbol: "C$", monthly: "C$7.45", yearly: "C$66.70", flag: "🇨🇦", name: msg("Canadian Dollar") },
-    CHF: { symbol: "Fr", monthly: "Fr 4.85", yearly: "Fr 43.10", flag: "🇨🇭", name: msg("Swiss Franc") },
+    AED: { symbol: "د.إ", monthly: "د.إ 29.35", yearly: "د.إ 179.95", flag: "🇦🇪", name: msg("UAE Dirham") },
+    AUD: { symbol: "A$", monthly: "A$12.35", yearly: "A$75.90", flag: "🇦🇺", name: msg("Australian Dollar") },
+    CAD: { symbol: "C$", monthly: "C$10.85", yearly: "C$66.70", flag: "🇨🇦", name: msg("Canadian Dollar") },
+    CHF: { symbol: "Fr", monthly: "Fr 7.05", yearly: "Fr 43.10", flag: "🇨🇭", name: msg("Swiss Franc") },
 };
 
 /** Currencies that have dedicated Stripe Price IDs (charged natively). */

@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
+import Logo from "@/app/components/ui/Logo";
 
 // One look for every sign-in and sign-up screen. Only the accent colour and
 // the icon change between parents, students, teachers and admins.
@@ -54,8 +54,8 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <Link href="/" className="relative block h-11 w-full max-w-60">
-          <Image src="/logo-horizontal.png" alt={tr("WonderPupil home")} fill sizes="240px" className="object-contain object-left" priority />
+        <Link href="/" aria-label={tr("WonderPupil home")} className="py-1">
+          <Logo className="text-xl sm:text-2xl" priority />
         </Link>
         <nav className="flex items-center gap-3 sm:gap-4">
           <LanguageSwitch />

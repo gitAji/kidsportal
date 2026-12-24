@@ -15,6 +15,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
+import Logo from "@/app/components/ui/Logo";
 
 export default function Header({
   setIsHowItWorksOpen,
@@ -129,7 +130,7 @@ export default function Header({
             >
               <div className="relative mb-8 flex justify-center">
                 <div className="w-24 h-24 bg-sky-100 rounded-full animate-pulse absolute blur-2xl opacity-50" />
-                <Image src="/logo-horizontal.png" alt="WonderPupil" width={259} height={48} className="relative z-10 w-auto h-12" />
+                <Logo className="relative z-10 text-3xl" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800 mb-2">{tr("Logging you out securely…")}</h2>
               <p className="text-slate-500 font-semibold uppercase tracking-[3px] text-xs">{tr("See you soon! 👋")}</p>
@@ -176,7 +177,7 @@ export default function Header({
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image src="/logo-horizontal.png" alt="WonderPupil" width={216} height={40} className="w-[min(10rem,35vw)] h-auto sm:w-auto sm:h-10 lg:h-7 xl:h-10 object-contain" priority />
+            <Logo className="text-[min(1.2rem,4.2vw)] sm:text-2xl lg:text-lg xl:text-2xl" priority />
           </Link>
 
           {/* Desktop links */}
@@ -316,7 +317,7 @@ export default function Header({
               {/* Drawer header */}
               <div className="flex justify-between items-center p-4 border-b border-slate-100">
                 <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                  <Image src="/logo-horizontal.png" alt="WonderPupil" width={173} height={32} className="w-auto h-8 object-contain" />
+                  <Logo className="text-xl" />
                 </Link>
                 <button
                   className="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all"
