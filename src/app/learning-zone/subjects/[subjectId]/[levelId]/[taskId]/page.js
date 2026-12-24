@@ -23,7 +23,7 @@ import MinimalBackButton from '../../../../../components/child/MinimalBackButton
 import { trackEvent } from '../../../../../utils/trackEvent';
 import { getNarrationLang } from '../../../../../utils/narrationLang';
 import { cleanLabel, isOpenAnswer, isRightAnswer } from '../../../../../utils/lessonText';
-import { isBonusLevel } from '../../../../../utils/levels';
+import { isBonusLevel, isPlaceholderLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
@@ -105,7 +105,7 @@ export default function TaskContentPage() {
         const { default: dbData } = await import('../../../../../data/db.json');
         const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
           ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
-        if (snap.exists() && !(builtIn && isBonusLevel(snap.data()))) {
+        if (snap.exists() && !isPlaceholderLevel(snap.data()) && !(builtIn && isBonusLevel(snap.data()))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
           if (found) {
