@@ -100,7 +100,7 @@ const ParentDashboard = () => {
             <DashboardHero eyebrow={greeting} title={name || 'Welcome back'} text={summary} />
             <NewNotifications />
             <section aria-labelledby="learners">
-              <h2 id="learners" className="mb-4 font-learn text-2xl font-extrabold text-wp-ink">Your learners</h2>
+              <h2 id="learners" className="mb-3 text-lg font-bold text-slate-900">Your learners</h2>
               <ChildrenList refreshKey={childrenRefreshKey} onAdd={addChild} atLimit={atChildLimit} childLimit={childLimit} />
             </section>
           </>
@@ -152,17 +152,17 @@ function NewNotifications() {
   return (
     <LiveNotifications
       render={(unread, markRead) => (
-        <section aria-label="New notifications" className={`flex flex-col gap-3 p-5 sm:flex-row sm:items-center ${SHELL}`}>
-          <span aria-hidden className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-wp-blue/10 text-xl text-wp-blue">
+        <section aria-label="New notifications" className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:px-5 ${SHELL}`}>
+          <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-wp-blue/10 text-wp-blue">
             <FaBell />
           </span>
           <ul className="min-w-0 flex-1 space-y-1">
             {unread.slice(0, 3).map((n) => (
-              <li key={n.id} className="text-sm font-extrabold text-wp-ink">{n.message}</li>
+              <li key={n.id} className="text-sm font-semibold text-slate-800">{n.message}</li>
             ))}
-            {unread.length > 3 && <li className="text-sm font-semibold text-slate-600">and {unread.length - 3} more</li>}
+            {unread.length > 3 && <li className="text-sm text-slate-500">and {unread.length - 3} more</li>}
           </ul>
-          <button type="button" onClick={markRead} className="min-h-11 flex-shrink-0 rounded-2xl bg-slate-100 px-5 text-sm font-extrabold text-wp-ink hover:bg-slate-200">
+          <button type="button" onClick={markRead} className="min-h-11 flex-shrink-0 rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">
             Mark as read
           </button>
         </section>

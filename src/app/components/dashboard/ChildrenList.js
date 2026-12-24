@@ -33,12 +33,12 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
       initial={{ opacity: 0, height: 0 }}
       animate={{ opacity: 1, height: 'auto' }}
       exit={{ opacity: 0, height: 0 }}
-      className="bg-amber-50 border border-amber-200 rounded-2xl p-4"
+      className="bg-amber-50 border border-amber-200 rounded-xl p-4"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-2 mb-2">
         <FaClock className="text-amber-500 text-xs flex-shrink-0" />
-        <p className="text-sm font-extrabold text-amber-800">{child.name} is asking for more time</p>
+        <p className="text-sm font-bold text-amber-800">{child.name} is asking for more time</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {[15, 30, 60].map((minutes) => (
@@ -47,7 +47,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
             type="button"
             disabled={busy}
             onClick={() => handleGrant(minutes)}
-            className="min-h-11 px-4 rounded-full bg-amber-700 text-white text-sm font-extrabold hover:bg-amber-800 transition-colors disabled:opacity-50"
+            className="min-h-11 px-4 rounded-lg bg-amber-700 text-white text-sm font-bold hover:bg-amber-800 transition-colors disabled:opacity-50"
           >
             +{minutes} min
           </button>
@@ -201,11 +201,11 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
   }
 
   if (error) {
-    return <p role="alert" className="rounded-3xl border-2 border-red-100 bg-red-50 p-6 font-bold text-red-700">{error}</p>;
+    return <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 font-bold text-red-700">{error}</p>;
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
       {children.map((child, index) => (
         <motion.div
           key={child.id}
@@ -230,13 +230,13 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
         type="button"
         onClick={onAdd}
         // Beside an odd card it fills the gap; after a full row it is a slim strip.
-        className={`flex min-h-48 flex-col items-center justify-center gap-3 rounded-[28px] border-2 border-dashed border-wp-ink/20 bg-white/60 p-6 text-center transition hover:border-wp-blue hover:bg-white ${children.length % 2 === 0 ? 'md:col-span-2 md:min-h-0 md:flex-row md:text-left' : ''}`}
+        className={`flex min-h-40 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 p-5 text-center transition-colors hover:border-wp-blue hover:bg-white ${children.length % 2 === 0 ? 'md:col-span-2 md:min-h-0 md:flex-row md:gap-3 md:text-left' : ''}`}
       >
-        <span aria-hidden className={`flex h-14 w-14 items-center justify-center rounded-full text-xl ${atLimit ? 'bg-slate-100 text-slate-500' : 'bg-wp-blue text-white'}`}>
+        <span aria-hidden className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${atLimit ? 'bg-slate-100 text-slate-500' : 'bg-wp-blue/10 text-wp-blue'}`}>
           {atLimit ? <FaLock /> : <FaPlus />}
         </span>
-        <span className="font-learn text-xl font-extrabold text-wp-ink">Add another learner</span>
-        <span className="max-w-56 text-sm font-semibold text-slate-600">
+        <span className="text-base font-bold text-slate-900">Add another learner</span>
+        <span className="max-w-56 text-sm text-slate-500 md:max-w-none">
           {atLimit ? `Your plan covers ${childLimit} learner${childLimit === 1 ? '' : 's'}.` : 'Each child gets their own sign-in and progress.'}
         </span>
       </button>

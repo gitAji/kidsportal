@@ -56,15 +56,15 @@ const Subscription = () => {
 
   const endsSoon = isTrial && isActive && days !== null && days <= 7;
   return (
-    <section aria-label="Subscription" className={`flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6 ${SHELL}`}>
-      <span aria-hidden className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-wp-sun/25 text-xl text-wp-amber">
+    <section aria-label="Subscription" className={`flex flex-wrap items-center gap-3 p-4 sm:px-5 ${SHELL}`}>
+      <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50 text-wp-amber">
         {isExpired || endsSoon ? <FaExclamationTriangle /> : <FaCrown />}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="font-learn text-lg font-extrabold leading-tight text-wp-ink">
+        <p className="text-base font-bold leading-tight text-slate-900">
           {isPaid ? getPlanLabel(sub?.plan) : (isStripeSubscription ? 'Premium Trial' : 'Free Trial')}
         </p>
-        <p className={`text-sm font-semibold ${isExpired || endsSoon ? 'text-wp-red' : 'text-slate-600'}`}>
+        <p className={`text-sm ${isExpired || endsSoon ? 'font-semibold text-wp-red' : 'text-slate-500'}`}>
           {endsSoon
             ? `Your free trial ends in ${days} day${days !== 1 ? 's' : ''}.`
             : isActive
@@ -72,7 +72,7 @@ const Subscription = () => {
               : `Expired ${formatDate(sub?.currentPeriodEnd)}`}
         </p>
       </div>
-      <Link href="/billing" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-wp-ink/15 px-6 text-sm font-extrabold !text-wp-ink transition-colors hover:border-wp-blue">
+      <Link href="/billing" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold !text-slate-700 transition-colors hover:bg-slate-50">
         {isExpired ? 'Renew now' : isPaid ? 'Manage billing' : 'Upgrade to Premium'}
         <FaArrowRight aria-hidden className="text-xs" />
       </Link>
