@@ -22,5 +22,5 @@ Nothing here has been checked by a teacher.
 
 ## Follow-up
 
-- Tamil Grades 4 to 9: the new lessons are shorter than the originals they replaced (mainly levels 1 to 10). Add the missing detail in Tamil and English, one grade at a time. Done: Grades 4, 5 and 10.
+- Tamil Grades 4 to 9: the new lessons are shorter than the originals they replaced (mainly levels 1 to 10). Add the missing detail in Tamil and English, one grade at a time. Done: Grades 4, 5, 6 and 10.
 - Done: the thin advanced-level lessons of Grades 4 to 10 in English, Maths, Science, Computer Science and Coding now have more detail and a worked example.
