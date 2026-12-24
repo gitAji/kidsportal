@@ -207,3 +207,33 @@ test('English chosen in a Tamil lesson is remembered for its quiz', async ({ pag
     await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
     await expect(page.locator('main h2').first()).toContainText('A question in English');
 });
+
+test('a speaker button shows that its audio is on the way', async ({ page }) => {
+    // A natural voice that answers only when the test lets it, with two seconds of silence.
+    const wav = Buffer.alloc(44 + 32_000);
+    wav.write('RIFF'); wav.writeUInt32LE(36 + 32_000, 4); wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16_000, 28); wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(32_000, 40);
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route(/\/api\/tts/, async (r) => {
+        if (!r.request().url().includes('t=')) return r.fulfill({ json: { available: true } });
+        await held;
+        return r.fulfill({ body: wav, contentType: 'audio/wav' });
+    });
+
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    // The last speaker belongs to an answer, which doesn't read itself out.
+    const speaker = page.locator('main button[aria-busy]').last();
+    await speaker.click();
+    await expect(speaker).toHaveAccessibleName('Loading audio');
+    await expect(speaker).toHaveAttribute('data-audio-loading', '');
+    await speaker.click(); // a second, impatient tap changes nothing
+    await expect(speaker).toHaveAccessibleName('Loading audio');
+
+    release();
+    await expect(speaker).toHaveAccessibleName('Stop audio');
+    await expect(speaker).not.toHaveAttribute('data-audio-loading');
+});
