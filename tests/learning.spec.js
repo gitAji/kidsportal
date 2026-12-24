@@ -126,13 +126,21 @@ test('the voice follows the language most of a line is written in', () => {
     ]);
 });
 
-// A Tamil class whose first quiz has no English of its own, so the translator is asked.
-const untranslated = db.grades.find((g) => g.subjects.some((s) => s.subjectId.startsWith('tamil')
-    && s.levels[0].tasks.every((t) => !t.en?.content && !t.questions?.some((q) => q.en))
-    && s.levels[0].tasks.find((t) => t.type === 'quiz').questions.every((q) => ['multiple-choice', 'identification'].includes(q.type))));
+// Every built-in Tamil class has its own English, so these tests serve one class
+// with the English taken out, and the translator has to be asked.
+const untranslated = structuredClone(db.grades.find((g) => g.gradeId === 'grade-10'));
+for (const task of untranslated.subjects.filter((s) => s.subjectId.startsWith('tamil'))
+    .flatMap((s) => s.levels).flatMap((l) => l.tasks)) {
+    delete task.en;
+    task.questions = task.questions?.filter((q) => ['multiple-choice', 'identification'].includes(q.type))
+        .map(({ en, ...q }) => q);
+}
+const serveUntranslated = (context) => context.route(`**/api/curriculum/${untranslated.gradeId}`,
+    (r) => r.fulfill({ json: untranslated }));
 const gradeName = `Grade ${untranslated.gradeId.split('-')[1]}`;
 
 test('a Tamil quiz can be shown in English and is still graded on the Tamil answer', async ({ page, context }) => {
+    await serveUntranslated(context);
     const subject = untranslated.subjects.find((s) => s.subjectId.startsWith('tamil'));
     const tamil = subject.levels[0].tasks.find((t) => t.type === 'quiz');
     // A stand-in translator that marks what it was given.
@@ -196,6 +204,7 @@ test('a Tamil quiz with its own English shows it without asking a translator', a
 });
 
 test('English chosen in a Tamil lesson is remembered for its quiz', async ({ page, context }) => {
+    await serveUntranslated(context);
     const subject = untranslated.subjects.find((s) => s.subjectId.startsWith('tamil'));
     const tasks = subject.levels[0].tasks;
     const open = (type) => page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tasks.find((t) => t.type === type).taskId}`);

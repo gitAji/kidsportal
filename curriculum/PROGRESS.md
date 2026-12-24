@@ -18,4 +18,8 @@ Nothing here has been checked by a teacher.
 | 7 | done | done | done (needs Tamil teacher) | done | done | done | – |
 | 8 | done | done | done (needs Tamil teacher) | done | done | done | – |
 | 9 | done | done | done | done | done | done | – |
-| 10 | done | done | to do | to do | to do | to do | – |
+| 10 | done | done | done | to do | to do | to do | – |
+
+## Follow-up
+
+- Tamil Grades 4 to 9: the new lessons are shorter than the originals they replaced (mainly levels 1 to 10). Add the missing detail in Tamil and English, one grade at a time. Grade 10 is done.
