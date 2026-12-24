@@ -27,7 +27,7 @@ const mixed = (list) => {
   return next;
 };
 
-export function MatchPairs({ pairs, onChange, answered, lang }) {
+export function MatchPairs({ pairs, onChange, answered, lang, hint = 'Tap one on the left, then its partner on the right.' }) {
   const [rights] = useState(() => mixed(pairs.map(p => p.right)));
   const [links, setLinks] = useState({}); // left position -> right text
   const [picked, setPicked] = useState(null); // { side: 'left' | 'right', key }
@@ -89,7 +89,7 @@ export function MatchPairs({ pairs, onChange, answered, lang }) {
 
   return (
     <div>
-      <p className="mb-3 font-bold text-slate-500">Tap one on the left, then its partner on the right.</p>
+      <p className="mb-3 font-bold text-slate-500">{hint}</p>
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-3 [&>*]:flex-1">{pairs.map((p, i) => tile('left', i, p.left))}</div>
         <div className="flex flex-col gap-3 [&>*]:flex-1">{rights.map(r => tile('right', r, r))}</div>
@@ -98,7 +98,7 @@ export function MatchPairs({ pairs, onChange, answered, lang }) {
   );
 }
 
-export function WordOrder({ words, onChange, answered, correct, lang }) {
+export function WordOrder({ words, onChange, answered, correct, lang, hint = 'Tap the words in order. Tap a word again to take it back.' }) {
   const [bank] = useState(() => mixed(words));
   const [placed, setPlaced] = useState([]); // positions in the bank, in sentence order
 
@@ -112,7 +112,7 @@ export function WordOrder({ words, onChange, answered, correct, lang }) {
 
   return (
     <div>
-      <p className="mb-3 font-bold text-slate-500">Tap the words in order. Tap a word again to take it back.</p>
+      <p className="mb-3 font-bold text-slate-500">{hint}</p>
       <div aria-label="Your sentence" role="group" className={`flex flex-wrap content-start gap-2 min-h-[8.5rem] rounded-3xl border-2 p-3 ${line}`}>
         {placed.map(i => (
           <button key={i} type="button" disabled={answered} onClick={() => update(placed.filter(n => n !== i))} className={`${TILE} ${PICKED}`}>

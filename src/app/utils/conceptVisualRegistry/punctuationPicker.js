@@ -49,9 +49,9 @@ const PUNCTUATION_TAMIL = [
 // examples since punctuation logic is language-universal, introducing no
 // translation risk.
 const PUNCTUATION_RULES = [
-  { prompt: 'Pick the mark that finishes this statement', sentence: 'The children are reading___', options: ['.', '?', '!'], correctIndex: 0 },
-  { prompt: 'Pick the mark that finishes this question', sentence: 'Where is the book___', options: ['.', '?', '!'], correctIndex: 1 },
-  { prompt: 'Pick the mark that separates these list items', sentence: 'I like rice___ dosa, and idli', options: [',', '.', '!'], correctIndex: 0 },
+  { prompt: 'Pick the mark that finishes this statement', sentence: 'குழந்தைகள் படிக்கிறார்கள்___', options: ['.', '?', '!'], correctIndex: 0 },
+  { prompt: 'Pick the mark that finishes this question', sentence: 'புத்தகம் எங்கே___', options: ['.', '?', '!'], correctIndex: 1 },
+  { prompt: 'Pick the mark that separates these list items', sentence: 'நான் மா___ பலா, வாழை வாங்கினேன்.', options: [',', '.', '!'], correctIndex: 0 },
 ];
 
 const entry = (rounds) => ({ Component: PunctuationPicker, props: { rounds } });
@@ -64,5 +64,5 @@ export default {
   'english-2-level-8-lesson': entry(APOSTROPHES_POSSESSION),
   'english-2-level-15-lesson': entry(COMMAS_IN_LISTS),
   'tamil-3-level-8-lesson': entryTamil(PUNCTUATION_TAMIL),
-  'tamil-4-level-22-lesson': entry(PUNCTUATION_RULES),
+  'tamil-4-level-22-lesson': entryTamil(PUNCTUATION_RULES),
 };

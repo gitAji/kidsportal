@@ -153,7 +153,7 @@ test('a Tamil quiz can be shown in English and is still graded on the Tamil answ
         JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId })), untranslated.gradeId);
     await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: gradeName } } }));
     await page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tamil.taskId}`);
-    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    await page.getByRole('button', { name: 'தொடங்கு' }).click({ timeout: 60_000 });
 
     // Tamil until the child asks for English.
     const heading = page.locator('main h2').first();
@@ -192,7 +192,7 @@ test('a Tamil quiz with its own English shows it without asking a translator', a
         JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-3' })));
     await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 3' } } }));
     await page.goto(`/learning-zone/subjects/${subject.subjectId}/${level.levelId}/${quiz.taskId}`);
-    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    await page.getByRole('button', { name: 'தொடங்கு' }).click({ timeout: 60_000 });
 
     const heading = page.locator('main h2').first();
     await expect(heading).toContainText(/[\u0B80-\u0BFF]/);
@@ -219,13 +219,39 @@ test('English chosen in a Tamil lesson is remembered for its quiz', async ({ pag
     await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: gradeName } } }));
 
     await open('lesson');
-    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    await page.getByRole('button', { name: 'பாடத்தைத் தொடங்கு' }).click({ timeout: 60_000 });
     await page.getByRole('button', { name: 'English' }).click();
     await expect(page.getByText('There are twelve vowels in Tamil.')).toBeVisible();
 
     await open('quiz');
     await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
     await expect(page.locator('main h2').first()).toContainText('A question in English');
+});
+
+test('the Tamil subject is in Tamil until the child asks for English', async ({ page }) => {
+    const tamil = /[\u0B80-\u0BFF]/;
+    for (const s of db.grades.flatMap((g) => g.subjects).filter((s) => s.subjectId.startsWith('tamil'))) {
+        for (const l of s.levels) {
+            expect(l.levelNameTa || l.levelName, l.levelId).toMatch(tamil);
+            expect(l.moduleNameTa, l.levelId).toMatch(tamil);
+            for (const t of l.tasks) expect(t.taskName, t.taskId).toMatch(tamil);
+        }
+    }
+
+    const subject = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const [first] = subject.levels;
+    const englishName = first.levelName.split(':').pop().trim();
+    await page.goto(`/learning-zone/subjects/${subject.subjectId}`);
+    await expect(page.getByText(first.levelNameTa, { exact: true })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText(englishName, { exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.getByText(englishName, { exact: true })).toBeVisible();
+
+    // The choice stays with the child on the next screen, and can be undone there.
+    await page.goto(`/learning-zone/subjects/${subject.subjectId}/${first.levelId}`);
+    await expect(page.getByRole('heading', { name: englishName })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole('button', { name: 'தமிழ்' }).click();
+    await expect(page.getByRole('heading', { name: first.levelNameTa })).toBeVisible();
 });
 
 test('a speaker button shows that its audio is on the way', async ({ page }) => {

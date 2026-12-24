@@ -307,21 +307,21 @@ const TELLING_TIME_3 = [
 // instead, so it's wired separately with different cards.
 const FESTIVALS_TRADITIONS = [
   { emoji: '🌾', word: 'பொங்கல்', meaning: 'A harvest festival giving thanks for a good crop (January)' },
-  { emoji: '🎉', word: 'Puthandu', meaning: 'Tamil New Year (usually April)' },
+  { emoji: '🎉', word: 'புத்தாண்டு', meaning: 'Tamil New Year (usually April)' },
   { emoji: '🪔', word: 'தீபாவளி', meaning: 'The festival of lights' },
 ];
 
 const SIMPLE_CONVERSATIONS = [
-  { emoji: '🤔', word: 'Eppadi irukeenga?', meaning: 'How are you?' },
-  { emoji: '😊', word: 'Nalla irukken', meaning: 'I am fine' },
-  { emoji: '🙋', word: 'Ungal peyar enna?', meaning: 'What is your name?' },
+  { emoji: '🤔', word: 'எப்படி இருக்கீங்க?', meaning: 'How are you?' },
+  { emoji: '😊', word: 'நல்லா இருக்கேன்', meaning: 'I am fine' },
+  { emoji: '🙋', word: 'உங்கள் பெயர் என்ன?', meaning: 'What is your name?' },
 ];
 
 const POSTPOSITIONS = [
-  { emoji: '⬆️', word: 'mael', meaning: 'On top of' },
-  { emoji: '⬇️', word: 'keezh', meaning: 'Under' },
-  { emoji: '📍', word: 'arugil', meaning: 'Near' },
-  { emoji: '🪑', word: 'measai mael', meaning: 'On top of the table' },
+  { emoji: '⬆️', word: 'மேல்', meaning: 'On top of' },
+  { emoji: '⬇️', word: 'கீழ்', meaning: 'Under' },
+  { emoji: '📍', word: 'அருகில்', meaning: 'Near' },
+  { emoji: '🪑', word: 'மேசை மேல்', meaning: 'On top of the table' },
 ];
 
 // --- Grade 4 additions ---
@@ -343,11 +343,11 @@ const COMPOUND_WORDS = [
 // Transliterated roman-script content, exactly as the lesson writes it —
 // no `lang: TA` since it isn't Tamil-script text for TTS to read.
 const QUESTION_WORDS = [
-  { emoji: '❓', word: 'enna', meaning: 'what', hint: "Used in 'Idhu enna?' (What is this?)" },
-  { emoji: '🙋', word: 'yaar', meaning: 'who', hint: "Used in 'Avar yaar?' (Who is he/she?)" },
-  { emoji: '📍', word: 'engae', meaning: 'where' },
-  { emoji: '⏰', word: 'eppo', meaning: 'when' },
-  { emoji: '🤷', word: 'yean', meaning: 'why' },
+  { emoji: '❓', word: 'என்ன', meaning: 'what', hint: "Used in 'இது என்ன?' (What is this?)" },
+  { emoji: '🙋', word: 'யார்', meaning: 'who', hint: "Used in 'அவர் யார்?' (Who is that?)" },
+  { emoji: '📍', word: 'எங்கே', meaning: 'where' },
+  { emoji: '⏰', word: 'எப்போது', meaning: 'when' },
+  { emoji: '🤷', word: 'ஏன்', meaning: 'why' },
 ];
 
 const NATURE_SEASONS = [
@@ -359,7 +359,6 @@ const NATURE_SEASONS = [
 ];
 
 const entry = (cards) => ({ Component: VocabFlashcards, props: { cards, lang: TA } });
-const entryNoLang = (cards) => ({ Component: VocabFlashcards, props: { cards } });
 
 export default {
   // Grade 1
@@ -408,6 +407,6 @@ export default {
   // Grade 4
   'tamil-4-level-4-lesson': entry(COMMON_EXPRESSIONS),
   'tamil-4-level-6-lesson': entry(COMPOUND_WORDS),
-  'tamil-4-level-14-lesson': entryNoLang(QUESTION_WORDS),
+  'tamil-4-level-14-lesson': entry(QUESTION_WORDS),
   'tamil-4-level-18-lesson': entry(NATURE_SEASONS),
 };

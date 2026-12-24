@@ -6,9 +6,11 @@ import LoadFailed from '../../../components/child/LoadFailed';
 import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { mergeLevels } from '../../../utils/levels';
-import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaLanguage, FaRandom, FaArrowRight } from 'react-icons/fa';
+import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaRandom, FaArrowRight } from 'react-icons/fa';
 import { useChild } from '../../../providers/ChildProvider';
-import { useLanguage } from '../../../providers/LanguageProvider';
+import { useSubjectWords } from '../../../utils/subjectWords';
+import { useEnglishChoice } from '../../../utils/tamilInEnglish';
+import TamilEnglishToggle from '../../../components/learn/TamilEnglishToggle';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
 import GrownUpUnlock from '../../../components/child/GrownUpUnlock';
 import { loadStats, saveStats } from '../../../utils/achievements';
@@ -50,10 +52,10 @@ function getBuildLab(subjectId) {
 // A level is the same three steps everywhere (see the level page).
 const STEP_NAMES = { lesson: 'Learn', quiz: 'Practise', exam: 'Exam' };
 
-function levelNames(level, index) {
-  const name = level.levelName || 'Untitled topic';
+function levelNames(level, index, words) {
+  const name = words.levelName(level) || 'Untitled topic';
   const at = name.indexOf(':');
-  return at === -1 ? [`Level ${index + 1}`, name] : [name.slice(0, at), name.slice(at + 1).trim()];
+  return at === -1 ? [words.say('Level {n}', { n: index + 1 }), name] : [name.slice(0, at), name.slice(at + 1).trim()];
 }
 
 // Fisher-Yates — used only to reorder the Replay Round view, never the
@@ -74,7 +76,6 @@ import { aiHeaders } from '../../../utils/apiClient';
 
 export default function SubjectLevelsPage() {
   const { childUser, setChildUser } = useChild();
-  const { t, language, toggleLanguage, languageLoaded } = useLanguage();
   const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [grade, setGrade] = useState(null); // the built-in lessons for this child's class
@@ -90,6 +91,10 @@ export default function SubjectLevelsPage() {
   const router = useRouter();
   const params = useParams();
   const { subjectId } = params;
+  const isTamil = /tamil/i.test(String(subjectId || ''));
+  const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
+  const words = useSubjectWords(isTamil, wantsEnglish);
+  const { say } = words;
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
   // Separated from the Firestore fetch so stats always update when the student
@@ -284,11 +289,11 @@ export default function SubjectLevelsPage() {
         {test.isLocked ? <FaLock aria-label="Locked" /> : test.isDone ? <FaCheck aria-label="Completed" /> : <FaTrophy aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-lg font-black leading-snug text-slate-800">{test.name}</span>
+        <span className="block text-lg font-black leading-snug text-slate-800">{say(test.name)}</span>
         <span className="block text-sm font-bold text-slate-600">
           {test.isLocked
-            ? (test.left > 0 ? `Finish ${test.left} more level${test.left === 1 ? '' : 's'} to open it` : 'Subscribe to unlock')
-            : test.isDone ? 'Done. You can take it again.' : test.kind === 'mid' ? 'Questions from the first half' : 'Questions from the whole subject'}
+            ? (test.left > 0 ? say(test.left === 1 ? 'Finish 1 more level to open it' : 'Finish {n} more levels to open it', { n: test.left }) : say('Subscribe to unlock'))
+            : say(test.isDone ? 'Done. You can take it again.' : test.kind === 'mid' ? 'Questions from the first half' : 'Questions from the whole subject')}
         </span>
       </span>
     </button>
@@ -410,10 +415,10 @@ export default function SubjectLevelsPage() {
             className="fixed bottom-28 inset-x-3 z-[350] max-w-md mx-auto flex items-center gap-3 rounded-2xl bg-slate-900 text-white p-4 shadow-2xl"
           >
             <FaLock className="shrink-0 text-xl text-amber-300" />
-            <p className="font-black leading-snug">{alertMessage}</p>
+            <p className="font-black leading-snug">{say(alertMessage)}</p>
             {lockedLevel && (
               <button type="button" onClick={() => { setUnlocking(lockedLevel); setAlertMessage(null); }} className="ml-auto min-h-11 shrink-0 rounded-xl bg-white/15 px-3 text-xs font-black hover:bg-white/25">
-                Grown-up?
+                {say('Grown-up?')}
               </button>
             )}
           </motion.div>
@@ -435,8 +440,8 @@ export default function SubjectLevelsPage() {
 
       <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
         <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
-        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[childUser?.grade, theme.label].filter(Boolean).join(' · ')}</p>
-        <h1 className="text-3xl font-black leading-tight mt-1">{t('select_level')}</h1>
+        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[words.tamil ? childUser?.grade?.replace(/^Grade\s*/, 'வகுப்பு ').replace('Preschool', 'முன்பள்ளி') : childUser?.grade, theme.label].filter(Boolean).join(' · ')}</p>
+        <h1 className="text-3xl font-black leading-tight mt-1">{words.t('select_level')}</h1>
         {processedLevels.length > 0 && (
           <div className="mt-4 flex items-center gap-3">
             <div className="flex-1 h-3 rounded-full bg-black/20 overflow-hidden" role="progressbar" aria-label="Levels completed" aria-valuemin={0} aria-valuemax={processedLevels.length} aria-valuenow={completedLevels}>
@@ -445,29 +450,29 @@ export default function SubjectLevelsPage() {
             <span className="font-black text-sm tabular-nums">{completedLevels}/{processedLevels.length}</span>
           </div>
         )}
-        {subjectId?.toLowerCase().includes('tamil') && languageLoaded && (
-          <button type="button" onClick={toggleLanguage} className="mt-4 inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-white/20 hover:bg-white/30 font-black text-sm">
-            <FaLanguage size={20} /> {language === 'en' ? 'தமிழ்' : 'English'}
-          </button>
+        {isTamil && (
+          <div className="mt-4">
+            <TamilEnglishToggle english={wantsEnglish} onChange={setWantsEnglish} translation={{}} />
+          </div>
         )}
       </motion.header>
 
       {isSubjectFullyCompleted && (
         <section className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
           <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
-          <h2 className="text-2xl font-black text-emerald-900">You finished every level!</h2>
+          <h2 className="text-2xl font-black text-emerald-900">{say('You finished every level!')}</h2>
           <p className="font-bold text-emerald-700 mb-4">
-            {replayMode ? 'Replay round: levels are shuffled for fun practice.' : 'Get a brand new level, or practise these again.'}
+            {say(replayMode ? 'Replay round: levels are shuffled for fun practice.' : 'Get a brand new level, or practise these again.')}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <PlayButton onClick={handleGenerateMore} disabled={generatingMore}>
-              {generatingMore ? 'Creating your next level…' : 'Get a new level'}
+              {say(generatingMore ? 'Creating your next level…' : 'Get a new level')}
             </PlayButton>
             <PlayButton tone="plain" onClick={() => setReplayMode(prev => !prev)}>
-              <FaRandom /> {replayMode ? 'Normal order' : 'Replay round'}
+              <FaRandom /> {say(replayMode ? 'Normal order' : 'Replay round')}
             </PlayButton>
             {replayMode && (
-              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><FaRandom /> Shuffle</PlayButton>
+              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><FaRandom /> {say('Shuffle')}</PlayButton>
             )}
           </div>
           {generateError && <p role="alert" className="mt-3 text-sm font-bold text-rose-700">{generateError}</p>}
@@ -478,15 +483,15 @@ export default function SubjectLevelsPage() {
         <button type="button" onClick={() => router.push(lab.path)} className="mt-4 w-full text-left rounded-2xl bg-white border-2 border-slate-200 border-b-[6px] p-4 flex items-center gap-3 hover:bg-slate-50 active:border-b-2 transition-[border-width,background-color]">
           <span className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${theme.soft} ${theme.text}`}><theme.icon /></span>
           <span className="flex-1 min-w-0">
-            <span className={`block font-black uppercase tracking-widest text-[11px] ${theme.text}`}>Build Lab</span>
-            <span className="block font-bold text-sm text-slate-600 leading-snug">{lab.desc}</span>
+            <span className={`block font-black uppercase tracking-widest text-[11px] ${theme.text}`}>{say('Build Lab')}</span>
+            <span className="block font-bold text-sm text-slate-600 leading-snug">{say(lab.desc)}</span>
           </span>
           <FaArrowRight className={`shrink-0 ${theme.text}`} />
         </button>
       )}
 
       {groupedModules.map(([moduleTitle, moduleLevels]) => {
-        const [moduleNumber, ...rest] = moduleTitle.split(':');
+        const [moduleNumber, ...rest] = (words.moduleName(moduleLevels[0]) || moduleTitle).split(':');
         const moduleName = rest.join(':').trim();
         const done = moduleLevels.filter(l => l.isCompleted).length;
         return (
@@ -509,7 +514,7 @@ export default function SubjectLevelsPage() {
 
             <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
               {moduleLevels.map((level, index) => (
-                <LevelCard key={level.levelId} level={level} index={index} theme={theme} shake={shakeId === level.levelId} onClick={() => handleLevelClick(level)} />
+                <LevelCard key={level.levelId} level={level} index={index} theme={theme} words={words} shake={shakeId === level.levelId} onClick={() => handleLevelClick(level)} />
               ))}
             </ul>
             {tests.filter(t => t.kind === 'mid' && t.after === moduleTitle).map(testCard)}
@@ -524,18 +529,19 @@ export default function SubjectLevelsPage() {
       {levels.length === 0 && (
         <div className="mt-6 rounded-[2rem] bg-white border-2 border-slate-200 p-8 text-center">
           <theme.icon className={`mx-auto text-5xl mb-3 ${theme.text}`} />
-          <h2 className="text-2xl font-black text-slate-800">Levels are on the way</h2>
-          <p className="font-bold text-slate-500 mb-5">Your teacher is preparing them for you.</p>
-          <PlayButton tone={theme.solid} onClick={() => router.push('/learning-zone')}>Back home</PlayButton>
+          <h2 className="text-2xl font-black text-slate-800">{say('Levels are on the way')}</h2>
+          <p className="font-bold text-slate-500 mb-5">{say('Your teacher is preparing them for you.')}</p>
+          <PlayButton tone={theme.solid} onClick={() => router.push('/learning-zone')}>{say('Back home')}</PlayButton>
         </div>
       )}
     </div>
   );
 }
 
-function LevelCard({ level, index, theme, shake, onClick }) {
+function LevelCard({ level, index, theme, words, shake, onClick }) {
+  const { say } = words;
   const { isLocked, isCompleted, isNextUp, totalTasks, completedCount, steps } = level;
-  const [label, title] = levelNames(level, index);
+  const [label, title] = levelNames(level, index, words);
   const badge = isCompleted ? 'bg-emerald-600 text-white border-emerald-800'
     : isLocked ? 'bg-slate-200 text-slate-400 border-slate-300'
     : `${theme.solid} text-white border-black/25`;
@@ -555,13 +561,13 @@ function LevelCard({ level, index, theme, shake, onClick }) {
 
         <span className="flex-1 min-w-0">
           <span className={`block font-black uppercase tracking-widest text-[11px] ${isLocked ? 'text-slate-400' : theme.text}`}>
-            {label}{isNextUp ? ' · Start here' : ''}
+            {label}{isNextUp ? ` · ${say('Start here')}` : ''}
           </span>
           <span className={`block font-black text-base leading-snug break-words ${isLocked ? 'text-slate-500' : 'text-slate-800'}`}>{title}</span>
 
           {isLocked ? (
             <span className="block text-xs font-bold text-slate-400 mt-0.5">
-              {level.requiresSubscription ? 'Subscribe to unlock' : level.requiresPreviousLevel ? 'Finish the level before this' : 'Locked'}
+              {say(level.requiresSubscription ? 'Subscribe to unlock' : level.requiresPreviousLevel ? 'Finish the level before this' : 'Locked')}
             </span>
           ) : totalTasks > 0 && (
             <>
@@ -569,7 +575,7 @@ function LevelCard({ level, index, theme, shake, onClick }) {
                 {steps.map(step => (
                   <span key={step.id} className="flex-1 min-w-0">
                     <span className={`block h-2.5 rounded-full ${step.done ? 'bg-emerald-500' : 'bg-slate-200'}`} />
-                    <span className={`block mt-0.5 text-[10px] font-black text-center truncate ${step.done ? 'text-emerald-700' : 'text-slate-400'}`}>{step.name}</span>
+                    <span className={`block mt-0.5 text-[10px] font-black text-center truncate ${step.done ? 'text-emerald-700' : 'text-slate-400'}`}>{say(step.name)}</span>
                   </span>
                 ))}
               </span>

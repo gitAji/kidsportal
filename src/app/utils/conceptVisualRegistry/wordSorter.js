@@ -139,10 +139,10 @@ const NOUNS_PRONOUNS = [
       { text: 'ஆசிரியர் (teacher)', binIndex: 0 },
       { text: 'பள்ளி (school)', binIndex: 0 },
       { text: 'வீடு (house)', binIndex: 0 },
-      { text: 'naan (I)', binIndex: 1 },
-      { text: 'nee (you)', binIndex: 1 },
-      { text: 'avan (he)', binIndex: 1 },
-      { text: 'aval (she)', binIndex: 1 },
+      { text: 'நான் (I)', binIndex: 1 },
+      { text: 'நீ (you)', binIndex: 1 },
+      { text: 'அவன் (he)', binIndex: 1 },
+      { text: 'அவள் (she)', binIndex: 1 },
     ] },
 ];
 
@@ -151,14 +151,14 @@ const PLURALS = [
     hint: "Plural Tamil words usually end in '-gal'.",
     bins: [{ label: 'Singular (ஒருமை)' }, { label: 'Plural (பன்மை)' }],
     items: [
-      { text: 'puthagam (book)', binIndex: 0 },
-      { text: 'puthagangal (books)', binIndex: 1 },
-      { text: 'maram (tree)', binIndex: 0 },
-      { text: 'marangal (trees)', binIndex: 1 },
-      { text: 'veedu (house)', binIndex: 0 },
-      { text: 'veedugal (houses)', binIndex: 1 },
-      { text: 'pazham (fruit)', binIndex: 0 },
-      { text: 'pazhangal (fruits)', binIndex: 1 },
+      { text: 'புத்தகம் (book)', binIndex: 0 },
+      { text: 'புத்தகங்கள் (books)', binIndex: 1 },
+      { text: 'மரம் (tree)', binIndex: 0 },
+      { text: 'மரங்கள் (trees)', binIndex: 1 },
+      { text: 'வீடு (house)', binIndex: 0 },
+      { text: 'வீடுகள் (houses)', binIndex: 1 },
+      { text: 'பழம் (fruit)', binIndex: 0 },
+      { text: 'பழங்கள் (fruits)', binIndex: 1 },
     ] },
 ];
 
@@ -167,10 +167,10 @@ const VERBS_TENSES = [
     hint: '-giren/-kiren endings are present, -tten is past, -uven is future.',
     bins: [{ label: 'Present' }, { label: 'Past' }, { label: 'Future' }],
     items: [
-      { text: 'sapidugiren (I eat)', binIndex: 0 },
-      { text: 'padigiren (I read)', binIndex: 0 },
-      { text: 'sapitten (I ate)', binIndex: 1 },
-      { text: 'sapiduven (I will eat)', binIndex: 2 },
+      { text: 'சாப்பிடுகிறேன் (I eat)', binIndex: 0 },
+      { text: 'படிக்கிறேன் (I read)', binIndex: 0 },
+      { text: 'சாப்பிட்டேன் (I ate)', binIndex: 1 },
+      { text: 'சாப்பிடுவேன் (I will eat)', binIndex: 2 },
     ] },
 ];
 
@@ -265,19 +265,17 @@ const REVIEW_GRAMMAR_COMPOSITION = [
     ] },
 ];
 
-// Transliterated roman-script content, exactly as the lesson itself
-// writes it — no `lang: TA` since it isn't Tamil-script text for TTS.
-const GRAMMAR_TENSES_TRANSLIT = [
+const TENSE_MARKERS = [
   { prompt: 'Sort each verb form by tense: Past, Present, or Future',
-    hint: '-ittEn / -nthadhu endings = past. -kiren / -kkiradhu endings = present. -duven / -kkum endings = future.',
+    hint: 'Look at the middle of the word: த் and ட் show the past, கிறு the present, வ் and ப் the future.',
     bins: [{ label: 'Past' }, { label: 'Present' }, { label: 'Future' }],
     items: [
-      { text: 'naan saapittEn (I ate)', binIndex: 0 },
-      { text: 'nadanthadhu (happened)', binIndex: 0 },
-      { text: 'naan saapidukiren (I eat / am eating)', binIndex: 1 },
-      { text: 'nadakkiradhu (is happening)', binIndex: 1 },
-      { text: 'naan saapiduven (I will eat)', binIndex: 2 },
-      { text: 'nadakkum (will happen)', binIndex: 2 },
+      { text: 'செய்தான் (he did)', binIndex: 0 },
+      { text: 'சாப்பிட்டேன் (I ate)', binIndex: 0 },
+      { text: 'செய்கிறான் (he is doing)', binIndex: 1 },
+      { text: 'சாப்பிடுகிறேன் (I am eating)', binIndex: 1 },
+      { text: 'செய்வான் (he will do)', binIndex: 2 },
+      { text: 'சாப்பிடுவேன் (I will eat)', binIndex: 2 },
     ] },
 ];
 
@@ -304,5 +302,5 @@ export default {
   'tamil-4-level-2-lesson': entryTamil(SYNONYMS_ANTONYMS),
   'tamil-4-level-5-lesson': entryTamil(CONSONANT_CLASSIFICATION),
   'tamil-4-level-10-lesson': entryTamil(REVIEW_GRAMMAR_COMPOSITION),
-  'tamil-4-level-11-lesson': entry(GRAMMAR_TENSES_TRANSLIT),
+  'tamil-4-level-11-lesson': entryTamil(TENSE_MARKERS),
 };
