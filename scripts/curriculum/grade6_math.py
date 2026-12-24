@@ -838,3 +838,15 @@ UNITS[21] = {
         M('Without replacement, the second probability', 'changes', 'stays the same', 'is zero', 'is one'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    21: ['The probability of an event is written as a fraction from 0 to 1.',
+         'Worked example: flip a coin and roll a dice.',
+         'The chance of heads is 1/2 and the chance of rolling a 6 is 1/6.',
+         'The two do not affect each other, so multiply them.',
+         'The chance of both is 1/2 x 1/6, which is 1/12.',
+         'A sample space confirms it, with 12 equally likely outcomes.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

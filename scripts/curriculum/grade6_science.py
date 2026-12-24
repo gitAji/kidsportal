@@ -838,3 +838,42 @@ UNITS[10] = {
         ORDER('Plot a graph.', 'draw axes', 'label them', 'choose scale', 'plot points', 'draw line'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    15: ['These choices affect the body over many years.',
+         'Too much sugar can damage teeth and lead to weight gain.',
+         'Smoking harms the lungs and alcohol can harm the liver.',
+         'Worked example: a balanced plate might hold rice, lentils, vegetables and fruit.',
+         'Knowing what each food does helps you make informed choices.',
+         'Sleep and clean water matter too.'],
+    16: ['We need a microscope to see bacteria, and viruses are smaller still.',
+         'Viruses are not truly alive, because they can only copy themselves inside living cells.',
+         'Some bacteria in our gut help us to digest food.',
+         'Harmful bacteria and viruses can cause illness.',
+         'Worked example: bread dough rises because yeast gives off carbon dioxide gas.',
+         'The bubbles of gas stretch the dough.'],
+    18: ['Sorting by shared features helps scientists to organise, study and talk about living things.',
+         'Broad groups include animals, plants, fungi and microorganisms.',
+         'Worked example: a tiger is an animal, has a backbone and feeds its young on milk.',
+         'That places it among the mammals.',
+         'Its two-part name is Panthera tigris.'],
+    20: ['We see most objects because light reflects from them into our eyes.',
+         'In dim light the pupil grows to let in more light, and in bright light it shrinks.',
+         'Worked example: to see a book, light from a lamp hits the page, bounces off and enters the eye.',
+         'In a completely dark room there is no light to reflect, so we cannot see the book.',
+         'Reading with good light helps the eyes to work comfortably.'],
+    21: ['The blood carries oxygen and nutrients to cells and takes waste away.',
+         'Blood travels from the body to the right side, then to the lungs.',
+         'It returns to the left side and is pumped round the body again.',
+         'Worked example: count 20 beats in 15 seconds, then multiply by 4 to get 80 beats per minute.',
+         'Exercise makes the heart beat faster, because muscles need more oxygen.'],
+    22: ['Height, eye colour and fingerprints all differ between people.',
+         'Diet and exercise are parts of the environment that can cause variation.',
+         'Continuous variation can take any value in a range, such as height.',
+         'Discontinuous variation falls into separate groups, such as blood group.',
+         'Worked example: two plants from the same seed packet grow to different heights.',
+         'One had more light and water, so the environment made a difference.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

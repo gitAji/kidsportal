@@ -838,3 +838,24 @@ UNITS[22] = {
         ORDER('Decide a rating.', 'recall strengths', 'recall weaknesses', 'weigh them', 'give stars'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    14: ['Compare The dog chased the ball with The ball was chased by the dog.',
+         'The first is active and the second is passive.',
+         'The passive is useful when the doer is unknown or does not matter.',
+         'Worked example: we do not know who broke it, so we write The window was broken.',
+         'To change it back, you need a doer, such as A boy broke the window.'],
+    15: ['A semi-colon can replace a word such as and or because.',
+         'Worked example: I was tired; I went to bed early.',
+         'Both halves could stand alone as sentences.',
+         'For a colon, write Bring these: a pen, paper and a ruler.',
+         'A dash is often less formal than a colon, as in We opened the box - it was empty.'],
+    21: ['Readers need to see both the words and the situation to notice irony.',
+         'Worked example: saying What lovely weather! during a storm is verbal irony.',
+         'A fire station catching fire is situational irony.',
+         'In a play, if we know a letter is false but the hero does not, that is dramatic irony.',
+         'Sarcasm would be saying Oh, well done when someone spills a drink.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences
