@@ -40,6 +40,16 @@ def R(passage, text, answer, *wrong):
     return ('read', text, str(answer), [str(w) for w in wrong], passage)
 
 
+def T(text, answer, w1, w2, w3, english):
+    """A Tamil multiple-choice question, with its English for the translate button."""
+    return ('tamil', text, answer, [w1, w2, w3], english)
+
+
+def O(english, text, *words):
+    """A Tamil ordering question, with its English."""
+    return ('order', text, list(words), english)
+
+
 def PAIRS(text, *lines):
     """Match each left to its right: 'left = right'."""
     return ('match', text, [dict(zip(('left', 'right'), line.split(' = ', 1))) for line in lines])
@@ -52,6 +62,9 @@ def ORDER(text, *words):
 
 def question(spec, question_id):
     kind, text = spec[0], spec[1]
+    if kind == 'tamil':
+        asked = question(('mc', *spec[1:4]), question_id)
+        return {**asked, 'en': {'questionText': spec[4]}}
     if kind == 'read':
         asked = question(('mc', *spec[1:4]), question_id)
         return {**asked, 'passage': spec[4]}
@@ -68,8 +81,9 @@ def question(spec, question_id):
                 'correctAnswer': ', '.join(f"{p['left']} → {p['right']}" for p in pairs)}
     words = spec[2]
     assert len(words) >= 3, f'{question_id}: too short to build: {text}'
-    return {'questionId': question_id, 'questionText': text, 'type': 'order',
-            'words': words, 'correctAnswer': ' '.join(words)}
+    asked = {'questionId': question_id, 'questionText': text, 'type': 'order',
+             'words': words, 'correctAnswer': ' '.join(words)}
+    return {**asked, 'en': {'questionText': spec[3]}} if len(spec) > 3 else asked
 
 
 def check(level_id, lesson, spec):
@@ -82,7 +96,7 @@ def check(level_id, lesson, spec):
 def main(path):
     spec = importlib.util.spec_from_file_location('units', path)
     units = importlib.util.module_from_spec(spec)
-    units.__dict__.update(M=M, N=N, R=R, PAIRS=PAIRS, ORDER=ORDER)
+    units.__dict__.update(M=M, N=N, R=R, T=T, O=O, PAIRS=PAIRS, ORDER=ORDER)
     spec.loader.exec_module(units)
 
     db = json.loads(DB.read_text(encoding='utf-8'))
@@ -97,7 +111,11 @@ def main(path):
         for task in level['tasks']:
             if task['type'] == 'lesson':
                 task['content'] = ' '.join(unit['lesson'])
-                task['checks'] = [check(level_id, unit['lesson'], c) for c in unit['checks']]
+                if 'checks' in unit:
+                    task['checks'] = [check(level_id, unit['lesson'], c) for c in unit['checks']]
+                if 'english' in unit:
+                    assert len(unit['english']) == len(unit['lesson']), f'{level_id}: English does not match the Tamil'
+                    task['en'] = {**task.get('en', {}), 'content': ' '.join(unit['english'])}
                 continue
             # Picture-counting questions are kept; the rest are written here.
             kept = [q for q in task['questions'] if q['type'] == 'counting']

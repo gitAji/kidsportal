@@ -126,8 +126,14 @@ test('the voice follows the language most of a line is written in', () => {
     ]);
 });
 
+// A Tamil class whose first quiz has no English of its own, so the translator is asked.
+const untranslated = db.grades.find((g) => g.subjects.some((s) => s.subjectId.startsWith('tamil')
+    && s.levels[0].tasks.every((t) => !t.en?.content && !t.questions?.some((q) => q.en))
+    && s.levels[0].tasks.find((t) => t.type === 'quiz').questions.every((q) => q.type === 'multiple-choice')));
+const gradeName = `Grade ${untranslated.gradeId.split('-')[1]}`;
+
 test('a Tamil quiz can be shown in English and is still graded on the Tamil answer', async ({ page, context }) => {
-    const subject = db.grades.find((g) => g.gradeId === 'grade-1').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const subject = untranslated.subjects.find((s) => s.subjectId.startsWith('tamil'));
     const tamil = subject.levels[0].tasks.find((t) => t.type === 'quiz');
     // A stand-in translator that marks what it was given.
     await context.route('**/api/translate', (r) => r.fulfill({ json: {
@@ -135,9 +141,9 @@ test('a Tamil quiz can be shown in English and is still graded on the Tamil answ
             questionText: `In English: ${q.questionText}`, options: q.options?.map((o) => `${o} (en)`),
         })),
     } }));
-    await page.addInitScript(() => localStorage.setItem('childUser',
-        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-1' })));
-    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 1' } } }));
+    await page.addInitScript((gradeId) => localStorage.setItem('childUser',
+        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId })), untranslated.gradeId);
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: gradeName } } }));
     await page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tamil.taskId}`);
     await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
 
@@ -185,7 +191,7 @@ test('a Tamil quiz with its own English shows it without asking a translator', a
 });
 
 test('English chosen in a Tamil lesson is remembered for its quiz', async ({ page, context }) => {
-    const subject = db.grades.find((g) => g.gradeId === 'grade-1').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const subject = untranslated.subjects.find((s) => s.subjectId.startsWith('tamil'));
     const tasks = subject.levels[0].tasks;
     const open = (type) => page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tasks.find((t) => t.type === type).taskId}`);
     await context.route('**/api/translate', (r) => {
@@ -194,9 +200,9 @@ test('English chosen in a Tamil lesson is remembered for its quiz', async ({ pag
             ? { questions: questions.map((q) => ({ questionText: 'A question in English', options: q.options })) }
             : { translatedText: 'There are twelve vowels in Tamil. The first two are அ and ஆ.' } });
     });
-    await page.addInitScript(() => localStorage.setItem('childUser',
-        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-1' })));
-    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 1' } } }));
+    await page.addInitScript((gradeId) => localStorage.setItem('childUser',
+        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId })), untranslated.gradeId);
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: gradeName } } }));
 
     await open('lesson');
     await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
