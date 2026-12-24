@@ -89,13 +89,15 @@ const toMinutes = (hhmm) => {
 /**
  * Parent-configured learning hours (`learningSchedule` on the child's profile
  * doc): { enabled, days: [0=Sun..6=Sat], startTime: "HH:MM", endTime: "HH:MM" },
- * judged by the clock on the child's own device.
+ * judged by the clock on the child's own device. `openUntil` (a time in ms) is
+ * set when a grown-up opens the learning zone outside those hours with the PIN.
  */
 export function getScheduleStatus(schedule, now = new Date()) {
   const start = toMinutes(schedule?.startTime);
   const end = toMinutes(schedule?.endTime);
   const days = schedule?.days || [];
   if (!schedule?.enabled || !days.length || !(end > start)) return { isBlocked: false };
+  if (now.getTime() < (schedule.openUntil || 0)) return { isBlocked: false };
 
   const minutes = now.getHours() * 60 + now.getMinutes();
   const today = now.getDay();
