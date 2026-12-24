@@ -15,6 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / 'src/app/data/db.json'
 PER_PAPER = 10
+# The fuller lessons (Grade 4 up) from before the units were written. They hold
+# the explanations and worked examples, so a unit adds to them, not over them.
+ORIGINALS = json.loads((Path(__file__).parent / 'original_lessons.json').read_text(encoding='utf-8'))
 
 
 def shuffle(key, items):
@@ -103,6 +106,14 @@ def check(level_id, lesson, spec):
     return {'sentence': sentence, 'answer': answer, 'options': shuffle(f'{level_id}-{answer}', [answer, *wrong])}
 
 
+def lesson_text(task_id, lines):
+    recap = ' '.join(lines)
+    original = ORIGINALS.get(task_id)
+    if original and len(original.split()) >= 1.4 * len(recap.split()):
+        return f'{original.strip()}\n\nNow the key points to remember.\n\n{recap}'
+    return recap
+
+
 def main(path):
     spec = importlib.util.spec_from_file_location('units', path)
     units = importlib.util.module_from_spec(spec)
@@ -120,7 +131,7 @@ def main(path):
             continue
         for task in level['tasks']:
             if task['type'] == 'lesson':
-                task['content'] = ' '.join(unit['lesson'])
+                task['content'] = lesson_text(task['taskId'], unit['lesson'])
                 if 'checks' in unit:
                     task['checks'] = [check(level_id, unit['lesson'], c) for c in unit['checks']]
                 if 'english' in unit:
