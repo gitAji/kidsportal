@@ -59,6 +59,7 @@ import wasteSortingBins from './conceptVisualRegistry/wasteSortingBins';
 import lifeSkillsScenarios from './conceptVisualRegistry/lifeSkillsScenarios';
 import tamilScenarios from './conceptVisualRegistry/tamilScenarios';
 import englishGrade3 from './conceptVisualRegistry/englishGrade3';
+import starterActivities from './conceptVisualRegistry/starterActivities';
 
 const CONCEPT_VISUALS = {
   ...shapeExplorer,
@@ -97,6 +98,7 @@ const CONCEPT_VISUALS = {
   ...lifeSkillsScenarios,
   ...tamilScenarios,
   ...englishGrade3,
+  ...starterActivities,
 };
 
 export function getConceptVisual(taskId) {

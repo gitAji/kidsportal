@@ -119,6 +119,7 @@ export default function SequenceOrderer({ scenarios, lang, onComplete }) {
               <motion.button
                 key={originalIdx}
                 onClick={() => tapStep(originalIdx)}
+                data-guide-start={index === 0 && !tapped.length && originalIdx === 0 ? 'order-first' : undefined}
                 disabled={isTapped}
                 animate={isHinted ? { scale: [1, 1.03, 1] } : { scale: 1 }}
                 transition={isHinted ? { repeat: Infinity, duration: 1 } : undefined}
@@ -152,6 +153,7 @@ export default function SequenceOrderer({ scenarios, lang, onComplete }) {
         {correct && (
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
+            data-guide={`ordered-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
             <FaCheckCircle /> {isLast ? 'Done!' : 'Next One'} <FaArrowRight className="text-xs" />
           </motion.button>

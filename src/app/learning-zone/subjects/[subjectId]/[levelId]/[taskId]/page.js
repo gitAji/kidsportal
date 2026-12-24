@@ -621,7 +621,7 @@ export default function TaskContentPage() {
 
   const backButtons = (again, againLabel) => (
     <>
-      <PlayButton tone={theme.solid} onClick={leave} className="w-full"><FaHome /> {t('backToMap')}</PlayButton>
+      <PlayButton data-guide={`finished-${taskData.taskId}`} tone={theme.solid} onClick={leave} className="w-full"><FaHome /> {t('backToMap')}</PlayButton>
       <div className={`grid gap-3 ${again ? 'grid-cols-2' : ''}`}>
         {again && <PlayButton tone="plain" onClick={again}><FaRedo /> {againLabel}</PlayButton>}
         <PlayButton tone="plain" onClick={() => router.push('/learning-zone/rewards')}><FaGift /> {t('myRewards')}</PlayButton>
@@ -720,7 +720,7 @@ export default function TaskContentPage() {
         step={currentQuestionIndex}
         total={totalQuestions}
         footer={
-          <PlayButton tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
+          <PlayButton data-guide="quiz-start" tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
             <FaPlay /> {currentQuestionIndex > 0 ? 'Continue' : 'Start'}
           </PlayButton>
         }
@@ -783,7 +783,7 @@ export default function TaskContentPage() {
         answer={!correct && !showReviewOption ? answerLabelFor(currentQuestion.correctAnswer) : null}
       >
         {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><FaRedo /> {t('tryAgain')}</PlayButton>}
-        <PlayButton id="next-btn" tone={correct ? 'success' : 'danger'} onClick={handleNextQuestion}>
+        <PlayButton id="next-btn" data-guide={`next-${currentQuestionIndex}`} tone={correct ? 'success' : 'danger'} onClick={handleNextQuestion}>
           {currentQuestionIndex < totalQuestions - 1 ? t('next') : t('finish')}
         </PlayButton>
       </Feedback>
