@@ -17,5 +17,5 @@ Nothing here has been checked by a teacher.
 | 6 | done | done | done (needs Tamil teacher) | done | done | done | – |
 | 7 | done | done | done (needs Tamil teacher) | done | done | done | – |
 | 8 | done | done | done (needs Tamil teacher) | done | done | done | – |
-| 9 | done | done | to do | to do | to do | to do | – |
+| 9 | done | done | to do | done | to do | to do | – |
 | 10 | to do | to do | to do | to do | to do | to do | – |
