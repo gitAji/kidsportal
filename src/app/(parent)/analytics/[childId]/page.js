@@ -10,9 +10,11 @@ import CustomAvatar from "@/app/components/ui/CustomAvatar";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import LearnerReport from "@/app/components/reports/LearnerReport";
 import { useLearnerData } from "@/app/utils/useLearnerData";
+import { useT, gradeLabel } from '@/app/i18n';
 
 // ── Main Page ────────────────────────────────────────────────────
 export default function ChildReportPage() {
+  const tr = useT();
   const { childId } = useParams();
   const router = useRouter();
 
@@ -34,8 +36,8 @@ export default function ChildReportPage() {
   if (error || !child) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-8 text-center">
-        <p className="text-lg font-black text-slate-700 mb-4">{error || "Learner not found."}</p>
-        <Link href="/dashboard" className="text-blue-600 font-bold hover:underline">← Back to Dashboard</Link>
+        <p className="text-lg font-black text-slate-700 mb-4">{error || tr("Learner not found.")}</p>
+        <Link href="/dashboard" className="text-blue-600 font-bold hover:underline">{tr("← Back to Dashboard")}</Link>
       </div>
     );
   }
@@ -50,8 +52,8 @@ export default function ChildReportPage() {
               <CustomAvatar child={child} size="text-3xl" />
             </div>
             <div>
-              <h1 className="text-xl font-black text-slate-800 tracking-tight leading-tight">{child.name}&apos;s Report</h1>
-              <p className="text-sm text-slate-400 font-medium mt-0.5">{child.grade || "Elementary"} • Full learning report</p>
+              <h1 className="text-xl font-black text-slate-800 tracking-tight leading-tight">{child.name}{tr("'s Report")}</h1>
+              <p className="text-sm text-slate-400 font-medium mt-0.5">{child.grade ? gradeLabel(tr, child.grade) : tr("Elementary")}{' '}{tr("• Full learning report")}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -59,13 +61,13 @@ export default function ChildReportPage() {
               onClick={() => window.print()}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:border-blue-400 hover:text-blue-600 transition-all bg-white"
             >
-              <FaPrint className="text-xs" /> Print
+              <FaPrint className="text-xs" />{' '}{tr("Print")}
             </button>
             <Link
               href="/dashboard"
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:border-blue-400 hover:text-blue-600 transition-all bg-white"
             >
-              <FaArrowLeft className="text-xs" /> Dashboard
+              <FaArrowLeft className="text-xs" />{' '}{tr("Dashboard")}
             </Link>
           </div>
         </div>

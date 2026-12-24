@@ -1,9 +1,12 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
+import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
+import Logo from "@/app/components/ui/Logo";
 
 // One look for every sign-in and sign-up screen. Only the accent colour and
 // the icon change between parents, students, teachers and admins.
@@ -41,6 +44,7 @@ const ACCENTS = {
 export const accentLink = (accent) => `font-bold hover:underline ${ACCENTS[accent].link}`;
 
 export default function AuthShell({ accent = "blue", icon, title, subtitle, children, footer }) {
+  const tr = useT();
   const tone = ACCENTS[accent];
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-slate-50 font-outfit">
@@ -50,15 +54,16 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <Link href="/" className="relative block h-11 w-full max-w-60">
-          <Image src="/logo-horizontal.png" alt="WonderPupil home" fill sizes="240px" className="object-contain object-left" priority />
+        <Link href="/" aria-label={tr("WonderPupil home")} className="py-1">
+          <Logo className="text-xl sm:text-2xl" priority />
         </Link>
-        <nav className="flex items-center gap-4">
-          <Link href="/cookies" className="py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
-            Cookies
+        <nav className="flex items-center gap-3 sm:gap-4">
+          <LanguageSwitch />
+          <Link href="/cookies" className="hidden py-2 sm:inline text-sm font-bold text-slate-500 hover:text-slate-800">
+            {tr("Cookies")}
           </Link>
           <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
-            <FaArrowLeft className="text-xs" /> Home
+            <FaArrowLeft className="text-xs" />{' '}{tr("Home")}
           </Link>
         </nav>
       </header>
@@ -85,6 +90,7 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
 }
 
 export function AuthField({ label, id, type = "text", accent = "blue", hint, right, ...props }) {
+  const tr = useT();
   const [shown, setShown] = useState(false);
   const isPassword = type === "password";
   return (
@@ -104,7 +110,7 @@ export function AuthField({ label, id, type = "text", accent = "blue", hint, rig
           <button
             type="button"
             onClick={() => setShown((v) => !v)}
-            aria-label={shown ? "Hide password" : "Show password"}
+            aria-label={shown ? tr("Hide password") : tr("Show password")}
             className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-slate-400 hover:text-slate-700"
           >
             {shown ? <FaEyeSlash /> : <FaEye />}
@@ -117,6 +123,7 @@ export function AuthField({ label, id, type = "text", accent = "blue", hint, rig
 }
 
 export function AuthButton({ accent = "blue", busy, children, type = "submit", ...props }) {
+  const tr = useT();
   return (
     <button
       type={type}
@@ -124,19 +131,20 @@ export function AuthButton({ accent = "blue", busy, children, type = "submit", .
       disabled={busy || props.disabled}
       className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-bold text-white transition-colors disabled:opacity-60 ${ACCENTS[accent].button}`}
     >
-      {busy ? <span aria-label="Please wait" className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : children}
+      {busy ? <span aria-label={tr("Please wait")} className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : children}
     </button>
   );
 }
 
-export function GoogleButton({ children = "Continue with Google", ...props }) {
+export function GoogleButton({ children = msg("Continue with Google"), ...props }) {
+  const tr = useT();
   return (
     <button
       type="button"
       {...props}
       className="flex w-full items-center justify-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60"
     >
-      <FcGoogle className="text-2xl" /> {children}
+      <FcGoogle className="text-2xl" /> {typeof children === "string" ? tr(children) : children}
     </button>
   );
 }

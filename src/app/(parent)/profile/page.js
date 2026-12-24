@@ -19,6 +19,8 @@ import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import AccountSecurity from "@/app/components/ui/AccountSecurity";
 import ParentPin from "@/app/components/ui/ParentPin";
 import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 // ── Shared input style ─────────────────────────────────────────────
 const inputCls = "w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 block px-4 py-3 transition-all outline-none placeholder:text-slate-400";
@@ -36,6 +38,7 @@ function Field({ label, children }) {
 
 // ══════════════════════════════════════════════════════════════════
 export default function SettingsPage() {
+  const tr = useT();
   const router = useRouter();
 
   const [user, setUser] = useState(null);
@@ -113,7 +116,7 @@ export default function SettingsPage() {
     e.preventDefault();
     setSaveMsg({ type: "", text: "" });
     if (password && password !== confirmPassword) {
-      setSaveMsg({ type: "error", text: "Passwords do not match." });
+      setSaveMsg({ type: "error", text: msg("Passwords do not match.") });
       return;
     }
     setSaving(true);
@@ -133,7 +136,7 @@ export default function SettingsPage() {
         firstName, lastName,
         learningLanguage, learningSubjects,
       }, { merge: true });
-      setSaveMsg({ type: "success", text: "Profile saved successfully!" });
+      setSaveMsg({ type: "success", text: msg("Profile saved successfully!") });
     } catch (err) {
       setSaveMsg({ type: "error", text: err.message });
     } finally {
@@ -155,14 +158,14 @@ export default function SettingsPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setDeleteError(data.error || "Failed to delete account. Please try again.");
+        setDeleteError(data.error || msg("Failed to delete account. Please try again."));
         setDeleting(false);
         return;
       }
       await signOut(auth);
       router.push("/?accountDeleted=1");
     } catch (err) {
-      setDeleteError("Network error. Please try again.");
+      setDeleteError(msg("Network error. Please try again."));
       setDeleting(false);
     }
   };
@@ -175,8 +178,8 @@ export default function SettingsPage() {
       {/* ── Page Header ── */}
       <div className="bg-white border-b border-slate-100 px-8 py-6">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-xl font-black text-slate-800 tracking-tight">Settings</h1>
-          <p className="text-sm text-slate-400 font-medium mt-0.5">Your details and what your children learn</p>
+          <h1 className="text-xl font-black text-slate-800 tracking-tight">{tr("Settings")}</h1>
+          <p className="text-sm text-slate-400 font-medium mt-0.5">{tr("Your details and what your children learn")}</p>
         </div>
       </div>
 
@@ -191,54 +194,54 @@ export default function SettingsPage() {
                     : "bg-green-50 text-green-600 border-green-100"
                     }`}>
                     {saveMsg.type === "error" ? <FaExclamationTriangle /> : <FaCheckCircle />}
-                    {saveMsg.text}
+                    {tr(saveMsg.text)}
                   </div>
                 )}
 
                 {/* Name */}
-                <Card title="Personal Details">
+                <Card title={tr("Personal Details")}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <Field label="First Name">
-                      <input className={inputCls} value={firstName} onChange={e => setFirstName(e.target.value)} placeholder="Jane" />
+                    <Field label={tr("First Name")}>
+                      <input className={inputCls} value={firstName} onChange={e => setFirstName(e.target.value)} placeholder={tr("Jane")} />
                     </Field>
-                    <Field label="Last Name">
-                      <input className={inputCls} value={lastName} onChange={e => setLastName(e.target.value)} placeholder="Smith" />
+                    <Field label={tr("Last Name")}>
+                      <input className={inputCls} value={lastName} onChange={e => setLastName(e.target.value)} placeholder={tr("Smith")} />
                     </Field>
-                    <Field label="Display Name">
-                      <input className={inputCls} value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="What should we call you?" />
+                    <Field label={tr("Display Name")}>
+                      <input className={inputCls} value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder={tr("What should we call you?")} />
                     </Field>
-                    <Field label="Learning Language">
+                    <Field label={tr("Learning Language")}>
                       <select className={inputCls} value={learningLanguage} onChange={e => setLearningLanguage(e.target.value)}>
                         {[
-                          { value: "English", label: "🇬🇧 English" },
-                          { value: "Tamil", label: "🇮🇳 Tamil (தமிழ்)" },
-                          { value: "Norwegian", label: "🇳🇴 Norwegian (Norsk)" },
-                          { value: "French", label: "🇫🇷 French (Français)" },
-                          { value: "Spanish", label: "🇪🇸 Spanish (Español)" },
-                          { value: "German", label: "🇩🇪 German (Deutsch)" },
+                          { value: "English", label: msg("🇬🇧 English") },
+                          { value: "Tamil", label: msg("🇮🇳 Tamil (தமிழ்)") },
+                          { value: "Norwegian", label: msg("🇳🇴 Norwegian (Norsk)") },
+                          { value: "French", label: msg("🇫🇷 French (Français)") },
+                          { value: "Spanish", label: msg("🇪🇸 Spanish (Español)") },
+                          { value: "German", label: msg("🇩🇪 German (Deutsch)") },
                         ]
                           .filter(lang => !platformLanguages || platformLanguages.includes(lang.value))
                           .map(lang => (
-                            <option key={lang.value} value={lang.value}>{lang.label}</option>
+                            <option key={lang.value} value={lang.value}>{tr(lang.label)}</option>
                           ))}
                       </select>
-                      <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">Controls the display language of the Learning Zone UI</p>
+                      <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">{tr("Controls the display language of the Learning Zone UI")}</p>
                     </Field>
                   </div>
                 </Card>
 
                 {/* Learning Subjects */}
-                <Card title="Learning Subjects">
-                  <p className="text-xs text-slate-500 font-medium mb-4">Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.</p>
+                <Card title={tr("Learning Subjects")}>
+                  <p className="text-xs text-slate-500 font-medium mb-4">{tr("Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.")}</p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
-                      { id: "English", label: "🇬🇧 English", color: "blue" },
-                      { id: "Tamil", label: "🇮🇳 Tamil", color: "orange" },
-                      { id: "Math", label: "🔢 Math", color: "purple" },
-                      { id: "Science", label: "🔬 Science", color: "green" },
-                      { id: "Computer Science", label: "💻 Computer Science", color: "cyan" },
-                      { id: "Coding", label: "⌨️ Coding", color: "violet" },
-                      { id: "Life Skills", label: "🤝 Life Skills", color: "teal" },
+                      { id: "English", label: msg("🇬🇧 English"), color: "blue" },
+                      { id: "Tamil", label: msg("🇮🇳 Tamil"), color: "orange" },
+                      { id: "Math", label: msg("🔢 Math"), color: "purple" },
+                      { id: "Science", label: msg("🔬 Science"), color: "green" },
+                      { id: "Computer Science", label: msg("💻 Computer Science"), color: "cyan" },
+                      { id: "Coding", label: msg("⌨️ Coding"), color: "violet" },
+                      { id: "Life Skills", label: msg("🤝 Life Skills"), color: "teal" },
                     ]
                       .filter(subj => !platformSubjects || platformSubjects.includes(subj.id))
                       .map(subj => {
@@ -259,28 +262,28 @@ export default function SettingsPage() {
                               : "bg-white border-slate-200 text-slate-400 hover:border-slate-300"
                               }`}
                           >
-                            <span className="text-base">{subj.label.split(" ")[0]}</span>
-                            <span>{subj.label.split(" ").slice(1).join(" ")}</span>
+                            <span className="text-base">{tr(subj.label).split(" ")[0]}</span>
+                            <span>{tr(subj.label).split(" ").slice(1).join(" ")}</span>
                             {isSelected && <span className="ml-auto text-xs">✓</span>}
                           </button>
                         );
                       })}
                   </div>
                   {learningSubjects.length === 0 && (
-                    <p className="text-xs text-red-500 font-bold mt-2">⚠️ Please select at least one subject</p>
+                    <p className="text-xs text-red-500 font-bold mt-2">{tr("⚠️ Please select at least one subject")}</p>
                   )}
                 </Card>
 
                 {/* Account */}
-                <Card title="Account">
+                <Card title={tr("Account")}>
                   <div className="space-y-4">
                     <Field label={
                       <span className="flex items-center gap-2">
-                        Email Address
+                        {tr("Email Address")}
                         {isGoogleSignIn ? null : user?.emailVerified ? (
-                          <span className="text-emerald-500 normal-case font-bold text-[10px]">✓ Verified</span>
+                          <span className="text-emerald-500 normal-case font-bold text-[10px]">{tr("✓ Verified")}</span>
                         ) : (
-                          <span className="text-amber-500 normal-case font-bold text-[10px]">Not verified</span>
+                          <span className="text-amber-500 normal-case font-bold text-[10px]">{tr("Not verified")}</span>
                         )}
                       </span>
                     }>
@@ -291,17 +294,17 @@ export default function SettingsPage() {
                         disabled={isGoogleSignIn}
                       />
                       {isGoogleSignIn && (
-                        <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">Managed by Google Sign-In</p>
+                        <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">{tr("Managed by Google Sign-In")}</p>
                       )}
                     </Field>
 
                     {!isGoogleSignIn && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-50">
-                        <Field label="New Password">
-                          <input className={inputCls} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Leave blank to keep current" />
+                        <Field label={tr("New Password")}>
+                          <input className={inputCls} type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder={tr("Leave blank to keep current")} />
                         </Field>
-                        <Field label="Confirm Password">
-                          <input className={inputCls} type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Repeat new password" />
+                        <Field label={tr("Confirm Password")}>
+                          <input className={inputCls} type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder={tr("Repeat new password")} />
                         </Field>
                       </div>
                     )}
@@ -315,13 +318,13 @@ export default function SettingsPage() {
                 {/* Danger Zone */}
                 <div className="bg-white rounded-2xl border-2 border-red-100 overflow-hidden">
                   <div className="px-6 py-4 border-b border-red-50">
-                    <h3 className="text-xs font-black text-red-500 uppercase tracking-wider">Danger Zone</h3>
+                    <h3 className="text-xs font-black text-red-500 uppercase tracking-wider">{tr("Danger Zone")}</h3>
                   </div>
                   <div className="p-6 flex items-center justify-between gap-4 flex-wrap">
                     <div>
-                      <p className="text-sm font-bold text-slate-700">Delete your account</p>
+                      <p className="text-sm font-bold text-slate-700">{tr("Delete your account")}</p>
                       <p className="text-xs text-slate-400 font-medium mt-0.5 max-w-md">
-                        Permanently deletes your account, every child profile, and all associated progress data. This cannot be undone.
+                        {tr("Permanently deletes your account, every child profile, and all associated progress data. This cannot be undone.")}
                       </p>
                     </div>
                     <button
@@ -329,7 +332,7 @@ export default function SettingsPage() {
                       onClick={() => { setShowDeleteModal(true); setDeleteConfirmText(""); setDeleteError(""); }}
                       className="flex items-center gap-2 px-5 py-2.5 bg-red-50 text-red-600 text-sm font-black rounded-xl hover:bg-red-100 transition-all flex-shrink-0"
                     >
-                      <FaTrashAlt className="text-xs" /> Delete Account
+                      <FaTrashAlt className="text-xs" />{' '}{tr("Delete Account")}
                     </button>
                   </div>
                 </div>
@@ -341,7 +344,7 @@ export default function SettingsPage() {
                     className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white text-sm font-black rounded-xl shadow-md shadow-blue-100 hover:bg-blue-700 transition-all disabled:opacity-60"
                   >
                     {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
-                    {saving ? "Saving…" : "Save Changes"}
+                    {saving ? tr("Saving…") : tr("Save Changes")}
                   </button>
                 </div>
               </form>
@@ -372,22 +375,22 @@ export default function SettingsPage() {
                   <FaTimes />
                 </button>
               </div>
-              <h3 className="text-lg font-black text-slate-800 mb-2">Delete your account?</h3>
+              <h3 className="text-lg font-black text-slate-800 mb-2">{tr("Delete your account?")}</h3>
               <p className="text-sm text-slate-500 font-medium leading-relaxed mb-5">
-                This permanently deletes your account, every child profile, all progress and stats, and cancels any active subscription. This cannot be undone.
+                {tr("This permanently deletes your account, every child profile, all progress and stats, and cancels any active subscription. This cannot be undone.")}
               </p>
               <label className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-1.5">
-                Type <span className="text-red-500">DELETE</span> to confirm
+                {tr("Type")}{' '}<span className="text-red-500">{tr("DELETE")}</span>{' '}{tr("to confirm")}
               </label>
               <input
                 className={inputCls}
                 value={deleteConfirmText}
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
-                placeholder="DELETE"
+                placeholder={tr("DELETE")}
                 disabled={deleting}
               />
               {deleteError && (
-                <p className="mt-3 text-xs text-red-500 font-bold bg-red-50 border border-red-100 p-3 rounded-xl">{deleteError}</p>
+                <p className="mt-3 text-xs text-red-500 font-bold bg-red-50 border border-red-100 p-3 rounded-xl">{tr(deleteError)}</p>
               )}
               <div className="flex gap-3 mt-6">
                 <button
@@ -396,7 +399,7 @@ export default function SettingsPage() {
                   disabled={deleting}
                   className="flex-1 py-3 rounded-xl text-sm font-bold text-slate-600 border-2 border-slate-100 hover:border-slate-200 transition-colors disabled:opacity-50"
                 >
-                  Cancel
+                  {tr("Cancel")}
                 </button>
                 <button
                   type="button"
@@ -404,7 +407,7 @@ export default function SettingsPage() {
                   disabled={deleteConfirmText !== "DELETE" || deleting}
                   className="flex-1 py-3 rounded-xl text-sm font-black text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {deleting ? <><FaSpinner className="animate-spin" /> Deleting…</> : "Delete Forever"}
+                  {deleting ? <><FaSpinner className="animate-spin" />{' '}{tr("Deleting…")}</> : tr("Delete Forever")}
                 </button>
               </div>
             </motion.div>

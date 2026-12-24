@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaCompass, FaArrowLeft, FaHome, FaQuestionCircle } from "react-icons/fa";
 import { motion } from "framer-motion";
+import Logo from "@/app/components/ui/Logo";
 
 export default function NotFound() {
   return (
@@ -11,15 +12,7 @@ export default function NotFound() {
       {/* Logo in top left */}
       <div className="absolute top-8 left-8 z-50">
         <Link href="/">
-          <div className="relative w-[240px] h-[48px] transition-transform hover:scale-105 active:scale-95">
-            <Image
-              src="/logo-horizontal.png"
-              alt="WonderPupil"
-              fill
-              className="object-contain object-left"
-              priority
-            />
-          </div>
+          <Logo className="text-2xl" priority />
         </Link>
       </div>
 

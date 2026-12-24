@@ -16,6 +16,8 @@ import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
+import T from '@/app/i18n/T';
+import { msg } from '@/app/i18n/msg';
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -45,44 +47,44 @@ const WEBSITE_JSON_LD = {
 const FEATURES = [
   {
     icon: FaRobot,
-    title: "AI Learning Assistant",
-    description: "A built-in AI tutor guides every lesson, quiz, and exam — explaining concepts and answering questions in real time, whenever your child gets stuck.",
+    title: msg("AI Learning Assistant"),
+    description: msg("A built-in AI tutor guides every lesson, quiz, and exam — explaining concepts and answering questions in real time, whenever your child gets stuck."),
     color: "indigo",
   },
   {
     icon: FaClock,
-    title: "Parental Time Controls",
-    description: "Set daily and weekly time limits per child. Once time's up, they can ask for more — and you decide.",
+    title: msg("Parental Time Controls"),
+    description: msg("Set daily and weekly time limits per child. Once time's up, they can ask for more — and you decide."),
     color: "blue",
   },
   {
     icon: FaCertificate,
-    title: "Certificates of Achievement",
-    description: "Downloadable Gold, Silver & Bronze certificates once real progress is made.",
+    title: msg("Certificates of Achievement"),
+    description: msg("Downloadable Gold, Silver & Bronze certificates once real progress is made."),
     color: "amber",
   },
   {
     icon: FaChartLine,
-    title: "Real Progress Analytics",
-    description: "See exactly what's been completed, when, and how well — tasks, levels, XP, and weekly trends, all from real activity.",
+    title: msg("Real Progress Analytics"),
+    description: msg("See exactly what's been completed, when, and how well — tasks, levels, XP, and weekly trends, all from real activity."),
     color: "violet",
   },
   {
     icon: FaShieldAlt,
-    title: "Zero Ads, Zero Distractions",
-    description: "No ads. No third-party links. Nothing on screen except learning.",
+    title: msg("Zero Ads, Zero Distractions"),
+    description: msg("No ads. No third-party links. Nothing on screen except learning."),
     color: "emerald",
   },
   {
     icon: FaBookOpen,
-    title: "Ever-Growing Curriculum",
-    description: "10 grades and multiple subjects — from English and Math to Coding — regularly expanded by our curriculum team.",
+    title: msg("Ever-Growing Curriculum"),
+    description: msg("10 grades and multiple subjects — from English and Math to Coding — regularly expanded by our curriculum team."),
     color: "cyan",
   },
   {
     icon: FaSmile,
-    title: "Built for Kids",
-    description: "Playful, gamified, and safe by design — stickers, XP, avatars, and a friendly professor guide.",
+    title: msg("Built for Kids"),
+    description: msg("Playful, gamified, and safe by design — stickers, XP, avatars, and a friendly professor guide."),
     color: "rose",
   },
 ];
@@ -91,23 +93,23 @@ const FEATURES = [
 // rather than one large pull-quote, so several can be scanned at once.
 const REVIEWS = [
   {
-    quote: "My son used to struggle with math, but since joining WonderPupil, he asks to 'play math' every single day. The progress is night and day!",
+    quote: msg("My son used to struggle with math, but since joining WonderPupil, he asks to 'play math' every single day. The progress is night and day!"),
     name: "Sarah Jenkins",
-    role: "Parent of a 3rd Grader",
+    role: msg("Parent of a 3rd Grader"),
     initial: "S",
     color: "from-blue-500 to-indigo-500",
   },
   {
-    quote: "The time controls are a lifesaver — I set the limit once and never have to argue about screen time again. My daughter still begs to finish 'one more level'.",
+    quote: msg("The time controls are a lifesaver — I set the limit once and never have to argue about screen time again. My daughter still begs to finish 'one more level'."),
     name: "Marcus Odei",
-    role: "Parent of a 1st Grader",
+    role: msg("Parent of a 1st Grader"),
     initial: "M",
     color: "from-emerald-500 to-teal-500",
   },
   {
-    quote: "No ads, no random links to click — I can finally hand over the tablet without watching over her shoulder. The certificates keep her motivated too.",
+    quote: msg("No ads, no random links to click — I can finally hand over the tablet without watching over her shoulder. The certificates keep her motivated too."),
     name: "Priya Raman",
-    role: "Parent of a 5th Grader",
+    role: msg("Parent of a 5th Grader"),
     initial: "P",
     color: "from-rose-500 to-orange-500",
   },
@@ -132,8 +134,8 @@ function FeatureTile({ feature }) {
         <Icon className={c.text} />
       </div>
       <div>
-        <h3 className={`text-base font-black text-slate-800 mb-1.5 ${c.groupHoverText} transition-colors`}>{feature.title}</h3>
-        <p className="text-slate-500 text-sm leading-relaxed font-medium">{feature.description}</p>
+        <h3 className={`text-base font-black text-slate-800 mb-1.5 ${c.groupHoverText} transition-colors`}><T>{feature.title}</T></h3>
+        <p className="text-slate-500 text-sm leading-relaxed font-medium"><T>{feature.description}</T></p>
       </div>
     </div>
   );
@@ -184,14 +186,14 @@ export default async function HomePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {[
-              { num: gradeRange,    label: "Active Grades",    grad: "from-sky-500 to-indigo-500",    hover: "hover:border-sky-100" },
-              { num: levelsDisplay, label: "Learning Levels",   grad: "from-teal-400 to-emerald-500",  hover: "hover:border-teal-100" },
-              { num: "10K+",        label: "Happy Families",    grad: "from-violet-500 to-purple-500", hover: "hover:border-violet-100" },
-              { num: "4.9★",        label: "Average Rating",    grad: "from-amber-400 to-orange-400",  hover: "hover:border-amber-100" },
+              { num: gradeRange,    label: msg("Active Grades"),    grad: "from-sky-500 to-indigo-500",    hover: "hover:border-sky-100" },
+              { num: levelsDisplay, label: msg("Learning Levels"),   grad: "from-teal-400 to-emerald-500",  hover: "hover:border-teal-100" },
+              { num: "10K+",        label: msg("Happy Families"),    grad: "from-violet-500 to-purple-500", hover: "hover:border-violet-100" },
+              { num: "4.9★",        label: msg("Average Rating"),    grad: "from-amber-400 to-orange-400",  hover: "hover:border-amber-100" },
             ].map(({ num, label, grad, hover }) => (
               <div key={label} className={`text-center group px-2 py-6 sm:px-6 rounded-2xl bg-white border-2 border-slate-100 shadow-sm hover:shadow-md ${hover} hover:-translate-y-1 transition-all duration-300`}>
-                <div className={`${String(num).length > 6 ? "flex items-center justify-center min-h-9 md:min-h-10 lg:min-h-12 leading-tight text-xl sm:text-2xl xl:text-3xl" : "text-3xl md:text-4xl lg:text-5xl"} font-black text-transparent bg-clip-text bg-gradient-to-br ${grad} mb-2 group-hover:scale-105 transition-transform`}>{num}</div>
-                <div className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-widest">{label}</div>
+                <div className={`${String(num).length > 6 ? "flex items-center justify-center min-h-9 md:min-h-10 lg:min-h-12 leading-tight text-xl sm:text-2xl xl:text-3xl" : "text-3xl md:text-4xl lg:text-5xl"} font-black text-transparent bg-clip-text bg-gradient-to-br ${grad} mb-2 group-hover:scale-105 transition-transform`}><T>{num}</T></div>
+                <div className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-widest"><T>{label}</T></div>
               </div>
             ))}
           </div>
@@ -203,15 +205,15 @@ export default async function HomePage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-sky-50 text-sky-600 rounded-full text-sm font-semibold border border-sky-100">
-              <span>🚀</span> For Parents &amp; Kids
+              <span>🚀</span>{' '}<T>{"For Parents & Kids"}</T>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-5 tracking-tight leading-tight">
-              Everything your child needs
+              <T>{"Everything your child needs"}</T>
               <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500"> to thrive</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500">{' '}<T>{"to thrive"}</T></span>
             </h2>
             <p className="text-slate-500 text-lg font-medium leading-relaxed">
-              Designed by educators. Loved by kids. Trusted by parents.
+              <T>{"Designed by educators. Loved by kids. Trusted by parents."}</T>
             </p>
           </div>
 
@@ -228,12 +230,12 @@ export default async function HomePage() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-amber-50 text-amber-600 rounded-full text-sm font-semibold border border-amber-100">
-              <span>⭐</span> Loved by Families
+              <span>⭐</span>{' '}<T>{"Loved by Families"}</T>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-4 tracking-tight">
-              Trusted by Parents Worldwide
+              <T>{"Trusted by Parents Worldwide"}</T>
             </h2>
-            <p className="text-slate-500 text-lg font-medium">Real stories from real families.</p>
+            <p className="text-slate-500 text-lg font-medium"><T>{"Real stories from real families."}</T></p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -247,14 +249,14 @@ export default async function HomePage() {
                     <span key={i} className="text-amber-400 text-base">★</span>
                   ))}
                 </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-grow italic">&ldquo;{review.quote}&rdquo;</p>
+                <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-grow italic">&ldquo;<T>{review.quote}</T>&rdquo;</p>
                 <div className="flex items-center gap-3 pt-4 border-t border-slate-50">
                   <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${review.color} text-white flex items-center justify-center font-bold text-sm shrink-0`}>
                     {review.initial}
                   </div>
                   <div>
                     <div className="font-bold text-sm text-slate-800">{review.name}</div>
-                    <div className="text-slate-400 text-xs">{review.role}</div>
+                    <div className="text-slate-400 text-xs"><T>{review.role}</T></div>
                   </div>
                 </div>
               </div>
@@ -270,14 +272,14 @@ export default async function HomePage() {
         <div className="container mx-auto text-center px-4 relative z-10">
           <div className="inline-flex items-center gap-2 mb-5 px-5 py-2 bg-white rounded-full shadow-sm border border-sky-100">
             <span className="text-xl">🎒</span>
-            <span className="font-semibold text-slate-600 text-sm">Learning Path</span>
+            <span className="font-semibold text-slate-600 text-sm"><T>{"Learning Path"}</T></span>
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-5 tracking-tight">
-            Explore Our{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500">Curriculum</span>
+            <T>{"Explore Our"}</T>{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500"><T>{"Curriculum"}</T></span>
           </h2>
           <p className="text-slate-500 text-lg font-medium max-w-2xl mx-auto mb-14">
-            Pick a grade to explore its subjects and preview the levels waiting for your child!
+            <T>{"Pick a grade to explore its subjects and preview the levels waiting for your child!"}</T>
           </p>
           <Suspense fallback={<SkeletonLoader variant="grid" />}>
             <CurriculumShowcase grades={grades} themeColors={gradeColors} />

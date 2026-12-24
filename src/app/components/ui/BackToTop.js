@@ -3,8 +3,10 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { useT } from '@/app/i18n';
 
 export default function BackToTop() {
+  const tr = useT();
   const [isVisible, setIsVisible] = useState(false);
 
   // Function to scroll back to the top
@@ -44,7 +46,7 @@ export default function BackToTop() {
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
             className="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xl shadow-blue-500/30 border-2 border-white hover:shadow-2xl hover:shadow-blue-500/40 transition-shadow"
             onClick={scrollToTop}
-            aria-label="Back to top"
+            aria-label={tr("Back to top")}
           >
             <FontAwesomeIcon icon={faArrowUp} size="sm" />
           </motion.button>

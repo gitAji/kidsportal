@@ -9,10 +9,12 @@ import { auth, db } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import { safeRedirect } from "@/app/utils/safeRedirect";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 const PAGE_ERRORS = {
-  unauthorized_parent: "That account is not set up as a parent account. Log in with your parent email.",
-  system: "We couldn't check your account. Please try again in a few minutes, and contact support if it keeps happening.",
+  unauthorized_parent: msg("That account is not set up as a parent account. Log in with your parent email."),
+  system: msg("We couldn't check your account. Please try again in a few minutes, and contact support if it keeps happening."),
 };
 
 export default function ParentLoginPage() {
@@ -24,6 +26,7 @@ export default function ParentLoginPage() {
 }
 
 function ParentLogin() {
+  const tr = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
   // Old links used one page with ?role=student. Students have their own now.
@@ -85,34 +88,34 @@ function ParentLogin() {
     <AuthShell
       accent="blue"
       icon={<FaUsers />}
-      title="Parent log in"
-      subtitle="See your family dashboard."
+      title={tr("Parent log in")}
+      subtitle={tr("See your family dashboard.")}
       footer={
         <>
-          <p>New to WonderPupil? <Link href="/register" className={accentLink("blue")}>Create a free account</Link></p>
-          <p>Is your child logging in? <Link href="/child-login" className={accentLink("teal")}>Student login</Link></p>
+          <p>{tr("New to WonderPupil?")}{' '}<Link href="/register" className={accentLink("blue")}>{tr("Create a free account")}</Link></p>
+          <p>{tr("Is your child logging in?")}{' '}<Link href="/child-login" className={accentLink("teal")}>{tr("Student login")}</Link></p>
         </>
       }
     >
       {error === "TEACHER_PROHIBITED" ? (
-        <AuthNotice tone="warning" title="This is a teacher account">
-          <Link href="/teacher-admin/login" className="underline">Go to the teacher login</Link>
+        <AuthNotice tone="warning" title={tr("This is a teacher account")}>
+          <Link href="/teacher-admin/login" className="underline">{tr("Go to the teacher login")}</Link>
         </AuthNotice>
-      ) : (error || pageError) && <AuthNotice>{error || pageError}</AuthNotice>}
+      ) : (error || pageError) && <AuthNotice>{tr(error || pageError)}</AuthNotice>}
 
       <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading} />
-      <AuthDivider>or use email</AuthDivider>
+      <AuthDivider>{tr("or use email")}</AuthDivider>
       <form onSubmit={handleSubmit} className="space-y-4">
         <AuthField
-          label="Email" id="email" type="email" autoComplete="email" required
+          label={tr("Email")} id="email" type="email" autoComplete="email" required
           placeholder="parent@example.com" value={email} onChange={(e) => setEmail(e.target.value)}
         />
         <AuthField
-          label="Password" id="password" type="password" autoComplete="current-password" required
+          label={tr("Password")} id="password" type="password" autoComplete="current-password" required
           value={password} onChange={(e) => setPassword(e.target.value)}
-          right={<Link href="/forgot-password" className={`text-sm ${accentLink("blue")}`}>Forgot password?</Link>}
+          right={<Link href="/forgot-password" className={`text-sm ${accentLink("blue")}`}>{tr("Forgot password?")}</Link>}
         />
-        <AuthButton busy={loading}>Log in</AuthButton>
+        <AuthButton busy={loading}>{tr("Log in")}</AuthButton>
       </form>
     </AuthShell>
   );

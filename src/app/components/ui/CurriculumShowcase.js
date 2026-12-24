@@ -2,11 +2,17 @@
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaStar, FaLock, FaBookOpen, FaChevronRight } from "react-icons/fa";
+import { useT, gradeLabel } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
+
+// Subject names come from the curriculum data; listed here to be translated.
+export const SUBJECT_NAMES = [msg('Coding'), msg('Computer Science'), msg('Early Learning'), msg('English'), msg('Life Skills'), msg('Math'), msg('Science'), msg('Tamil'), msg('Preschool'), msg('Preschool to\u00a010')];
 
 // Modern replacement for the old "grid of click-to-expand grade cards":
 // grades run along a horizontal tab strip, and picking one reveals its
 // subjects and levels in a single panel below — no per-card accordions.
 export default function CurriculumShowcase({ grades, themeColors }) {
+  const tr = useT();
   const [gradeIndex, setGradeIndex] = useState(0);
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
 
@@ -57,7 +63,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                 }`}
               style={isActive ? { backgroundColor: themeColors[i % themeColors.length], borderColor: themeColors[i % themeColors.length] } : undefined}
             >
-              {g.gradeName || `Grade ${i + 1}`}
+              {gradeLabel(tr, g.gradeName || `Grade ${i + 1}`)}
             </button>
           );
         })}
@@ -90,7 +96,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                   >
                     <span className="flex items-center gap-2">
                       <FaBookOpen className="text-xs opacity-60 flex-shrink-0" />
-                      {subject.subjectName}
+                      {tr(subject.subjectName)}
                     </span>
                     <FaChevronRight className={`text-[10px] transition-opacity hidden md:block ${isActive ? "opacity-60" : "opacity-0"}`} />
                   </button>
@@ -104,11 +110,11 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                 <>
                   <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
                     <div>
-                      <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">{grade.gradeName}</p>
-                      <h3 className="text-2xl font-black text-slate-800">{selectedSubject.subjectName}</h3>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">{gradeLabel(tr, grade.gradeName)}</p>
+                      <h3 className="text-2xl font-black text-slate-800">{tr(selectedSubject.subjectName)}</h3>
                     </div>
                     <span className="text-xs font-bold text-slate-400 bg-slate-50 border border-slate-100 rounded-full px-3 py-1.5">
-                      {selectedSubject.levels?.length || 0} Levels
+                      {selectedSubject.levels?.length || 0}{' '}{tr("Levels")}
                     </span>
                   </div>
 
@@ -126,7 +132,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                           <div className="min-w-0">
                             <p className="font-bold text-slate-700 text-sm truncate">{level.levelName}</p>
                             <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tight">
-                              {level.taskCount || 0} Tasks{!isLocked ? " · Free Preview" : ""}
+                              {level.taskCount || 0}{' '}{tr("Tasks")}{!isLocked ? tr(" · Free Preview") : ""}
                             </p>
                           </div>
                         </div>
@@ -136,18 +142,18 @@ export default function CurriculumShowcase({ grades, themeColors }) {
 
                   <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
                     <p className="text-xs text-slate-400 font-medium flex-1">
-                      Level 1 is free to try. Subscribe to unlock every level in every subject.
+                      {tr("Level 1 is free to try. Subscribe to unlock every level in every subject.")}
                     </p>
                     <a
                       href="/pricing"
                       className="w-full sm:w-auto flex-shrink-0 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:shadow-lg hover:shadow-blue-500/20 transition-all text-center"
                     >
-                      See Pricing
+                      {tr("See Pricing")}
                     </a>
                   </div>
                 </>
               ) : (
-                <p className="text-slate-400 font-medium">No subjects available for this grade yet.</p>
+                <p className="text-slate-400 font-medium">{tr("No subjects available for this grade yet.")}</p>
               )}
             </div>
           </div>
