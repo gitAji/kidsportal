@@ -24,7 +24,6 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   const db = getFirestore(app);
   const [name, setName] = useState(childToEdit?.name || '');
   const [age, setAge] = useState(childToEdit?.age || '');
-  const [weight, setWeight] = useState(childToEdit?.weight || '');
   const [gender, setGender] = useState(childToEdit?.gender || '');
   const [grade, setGrade] = useState(childToEdit?.grade || '');
   const [username, setUsername] = useState(childToEdit?.username || '');
@@ -34,7 +33,6 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   // typing an age fills it in, but a parent's deliberate grade pick (e.g. a
   // child ahead or behind their expected year) is never silently overwritten.
   const gradeAutoSyncedRef = useRef(!childToEdit?.grade || childToEdit.grade === gradeForAge(childToEdit?.age));
-  const [sequentialProgression, setSequentialProgression] = useState(childToEdit?.sequentialProgression !== undefined ? childToEdit.sequentialProgression : true);
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -116,7 +114,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       if (childToEdit) {
         // Update existing
         childRef = doc(db, "users", parentUid, "children", childToEdit.id);
-        const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, gender, grade, username, avatar: selectedAvatar, sequentialProgression };
+        const updates = { name, age: parseInt(age), gender, grade, username, avatar: selectedAvatar };
         if (password.trim()) updates.password = password.trim();
 
         if (username !== childToEdit.username) {
@@ -129,7 +127,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       } else {
         // Create new (on the server, which picks the profile's id)
         const { child } = await postJson('/api/children', {
-          name, age, weight, gender, grade, username, password, avatar: selectedAvatar, sequentialProgression,
+          name, age, gender, grade, username, password, avatar: selectedAvatar,
         });
         if (onSaveSuccess) onSaveSuccess(child);
         setSaved(true);
@@ -202,11 +200,6 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
               </select>
               <p id="childGender-hint" className="mt-1.5 text-xs font-medium text-slate-500">Only picks your child’s starting buddy and colour. Lessons are the same for everyone.</p>
             </div>
-            <div>
-              <label htmlFor="childWeight" className={label}>Weight in kg <span className="font-medium text-slate-500">(optional)</span></label>
-              <input type="number" inputMode="decimal" min="0" step="0.1" id="childWeight" className={input('childWeight')} value={weight}
-                onChange={(e) => setWeight(e.target.value)} />
-            </div>
           </section>
 
           <fieldset>
@@ -259,19 +252,6 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
             </div>
           </section>
 
-          <section className="flex items-center justify-between gap-4 rounded-2xl border-2 border-slate-100 p-4">
-            <div>
-              <p id="learner-order" className="text-sm font-bold text-slate-800">Levels in order</p>
-              <p className="text-xs font-medium text-slate-500">Finish one level to open the next.</p>
-            </div>
-            <button type="button" role="switch" aria-checked={sequentialProgression} aria-labelledby="learner-order"
-              onClick={() => setSequentialProgression(!sequentialProgression)}
-              className="flex min-h-[44px] flex-shrink-0 items-center">
-              <span className={`relative h-8 w-14 rounded-full transition-colors ${sequentialProgression ? 'bg-emerald-600' : 'bg-slate-300'}`}>
-                <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${sequentialProgression ? 'translate-x-6' : ''}`} />
-              </span>
-            </button>
-          </section>
         </div>
 
         {/* Actions stay in view while the fields scroll */}

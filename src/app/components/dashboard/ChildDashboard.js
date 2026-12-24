@@ -7,17 +7,14 @@ import SkeletonLoader from '../ui/SkeletonLoader';
 import AddChildForm from './AddChildForm';
 import {
   FaEdit, FaChartLine, FaTasks, FaCog, FaSignInAlt,
-  FaTrophy, FaStar, FaKey, FaEye, FaEyeSlash, FaUserLock,
+  FaKey, FaEye, FaEyeSlash, FaUserLock,
   FaExclamationTriangle, FaArrowLeft,
-  FaAward, FaShieldAlt, FaCheck,
+  FaCheck,
   FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown
 } from 'react-icons/fa';
 import Image from 'next/image';
-import RewardsDisplay from './RewardsDisplay';
 import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
-import StickerBook from './StickerBook';
-import Reports from './Reports';
 import CustomAvatar from '../ui/CustomAvatar';
 import SaveMessage from '../ui/SaveMessage';
 import { debounce } from 'lodash';
@@ -27,7 +24,6 @@ import { autoReadByDefault } from '@/app/utils/autoRead';
 
 const tabs = [
   { id: 'progress', label: 'Progress', icon: <FaChartLine /> },
-  { id: 'rewards', label: 'Rewards', icon: <FaTrophy /> },
   { id: 'messages', label: 'Messages', icon: <FaEnvelope /> },
   { id: 'settings', label: 'Settings', icon: <FaCog /> },
 ];
@@ -252,12 +248,6 @@ const ChildDashboard = ({ child, onClose }) => {
   if (loading) return <SkeletonLoader />;
   if (!childData) return <div>No Child Data Available</div>;
 
-  const stats = [
-    { label: "Stars Earned", value: childData.points || 0, icon: <FaStar />, color: "text-amber-500" },
-    { label: "Stickers", value: childData.stickers?.length || 0, icon: <FaAward />, color: "text-violet-500" },
-    { label: "Status", value: loginEnabled ? "Active" : "Paused", icon: <FaShieldAlt />, color: loginEnabled ? "text-emerald-500" : "text-rose-500" },
-  ];
-
   const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-400";
 
   return (
@@ -317,20 +307,13 @@ const ChildDashboard = ({ child, onClose }) => {
               {/* Info */}
               <div className="text-center sm:text-left flex-grow">
                 <h1 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight mb-1">{childData.name}</h1>
-                <p className="text-slate-400 font-bold text-sm mb-4">
+                <p className="text-slate-500 font-bold text-sm">
                   Age {childData.age} • {childData.grade} • @{childData.username}
                 </p>
+                {!loginEnabled && (
+                  <p className="mt-2 inline-block rounded-md bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-600">Login paused</p>
+                )}
 
-                {/* Quick Stats Row */}
-                <div className="grid grid-cols-3 gap-3">
-                  {stats.map(s => (
-                    <div key={s.label} className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                      <div className={`text-lg mb-0.5 ${s.color}`}>{s.icon}</div>
-                      <p className="text-lg font-black text-slate-800">{s.value}</p>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
               </div>
 
               {/* Launch Button */}
@@ -370,19 +353,7 @@ const ChildDashboard = ({ child, onClose }) => {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
             >
-              {activeTab === 'progress' && (
-                <div className="space-y-6">
-                  <ProgressTracker child={childData} />
-                  <Reports childData={childData} />
-                </div>
-              )}
-
-              {activeTab === 'rewards' && (
-                <div className="space-y-6">
-                  <RewardsDisplay points={childData.points || 0} />
-                  <StickerBook collectedStickerIds={childData.stickers} />
-                </div>
-              )}
+              {activeTab === 'progress' && <ProgressTracker child={childData} />}
 
               {activeTab === 'messages' && (
                 <MessageThread parentUid={childData.parentUid} childId={childData.id} as="parent" otherName={childData.name} />

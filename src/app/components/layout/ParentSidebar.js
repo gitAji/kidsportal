@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     FaHome,
-    FaChartBar,
     FaBookOpen,
     FaUserCog,
     FaCreditCard,
@@ -26,7 +25,6 @@ import { signOut } from "firebase/auth";
 
 const menuItems = [
     { name: "Dashboard", icon: <FaHome />, path: "/dashboard" },
-    { name: "Analytics", icon: <FaChartBar />, path: "/analytics" },
     { name: "Billing", icon: <FaCreditCard />, path: "/billing" },
     { name: "Support", icon: <FaTicketAlt />, path: "/support" },
     { name: "Settings", icon: <FaUserCog />, path: "/profile" },

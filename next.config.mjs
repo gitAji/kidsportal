@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Each learner's report opens from their card, so there is no overview page.
+  redirects: async () => [{ source: '/analytics', destination: '/dashboard', permanent: false }],
   images: {
     remotePatterns: [
       {
