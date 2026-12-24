@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
 import { FaShieldAlt, FaUserLock, FaDatabase, FaEye, FaHandshake, FaEdit, FaLock, FaGlobeEurope, FaCookieBite, FaBalanceScale } from 'react-icons/fa';
-import { useLocale } from '@/app/i18n';
+import { useLocale, useT } from '@/app/i18n';
 import PrivacyPageContentNb from './PrivacyPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight } from '../../components/pages/PageKit';
@@ -23,6 +23,7 @@ const CONTENTS = [
 
 export default function PrivacyPolicyPage() {
   const locale = useLocale();
+  const tr = useT();
   if (locale === 'nb') return <PrivacyPageContentNb />;
   return (
     <PageShell
@@ -31,7 +32,7 @@ export default function PrivacyPolicyPage() {
       icon={FaLock}
       title={<>Privacy <Highlight>Policy</Highlight></>}
       intro={<>Your trust is our foundation. Learn how we safeguard your family&apos;s digital adventures with world-class security.</>}
-      heroExtra={<p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Last Updated: November 2, 2026</p>}
+      heroExtra={<><p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Last Updated: November 2, 2026</p>{locale !== 'en' && <p className="mt-3 font-bold text-slate-600">{tr('This page is only available in English.')}</p>}</>}
     >
       <LegalLayout contents={CONTENTS}>
         <LegalSection id="introduction" index={0} title="1. Introduction" icon={FaShieldAlt}>

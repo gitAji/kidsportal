@@ -99,7 +99,7 @@ export default function ParentSidebar() {
             </div>
 
             <div className={`px-3 md:px-4 ${isCollapsed && !isMobileOpen ? 'flex justify-center' : ''}`}>
-                <LanguageSwitch className={isCollapsed && !isMobileOpen ? 'flex-col' : ''} />
+                <LanguageSwitch compact={isCollapsed && !isMobileOpen} />
             </div>
 
             {/* Navigation */}
