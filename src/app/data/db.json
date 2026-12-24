@@ -291,6 +291,2350 @@
               "moduleName": "Module 1: Getting Started"
             }
           ]
+        },
+        {
+          "subjectId": "english-0",
+          "subjectName": "English",
+          "levels": [
+            {
+              "levelId": "english-0-level-1",
+              "levelName": "Hello and Thank You",
+              "moduleName": "Module 1: My Words",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "english-0-level-1-lesson",
+                  "taskName": "Lesson: Hello and Thank You",
+                  "type": "lesson",
+                  "content": "We say hello when we meet. We say goodbye when we go. We say please when we ask. We say thank you when someone helps us. We say sorry when we hurt someone.",
+                  "questions": []
+                },
+                {
+                  "taskId": "english-0-level-1-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-1-quiz-q1",
+                      "questionText": "What do you say when you meet a friend?",
+                      "correctAnswer": "Hello",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Hello",
+                        "Goodbye",
+                        "Sorry"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-quiz-q2",
+                      "questionText": "What do you say when someone gives you a gift?",
+                      "correctAnswer": "Thank you",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Goodbye",
+                        "Hello",
+                        "Thank you"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-quiz-q3",
+                      "questionText": "What do you say when you ask for water?",
+                      "correctAnswer": "Please",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Goodbye",
+                        "Sorry",
+                        "Please"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-quiz-q4",
+                      "questionText": "What do you say when you go home?",
+                      "correctAnswer": "Goodbye",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Hello",
+                        "Please",
+                        "Goodbye"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "taskId": "english-0-level-1-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-1-exam-q1",
+                      "questionText": "You bump into a friend. What do you say?",
+                      "correctAnswer": "Sorry",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Sorry",
+                        "Please",
+                        "Hello"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-exam-q2",
+                      "questionText": "Your teacher helps you. What do you say?",
+                      "correctAnswer": "Thank you",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Goodbye",
+                        "Sorry",
+                        "Thank you"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-exam-q3",
+                      "questionText": "It is time to leave. Which word do you use?",
+                      "correctAnswer": "Goodbye",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Sorry",
+                        "Please",
+                        "Goodbye"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-exam-q4",
+                      "questionText": "Which is a kind word for asking?",
+                      "correctAnswer": "Please",
+                      "type": "multiple-choice",
+                      "options": [
+                        "No",
+                        "Go",
+                        "Please"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-1-exam-q5",
+                      "questionText": "Someone comes to your door. What do you say first?",
+                      "correctAnswer": "Hello",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Hello",
+                        "Sorry",
+                        "Goodbye"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "english-0-level-2",
+              "levelName": "My Family",
+              "moduleName": "Module 1: My Words",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "english-0-level-2-lesson",
+                  "taskName": "Lesson: My Family",
+                  "type": "lesson",
+                  "content": "This is my mother. This is my father. This is my sister. This is my brother. Grandma and Grandpa are my family too. I love my family.",
+                  "questions": []
+                },
+                {
+                  "taskId": "english-0-level-2-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-2-quiz-q1",
+                      "questionText": "What do we call your mother's mother?",
+                      "correctAnswer": "Grandma",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Grandma",
+                        "Sister",
+                        "Brother"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-quiz-q2",
+                      "questionText": "What do we call your father's father?",
+                      "correctAnswer": "Grandpa",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Brother",
+                        "Mother",
+                        "Grandpa"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-quiz-q3",
+                      "questionText": "A girl with the same mother as you is your...",
+                      "correctAnswer": "Sister",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Grandpa",
+                        "Father",
+                        "Sister"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-quiz-q4",
+                      "questionText": "A boy with the same father as you is your...",
+                      "correctAnswer": "Brother",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Mother",
+                        "Grandma",
+                        "Brother"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "taskId": "english-0-level-2-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-2-exam-q1",
+                      "questionText": "Who is a lady in your family?",
+                      "correctAnswer": "Mother",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Mother",
+                        "Father",
+                        "Grandpa"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-exam-q2",
+                      "questionText": "Who is a man in your family?",
+                      "correctAnswer": "Father",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Mother",
+                        "Grandma",
+                        "Father"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-exam-q3",
+                      "questionText": "Which one is in a family?",
+                      "correctAnswer": "Sister",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Cloud",
+                        "Spoon",
+                        "Sister"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-exam-q4",
+                      "questionText": "Who is very old and loves you?",
+                      "correctAnswer": "Grandma",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A baby",
+                        "A ball",
+                        "Grandma"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-2-exam-q5",
+                      "questionText": "Who is the smallest in a family?",
+                      "correctAnswer": "The baby",
+                      "type": "multiple-choice",
+                      "options": [
+                        "The baby",
+                        "Father",
+                        "Grandpa"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "english-0-level-3",
+              "levelName": "Colours",
+              "moduleName": "Module 1: My Words",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "english-0-level-3-lesson",
+                  "taskName": "Lesson: Colours",
+                  "type": "lesson",
+                  "content": "An apple is red. A leaf is green. A banana is yellow. The sky is blue. Milk is white.",
+                  "questions": []
+                },
+                {
+                  "taskId": "english-0-level-3-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-3-quiz-q1",
+                      "questionText": "What colour is this apple?",
+                      "correctAnswer": "Red",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Red",
+                        "Blue",
+                        "White"
+                      ],
+                      "imageUrl": "/images/lesson/red-apple.svg"
+                    },
+                    {
+                      "questionId": "english-0-level-3-quiz-q2",
+                      "questionText": "What colour is this leaf?",
+                      "correctAnswer": "Green",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Red",
+                        "Blue",
+                        "Green"
+                      ],
+                      "imageUrl": "/images/lesson/leaf.svg"
+                    },
+                    {
+                      "questionId": "english-0-level-3-quiz-q3",
+                      "questionText": "What colour is this banana?",
+                      "correctAnswer": "Yellow",
+                      "type": "multiple-choice",
+                      "options": [
+                        "White",
+                        "Blue",
+                        "Yellow"
+                      ],
+                      "imageUrl": "/images/lesson/banana.svg"
+                    },
+                    {
+                      "questionId": "english-0-level-3-quiz-q4",
+                      "questionText": "What colour is milk?",
+                      "correctAnswer": "White",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Green",
+                        "Red",
+                        "White"
+                      ],
+                      "imageUrl": "/images/lesson/glass-of-milk.svg"
+                    }
+                  ]
+                },
+                {
+                  "taskId": "english-0-level-3-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-3-exam-q1",
+                      "questionText": "Which one is red?",
+                      "correctAnswer": "An apple",
+                      "type": "multiple-choice",
+                      "options": [
+                        "An apple",
+                        "A leaf",
+                        "Milk"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-3-exam-q2",
+                      "questionText": "Which one is yellow?",
+                      "correctAnswer": "A banana",
+                      "type": "multiple-choice",
+                      "options": [
+                        "The sky",
+                        "A leaf",
+                        "A banana"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-3-exam-q3",
+                      "questionText": "Which one is green?",
+                      "correctAnswer": "A leaf",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A banana",
+                        "Milk",
+                        "A leaf"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-3-exam-q4",
+                      "questionText": "What colour is the sky on a sunny day?",
+                      "correctAnswer": "Blue",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Green",
+                        "Red",
+                        "Blue"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-3-exam-q5",
+                      "questionText": "Which one is white?",
+                      "correctAnswer": "Milk",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Milk",
+                        "An apple",
+                        "A leaf"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "english-0-level-4",
+              "levelName": "Animals and Their Sounds",
+              "moduleName": "Module 1: My Words",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "english-0-level-4-lesson",
+                  "taskName": "Lesson: Animals and Their Sounds",
+                  "type": "lesson",
+                  "content": "A dog says woof. A cat says meow. A cow says moo. A duck says quack. A lion can roar.",
+                  "questions": []
+                },
+                {
+                  "taskId": "english-0-level-4-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-4-quiz-q1",
+                      "questionText": "Which animal says woof?",
+                      "correctAnswer": "Dog",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Dog",
+                        "Cat",
+                        "Cow"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-quiz-q2",
+                      "questionText": "Which animal says meow?",
+                      "correctAnswer": "Cat",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Duck",
+                        "Dog",
+                        "Cat"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-quiz-q3",
+                      "questionText": "Which animal says moo?",
+                      "correctAnswer": "Cow",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Cat",
+                        "Lion",
+                        "Cow"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-quiz-q4",
+                      "questionText": "What is this animal?",
+                      "correctAnswer": "Duck",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Dog",
+                        "Lion",
+                        "Duck"
+                      ],
+                      "imageUrl": "/images/lesson/duck.svg"
+                    }
+                  ]
+                },
+                {
+                  "taskId": "english-0-level-4-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-4-exam-q1",
+                      "questionText": "What sound does a duck make?",
+                      "correctAnswer": "Quack",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Quack",
+                        "Moo",
+                        "Meow"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-exam-q2",
+                      "questionText": "What sound does a cow make?",
+                      "correctAnswer": "Moo",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Woof",
+                        "Quack",
+                        "Moo"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-exam-q3",
+                      "questionText": "Which animal can roar?",
+                      "correctAnswer": "Lion",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Cat",
+                        "Duck",
+                        "Lion"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-4-exam-q4",
+                      "questionText": "What is this big animal?",
+                      "correctAnswer": "Elephant",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Cat",
+                        "Duck",
+                        "Elephant"
+                      ],
+                      "imageUrl": "/images/lesson/elephant.svg"
+                    },
+                    {
+                      "questionId": "english-0-level-4-exam-q5",
+                      "questionText": "What sound does a cat make?",
+                      "correctAnswer": "Meow",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Meow",
+                        "Moo",
+                        "Quack"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "english-0-level-5",
+              "levelName": "Things I Do",
+              "moduleName": "Module 1: My Words",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "english-0-level-5-lesson",
+                  "taskName": "Lesson: Things I Do",
+                  "type": "lesson",
+                  "content": "I can run. I can jump. I can eat. I can sleep. I can wash my hands. I can read a book.",
+                  "questions": []
+                },
+                {
+                  "taskId": "english-0-level-5-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-5-quiz-q1",
+                      "questionText": "What do you do when you are hungry?",
+                      "correctAnswer": "Eat",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eat",
+                        "Jump",
+                        "Read"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-quiz-q2",
+                      "questionText": "What do you do at night in bed?",
+                      "correctAnswer": "Sleep",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Run",
+                        "Eat",
+                        "Sleep"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-quiz-q3",
+                      "questionText": "What do you do with a book?",
+                      "correctAnswer": "Read",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Jump",
+                        "Sleep",
+                        "Read"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-quiz-q4",
+                      "questionText": "What do you do before you eat?",
+                      "correctAnswer": "Wash my hands",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Go to sleep",
+                        "Run away",
+                        "Wash my hands"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "taskId": "english-0-level-5-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "english-0-level-5-exam-q1",
+                      "questionText": "Which one is fast on your legs?",
+                      "correctAnswer": "Run",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Run",
+                        "Sleep",
+                        "Read"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-exam-q2",
+                      "questionText": "Which one takes you up in the air?",
+                      "correctAnswer": "Jump",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eat",
+                        "Read",
+                        "Jump"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-exam-q3",
+                      "questionText": "What do you do with rice and fruit?",
+                      "correctAnswer": "Eat",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Jump",
+                        "Read",
+                        "Eat"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-exam-q4",
+                      "questionText": "What do you use soap for?",
+                      "correctAnswer": "To wash",
+                      "type": "multiple-choice",
+                      "options": [
+                        "To read",
+                        "To sleep",
+                        "To wash"
+                      ]
+                    },
+                    {
+                      "questionId": "english-0-level-5-exam-q5",
+                      "questionText": "What do you do when you are very tired?",
+                      "correctAnswer": "Sleep",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Sleep",
+                        "Jump",
+                        "Run"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subjectId": "tamil-0",
+          "subjectName": "Tamil",
+          "levels": [
+            {
+              "levelId": "tamil-0-level-1",
+              "levelName": "அ, ஆ",
+              "moduleName": "Module 1: தொடக்கம்",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "tamil-0-level-1-lesson",
+                  "taskName": "பாடம்: அ, ஆ",
+                  "type": "lesson",
+                  "content": "இது அ. அ, அம்மா. அ, அணில். இது ஆ. ஆ, ஆடு. ஆ, ஆமை.",
+                  "questions": [],
+                  "en": {
+                    "content": "This is the letter அ. அ is for அம்மா (mother). அ is for அணில் (squirrel). This is the letter ஆ. ஆ is for ஆடு (goat). ஆ is for ஆமை (tortoise).",
+                    "taskName": "Lesson: அ and ஆ"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-1-quiz",
+                  "taskName": "பயிற்சி வினாக்கள்",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "நாம் கற்றதைப் பயிற்சி செய்வோம்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-1-quiz-q1",
+                      "questionText": "\"அம்மா\" எந்த எழுத்தில் தொடங்குகிறது?",
+                      "correctAnswer": "அ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அ",
+                        "ஆ",
+                        "இ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter does \"அம்மா\" (mother) start with?",
+                        "options": {
+                          "அ": "அ",
+                          "ஆ": "ஆ",
+                          "இ": "இ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-quiz-q2",
+                      "questionText": "\"ஆடு\" எந்த எழுத்தில் தொடங்குகிறது?",
+                      "correctAnswer": "ஆ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அ",
+                        "உ",
+                        "ஆ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter does \"ஆடு\" (goat) start with?",
+                        "options": {
+                          "ஆ": "ஆ",
+                          "அ": "அ",
+                          "உ": "உ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-quiz-q3",
+                      "questionText": "எது \"அ\" எழுத்தில் தொடங்கும்?",
+                      "correctAnswer": "அணில்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "இலை",
+                        "ஆமை",
+                        "அணில்"
+                      ],
+                      "en": {
+                        "questionText": "Which word starts with அ?",
+                        "options": {
+                          "அணில்": "Squirrel (அணில்)",
+                          "ஆமை": "Tortoise (ஆமை)",
+                          "இலை": "Leaf (இலை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-quiz-q4",
+                      "questionText": "எது \"ஆ\" எழுத்தில் தொடங்கும்?",
+                      "correctAnswer": "ஆமை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அம்மா",
+                        "ஈ",
+                        "ஆமை"
+                      ],
+                      "en": {
+                        "questionText": "Which word starts with ஆ?",
+                        "options": {
+                          "ஆமை": "Tortoise (ஆமை)",
+                          "அம்மா": "Mother (அம்மா)",
+                          "ஈ": "Fly (ஈ)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Practice Quiz",
+                    "content": "Let's practice what we just learned!"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-1-exam",
+                  "taskName": "நிலைச் சவால்!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "நீங்கள் கற்றதைக் காட்டுங்கள்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-1-exam-q1",
+                      "questionText": "முதல் தமிழ் எழுத்து எது?",
+                      "correctAnswer": "அ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அ",
+                        "ஆ",
+                        "ஈ"
+                      ],
+                      "en": {
+                        "questionText": "Which is the first Tamil letter?",
+                        "options": {
+                          "அ": "அ",
+                          "ஆ": "ஆ",
+                          "ஈ": "ஈ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-exam-q2",
+                      "questionText": "\"அ\"-க்கு அடுத்த எழுத்து எது?",
+                      "correctAnswer": "ஆ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "இ",
+                        "உ",
+                        "ஆ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter comes after அ?",
+                        "options": {
+                          "ஆ": "ஆ",
+                          "இ": "இ",
+                          "உ": "உ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-exam-q3",
+                      "questionText": "\"அணில்\" என்ற சொல்லின் முதல் எழுத்து எது?",
+                      "correctAnswer": "அ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஊ",
+                        "ஆ",
+                        "அ"
+                      ],
+                      "en": {
+                        "questionText": "What is the first letter of அணில் (squirrel)?",
+                        "options": {
+                          "அ": "அ",
+                          "ஆ": "ஆ",
+                          "ஊ": "ஊ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-1-exam-q4",
+                      "questionText": "\"ஆமை\" என்ற சொல்லின் முதல் எழுத்து எது?",
+                      "correctAnswer": "ஆ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அ",
+                        "இ",
+                        "ஆ"
+                      ],
+                      "en": {
+                        "questionText": "What is the first letter of ஆமை (tortoise)?",
+                        "options": {
+                          "ஆ": "ஆ",
+                          "அ": "அ",
+                          "இ": "இ"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Level Challenge!",
+                    "content": "Time to show what you know!"
+                  }
+                }
+              ]
+            },
+            {
+              "levelId": "tamil-0-level-2",
+              "levelName": "இ, ஈ",
+              "moduleName": "Module 1: தொடக்கம்",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "tamil-0-level-2-lesson",
+                  "taskName": "பாடம்: இ, ஈ",
+                  "type": "lesson",
+                  "content": "இது இ. இ, இலை. இ, இளநீர். இது ஈ. ஈ, ஈச்சமரம். ஈ, ஈசல்.",
+                  "questions": [],
+                  "en": {
+                    "content": "This is the letter இ. இ is for இலை (leaf). இ is for இளநீர் (tender coconut). This is the letter ஈ. ஈ is for ஈச்சமரம் (date palm). ஈ is for ஈசல் (winged termite).",
+                    "taskName": "Lesson: இ and ஈ"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-2-quiz",
+                  "taskName": "பயிற்சி வினாக்கள்",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "நாம் கற்றதைப் பயிற்சி செய்வோம்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-2-quiz-q1",
+                      "questionText": "இது என்ன?",
+                      "correctAnswer": "இலை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "இலை",
+                        "ஆடு",
+                        "அம்மா"
+                      ],
+                      "imageUrl": "/images/lesson/leaf.svg",
+                      "en": {
+                        "questionText": "What is this?",
+                        "options": {
+                          "இலை": "Leaf (இலை)",
+                          "ஆடு": "Goat (ஆடு)",
+                          "அம்மா": "Mother (அம்மா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-quiz-q2",
+                      "questionText": "\"இலை\" எந்த எழுத்தில் தொடங்குகிறது?",
+                      "correctAnswer": "இ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஈ",
+                        "அ",
+                        "இ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter does \"இலை\" (leaf) start with?",
+                        "options": {
+                          "இ": "இ",
+                          "ஈ": "ஈ",
+                          "அ": "அ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-quiz-q3",
+                      "questionText": "\"ஈசல்\" எந்த எழுத்தில் தொடங்குகிறது?",
+                      "correctAnswer": "ஈ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஆ",
+                        "இ",
+                        "ஈ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter does \"ஈசல்\" (termite) start with?",
+                        "options": {
+                          "ஈ": "ஈ",
+                          "இ": "இ",
+                          "ஆ": "ஆ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-quiz-q4",
+                      "questionText": "எது \"இ\" எழுத்தில் தொடங்கும்?",
+                      "correctAnswer": "இளநீர்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஆமை",
+                        "அணில்",
+                        "இளநீர்"
+                      ],
+                      "en": {
+                        "questionText": "Which word starts with இ?",
+                        "options": {
+                          "இளநீர்": "Tender coconut (இளநீர்)",
+                          "ஆமை": "Tortoise (ஆமை)",
+                          "அணில்": "Squirrel (அணில்)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Practice Quiz",
+                    "content": "Let's practice what we just learned!"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-2-exam",
+                  "taskName": "நிலைச் சவால்!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "நீங்கள் கற்றதைக் காட்டுங்கள்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-2-exam-q1",
+                      "questionText": "\"ஆ\"-க்கு அடுத்த எழுத்து எது?",
+                      "correctAnswer": "இ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "இ",
+                        "உ",
+                        "அ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter comes after ஆ?",
+                        "options": {
+                          "இ": "இ",
+                          "உ": "உ",
+                          "அ": "அ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-exam-q2",
+                      "questionText": "\"இ\"-க்கு அடுத்த எழுத்து எது?",
+                      "correctAnswer": "ஈ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஆ",
+                        "ஊ",
+                        "ஈ"
+                      ],
+                      "en": {
+                        "questionText": "Which letter comes after இ?",
+                        "options": {
+                          "ஈ": "ஈ",
+                          "ஆ": "ஆ",
+                          "ஊ": "ஊ"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-exam-q3",
+                      "questionText": "எது \"ஈ\" எழுத்தில் தொடங்கும்?",
+                      "correctAnswer": "ஈச்சமரம்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அம்மா",
+                        "இலை",
+                        "ஈச்சமரம்"
+                      ],
+                      "en": {
+                        "questionText": "Which word starts with ஈ?",
+                        "options": {
+                          "ஈச்சமரம்": "Date palm (ஈச்சமரம்)",
+                          "இலை": "Leaf (இலை)",
+                          "அம்மா": "Mother (அம்மா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-2-exam-q4",
+                      "questionText": "\"இளநீர்\" என்ற சொல்லின் முதல் எழுத்து எது?",
+                      "correctAnswer": "இ",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ஈ",
+                        "ஆ",
+                        "இ"
+                      ],
+                      "en": {
+                        "questionText": "What is the first letter of இளநீர் (tender coconut)?",
+                        "options": {
+                          "இ": "இ",
+                          "ஈ": "ஈ",
+                          "ஆ": "ஆ"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Level Challenge!",
+                    "content": "Time to show what you know!"
+                  }
+                }
+              ]
+            },
+            {
+              "levelId": "tamil-0-level-3",
+              "levelName": "என் குடும்பம்",
+              "moduleName": "Module 1: தொடக்கம்",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "tamil-0-level-3-lesson",
+                  "taskName": "பாடம்: என் குடும்பம்",
+                  "type": "lesson",
+                  "content": "இது என் அம்மா. இது என் அப்பா. இது என் அக்கா. இது என் அண்ணா. பாட்டியும் தாத்தாவும் என் குடும்பம். நான் என் குடும்பத்தை நேசிக்கிறேன்.",
+                  "questions": [],
+                  "en": {
+                    "content": "This is my அம்மா (mother). This is my அப்பா (father). This is my அக்கா (elder sister). This is my அண்ணா (elder brother). பாட்டி (grandma) and தாத்தா (grandpa) are my family. I love my family.",
+                    "taskName": "Lesson: My Family"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-3-quiz",
+                  "taskName": "பயிற்சி வினாக்கள்",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "நாம் கற்றதைப் பயிற்சி செய்வோம்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-3-quiz-q1",
+                      "questionText": "அம்மாவின் அம்மா யார்?",
+                      "correctAnswer": "பாட்டி",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பாட்டி",
+                        "அக்கா",
+                        "அண்ணா"
+                      ],
+                      "en": {
+                        "questionText": "Who is mother's mother?",
+                        "options": {
+                          "பாட்டி": "Grandma (பாட்டி)",
+                          "அக்கா": "Elder sister (அக்கா)",
+                          "அண்ணா": "Elder brother (அண்ணா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-quiz-q2",
+                      "questionText": "அப்பாவின் அப்பா யார்?",
+                      "correctAnswer": "தாத்தா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அண்ணா",
+                        "அம்மா",
+                        "தாத்தா"
+                      ],
+                      "en": {
+                        "questionText": "Who is father's father?",
+                        "options": {
+                          "தாத்தா": "Grandpa (தாத்தா)",
+                          "அண்ணா": "Elder brother (அண்ணா)",
+                          "அம்மா": "Mother (அம்மா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-quiz-q3",
+                      "questionText": "உங்கள் மூத்த சகோதரி யார்?",
+                      "correctAnswer": "அக்கா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அப்பா",
+                        "தாத்தா",
+                        "அக்கா"
+                      ],
+                      "en": {
+                        "questionText": "Who is your elder sister?",
+                        "options": {
+                          "அக்கா": "அக்கா",
+                          "தாத்தா": "Grandpa (தாத்தா)",
+                          "அப்பா": "Father (அப்பா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-quiz-q4",
+                      "questionText": "உங்கள் மூத்த சகோதரன் யார்?",
+                      "correctAnswer": "அண்ணா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பாட்டி",
+                        "அம்மா",
+                        "அண்ணா"
+                      ],
+                      "en": {
+                        "questionText": "Who is your elder brother?",
+                        "options": {
+                          "அண்ணா": "அண்ணா",
+                          "பாட்டி": "Grandma (பாட்டி)",
+                          "அம்மா": "Mother (அம்மா)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Practice Quiz",
+                    "content": "Let's practice what we just learned!"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-3-exam",
+                  "taskName": "நிலைச் சவால்!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "நீங்கள் கற்றதைக் காட்டுங்கள்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-3-exam-q1",
+                      "questionText": "\"Mother\" என்பதைத் தமிழில் எப்படிச் சொல்வோம்?",
+                      "correctAnswer": "அம்மா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அம்மா",
+                        "அப்பா",
+                        "அக்கா"
+                      ],
+                      "en": {
+                        "questionText": "How do we say \"mother\" in Tamil?",
+                        "options": {
+                          "அம்மா": "அம்மா",
+                          "அப்பா": "அப்பா",
+                          "அக்கா": "அக்கா"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-exam-q2",
+                      "questionText": "\"Father\" என்பதைத் தமிழில் எப்படிச் சொல்வோம்?",
+                      "correctAnswer": "அப்பா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அண்ணா",
+                        "தாத்தா",
+                        "அப்பா"
+                      ],
+                      "en": {
+                        "questionText": "How do we say \"father\" in Tamil?",
+                        "options": {
+                          "அப்பா": "அப்பா",
+                          "அண்ணா": "அண்ணா",
+                          "தாத்தா": "தாத்தா"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-exam-q3",
+                      "questionText": "இவர்களில் யார் பெண்?",
+                      "correctAnswer": "பாட்டி",
+                      "type": "multiple-choice",
+                      "options": [
+                        "அப்பா",
+                        "தாத்தா",
+                        "பாட்டி"
+                      ],
+                      "en": {
+                        "questionText": "Which of these is a woman?",
+                        "options": {
+                          "பாட்டி": "Grandma (பாட்டி)",
+                          "தாத்தா": "Grandpa (தாத்தா)",
+                          "அப்பா": "Father (அப்பா)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-3-exam-q4",
+                      "questionText": "இவர்களில் யார் ஆண்?",
+                      "correctAnswer": "தாத்தா",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பாட்டி",
+                        "அம்மா",
+                        "தாத்தா"
+                      ],
+                      "en": {
+                        "questionText": "Which of these is a man?",
+                        "options": {
+                          "தாத்தா": "Grandpa (தாத்தா)",
+                          "பாட்டி": "Grandma (பாட்டி)",
+                          "அம்மா": "Mother (அம்மா)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Level Challenge!",
+                    "content": "Time to show what you know!"
+                  }
+                }
+              ]
+            },
+            {
+              "levelId": "tamil-0-level-4",
+              "levelName": "விலங்குகள்",
+              "moduleName": "Module 1: தொடக்கம்",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "tamil-0-level-4-lesson",
+                  "taskName": "பாடம்: விலங்குகள்",
+                  "type": "lesson",
+                  "content": "இது நாய். நாய் வௌ வௌ என்று குரைக்கும். இது பூனை. பூனை மியாவ் என்று கத்தும். இது பசு. பசு பால் தரும். இது யானை. யானை மிகவும் பெரியது.",
+                  "questions": [],
+                  "en": {
+                    "content": "This is a நாய் (dog). A dog barks வௌ வௌ. This is a பூனை (cat). A cat says meow. This is a பசு (cow). A cow gives milk. This is a யானை (elephant). An elephant is very big.",
+                    "taskName": "Lesson: Animals"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-4-quiz",
+                  "taskName": "பயிற்சி வினாக்கள்",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "நாம் கற்றதைப் பயிற்சி செய்வோம்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-4-quiz-q1",
+                      "questionText": "இந்த விலங்கு எது?",
+                      "correctAnswer": "நாய்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "நாய்",
+                        "பூனை",
+                        "பசு"
+                      ],
+                      "imageUrl": "/images/lesson/dog-face.svg",
+                      "en": {
+                        "questionText": "Which animal is this?",
+                        "options": {
+                          "நாய்": "Dog (நாய்)",
+                          "பூனை": "Cat (பூனை)",
+                          "பசு": "Cow (பசு)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-quiz-q2",
+                      "questionText": "மியாவ் என்று கத்துவது எது?",
+                      "correctAnswer": "பூனை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "நாய்",
+                        "யானை",
+                        "பூனை"
+                      ],
+                      "en": {
+                        "questionText": "Which one says meow?",
+                        "options": {
+                          "பூனை": "Cat (பூனை)",
+                          "நாய்": "Dog (நாய்)",
+                          "யானை": "Elephant (யானை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-quiz-q3",
+                      "questionText": "பால் தரும் விலங்கு எது?",
+                      "correctAnswer": "பசு",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பூனை",
+                        "நாய்",
+                        "பசு"
+                      ],
+                      "en": {
+                        "questionText": "Which animal gives milk?",
+                        "options": {
+                          "பசு": "Cow (பசு)",
+                          "நாய்": "Dog (நாய்)",
+                          "பூனை": "Cat (பூனை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-quiz-q4",
+                      "questionText": "மிகப் பெரிய விலங்கு எது?",
+                      "correctAnswer": "யானை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பூனை",
+                        "நாய்",
+                        "யானை"
+                      ],
+                      "en": {
+                        "questionText": "Which is the biggest animal?",
+                        "options": {
+                          "யானை": "Elephant (யானை)",
+                          "பூனை": "Cat (பூனை)",
+                          "நாய்": "Dog (நாய்)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Practice Quiz",
+                    "content": "Let's practice what we just learned!"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-4-exam",
+                  "taskName": "நிலைச் சவால்!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "நீங்கள் கற்றதைக் காட்டுங்கள்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-4-exam-q1",
+                      "questionText": "குரைக்கும் விலங்கு எது?",
+                      "correctAnswer": "நாய்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "நாய்",
+                        "பசு",
+                        "யானை"
+                      ],
+                      "en": {
+                        "questionText": "Which animal barks?",
+                        "options": {
+                          "நாய்": "Dog (நாய்)",
+                          "பசு": "Cow (பசு)",
+                          "யானை": "Elephant (யானை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-exam-q2",
+                      "questionText": "இது என்ன விலங்கு?",
+                      "correctAnswer": "யானை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பசு",
+                        "பூனை",
+                        "யானை"
+                      ],
+                      "imageUrl": "/images/lesson/elephant.svg",
+                      "en": {
+                        "questionText": "What animal is this?",
+                        "options": {
+                          "யானை": "Elephant (யானை)",
+                          "பசு": "Cow (பசு)",
+                          "பூனை": "Cat (பூனை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-exam-q3",
+                      "questionText": "\"Cat\" என்பதன் தமிழ்ச் சொல் எது?",
+                      "correctAnswer": "பூனை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பசு",
+                        "நாய்",
+                        "பூனை"
+                      ],
+                      "en": {
+                        "questionText": "What is the Tamil word for \"cat\"?",
+                        "options": {
+                          "பூனை": "பூனை",
+                          "நாய்": "நாய்",
+                          "பசு": "பசு"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-4-exam-q4",
+                      "questionText": "\"Cow\" என்பதன் தமிழ்ச் சொல் எது?",
+                      "correctAnswer": "பசு",
+                      "type": "multiple-choice",
+                      "options": [
+                        "யானை",
+                        "நாய்",
+                        "பசு"
+                      ],
+                      "en": {
+                        "questionText": "What is the Tamil word for \"cow\"?",
+                        "options": {
+                          "பசு": "பசு",
+                          "யானை": "யானை",
+                          "நாய்": "நாய்"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Level Challenge!",
+                    "content": "Time to show what you know!"
+                  }
+                }
+              ]
+            },
+            {
+              "levelId": "tamil-0-level-5",
+              "levelName": "நிறங்கள்",
+              "moduleName": "Module 1: தொடக்கம்",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "tamil-0-level-5-lesson",
+                  "taskName": "பாடம்: நிறங்கள்",
+                  "type": "lesson",
+                  "content": "ஆப்பிள் சிவப்பு நிறம். இலை பச்சை நிறம். வாழைப்பழம் மஞ்சள் நிறம். வானம் நீல நிறம். பால் வெள்ளை நிறம்.",
+                  "questions": [],
+                  "en": {
+                    "content": "An apple is சிவப்பு (red). A leaf is பச்சை (green). A banana is மஞ்சள் (yellow). The sky is நீலம் (blue). Milk is வெள்ளை (white).",
+                    "taskName": "Lesson: Colours"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-5-quiz",
+                  "taskName": "பயிற்சி வினாக்கள்",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "நாம் கற்றதைப் பயிற்சி செய்வோம்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-5-quiz-q1",
+                      "questionText": "ஆப்பிள் என்ன நிறம்?",
+                      "correctAnswer": "சிவப்பு",
+                      "type": "multiple-choice",
+                      "options": [
+                        "சிவப்பு",
+                        "நீலம்",
+                        "வெள்ளை"
+                      ],
+                      "imageUrl": "/images/lesson/red-apple.svg",
+                      "en": {
+                        "questionText": "What colour is the apple?",
+                        "options": {
+                          "சிவப்பு": "Red (சிவப்பு)",
+                          "நீலம்": "Blue (நீலம்)",
+                          "வெள்ளை": "White (வெள்ளை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-quiz-q2",
+                      "questionText": "இலை என்ன நிறம்?",
+                      "correctAnswer": "பச்சை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "சிவப்பு",
+                        "நீலம்",
+                        "பச்சை"
+                      ],
+                      "imageUrl": "/images/lesson/leaf.svg",
+                      "en": {
+                        "questionText": "What colour is the leaf?",
+                        "options": {
+                          "பச்சை": "Green (பச்சை)",
+                          "சிவப்பு": "Red (சிவப்பு)",
+                          "நீலம்": "Blue (நீலம்)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-quiz-q3",
+                      "questionText": "வாழைப்பழம் என்ன நிறம்?",
+                      "correctAnswer": "மஞ்சள்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "வெள்ளை",
+                        "நீலம்",
+                        "மஞ்சள்"
+                      ],
+                      "imageUrl": "/images/lesson/banana.svg",
+                      "en": {
+                        "questionText": "What colour is the banana?",
+                        "options": {
+                          "மஞ்சள்": "Yellow (மஞ்சள்)",
+                          "நீலம்": "Blue (நீலம்)",
+                          "வெள்ளை": "White (வெள்ளை)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-quiz-q4",
+                      "questionText": "பால் என்ன நிறம்?",
+                      "correctAnswer": "வெள்ளை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "பச்சை",
+                        "சிவப்பு",
+                        "வெள்ளை"
+                      ],
+                      "imageUrl": "/images/lesson/glass-of-milk.svg",
+                      "en": {
+                        "questionText": "What colour is milk?",
+                        "options": {
+                          "வெள்ளை": "White (வெள்ளை)",
+                          "பச்சை": "Green (பச்சை)",
+                          "சிவப்பு": "Red (சிவப்பு)"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Practice Quiz",
+                    "content": "Let's practice what we just learned!"
+                  }
+                },
+                {
+                  "taskId": "tamil-0-level-5-exam",
+                  "taskName": "நிலைச் சவால்!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "நீங்கள் கற்றதைக் காட்டுங்கள்!",
+                  "questions": [
+                    {
+                      "questionId": "tamil-0-level-5-exam-q1",
+                      "questionText": "வானம் என்ன நிறம்?",
+                      "correctAnswer": "நீலம்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "நீலம்",
+                        "பச்சை",
+                        "சிவப்பு"
+                      ],
+                      "en": {
+                        "questionText": "What colour is the sky?",
+                        "options": {
+                          "நீலம்": "Blue (நீலம்)",
+                          "பச்சை": "Green (பச்சை)",
+                          "சிவப்பு": "Red (சிவப்பு)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-exam-q2",
+                      "questionText": "சிவப்பு நிறப் பழம் எது?",
+                      "correctAnswer": "ஆப்பிள்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "வாழைப்பழம்",
+                        "இளநீர்",
+                        "ஆப்பிள்"
+                      ],
+                      "en": {
+                        "questionText": "Which fruit is red?",
+                        "options": {
+                          "ஆப்பிள்": "Apple (ஆப்பிள்)",
+                          "வாழைப்பழம்": "Banana (வாழைப்பழம்)",
+                          "இளநீர்": "Tender coconut (இளநீர்)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-exam-q3",
+                      "questionText": "பச்சை நிறத்தில் இருப்பது எது?",
+                      "correctAnswer": "இலை",
+                      "type": "multiple-choice",
+                      "options": [
+                        "வானம்",
+                        "பால்",
+                        "இலை"
+                      ],
+                      "en": {
+                        "questionText": "Which one is green?",
+                        "options": {
+                          "இலை": "Leaf (இலை)",
+                          "பால்": "Milk (பால்)",
+                          "வானம்": "Sky (வானம்)"
+                        }
+                      }
+                    },
+                    {
+                      "questionId": "tamil-0-level-5-exam-q4",
+                      "questionText": "\"Yellow\" என்பதன் தமிழ்ச் சொல் எது?",
+                      "correctAnswer": "மஞ்சள்",
+                      "type": "multiple-choice",
+                      "options": [
+                        "நீலம்",
+                        "பச்சை",
+                        "மஞ்சள்"
+                      ],
+                      "en": {
+                        "questionText": "What is the Tamil word for \"yellow\"?",
+                        "options": {
+                          "மஞ்சள்": "மஞ்சள்",
+                          "நீலம்": "நீலம்",
+                          "பச்சை": "பச்சை"
+                        }
+                      }
+                    }
+                  ],
+                  "en": {
+                    "taskName": "Level Challenge!",
+                    "content": "Time to show what you know!"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subjectId": "science-0",
+          "subjectName": "Science",
+          "levels": [
+            {
+              "levelId": "science-0-level-1",
+              "levelName": "Things Around Us",
+              "moduleName": "Module 1: The World Around Me",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "science-0-level-1-lesson",
+                  "taskName": "Lesson: Things Around Us",
+                  "type": "lesson",
+                  "content": "Look around you. There are many things to see. This is a ball. This is a book. This is a clock. We can point to a thing and say its name.",
+                  "questions": []
+                },
+                {
+                  "taskId": "science-0-level-1-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-1-quiz-q1",
+                      "questionText": "What is this round toy?",
+                      "correctAnswer": "Ball",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Ball",
+                        "Book",
+                        "Clock"
+                      ],
+                      "imageUrl": "/images/lesson/soccer-ball.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-quiz-q2",
+                      "questionText": "What is this thing we read?",
+                      "correctAnswer": "Book",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Ball",
+                        "Bell",
+                        "Book"
+                      ],
+                      "imageUrl": "/images/lesson/open-book.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-quiz-q3",
+                      "questionText": "What is this thing that tells the time?",
+                      "correctAnswer": "Clock",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Shoe",
+                        "Pencil",
+                        "Clock"
+                      ],
+                      "imageUrl": "/images/lesson/alarm-clock.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-quiz-q4",
+                      "questionText": "What do you hold up in the rain?",
+                      "correctAnswer": "Umbrella",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Clock",
+                        "Pencil",
+                        "Umbrella"
+                      ],
+                      "imageUrl": "/images/lesson/umbrella.svg"
+                    }
+                  ]
+                },
+                {
+                  "taskId": "science-0-level-1-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-1-exam-q1",
+                      "questionText": "What do you write with?",
+                      "correctAnswer": "Pencil",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Pencil",
+                        "Ball",
+                        "Bell"
+                      ],
+                      "imageUrl": "/images/lesson/pencil.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-exam-q2",
+                      "questionText": "What goes \"ting ting\"?",
+                      "correctAnswer": "Bell",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Shoe",
+                        "Book",
+                        "Bell"
+                      ],
+                      "imageUrl": "/images/lesson/bell.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-exam-q3",
+                      "questionText": "What do you wear on your foot?",
+                      "correctAnswer": "Shoe",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Ball",
+                        "Clock",
+                        "Shoe"
+                      ],
+                      "imageUrl": "/images/lesson/running-shoe.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-exam-q4",
+                      "questionText": "What do you carry your books in?",
+                      "correctAnswer": "Bag",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Bell",
+                        "Balloon",
+                        "Bag"
+                      ],
+                      "imageUrl": "/images/lesson/backpack.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-1-exam-q5",
+                      "questionText": "What can you blow up with air?",
+                      "correctAnswer": "Balloon",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Balloon",
+                        "Pencil",
+                        "Book"
+                      ],
+                      "imageUrl": "/images/lesson/balloon.svg"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "science-0-level-2",
+              "levelName": "Stones and Leaves",
+              "moduleName": "Module 1: The World Around Me",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "science-0-level-2-lesson",
+                  "taskName": "Lesson: Stones and Leaves",
+                  "type": "lesson",
+                  "content": "This is a stone. A stone is hard. This is a leaf. A leaf is soft and light. Many leaves are green. Leaves grow on trees. We find stones on the ground.",
+                  "questions": []
+                },
+                {
+                  "taskId": "science-0-level-2-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-2-quiz-q1",
+                      "questionText": "What is this hard thing?",
+                      "correctAnswer": "Stone",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Stone",
+                        "Leaf",
+                        "Ball"
+                      ],
+                      "imageUrl": "/images/lesson/rock.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-2-quiz-q2",
+                      "questionText": "What is this green thing?",
+                      "correctAnswer": "Leaf",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Stone",
+                        "Coin",
+                        "Leaf"
+                      ],
+                      "imageUrl": "/images/lesson/leaf.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-2-quiz-q3",
+                      "questionText": "Which one is hard?",
+                      "correctAnswer": "A stone",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A flower",
+                        "A leaf",
+                        "A stone"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-2-quiz-q4",
+                      "questionText": "Where do leaves grow?",
+                      "correctAnswer": "On a tree",
+                      "type": "multiple-choice",
+                      "options": [
+                        "In a shoe",
+                        "On the moon",
+                        "On a tree"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "taskId": "science-0-level-2-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-2-exam-q1",
+                      "questionText": "Which one is soft and light?",
+                      "correctAnswer": "A leaf",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A leaf",
+                        "A stone",
+                        "A coin"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-2-exam-q2",
+                      "questionText": "What colour are many leaves?",
+                      "correctAnswer": "Green",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Blue",
+                        "Pink",
+                        "Green"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-2-exam-q3",
+                      "questionText": "Which is heavier, a big stone or a leaf?",
+                      "correctAnswer": "The big stone",
+                      "type": "multiple-choice",
+                      "options": [
+                        "The leaf",
+                        "The big stone"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-2-exam-q4",
+                      "questionText": "Where do we find stones?",
+                      "correctAnswer": "On the ground",
+                      "type": "multiple-choice",
+                      "options": [
+                        "In the sky",
+                        "On a cloud",
+                        "On the ground"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-2-exam-q5",
+                      "questionText": "Which one can the wind blow away?",
+                      "correctAnswer": "A leaf",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A leaf",
+                        "A big rock",
+                        "A house"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "science-0-level-3",
+              "levelName": "Living or Not Living",
+              "moduleName": "Module 1: The World Around Me",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "science-0-level-3-lesson",
+                  "taskName": "Lesson: Living or Not Living",
+                  "type": "lesson",
+                  "content": "Some things are living. Living things grow. A dog is living. A tree is living. A stone is not living. A ball is not living. Living things need water and food.",
+                  "questions": []
+                },
+                {
+                  "taskId": "science-0-level-3-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-3-quiz-q1",
+                      "questionText": "Which one is living?",
+                      "correctAnswer": "A dog",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A dog",
+                        "A stone",
+                        "A ball"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-3-quiz-q2",
+                      "questionText": "Which one is not living?",
+                      "correctAnswer": "A book",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A bird",
+                        "A fish",
+                        "A book"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-3-quiz-q3",
+                      "questionText": "What do living things do?",
+                      "correctAnswer": "Grow",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Stay the same",
+                        "Grow"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-3-quiz-q4",
+                      "questionText": "What does a plant need to drink?",
+                      "correctAnswer": "Water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Sand",
+                        "Paint",
+                        "Water"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "taskId": "science-0-level-3-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-3-exam-q1",
+                      "questionText": "Is a tree living?",
+                      "correctAnswer": "Yes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Yes",
+                        "No"
+                      ],
+                      "imageUrl": "/images/lesson/deciduous-tree.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-3-exam-q2",
+                      "questionText": "Is a stone living?",
+                      "correctAnswer": "No",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Yes",
+                        "No"
+                      ],
+                      "imageUrl": "/images/lesson/rock.svg"
+                    },
+                    {
+                      "questionId": "science-0-level-3-exam-q3",
+                      "questionText": "Which of these can grow?",
+                      "correctAnswer": "A flower",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A shoe",
+                        "A clock",
+                        "A flower"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-3-exam-q4",
+                      "questionText": "Which of these does not need food?",
+                      "correctAnswer": "A car",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A cat",
+                        "A bird",
+                        "A car"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-3-exam-q5",
+                      "questionText": "Is a fish living?",
+                      "correctAnswer": "Yes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Yes",
+                        "No"
+                      ],
+                      "imageUrl": "/images/lesson/fish.svg"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "science-0-level-4",
+              "levelName": "My Five Senses",
+              "moduleName": "Module 1: The World Around Me",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "science-0-level-4-lesson",
+                  "taskName": "Lesson: My Five Senses",
+                  "type": "lesson",
+                  "content": "I have five senses. I see with my eyes. I hear with my ears. I smell with my nose. I taste with my tongue. I touch with my hands.",
+                  "questions": []
+                },
+                {
+                  "taskId": "science-0-level-4-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-4-quiz-q1",
+                      "questionText": "What do you see with?",
+                      "correctAnswer": "Eyes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eyes",
+                        "Ears",
+                        "Nose"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-quiz-q2",
+                      "questionText": "What do you hear with?",
+                      "correctAnswer": "Ears",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eyes",
+                        "Hands",
+                        "Ears"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-quiz-q3",
+                      "questionText": "What do you smell with?",
+                      "correctAnswer": "Nose",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eyes",
+                        "Ears",
+                        "Nose"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-quiz-q4",
+                      "questionText": "What part of the body is this?",
+                      "correctAnswer": "Ear",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eye",
+                        "Nose",
+                        "Ear"
+                      ],
+                      "imageUrl": "/images/lesson/ear.svg"
+                    }
+                  ]
+                },
+                {
+                  "taskId": "science-0-level-4-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-4-exam-q1",
+                      "questionText": "What do you taste with?",
+                      "correctAnswer": "Tongue",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Tongue",
+                        "Ears",
+                        "Hands"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-exam-q2",
+                      "questionText": "What do you touch with?",
+                      "correctAnswer": "Hands",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Eyes",
+                        "Nose",
+                        "Hands"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-exam-q3",
+                      "questionText": "Which one can you hear?",
+                      "correctAnswer": "A bell ringing",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A stone lying still",
+                        "A bell ringing"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-exam-q4",
+                      "questionText": "Which one smells nice?",
+                      "correctAnswer": "A flower",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A coin",
+                        "A clock",
+                        "A flower"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-4-exam-q5",
+                      "questionText": "What do we use our eyes for?",
+                      "correctAnswer": "To see",
+                      "type": "multiple-choice",
+                      "options": [
+                        "To see",
+                        "To smell",
+                        "To taste"
+                      ],
+                      "imageUrl": "/images/lesson/eye.svg"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levelId": "science-0-level-5",
+              "levelName": "Sun, Rain and Water",
+              "moduleName": "Module 1: The World Around Me",
+              "isLocked": false,
+              "tasks": [
+                {
+                  "taskId": "science-0-level-5-lesson",
+                  "taskName": "Lesson: Sun, Rain and Water",
+                  "type": "lesson",
+                  "content": "The sun gives us light. The sun keeps us warm. Rain is water from the clouds. Plants need water to grow. We drink water too. We use an umbrella in the rain.",
+                  "questions": []
+                },
+                {
+                  "taskId": "science-0-level-5-quiz",
+                  "taskName": "Practice Quiz",
+                  "type": "quiz",
+                  "timeLimit": 180,
+                  "content": "Let's practice what we just learned!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-5-quiz-q1",
+                      "questionText": "What gives us light in the day?",
+                      "correctAnswer": "The sun",
+                      "type": "multiple-choice",
+                      "options": [
+                        "The sun",
+                        "A shoe",
+                        "A stone"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-quiz-q2",
+                      "questionText": "Where does rain come from?",
+                      "correctAnswer": "Clouds",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Shoes",
+                        "Books",
+                        "Clouds"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-quiz-q3",
+                      "questionText": "What keeps you dry in the rain?",
+                      "correctAnswer": "An umbrella",
+                      "type": "multiple-choice",
+                      "options": [
+                        "A bell",
+                        "A ball",
+                        "An umbrella"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-quiz-q4",
+                      "questionText": "What is this in the sky?",
+                      "correctAnswer": "Sun",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Leaf",
+                        "Ball",
+                        "Sun"
+                      ],
+                      "imageUrl": "/images/lesson/sun.svg"
+                    }
+                  ]
+                },
+                {
+                  "taskId": "science-0-level-5-exam",
+                  "taskName": "Level Challenge!",
+                  "type": "exam",
+                  "timeLimit": 300,
+                  "content": "Time to show what you know!",
+                  "questions": [
+                    {
+                      "questionId": "science-0-level-5-exam-q1",
+                      "questionText": "What do we drink when we are thirsty?",
+                      "correctAnswer": "Water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Water",
+                        "Sand",
+                        "Paint"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-exam-q2",
+                      "questionText": "What do plants need to grow?",
+                      "correctAnswer": "Sun and water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Toys and shoes",
+                        "Sun and water"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-exam-q3",
+                      "questionText": "Is the sun hot or cold?",
+                      "correctAnswer": "Hot",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Cold",
+                        "Hot"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-exam-q4",
+                      "questionText": "What falls when it rains?",
+                      "correctAnswer": "Drops of water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Stones",
+                        "Books",
+                        "Drops of water"
+                      ]
+                    },
+                    {
+                      "questionId": "science-0-level-5-exam-q5",
+                      "questionText": "When can we see the sun?",
+                      "correctAnswer": "In the day",
+                      "type": "multiple-choice",
+                      "options": [
+                        "In the day",
+                        "Only at night"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },

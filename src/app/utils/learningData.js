@@ -35,10 +35,10 @@ export function getSubjectsByGrade(gradeString, learningSubjects) {
     return true;
   });
 
-  // Filter by parent's selected subjects if provided. Preschool is left alone:
-  // its one subject, Early Learning, isn't among the toggles.
-  if (gradeIdToMatch !== 'grade-0' && learningSubjects && Array.isArray(learningSubjects) && learningSubjects.length > 0) {
-    subjects = subjects.filter(s => learningSubjects.includes(s.subjectName));
+  // Filter by parent's selected subjects if provided. Early Learning (preschool)
+  // isn't among the toggles, so it always stays.
+  if (learningSubjects && Array.isArray(learningSubjects) && learningSubjects.length > 0) {
+    subjects = subjects.filter(s => s.subjectName === 'Early Learning' || learningSubjects.includes(s.subjectName));
   }
 
   return subjects;
