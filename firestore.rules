@@ -53,7 +53,8 @@ service cloud.firestore {
         && !('subscriptionStatus' in request.resource.data)
         && !('subscriptionPlan' in request.resource.data)
         && !('subscriptionExpiresAt' in request.resource.data)
-        && !('lastPayment' in request.resource.data);
+        && !('lastPayment' in request.resource.data)
+        && !request.resource.data.keys().hasAny(['pilotAccess', 'aiTutorPack', 'giftAccess']);
 
       // Profile edits may not touch billing/subscription fields — those are
       // server-authoritative (Stripe webhook via Admin SDK). Without this, any
@@ -61,7 +62,8 @@ service cloud.firestore {
       // straight to their own document.
       allow update: if request.auth != null && request.auth.uid == userId && sessionCleared()
         && !request.resource.data.diff(resource.data).affectedKeys()
-             .hasAny(['subscriptionStatus', 'subscriptionPlan', 'subscriptionExpiresAt', 'lastPayment'])
+             .hasAny(['subscriptionStatus', 'subscriptionPlan', 'subscriptionExpiresAt', 'lastPayment',
+                       'giftAccess', 'aiTutorPack', 'pilotAccess', 'pilotAccessGrantedAt', 'pilotAccessGrantedBy'])
         && (
              !request.resource.data.diff(resource.data).affectedKeys().hasAny(['planType', 'subscription'])
              || (request.resource.data.planType == 'free_trial'

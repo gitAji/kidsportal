@@ -8,7 +8,7 @@ const BUTTON = "min-h-11 flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transit
 // The category switches and save buttons, shared by the side panel and /cookies.
 // Give it key={consent?.date} so the switches follow a choice made elsewhere.
 export default function CookiePreferences({ consent, onSaved, stickyActions = false }) {
-  const [draft, setDraft] = useState({ analytics: !!consent?.analytics, location: !!consent?.location });
+  const [draft, setDraft] = useState({ analytics: !!consent?.analytics });
 
   const save = (choice) => {
     saveConsent(choice);
@@ -66,10 +66,10 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
       </p>
 
       <div className={`flex flex-wrap gap-2 ${stickyActions ? "sticky bottom-0 -mx-4 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:-mx-5 sm:px-5" : ""}`}>
-        <button type="button" onClick={() => { setDraft({ analytics: false, location: false }); save({ analytics: false, location: false }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
+        <button type="button" onClick={() => { setDraft({ analytics: false }); save({ analytics: false }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
           Reject optional
         </button>
-        <button type="button" onClick={() => { setDraft({ analytics: true, location: true }); save({ analytics: true, location: true }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
+        <button type="button" onClick={() => { setDraft({ analytics: true }); save({ analytics: true }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
           Accept all
         </button>
         <button type="button" onClick={() => save(draft)} className={`${BUTTON} basis-full bg-wp-blue text-white hover:bg-wp-ink`}>

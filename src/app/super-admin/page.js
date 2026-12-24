@@ -207,7 +207,7 @@ export default function SuperAdminDashboard() {
         <div className="flex flex-col gap-10">
             {/* Registrations, upgrades and cancellations, newest first */}
             <div className="order-last bg-white rounded-3xl p-4">
-                <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 px-2 pt-2">Notifications</h2>
+                <h2 className="text-sm font-black uppercase tracking-widest text-adm-500 px-2 pt-2">Notifications</h2>
                 <LiveNotifications />
             </div>
 
@@ -215,14 +215,14 @@ export default function SuperAdminDashboard() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
                     <p className="text-blue-500 font-black text-sm uppercase tracking-[3px] mb-2">{greeting}</p>
-                    <h1 className="text-4xl font-black tracking-tight text-white mb-2">Systems Overview</h1>
-                    <p className="text-slate-400 font-medium">Real-time platform metrics and administrative control center.</p>
+                    <h1 className="text-4xl font-black tracking-tight text-adm-strong mb-2">Systems Overview</h1>
+                    <p className="text-adm-400 font-medium">Real-time platform metrics and administrative control center.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <div className="bg-slate-800 rounded-2xl p-4 flex items-center gap-4 border border-slate-700/50">
+                    <div className="bg-adm-800 rounded-2xl p-4 flex items-center gap-4 border border-adm-700/50">
                         <div className="w-3 h-3 bg-emerald-500 rounded-full animate-pulse shadow-lg shadow-emerald-500/50" />
                         <div>
-                            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Platform Status</p>
+                            <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Platform Status</p>
                             <p className="text-sm font-bold text-emerald-400 uppercase tracking-tighter">Fully Operational</p>
                         </div>
                     </div>
@@ -240,11 +240,12 @@ export default function SuperAdminDashboard() {
                     ['/super-admin/subscriptions', 'Subscriptions', 'Who is on which plan'],
                     ['/super-admin/teachers', 'Teachers', `${stats.pendingTeachers} waiting for approval`],
                     ['/super-admin/promo-codes', 'Promo codes', 'Discounts'],
+                    ['/super-admin/gift-cards', 'Gift cards', 'Sold and claimed codes'],
                     ['/super-admin/team', 'Team & roles', 'Who can use this area'],
                 ].map(([href, title, detail]) => (
-                    <Link key={href} href={href} className="rounded-2xl border border-slate-800 bg-slate-950 p-5 hover:border-blue-500/50 transition-colors">
-                        <p className="font-black text-white">{title}</p>
-                        <p className="text-xs text-slate-400 mt-1">{detail}</p>
+                    <Link key={href} href={href} className="rounded-2xl border border-adm-800 bg-adm-950 p-5 hover:border-blue-500/50 transition-colors">
+                        <p className="font-black text-adm-strong">{title}</p>
+                        <p className="text-xs text-adm-400 mt-1">{detail}</p>
                     </Link>
                 ))}
             </nav>
@@ -257,7 +258,7 @@ export default function SuperAdminDashboard() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.1 }}
-                            className="bg-slate-950 border border-slate-800 rounded-[2.5rem] p-8 relative overflow-hidden group hover:border-slate-700 transition-all duration-500 cursor-pointer"
+                            className="bg-adm-950 border border-adm-800 rounded-[2.5rem] p-8 relative overflow-hidden group hover:border-adm-700 transition-all duration-500 cursor-pointer"
                         >
                             <div className={`absolute -top-8 -right-8 w-24 h-24 bg-gradient-to-br ${card.gradient} rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-all duration-700`} />
 
@@ -268,11 +269,11 @@ export default function SuperAdminDashboard() {
                             </div>
 
                             <div className="relative z-10">
-                                <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] mb-1">{card.name}</p>
-                                <h3 className="text-3xl font-black text-white tracking-tighter mb-2">
+                                <p className="text-adm-500 font-bold uppercase tracking-widest text-[10px] mb-1">{card.name}</p>
+                                <h3 className="text-3xl font-black text-adm-strong tracking-tighter mb-2">
                                     {loading ? <span className="animate-pulse">...</span> : card.value}
                                 </h3>
-                                <p className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">{card.detail}</p>
+                                <p className="text-[10px] font-bold text-adm-600 uppercase tracking-wider">{card.detail}</p>
                             </div>
                         </motion.div>
                     </Link>
@@ -282,14 +283,14 @@ export default function SuperAdminDashboard() {
             {/* ── Secondary Sections ── */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Pending Authorizations Widget */}
-                <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10 lg:col-span-2">
+                <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10 lg:col-span-2">
                     <div className="flex items-center justify-between mb-8">
                         <div>
-                            <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                            <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
                                 <FaBell className="text-amber-500 text-xl" />
                                 Pending Teacher Approvals
                             </h2>
-                            <p className="text-sm text-slate-500 font-medium mt-1">Teachers waiting for your authorization</p>
+                            <p className="text-sm text-adm-500 font-medium mt-1">Teachers waiting for your authorization</p>
                         </div>
                         <Link href="/super-admin/teachers" className="text-[10px] font-black uppercase tracking-widest text-blue-400 hover:text-blue-300 bg-blue-500/10 px-4 py-2 rounded-xl border border-blue-500/20 hover:bg-blue-500/20 transition-all">View All</Link>
                     </div>
@@ -303,15 +304,15 @@ export default function SuperAdminDashboard() {
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: 20 }}
-                                    className="flex items-center justify-between p-5 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all group"
+                                    className="flex items-center justify-between p-5 rounded-3xl bg-adm-900/50 border border-adm-800 hover:border-adm-700 transition-all group"
                                 >
                                     <div className="flex items-center gap-4">
                                         <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center font-black text-amber-400 text-lg">
                                             {teacher.name?.charAt(0) || 'T'}
                                         </div>
                                         <div>
-                                            <p className="text-white font-bold">{teacher.name}</p>
-                                            <p className="text-[10px] text-slate-500 font-medium truncate max-w-[150px] md:max-w-none">{teacher.email}</p>
+                                            <p className="text-adm-strong font-bold">{teacher.name}</p>
+                                            <p className="text-[10px] text-adm-500 font-medium truncate max-w-[150px] md:max-w-none">{teacher.email}</p>
                                         </div>
                                     </div>
 
@@ -338,11 +339,11 @@ export default function SuperAdminDashboard() {
                         </AnimatePresence>
 
                         {pendingTeachers.length === 0 && !loading && (
-                            <div className="text-center py-12 bg-slate-900/20 rounded-3xl border border-dashed border-slate-800">
+                            <div className="text-center py-12 bg-adm-900/20 rounded-3xl border border-dashed border-adm-800">
                                 <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
                                     <FaCheck className="text-2xl text-emerald-500" />
                                 </div>
-                                <p className="text-slate-600 font-bold uppercase tracking-widest text-xs">All caught up! No pending applications.</p>
+                                <p className="text-adm-600 font-bold uppercase tracking-widest text-xs">All caught up! No pending applications.</p>
                             </div>
                         )}
                     </div>
@@ -374,40 +375,40 @@ export default function SuperAdminDashboard() {
                     </div>
 
                     {/* System Health */}
-                    <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
-                        <h2 className="text-xl font-black text-white tracking-tight mb-6 flex items-center gap-3">
+                    <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
+                        <h2 className="text-xl font-black text-adm-strong tracking-tight mb-6 flex items-center gap-3">
                             <FaDatabase className="text-blue-500" />
                             System Health
                         </h2>
                         <div className="space-y-6">
                             <div>
-                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">
+                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-adm-500 mb-3">
                                     <span>Firestore</span>
                                     <span className="text-emerald-400 flex items-center gap-1">
                                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> Online
                                     </span>
                                 </div>
-                                <div className="h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div className="h-2 bg-adm-900 rounded-full overflow-hidden">
                                     <div className="h-full bg-emerald-500 w-full rounded-full" />
                                 </div>
                             </div>
                             <div>
-                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">
+                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-adm-500 mb-3">
                                     <span>Authentication</span>
                                     <span className="text-emerald-400 flex items-center gap-1">
                                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> Active
                                     </span>
                                 </div>
-                                <div className="h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div className="h-2 bg-adm-900 rounded-full overflow-hidden">
                                     <div className="h-full bg-emerald-500 w-full rounded-full" />
                                 </div>
                             </div>
                             <div>
-                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">
+                                <div className="flex justify-between text-xs font-extrabold uppercase tracking-widest text-adm-500 mb-3">
                                     <span>Admin Session</span>
                                     <span className="text-blue-400">{auth.currentUser?.email?.split('@')[0] || 'Unknown'}</span>
                                 </div>
-                                <div className="h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div className="h-2 bg-adm-900 rounded-full overflow-hidden">
                                     <div className="h-full bg-blue-500 w-[100%] rounded-full" />
                                 </div>
                             </div>
@@ -417,14 +418,14 @@ export default function SuperAdminDashboard() {
             </div>
 
             {/* ── Recent Registrations ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
+            <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center justify-between mb-8">
                     <div>
-                        <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                        <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
                             <FaUserPlus className="text-emerald-500 text-xl" />
                             Recent Parent Registrations
                         </h2>
-                        <p className="text-sm text-slate-500 font-medium mt-1">Newest parent accounts on the platform</p>
+                        <p className="text-sm text-adm-500 font-medium mt-1">Newest parent accounts on the platform</p>
                     </div>
                     <Link href="/super-admin/parents" className="text-[10px] font-black uppercase tracking-widest text-blue-400 hover:text-blue-300 bg-blue-500/10 px-4 py-2 rounded-xl border border-blue-500/20 hover:bg-blue-500/20 transition-all">View All</Link>
                 </div>
@@ -432,32 +433,32 @@ export default function SuperAdminDashboard() {
                 <div className="overflow-x-auto pb-4 custom-scrollbar">
                     <table className="w-full text-left min-w-[600px]">
                         <thead>
-                            <tr className="border-b border-slate-800/50">
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500">Name</th>
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500">Email</th>
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500 text-right">Joined</th>
+                            <tr className="border-b border-adm-800/50">
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500">Name</th>
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500">Email</th>
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500 text-right">Joined</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/30">
+                        <tbody className="divide-y divide-adm-800/30">
                             {recentParents.map((parent) => (
-                                <tr key={parent.id} className="hover:bg-slate-900/50 transition-colors">
+                                <tr key={parent.id} className="hover:bg-adm-900/50 transition-colors">
                                     <td className="px-6 py-5">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-black text-emerald-400 text-xs">
                                                 {parent.displayName?.charAt(0) || parent.name?.charAt(0) || parent.email?.charAt(0).toUpperCase() || '?'}
                                             </div>
-                                            <span className="text-white font-bold text-sm">{parent.displayName || parent.name || 'Unknown'}</span>
+                                            <span className="text-adm-strong font-bold text-sm">{parent.displayName || parent.name || 'Unknown'}</span>
                                         </div>
                                     </td>
-                                    <td className="px-6 py-5 text-slate-400 font-medium text-xs">{parent.email}</td>
-                                    <td className="px-6 py-5 text-slate-500 text-[10px] font-bold uppercase tracking-wider text-right">
+                                    <td className="px-6 py-5 text-adm-400 font-medium text-xs">{parent.email}</td>
+                                    <td className="px-6 py-5 text-adm-500 text-[10px] font-bold uppercase tracking-wider text-right">
                                         {parent.createdAt?.toDate?.() ? parent.createdAt.toDate().toLocaleDateString() : 'Recently'}
                                     </td>
                                 </tr>
                             ))}
                             {recentParents.length === 0 && !loading && (
                                 <tr>
-                                    <td colSpan="3" className="px-6 py-12 text-center text-slate-600 font-bold text-sm">
+                                    <td colSpan="3" className="px-6 py-12 text-center text-adm-600 font-bold text-sm">
                                         No parent registrations yet.
                                     </td>
                                 </tr>
@@ -468,50 +469,50 @@ export default function SuperAdminDashboard() {
             </div>
 
             {/* ── Support Tickets ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
+            <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center justify-between mb-8">
                     <div>
-                        <h2 className="text-2xl font-black text-white tracking-tight flex items-center gap-3">
+                        <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
                             <FaTicketAlt className="text-rose-500 text-xl" />
                             Support Tickets & Messages
                         </h2>
-                        <p className="text-sm text-slate-500 font-medium mt-1">Latest five. <Link href="/super-admin/tickets" className="text-blue-400 underline">Open the support inbox</Link></p>
+                        <p className="text-sm text-adm-500 font-medium mt-1">Latest five. <Link href="/super-admin/tickets" className="text-blue-400 underline">Open the support inbox</Link></p>
                     </div>
                 </div>
 
                 <div className="overflow-x-auto pb-4 custom-scrollbar">
                     <table className="w-full text-left min-w-[800px]">
                         <thead>
-                            <tr className="border-b border-slate-800/50">
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500">From</th>
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500">Subject</th>
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500">Message</th>
-                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-slate-500 text-right">Date</th>
+                            <tr className="border-b border-adm-800/50">
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500">From</th>
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500">Subject</th>
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500">Message</th>
+                                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[2px] text-adm-500 text-right">Date</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/30">
+                        <tbody className="divide-y divide-adm-800/30">
                             {tickets.slice(0, 5).map((ticket) => (
-                                <tr key={ticket.id} className="hover:bg-slate-900/50 transition-colors">
+                                <tr key={ticket.id} className="hover:bg-adm-900/50 transition-colors">
                                     <td className="px-6 py-5">
                                         <div>
-                                            <p className="text-white font-bold text-sm">{ticket.name}</p>
-                                            <p className="text-[10px] text-slate-500">{ticket.email}</p>
+                                            <p className="text-adm-strong font-bold text-sm">{ticket.name}</p>
+                                            <p className="text-[10px] text-adm-500">{ticket.email}</p>
                                         </div>
                                     </td>
                                     <td className="px-6 py-5">
                                         <span className="text-blue-400 font-bold text-xs bg-blue-500/10 px-2 py-1 rounded-md border border-blue-500/20">{ticket.subject}</span>
                                     </td>
                                     <td className="px-6 py-5">
-                                        <p className="text-slate-400 text-sm line-clamp-1 max-w-xs">{ticket.message}</p>
+                                        <p className="text-adm-400 text-sm line-clamp-1 max-w-xs">{ticket.message}</p>
                                     </td>
-                                    <td className="px-6 py-5 text-slate-500 text-[10px] font-bold uppercase tracking-wider text-right">
+                                    <td className="px-6 py-5 text-adm-500 text-[10px] font-bold uppercase tracking-wider text-right">
                                         {ticket.createdAt ? new Date(ticket.createdAt).toLocaleDateString() : 'Recently'}
                                     </td>
                                 </tr>
                             ))}
                             {tickets.length === 0 && !loading && (
                                 <tr>
-                                    <td colSpan="4" className="px-6 py-12 text-center text-slate-600 font-bold text-sm">
+                                    <td colSpan="4" className="px-6 py-12 text-center text-adm-600 font-bold text-sm">
                                         No tickets found.
                                     </td>
                                 </tr>
@@ -523,31 +524,31 @@ export default function SuperAdminDashboard() {
 
             {/* ── Platform Summary Footer ── */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-4">
+                <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
                         <FaGlobe className="text-xl" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Platform</p>
-                        <p className="text-white font-bold">WonderPupil v2.0</p>
+                        <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Platform</p>
+                        <p className="text-adm-strong font-bold">WonderPupil v2.0</p>
                     </div>
                 </div>
-                <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-4">
+                <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                         <FaChartLine className="text-xl" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Uptime</p>
+                        <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Uptime</p>
                         <p className="text-emerald-400 font-bold">99.9% Available</p>
                     </div>
                 </div>
-                <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-4">
+                <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-400">
                         <FaCalendarPlus className="text-xl" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Last Updated</p>
-                        <p className="text-white font-bold">{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                        <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Last Updated</p>
+                        <p className="text-adm-strong font-bold">{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                     </div>
                 </div>
             </div>

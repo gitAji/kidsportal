@@ -14,8 +14,11 @@ export const CATEGORIES = [
     summary: 'Signing in, staying safe and remembering this choice. The site cannot work without these.',
     items: [
       { name: 'Parent sign-in', what: 'Keeps you signed in on this browser (Google Firebase).', kept: 'Until you sign out' },
+      { name: 'Human check (wp-human)', what: 'Shows you passed Cloudflare\u2019s check that you are not a robot.', kept: '24 hours' },
       { name: 'Child sign-in', what: 'Remembers which child is learning and proves they signed in.', kept: 'Sign-in proof works for 30 days' },
       { name: 'Your cookie choice', what: 'So we do not ask on every visit.', kept: '12 months' },
+      { name: 'Country and currency', what: 'Guessed from your device\u2019s time zone without sending anything; saved if you pick another.', kept: 'Until you clear this browser' },
+      { name: 'Welcome offer', what: 'Whether you have been shown, claimed or used it, and whether you have an account.', kept: 'Until you clear this browser' },
     ],
   },
   {
@@ -34,13 +37,6 @@ export const CATEGORIES = [
       { name: 'Google Analytics (_ga cookies)', what: 'Counts visits and pages viewed. Google processes this data.', kept: 'Up to 2 years' },
     ],
   },
-  {
-    id: 'location', title: 'Country detection',
-    summary: 'Pre-selects your country at the bottom of the page. You can always pick it yourself.',
-    items: [
-      { name: 'geojs.io lookup', what: 'Sends your IP address to geojs.io to guess your country. Nothing is stored.', kept: 'Not stored' },
-    ],
-  },
 ];
 
 // Child-facing pages: nobody is asked for consent there and analytics stays off.
@@ -49,11 +45,11 @@ export const isChildArea = (pathname) => CHILD_AREAS.some(p => pathname === p ||
 
 // null means "not chosen yet". The plain strings are what the old banner saved.
 function parse(raw) {
-  if (raw === 'accepted' || raw === 'rejected') return { analytics: raw === 'accepted', location: false, date: null };
+  if (raw === 'accepted' || raw === 'rejected') return { analytics: raw === 'accepted', date: null };
   try {
     const c = JSON.parse(raw);
     if (c?.version !== VERSION || !(Date.now() - Date.parse(c.date) < MAX_AGE_MS)) return null;
-    return { analytics: c.analytics === true, location: c.location === true, date: c.date };
+    return { analytics: c.analytics === true, date: c.date };
   } catch {
     return null;
   }
@@ -81,8 +77,8 @@ function subscribe(onChange) {
 /** undefined while rendering on the server, null before a choice, else the choice. */
 export const useConsent = () => useSyncExternalStore(subscribe, snapshot, () => undefined);
 
-export function saveConsent({ analytics, location }) {
-  memory = JSON.stringify({ version: VERSION, analytics: !!analytics, location: !!location, date: new Date().toISOString() });
+export function saveConsent({ analytics }) {
+  memory = JSON.stringify({ version: VERSION, analytics: !!analytics, date: new Date().toISOString() });
   try { localStorage.setItem(STORAGE_KEY, memory); } catch { }
   window.dispatchEvent(new Event(CHANGED));
 }

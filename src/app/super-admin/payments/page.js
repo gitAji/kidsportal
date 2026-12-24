@@ -5,7 +5,7 @@ import { FaDownload, FaEnvelope, FaFilePdf, FaExternalLinkAlt } from 'react-icon
 import { postJson } from '../../utils/apiClient';
 import { downloadCsv } from '../../utils/csv';
 
-const input = 'rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm outline-none focus:border-blue-500';
+const input = 'rounded-xl bg-adm-900 border border-adm-700 text-adm-strong px-4 py-3 text-sm outline-none focus:border-blue-500';
 const button = 'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold disabled:opacity-40';
 const day = (ms) => (ms ? new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 const money = (amount, currency) => new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(amount);
@@ -66,8 +66,8 @@ function Payments() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black text-white">Payments</h1>
-          <p className="text-slate-400">All invoices, or one customer&apos;s. {report?.source && `Source: ${report.source}.`}</p>
+          <h1 className="text-4xl font-black text-adm-strong">Payments</h1>
+          <p className="text-adm-400">All invoices, or one customer&apos;s. {report?.source && `Source: ${report.source}.`}</p>
         </div>
         <button type="button" onClick={exportCsv} disabled={!rows.length} className={`${button} bg-blue-600 text-white text-sm px-5 py-3`}><FaDownload /> Download report (CSV)</button>
       </div>
@@ -86,42 +86,42 @@ function Payments() {
           <option value="uncollectible">Uncollectible</option>
           <option value="draft">Draft</option>
         </select>
-        <label className="text-xs text-slate-400">From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={`${input} block`} /></label>
-        <label className="text-xs text-slate-400">To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className={`${input} block`} /></label>
+        <label className="text-xs text-adm-400">From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={`${input} block`} /></label>
+        <label className="text-xs text-adm-400">To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className={`${input} block`} /></label>
         {(search || status !== 'all' || from || to) && (
-          <button type="button" onClick={() => { setSearch(''); setStatus('all'); setFrom(''); setTo(''); }} className={`${button} bg-slate-800 text-white`}>Show all</button>
+          <button type="button" onClick={() => { setSearch(''); setStatus('all'); setFrom(''); setTo(''); }} className={`${button} bg-adm-800 text-adm-strong`}>Show all</button>
         )}
       </div>
 
       <div className="grid sm:grid-cols-3 gap-4">
-        {[['Paid', totals(rows, (s) => s === 'paid'), 'text-emerald-400'], ['Unpaid', totals(rows, (s) => s === 'open'), 'text-amber-400'], ['Invoices shown', rows.length, 'text-white']].map(([label, value, color]) => (
-          <div key={label} className="rounded-2xl border border-slate-800 bg-slate-950 p-5">
-            <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">{label}</p>
+        {[['Paid', totals(rows, (s) => s === 'paid'), 'text-emerald-400'], ['Unpaid', totals(rows, (s) => s === 'open'), 'text-amber-400'], ['Invoices shown', rows.length, 'text-adm-strong']].map(([label, value, color]) => (
+          <div key={label} className="rounded-2xl border border-adm-800 bg-adm-950 p-5">
+            <p className="text-xs uppercase tracking-widest text-adm-500 font-bold">{label}</p>
             <p className={`text-3xl font-black ${color}`}>{value}</p>
           </div>
         ))}
       </div>
-      <p className="text-xs text-slate-500">Refunds are not subtracted from these totals.</p>
+      <p className="text-xs text-adm-500">Refunds are not subtracted from these totals.</p>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950">
+      <div className="overflow-x-auto rounded-2xl border border-adm-800 bg-adm-950">
         <table className="w-full min-w-[800px] text-left text-sm">
-          <thead className="text-xs uppercase tracking-widest text-slate-500">
+          <thead className="text-xs uppercase tracking-widest text-adm-500">
             <tr>{['Date', 'Customer', 'Invoice', 'Amount', 'Paid with', 'Status', 'Actions'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
-            {report === null && <tr><td colSpan={7} className="px-4 py-8 text-slate-500">Loading...</td></tr>}
-            {report && rows.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-slate-500">No payments found.</td></tr>}
+          <tbody className="divide-y divide-adm-800/60">
+            {report === null && <tr><td colSpan={7} className="px-4 py-8 text-adm-500">Loading...</td></tr>}
+            {report && rows.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-adm-500">No payments found.</td></tr>}
             {rows.map((p) => (
-              <tr key={p.id} className="text-slate-300">
+              <tr key={p.id} className="text-adm-300">
                 <td className="px-4 py-3 whitespace-nowrap">{day(p.date)}</td>
                 <td className="px-4 py-3">
                   <button type="button" onClick={() => setSearch(p.email)} title="Show only this customer" className="text-left hover:underline">
-                    <span className="block font-bold text-white">{p.name || 'Customer'}</span>
-                    <span className="block text-xs text-slate-500">{p.email}</span>
+                    <span className="block font-bold text-adm-strong">{p.name || 'Customer'}</span>
+                    <span className="block text-xs text-adm-500">{p.email}</span>
                   </button>
                 </td>
                 <td className="px-4 py-3 text-xs">{p.number}</td>
-                <td className="px-4 py-3 font-bold text-white whitespace-nowrap">{money(p.amount, p.currency)}</td>
+                <td className="px-4 py-3 font-bold text-adm-strong whitespace-nowrap">{money(p.amount, p.currency)}</td>
                 <td className="px-4 py-3 text-xs">
                   {p.how || '—'}
                   {p.promo && <span className="block text-emerald-400 font-bold">Code: {p.promo}</span>}
@@ -129,8 +129,8 @@ function Payments() {
                 <td className="px-4 py-3 capitalize">{p.status === 'open' ? 'Unpaid' : p.status}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    {p.pdf && <a href={p.pdf} className={`${button} bg-slate-800 text-white`}><FaFilePdf /> PDF</a>}
-                    {p.url && <a href={p.url} target="_blank" rel="noreferrer" className={`${button} bg-slate-800 text-white`}><FaExternalLinkAlt /> View</a>}
+                    {p.pdf && <a href={p.pdf} className={`${button} bg-adm-800 text-adm-strong`}><FaFilePdf /> PDF</a>}
+                    {p.url && <a href={p.url} target="_blank" rel="noreferrer" className={`${button} bg-adm-800 text-adm-strong`}><FaExternalLinkAlt /> View</a>}
                     {p.pdf && <button type="button" onClick={() => emailInvoice(p)} disabled={sending === p.id} className={`${button} bg-blue-600 text-white`}><FaEnvelope /> {sending === p.id ? 'Sending...' : 'Email'}</button>}
                   </div>
                 </td>

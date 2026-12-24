@@ -92,11 +92,11 @@ export default function PilotProgramPage() {
         <div className="space-y-8">
             {/* ── Header ── */}
             <div>
-                <h1 className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-4">
+                <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
                     <FaUserAstronaut className="text-amber-400" />
                     Pilot Program
                 </h1>
-                <p className="text-slate-500 font-medium font-outfit uppercase tracking-widest text-xs">
+                <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">
                     Hand-pick free-access testers & watch their setup and progress
                 </p>
             </div>
@@ -108,9 +108,9 @@ export default function PilotProgramPage() {
             )}
 
             {/* ── Grant Access ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[2.5rem] p-6 sm:p-8 space-y-6">
+            <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between flex-wrap gap-4">
-                    <h2 className="text-xl font-black text-white flex items-center gap-3">
+                    <h2 className="text-xl font-black text-adm-strong flex items-center gap-3">
                         <FaUserPlus className="text-emerald-500" /> Grant Free Access
                     </h2>
                     <span className="bg-amber-400/10 text-amber-400 border border-amber-400/20 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">
@@ -119,29 +119,29 @@ export default function PilotProgramPage() {
                 </div>
 
                 <div className="relative">
-                    <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                     <input
                         type="text"
                         placeholder="Search by name or email..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-[1.5rem] pl-14 pr-8 py-4 text-white font-bold placeholder:text-slate-600 outline-none focus:border-emerald-500/50 transition-all"
+                        className="w-full bg-adm-900 border border-adm-800 rounded-[1.5rem] pl-14 pr-8 py-4 text-adm-strong font-bold placeholder:text-adm-600 outline-none focus:border-emerald-500/50 transition-all"
                     />
                 </div>
 
                 {loading ? (
-                    <div className="text-center py-10 text-slate-500 font-bold">Loading parents...</div>
+                    <div className="text-center py-10 text-adm-500 font-bold">Loading parents...</div>
                 ) : (
                     <div className="max-h-80 overflow-y-auto custom-scrollbar space-y-2">
                         {filteredParents.slice(0, 50).map((p) => (
-                            <div key={p.uid} className="flex items-center justify-between gap-4 bg-slate-900/50 border border-slate-800/50 rounded-2xl px-5 py-3">
+                            <div key={p.uid} className="flex items-center justify-between gap-4 bg-adm-900/50 border border-adm-800/50 rounded-2xl px-5 py-3">
                                 <div className="min-w-0">
-                                    <p className="text-white font-black text-sm truncate">{p.displayName || 'Parent'}</p>
-                                    <p className="text-slate-500 text-xs font-bold truncate">{p.email || p.uid}</p>
+                                    <p className="text-adm-strong font-black text-sm truncate">{p.displayName || 'Parent'}</p>
+                                    <p className="text-adm-500 text-xs font-bold truncate">{p.email || p.uid}</p>
                                 </div>
                                 <div className="flex items-center gap-3 flex-shrink-0">
-                                    <span className="hidden sm:flex items-center gap-1.5 text-slate-500 text-xs font-bold">
-                                        <FaChild className="text-slate-600" /> {p.childCount}
+                                    <span className="hidden sm:flex items-center gap-1.5 text-adm-500 text-xs font-bold">
+                                        <FaChild className="text-adm-600" /> {p.childCount}
                                     </span>
                                     <button
                                         onClick={() => handleToggle(p.uid, !p.pilotAccess)}
@@ -163,7 +163,7 @@ export default function PilotProgramPage() {
                             </div>
                         ))}
                         {filteredParents.length === 0 && (
-                            <p className="text-center py-6 text-slate-600 font-bold">No parents match that search.</p>
+                            <p className="text-center py-6 text-adm-600 font-bold">No parents match that search.</p>
                         )}
                     </div>
                 )}
@@ -171,12 +171,12 @@ export default function PilotProgramPage() {
 
             {/* ── Pilot Cohort Monitoring ── */}
             <div>
-                <h2 className="text-xl font-black text-white flex items-center gap-3 mb-5">
+                <h2 className="text-xl font-black text-adm-strong flex items-center gap-3 mb-5">
                     <FaChartLine className="text-blue-500" /> Pilot Cohort
                 </h2>
 
                 {!loading && pilotDetails.length === 0 && (
-                    <div className="bg-slate-950 border border-slate-800 rounded-[2.5rem] p-12 text-center text-slate-500 font-bold">
+                    <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] p-12 text-center text-adm-500 font-bold">
                         No pilot testers yet — grant access to a few families above to get started.
                     </div>
                 )}
@@ -189,17 +189,17 @@ export default function PilotProgramPage() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0 }}
-                                className="bg-slate-950 border border-slate-800 rounded-[2.5rem] overflow-hidden"
+                                className="bg-adm-950 border border-adm-800 rounded-[2.5rem] overflow-hidden"
                             >
                                 {/* Parent header */}
-                                <div className="bg-slate-900/50 border-b border-slate-800/50 p-6 flex flex-wrap items-center justify-between gap-4">
+                                <div className="bg-adm-900/50 border-b border-adm-800/50 p-6 flex flex-wrap items-center justify-between gap-4">
                                     <div>
-                                        <p className="text-white font-black text-lg">{family.displayName || 'Parent'}</p>
-                                        <p className="text-slate-500 text-xs font-bold">{family.email}</p>
+                                        <p className="text-adm-strong font-black text-lg">{family.displayName || 'Parent'}</p>
+                                        <p className="text-adm-500 text-xs font-bold">{family.email}</p>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-3">
-                                        <div className="flex items-center gap-2 bg-slate-800/50 border border-slate-700/50 px-3 py-1.5 rounded-full text-xs font-bold text-slate-300">
-                                            <FaCalendarCheck className="text-slate-500" /> Signed up {formatDate(family.createdAt)}
+                                        <div className="flex items-center gap-2 bg-adm-800/50 border border-adm-700/50 px-3 py-1.5 rounded-full text-xs font-bold text-adm-300">
+                                            <FaCalendarCheck className="text-adm-500" /> Signed up {formatDate(family.createdAt)}
                                         </div>
                                         <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-black border ${family.emailVerified
                                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -215,53 +215,53 @@ export default function PilotProgramPage() {
 
                                 {/* Children */}
                                 {family.children.length === 0 ? (
-                                    <div className="p-6 text-center text-slate-600 font-bold text-sm">
+                                    <div className="p-6 text-center text-adm-600 font-bold text-sm">
                                         No child profiles set up yet.
                                     </div>
                                 ) : (
-                                    <div className="divide-y divide-slate-800/30">
+                                    <div className="divide-y divide-adm-800/30">
                                         {family.children.map((child) => (
                                             <div key={child.id} className="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
                                                 <div className="col-span-2 flex items-center gap-3">
-                                                    <div className="w-10 h-10 rounded-xl bg-slate-800/50 flex items-center justify-center font-black text-blue-400 text-sm border border-slate-700">
+                                                    <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-blue-400 text-sm border border-adm-700">
                                                         <FaChild />
                                                     </div>
                                                     <div>
-                                                        <p className="text-white font-black text-sm leading-tight">{child.name}</p>
-                                                        <p className="text-[10px] text-slate-500 font-bold">{child.grade || 'No grade set'}</p>
+                                                        <p className="text-adm-strong font-black text-sm leading-tight">{child.name}</p>
+                                                        <p className="text-[10px] text-adm-500 font-bold">{child.grade || 'No grade set'}</p>
                                                     </div>
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Setup Time</p>
-                                                    <p className="text-sm font-bold text-slate-300 flex items-center gap-1.5">
-                                                        <FaClock className="text-slate-600" />
+                                                    <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Setup Time</p>
+                                                    <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
+                                                        <FaClock className="text-adm-600" />
                                                         {child.setupMinutes !== null ? formatMinutes(child.setupMinutes) : (child.firstLoginAt ? '—' : 'Not logged in yet')}
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Time Active</p>
-                                                    <p className="text-sm font-bold text-slate-300 flex items-center gap-1.5">
+                                                    <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Time Active</p>
+                                                    <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
                                                         <FaFire className="text-orange-500" /> {formatMinutes(child.totalMinutesActive)}
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Progress</p>
-                                                    <p className="text-sm font-bold text-slate-300 flex items-center gap-1.5">
+                                                    <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Progress</p>
+                                                    <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
                                                         <FaStar className="text-yellow-400" /> {child.totalTasksCompleted} tasks · {child.uniqueDaysActive}d active
                                                     </p>
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Interested In</p>
+                                                    <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Interested In</p>
                                                     {child.topInterestSubject ? (
                                                         <span className="inline-flex items-center gap-1.5 bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-black">
                                                             {SUBJECT_LABELS[child.topInterestSubject] || child.topInterestSubject}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-slate-600 text-xs font-bold">No activity yet</span>
+                                                        <span className="text-adm-600 text-xs font-bold">No activity yet</span>
                                                     )}
                                                 </div>
                                             </div>

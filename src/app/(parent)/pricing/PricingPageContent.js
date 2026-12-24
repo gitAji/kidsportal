@@ -13,6 +13,9 @@ import {
 import { SiStripe } from "react-icons/si";
 
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
+import { OFFER, priceWithOffer } from "@/lib/offer";
+import { useRegion } from "@/app/utils/region";
+import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "@/app/components/pages/PageKit";
 
 // ─── Currency Selector ────────────────────────────────────────────────────────
@@ -68,7 +71,8 @@ function CurrencySelector({ selected, onChange }) {
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState("monthly");
-  const [currencyCode, setCurrencyCode] = useState("USD");
+  const { currency: currencyCode, setCurrency: setCurrencyCode } = useRegion();
+  const offer = useOfferClaimed();
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [checkoutError, setCheckoutError] = useState(null);
   const [hasAiTutorPack, setHasAiTutorPack] = useState(false);
@@ -127,6 +131,8 @@ export default function PricingPage() {
   const monthlyDisplay = currency.monthly;
   const yearlyDisplay = currency.yearly;
 
+  const fullPrice = billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay;
+
   const plans = [
     {
       name: "Free Trial",
@@ -146,8 +152,8 @@ export default function PricingPage() {
     {
       name: "Premium",
       icon: FaRocket,
-      price: billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay,
-      period: billingCycle === "monthly" ? "/month" : "/year",
+      price: offer ? priceWithOffer(fullPrice) : fullPrice,
+      period: offer ? (billingCycle === "monthly" ? " first month" : " first year") : (billingCycle === "monthly" ? "/month" : "/year"),
       tagline: "Everything your family needs",
       features: [
         "Full access to all grades & subjects",
@@ -163,7 +169,8 @@ export default function PricingPage() {
 
   const handleChoosePlan = async () => {
     if (!auth.currentUser) {
-      router.push("/login?role=parent&redirect=" + encodeURIComponent("/pricing"));
+      // Someone who came for the offer is usually new; the dashboard brings them back to it.
+      router.push(offer ? "/register" : "/login?role=parent&redirect=" + encodeURIComponent("/pricing"));
       return;
     }
 
@@ -180,11 +187,15 @@ export default function PricingPage() {
           billingCycle,
           // Use native currency if supported, otherwise Stripe charges USD
           currency: NATIVE_CURRENCIES.has(currencyCode) ? currencyCode : "USD",
+          offer,
         }),
       });
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
+      } else if (data.offerGone) {
+        saveOffer({ claimed: false, used: true });
+        setCheckoutError(data.error);
       } else {
         console.error("Stripe error:", data.error);
         setCheckoutError("We couldn't start checkout. Please try again in a moment.");
@@ -231,6 +242,12 @@ export default function PricingPage() {
       }
     >
       <Section narrow>
+        {offer && (
+          <p role="status" className="mb-10 rounded-2xl border-2 border-dashed border-wp-blue bg-wp-blue/5 p-4 text-center font-extrabold text-wp-ink">
+            {OFFER.code} applied: {OFFER.percent}% off your first payment.
+          </p>
+        )}
+
         {/* Plan cards */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {plans.map((plan) => (
@@ -254,6 +271,11 @@ export default function PricingPage() {
                   <span className="font-learn text-5xl font-extrabold leading-none text-wp-ink">{plan.price}</span>
                   <span className="text-sm font-bold text-slate-500">{plan.period}</span>
                 </p>
+                {offer && !plan.isFree && (
+                  <p className="-mt-4 mb-6 text-sm font-bold text-slate-500">
+                    Then <span className="text-wp-ink">{fullPrice}</span> a {billingCycle === "monthly" ? "month" : "year"}.
+                  </p>
+                )}
 
                 <ul className="mb-8 space-y-3">
                   {plan.features.map((feature) => (
@@ -286,6 +308,11 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
+
+        <p className="mt-6 text-center font-semibold text-slate-600">
+          Buying for someone else&apos;s child? <Link href="/gift" className="font-extrabold text-wp-blue underline">Give a gift card</Link>.
+          Have a code? <Link href="/redeem" className="font-extrabold text-wp-blue underline">Claim it</Link>.
+        </p>
 
         {/* AI Tutor Pack add-on */}
         <div className={`${CARD} mt-8 flex flex-col items-center gap-7 p-7 sm:flex-row sm:p-9`}>

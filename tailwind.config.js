@@ -17,6 +17,9 @@ module.exports = {
         slate: { 400: "var(--muted-text, #64748b)" },
       },
       colors: {
+        // Super admin greys: the values flip with its light/dark switch (globals.css).
+        adm: Object.fromEntries(["100", "200", "300", "400", "500", "600", "700", "800", "900", "950", "strong"]
+          .map((step) => [step, `rgb(var(--adm-${step}) / <alpha-value>)`])),
         background: "var(--background)",
         foreground: "var(--foreground)",
         "primary-blue": "var(--primary-blue)",

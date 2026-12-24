@@ -2,11 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaShieldAlt, FaHeart, FaChalkboardTeacher } from "react-icons/fa";
 import CountrySelector from "../../ui/CountrySelector";
+import NightSky from "./NightSky";
 
 const LINKS = {
   Product: [
     { href: "/learning", label: "Curriculum" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/gift", label: "Gift Cards" },
+    { href: "/redeem", label: "Claim a Gift" },
     { href: "/about", label: "About Us" },
     { href: "/help", label: "Help Centre" },
   ],
@@ -31,6 +34,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0f172a] text-slate-400">
+
+      <NightSky />
 
       {/* CTA Banner */}
       <div className="bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 py-12 px-4">

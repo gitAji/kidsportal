@@ -12,6 +12,7 @@ import {
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
+import Link from "next/link";
 import { postJson } from "@/app/utils/apiClient";
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -33,6 +34,8 @@ function getPlanInfo(plan) {
             return { label: "Premium Monthly", cycle: "Monthly", children: 4, color: "blue" };
         case "premium_yearly":
             return { label: "Premium Yearly", cycle: "Yearly", children: 4, color: "indigo" };
+        case "premium_gift":
+            return { label: "Premium (gift card)", cycle: "Gift card", children: 4, color: "indigo" };
         case "trial":
             return { label: "Free Trial", cycle: "Trial", children: 2, color: "amber" };
         default:
@@ -273,6 +276,14 @@ export default function BillingPage() {
                                 The WonderPupil team gave your family free premium access{billing.grantedAt ? ` on ${formatDate(billing.grantedAt)}` : ""}. There is nothing to pay.
                             </p>
                         )}
+                        {sub?.plan === "premium_gift" && (
+                            <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
+                                Paid for with a gift card until {formatDate(sub.currentPeriodEnd)}. There is nothing to pay.
+                            </p>
+                        )}
+                        <p className="text-sm font-medium text-slate-500">
+                            Have a gift code? <Link href="/redeem" className="font-bold text-blue-600 underline">Claim it</Link>
+                        </p>
                         {promo && (
                             <p className="rounded-xl bg-green-50 border border-green-100 p-4 text-sm font-bold text-green-700">
                                 Promo code applied: {promo.label}{promo.free ? ". You are not being charged." : ""}
@@ -286,7 +297,7 @@ export default function BillingPage() {
                         )}
                         {billing?.method ? (
                             isPaid && <button onClick={openPortal} disabled={portalLoading} className="text-xs font-bold text-blue-500 hover:text-blue-700">Change payment method</button>
-                        ) : granted || promo?.free ? null : cardLast4 ? (
+                        ) : granted || promo?.free || sub?.plan === "premium_gift" ? null : cardLast4 ? (
                             <div className="flex items-center gap-5">
                                 <div className="w-16 h-10 bg-gradient-to-br from-slate-800 to-slate-700 rounded-lg flex items-end pb-1.5 px-2 shadow-md flex-shrink-0">
                                     <div className="flex gap-0.5">

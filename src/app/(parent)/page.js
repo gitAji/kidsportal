@@ -14,6 +14,7 @@ import db from '../data/db.json'; // Import from src/app/data/db.json
 import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
+import GiftCardCta from "../components/home/GiftCardCta";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -220,6 +221,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <GiftCardCta />
 
       {/* Parent Reviews Section */}
       <section className="py-24 bg-white border-t border-slate-100">

@@ -5,6 +5,7 @@ import Link from "next/link";
 const PAGES = [
   ["/learning", "Curriculum"],
   ["/pricing", "Pricing"],
+  ["/gift", "Gift Cards"],
   ["/about", "About Us"],
   ["/help", "Help Centre"],
   ["/safety", "Child Safety"],

@@ -10,6 +10,7 @@ import { app } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
 import { applyChildTheme } from './ChildThemeProvider';
 import { themeIdFor } from '../utils/kidProfile';
+import { hasGiftAccess } from "@/lib/giftCards";
 
 const ChildContext = createContext();
 
@@ -58,7 +59,7 @@ export function ChildProvider({ children }) {
             // Hand-picked pilot families (super-admin "Pilot Program") get
             // full access regardless of billing status — this is the only
             // override that skips the plan checks below entirely.
-            if (parentData.pilotAccess) {
+            if (parentData.pilotAccess || hasGiftAccess(parentData)) {
               isSubActive = true;
             } else if (parentData.planType === 'paid') {
               // Paid plan is active if status is active or trialing

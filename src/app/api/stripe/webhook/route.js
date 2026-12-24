@@ -7,6 +7,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { Timestamp } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
 import { claimOnce, notifyUser, notifyAdmins, notifyUpgrade } from '@/lib/notify';
+import { issueGiftCard } from '@/lib/giftServer';
 
 // Helper to find Firebase UID from various possible sources in the Stripe event
 async function getFirebaseUid(stripe, event) {
@@ -157,8 +158,14 @@ export async function POST(request) {
         const uid = await getFirebaseUid(stripe, event);
 
         switch (event.type) {
+            // Bank payments that clear later arrive here instead.
+            case 'checkout.session.async_payment_succeeded':
+                await issueGiftCard(event.data.object);
+                break;
+
             case 'checkout.session.completed': {
                 const session = event.data.object;
+                if (session.mode === 'payment') await issueGiftCard(session);
                 if (session.mode === 'subscription') {
                     const subscription = await stripe.subscriptions.retrieve(session.subscription);
                     let plan = session.metadata?.plan || subscription.metadata?.plan;

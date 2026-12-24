@@ -65,50 +65,50 @@ export default function ParentsManagement() {
             {/* ── Header ── */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-4">
+                    <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
                         <FaUsers className="text-emerald-500" />
                         Parent Database
                     </h1>
-                    <p className="text-slate-500 font-medium font-outfit uppercase tracking-widest text-xs">Customer lifecycle and subscription management</p>
+                    <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">Customer lifecycle and subscription management</p>
                 </div>
             </div>
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by name, email or family ID..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-[2rem] pl-14 pr-8 py-5 text-white font-bold placeholder:text-slate-600 outline-none focus:border-emerald-500/50 transition-all"
+                    className="w-full bg-adm-950 border border-adm-800 rounded-[2rem] pl-14 pr-8 py-5 text-adm-strong font-bold placeholder:text-adm-600 outline-none focus:border-emerald-500/50 transition-all"
                 />
             </div>
 
             {/* ── Parents Table ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[2.5rem] overflow-hidden">
+            <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] overflow-hidden">
                 <div className="overflow-x-auto pb-4 custom-scrollbar">
                     <table className="w-full text-left min-w-[900px] border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-800/50 bg-slate-900/30">
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Parent</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Plan</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Students</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Status</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500 text-right">Lifecycle</th>
+                            <tr className="border-b border-adm-800/50 bg-adm-900/30">
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Parent</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Plan</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Students</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Status</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500 text-right">Lifecycle</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/30">
+                        <tbody className="divide-y divide-adm-800/30">
                             {filteredParents.map((parent) => (
-                                <tr key={parent.id} className="hover:bg-slate-900/50 transition-colors group">
+                                <tr key={parent.id} className="hover:bg-adm-900/50 transition-colors group">
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-xl bg-slate-800/50 flex items-center justify-center font-black text-emerald-500 text-base border border-slate-700">
+                                            <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-emerald-500 text-base border border-adm-700">
                                                 <FaUserAlt />
                                             </div>
                                             <div>
-                                                <p className="text-white font-black text-sm leading-tight">{parent.displayName || parent.firstName || "Parent"}</p>
-                                                <p className="text-[10px] text-slate-500 font-bold">{parent.email}</p>
+                                                <p className="text-adm-strong font-black text-sm leading-tight">{parent.displayName || parent.firstName || "Parent"}</p>
+                                                <p className="text-[10px] text-adm-500 font-bold">{parent.email}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -120,18 +120,18 @@ export default function ParentsManagement() {
                                                     {parent.planId || 'Premium'}
                                                 </div>
                                             ) : (
-                                                <div className="text-slate-600 text-[10px] font-black uppercase tracking-widest pl-2">Free Explorer</div>
+                                                <div className="text-adm-600 text-[10px] font-black uppercase tracking-widest pl-2">Free Explorer</div>
                                             )}
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
                                         <Link
                                             href={`/super-admin/students?q=${encodeURIComponent(parent.email || '')}`}
-                                            className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 font-bold text-xs transition-colors w-fit"
+                                            className="flex items-center gap-2 text-adm-400 hover:text-emerald-400 font-bold text-xs transition-colors w-fit"
                                             title="View this parent's students"
                                         >
-                                            <FaChild className="text-slate-600" />
-                                            <span className="bg-slate-900 px-2 py-0.5 rounded-md text-slate-300 group-hover:text-emerald-400">{parent.childCount ?? 0}</span>
+                                            <FaChild className="text-adm-600" />
+                                            <span className="bg-adm-900 px-2 py-0.5 rounded-md text-adm-300 group-hover:text-emerald-400">{parent.childCount ?? 0}</span>
                                         </Link>
                                     </td>
                                     <td className="px-8 py-5">
@@ -144,8 +144,8 @@ export default function ParentsManagement() {
                                     </td>
                                     <td className="px-8 py-5 text-right">
                                         <div className="flex flex-col items-end">
-                                            <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest leading-none mb-1">Last Sync</p>
-                                            <p className="text-xs text-slate-300 font-bold">
+                                            <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest leading-none mb-1">Last Sync</p>
+                                            <p className="text-xs text-adm-300 font-bold">
                                                 {parent.lastLogin?.toDate?.()
                                                     ? parent.lastLogin.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
                                                     : 'Recently'}

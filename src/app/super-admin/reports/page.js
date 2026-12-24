@@ -117,21 +117,21 @@ export default function ReportsPage() {
         const mailto = email && `mailto:${email}?subject=${encodeURIComponent(`${report.child.name}'s learning report`)}&body=${encodeURIComponent(`Hello,\n\nPlease find ${report.child.name}'s full learning report attached.\n\nWonderPupil`)}`;
         return (
             <div className="space-y-5">
-                <button onClick={() => router.push("/super-admin/reports")} className="flex items-center gap-2 py-2 text-sm font-bold text-slate-400 hover:text-white print:hidden">
+                <button onClick={() => router.push("/super-admin/reports")} className="flex items-center gap-2 py-2 text-sm font-bold text-adm-400 hover:text-adm-strong print:hidden">
                     <FaArrowLeft /> All reports
                 </button>
                 {errorBox}
                 {!report ? (
-                    !error && <p className="py-16 text-center text-slate-400 font-bold"><FaSpinner className="animate-spin inline-block mr-2" /> Building report...</p>
+                    !error && <p className="py-16 text-center text-adm-400 font-bold"><FaSpinner className="animate-spin inline-block mr-2" /> Building report...</p>
                 ) : (
                     <>
-                        <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 print:hidden">
-                            <h1 className="text-2xl font-black text-white">{report.child.name}&apos;s full report</h1>
-                            <p className="text-sm text-slate-400 mt-1 break-all">
+                        <div className="bg-adm-950 border border-adm-800 rounded-3xl p-6 print:hidden">
+                            <h1 className="text-2xl font-black text-adm-strong">{report.child.name}&apos;s full report</h1>
+                            <p className="text-sm text-adm-400 mt-1 break-all">
                                 {report.child.grade || "—"} • Student ID <span className="font-mono select-all">{report.child.id}</span> • {email || "no parent email"}
                             </p>
                             {report.request?.note && (
-                                <p className="mt-3 rounded-xl bg-slate-900 border border-slate-800 px-4 py-3 text-sm text-slate-300">
+                                <p className="mt-3 rounded-xl bg-adm-900 border border-adm-800 px-4 py-3 text-sm text-adm-300">
                                     <span className="font-bold">Parent&apos;s note:</span> {report.request.note}
                                 </p>
                             )}
@@ -139,11 +139,11 @@ export default function ReportsPage() {
                                 <button onClick={() => window.print()} className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>
                                     <FaPrint /> Save as PDF or print
                                 </button>
-                                <button onClick={exportCsv} className={`${button} border border-slate-700 text-slate-200 hover:border-slate-500`}>
+                                <button onClick={exportCsv} className={`${button} border border-adm-700 text-adm-200 hover:border-adm-500`}>
                                     <FaDownload /> Activity (CSV)
                                 </button>
                                 {mailto && (
-                                    <a href={mailto} className={`${button} border border-slate-700 text-slate-200 hover:border-slate-500`}>
+                                    <a href={mailto} className={`${button} border border-adm-700 text-adm-200 hover:border-adm-500`}>
                                         <FaEnvelope /> Email parent
                                     </a>
                                 )}
@@ -153,7 +153,7 @@ export default function ReportsPage() {
                                     </button>
                                 )}
                             </div>
-                            <p className="text-xs text-slate-500 mt-3">Save the PDF first, then attach it to the email yourself.</p>
+                            <p className="text-xs text-adm-500 mt-3">Save the PDF first, then attach it to the email yourself.</p>
                         </div>
                         <div className="bg-slate-50 text-slate-800 rounded-3xl p-3 sm:p-6 print:bg-white print:p-0">
                             <ChildReport child={report.child} stats={report.stats} achievements={report.achievements} history={report.history} subjects={subjects} />
@@ -165,29 +165,29 @@ export default function ReportsPage() {
     }
 
     // ── Requests and search ──
-    const card = "bg-slate-950 border border-slate-800 rounded-3xl p-6";
-    const row = "w-full text-left flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3 hover:border-blue-500/40";
+    const card = "bg-adm-950 border border-adm-800 rounded-3xl p-6";
+    const row = "w-full text-left flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-adm-800 bg-adm-900/60 px-4 py-3 hover:border-blue-500/40";
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-4">
+                <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
                     <FaFileAlt className="text-blue-500" /> Student Reports
                 </h1>
-                <p className="text-slate-400 font-medium">Answer parents&apos; requests, or find any student to build their full report.</p>
+                <p className="text-adm-400 font-medium">Answer parents&apos; requests, or find any student to build their full report.</p>
             </div>
             {errorBox}
 
             <section className={card}>
-                <label htmlFor="student-search" className="block text-sm font-black text-white mb-3">Find a student</label>
+                <label htmlFor="student-search" className="block text-sm font-black text-adm-strong mb-3">Find a student</label>
                 <div className="relative">
-                    <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-adm-500" />
                     <input
                         id="student-search"
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Student name, student ID, username or parent email"
-                        className="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-4 py-4 text-white font-bold placeholder:text-slate-500 focus:border-blue-500/50"
+                        className="w-full bg-adm-900 border border-adm-800 rounded-2xl pl-11 pr-4 py-4 text-adm-strong font-bold placeholder:text-adm-500 focus:border-blue-500/50"
                     />
                 </div>
                 {query.trim() && (
@@ -196,37 +196,37 @@ export default function ReportsPage() {
                             <li key={`${s.parentUid}-${s.id}`}>
                                 <button onClick={() => open(s)} className={row}>
                                     <span className="min-w-0">
-                                        <span className="block text-sm font-black text-white">{s.name} <span className="text-slate-500 font-bold">{s.grade || ""}</span></span>
-                                        <span className="block text-xs text-slate-500 break-all">ID {s.id} • {s.parentEmail}</span>
+                                        <span className="block text-sm font-black text-adm-strong">{s.name} <span className="text-adm-500 font-bold">{s.grade || ""}</span></span>
+                                        <span className="block text-xs text-adm-500 break-all">ID {s.id} • {s.parentEmail}</span>
                                     </span>
                                     <span className="text-xs font-black text-blue-400">Generate report</span>
                                 </button>
                             </li>
                         ))}
                         {matches.length === 0 && (
-                            <li className="text-sm font-bold text-slate-500 py-3">{students ? "No students found." : "Loading students..."}</li>
+                            <li className="text-sm font-bold text-adm-500 py-3">{students ? "No students found." : "Loading students..."}</li>
                         )}
                     </ul>
                 )}
             </section>
 
             <section className={card}>
-                <h2 className="text-sm font-black text-white mb-3">
+                <h2 className="text-sm font-black text-adm-strong mb-3">
                     Parent requests{requests && ` (${requests.filter((r) => r.status === "pending").length} waiting)`}
                 </h2>
                 {!requests ? (
-                    <p className="text-sm font-bold text-slate-500">{error ? "Couldn't load requests." : "Loading..."}</p>
+                    <p className="text-sm font-bold text-adm-500">{error ? "Couldn't load requests." : "Loading..."}</p>
                 ) : requests.length === 0 ? (
-                    <p className="text-sm font-bold text-slate-500">No requests yet.</p>
+                    <p className="text-sm font-bold text-adm-500">No requests yet.</p>
                 ) : (
                     <ul className="space-y-2">
                         {requests.map((r) => (
                             <li key={`${r.parentUid}-${r.childId}`}>
                                 <button onClick={() => open(r)} className={row}>
                                     <span className="min-w-0">
-                                        <span className="block text-sm font-black text-white">{r.childName} <span className="text-slate-500 font-bold">{r.grade || ""}</span></span>
-                                        <span className="block text-xs text-slate-500 break-all">{r.parentEmail} • asked {day(r.requestedAt)}</span>
-                                        {r.note && <span className="block text-xs text-slate-400 mt-1">&ldquo;{r.note}&rdquo;</span>}
+                                        <span className="block text-sm font-black text-adm-strong">{r.childName} <span className="text-adm-500 font-bold">{r.grade || ""}</span></span>
+                                        <span className="block text-xs text-adm-500 break-all">{r.parentEmail} • asked {day(r.requestedAt)}</span>
+                                        {r.note && <span className="block text-xs text-adm-400 mt-1">&ldquo;{r.note}&rdquo;</span>}
                                     </span>
                                     <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${r.status === "pending" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"}`}>
                                         {r.status === "pending" ? "Waiting" : `Sent ${day(r.fulfilledAt)}`}

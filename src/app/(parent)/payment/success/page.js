@@ -6,6 +6,7 @@ import { FaCheckCircle, FaRocket, FaSpinner } from "react-icons/fa";
 import Link from "next/link";
 import { auth } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
+import { saveOffer } from "@/app/components/offer/offerStore";
 
 
 export default function PaymentSuccessPage() {
@@ -37,6 +38,7 @@ export default function PaymentSuccessPage() {
                 if (isMounted) {
                     if (data.success) {
                         setStatus("success");
+                        saveOffer({ claimed: false, used: true });
                     } else if (retryCount < maxRetries) {
                         retryCount++;
                         // Incremental backoff: 2s, 4s, 6s...
