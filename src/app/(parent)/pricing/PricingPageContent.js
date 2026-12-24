@@ -13,6 +13,8 @@ import {
 import { SiStripe } from "react-icons/si";
 
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
+import { planReturnPath, planSteps } from "@/app/utils/planSignUp";
+import SignUpSteps from "@/app/components/auth/SignUpSteps";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "@/app/components/pages/PageKit";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
@@ -79,26 +81,43 @@ export default function PricingPage() {
   const [loadingAiTutor, setLoadingAiTutor] = useState(false);
   const [aiTutorError, setAiTutorError] = useState(null);
   const router = useRouter();
+  const [account, setAccount] = useState(null); // what a signed-in parent already has
+  const [finish, setFinish] = useState(null); // back from signing up to buy 'premium' or 'tutor'
+
+  // Restore what was picked before signing up.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    if (query.get("billing") === "yearly") setBillingCycle("yearly");
+    if (Object.hasOwn(CURRENCY_PRICES, query.get("currency"))) setCurrencyCode(query.get("currency"));
+    if (["premium", "tutor"].includes(query.get("finish"))) setFinish(query.get("finish"));
+  }, []);
+
+  // A visitor without an account makes one first, then comes back here.
+  const signUpFirst = (plan) =>
+    router.push("/register?next=" + encodeURIComponent(planReturnPath(plan, billingCycle, currencyCode)));
 
   // Live-track whether this family already has the AI Tutor Pack, so the
   // button reflects reality instead of letting someone buy it twice.
   useEffect(() => {
     const unsubAuth = auth.onAuthStateChanged((user) => {
-      if (!user) { setHasAiTutorPack(false); return; }
+      if (!user) { setHasAiTutorPack(false); setAccount(null); return; }
       const ref = doc(db, "users", user.uid);
       const unsubSnap = onSnapshot(ref, (snap) => {
-        setHasAiTutorPack(!!snap.data()?.aiTutorPack?.active);
-      });
+        const data = snap.data();
+        setHasAiTutorPack(!!data?.aiTutorPack?.active);
+        setAccount({
+          premium: ["premium_monthly", "premium_yearly"].includes(data?.subscription?.plan) && data.subscription.status === "active",
+          trialRunning: data?.trialEndDate?.toDate?.() > new Date(),
+        });
+      }, () => setAccount({ premium: false, trialRunning: false }));
       return () => unsubSnap();
     });
     return () => unsubAuth();
   }, []);
 
   const handleAddAiTutor = async () => {
-    if (!auth.currentUser) {
-      router.push("/login?role=parent&redirect=" + encodeURIComponent("/pricing"));
-      return;
-    }
+    await auth.authStateReady();
+    if (!auth.currentUser) return signUpFirst("tutor");
 
     setAiTutorError(null);
     setLoadingAiTutor(true);
@@ -130,6 +149,11 @@ export default function PricingPage() {
   const currency = CURRENCY_PRICES[currencyCode];
   const monthlyDisplay = currency.monthly;
   const yearlyDisplay = currency.yearly;
+  const amount = (price) => Number(/\d+(\.\d+)?/.exec(price)[0]);
+  const yearlySaving = Math.round((1 - amount(yearlyDisplay) / (amount(monthlyDisplay) * 12)) * 100);
+  const showFinish = !!account && ((finish === "premium" && !account.premium) || (finish === "tutor" && !hasAiTutorPack));
+  const finishing = finish === "tutor" ? loadingAiTutor : loadingPlan === "Premium";
+  const finishError = finish === "tutor" ? aiTutorError : checkoutError;
 
   const plans = [
     {
@@ -166,10 +190,8 @@ export default function PricingPage() {
   ];
 
   const handleChoosePlan = async () => {
-    if (!auth.currentUser) {
-      router.push("/login?role=parent&redirect=" + encodeURIComponent("/pricing"));
-      return;
-    }
+    await auth.authStateReady();
+    if (!auth.currentUser) return signUpFirst("premium");
 
     setCheckoutError(null);
     setLoadingPlan("Premium");
@@ -224,7 +246,7 @@ export default function PricingPage() {
             </button>
             <button type="button" aria-pressed={billingCycle === "yearly"} onClick={() => setBillingCycle("yearly")} className={cycleButton("yearly")}>
               {tr("Yearly")}
-              <span className="rounded-full bg-wp-sun px-2 py-0.5 text-xs font-extrabold text-wp-ink">{tr("Save ~26%")}</span>
+              <span className="rounded-full bg-wp-sun px-2 py-0.5 text-xs font-extrabold text-wp-ink">{tr("Save ~{percent}%", { percent: yearlySaving })}</span>
             </button>
           </div>
           <CurrencySelector selected={currencyCode} onChange={setCurrencyCode} />
@@ -235,6 +257,26 @@ export default function PricingPage() {
       }
     >
       <Section narrow>
+        {/* The last step for someone who has just signed up to buy */}
+        {showFinish && (
+          <div className={`${CARD} mb-10 !border-wp-blue p-7 text-center`}>
+            <SignUpSteps labels={planSteps(planReturnPath(finish, billingCycle, currencyCode))} current={2} />
+            <p className="mb-5 font-semibold text-slate-700">
+              {finish === "tutor"
+                ? tr("Your account is ready. One tap adds the AI Tutor.")
+                : account.trialRunning
+                  ? tr("Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.")
+                  : tr("Your account is ready. One tap finishes Premium.")}
+            </p>
+            <button type="button" onClick={finish === "tutor" ? handleAddAiTutor : handleChoosePlan} disabled={finishing} className={`${BUTTONS.primary} disabled:cursor-wait disabled:opacity-70`}>
+              {finishing ? <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
+                : finish === "tutor" ? tr("Add AI Tutor · $25/mo")
+                : <>{tr("Get Premium ·")}{' '}{billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay}{tr(billingCycle === "monthly" ? "/month" : "/year")}</>}
+            </button>
+            {finishError && <p role="alert" className="mt-3 text-sm font-bold text-wp-red">{tr(finishError)}</p>}
+          </div>
+        )}
+
         {/* Plan cards */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {plans.map((plan) => (
