@@ -159,7 +159,7 @@ test('the Listen button of every lesson card is above the bottom bar of a small 
     await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
     const listen = page.locator('main button', { hasText: 'Listen' });
     for (let n = 1; n <= 3; n++) {
-        await expect(page.getByText(`${n} / 3`, { exact: false })).toBeVisible();
+        await expect(page.getByText(new RegExp(`\\b${n} / \\d+`))).toBeVisible();
         await expect(listen).toHaveCount(1);
         await expect(listen).toBeInViewport({ ratio: 1 });
         await page.locator('footer button').last().click();

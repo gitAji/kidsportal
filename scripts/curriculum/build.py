@@ -35,6 +35,11 @@ def N(text, answer, unit=''):
     return ('mc', text, f'{answer}{unit}', [f'{w}{unit}' for w in wrong])
 
 
+def R(passage, text, answer, *wrong):
+    """Multiple choice about a short reading text."""
+    return ('read', text, str(answer), [str(w) for w in wrong], passage)
+
+
 def PAIRS(text, *lines):
     """Match each left to its right: 'left = right'."""
     return ('match', text, [dict(zip(('left', 'right'), line.split(' = ', 1))) for line in lines])
@@ -47,6 +52,9 @@ def ORDER(text, *words):
 
 def question(spec, question_id):
     kind, text = spec[0], spec[1]
+    if kind == 'read':
+        asked = question(('mc', *spec[1:4]), question_id)
+        return {**asked, 'passage': spec[4]}
     if kind == 'mc':
         answer, wrong = spec[2], spec[3]
         assert len({answer, *wrong}) == 4, f'{question_id}: needs 4 different options: {text}'
@@ -74,7 +82,7 @@ def check(level_id, lesson, spec):
 def main(path):
     spec = importlib.util.spec_from_file_location('units', path)
     units = importlib.util.module_from_spec(spec)
-    units.__dict__.update(M=M, N=N, PAIRS=PAIRS, ORDER=ORDER)
+    units.__dict__.update(M=M, N=N, R=R, PAIRS=PAIRS, ORDER=ORDER)
     spec.loader.exec_module(units)
 
     db = json.loads(DB.read_text(encoding='utf-8'))
@@ -98,7 +106,7 @@ def main(path):
             assert len(task['questions']) == PER_PAPER, f"{level_id} {task['type']}: {len(task['questions'])} questions"
             task['timeLimit'] = 600
             for q in task['questions']:
-                key = (q['questionText'], q['correctAnswer'])
+                key = (q.get('passage'), q['questionText'], q['correctAnswer'])
                 assert key not in seen, f'{level_id}: asked twice: {key}'
                 seen.add(key)
 
