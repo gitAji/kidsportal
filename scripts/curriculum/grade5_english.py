@@ -838,3 +838,34 @@ UNITS[22] = {
         M('A follow-up report', 'gives later news on a story', 'repeats the same words', 'is fiction', 'is an advert'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    14: ['A fronted adverbial puts the time, place or manner before the main action.',
+         'Worked example: the sentence we went outside after the storm can be turned around.',
+         'Write After the storm, we went outside.',
+         'Another is Suddenly, the door opened.',
+         'Read it aloud to check where the comma belongs.'],
+    15: ['A relative clause joins two related ideas into one smooth sentence.',
+         'Worked example: start with The dog slept all day and The dog was very old.',
+         'Join them to make The dog, which was very old, slept all day.',
+         'The clause between the commas adds detail about the dog.',
+         'You could remove it and still have a full sentence.'],
+    17: ['Choosing a modal changes how sure or unsure a sentence sounds.',
+         'Worked example: You must finish your homework shows strong necessity.',
+         'It might rain later shows uncertainty.',
+         'You should take a coat gives advice.',
+         'Change the modal and notice how the meaning changes.'],
+    20: ['Without links, writing can feel like a list of separate facts.',
+         'Furthermore adds a point, therefore shows a result and meanwhile shows things happening at the same time.',
+         'Worked example: The path was icy.',
+         'Therefore, we walked slowly.',
+         'Meanwhile, the bus was waiting at the corner.'],
+    21: ['A flashback can explain how a character feels or give background the reader needs.',
+         'A new paragraph is a good place to begin it.',
+         'Worked example: The smell of rain stopped Ravi.',
+         'Three years earlier, he had stood in the same doorway and waved goodbye.',
+         'Now he opened his umbrella and walked on.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

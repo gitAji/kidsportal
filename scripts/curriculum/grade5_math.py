@@ -838,3 +838,22 @@ UNITS[10] = {
         ORDER('Solve a puzzle.', 'understand it', 'try a plan', 'check the answer', 'explain why'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    19: ['Fractions, decimals and percentages show the same value in different ways.',
+         'Worked example: one half is 0.5, which is 50 percent.',
+         'For three quarters, divide 3 by 4 to get 0.75, then multiply by 100 to get 75 percent.',
+         'Test scores often use percentages and money uses decimals.'],
+    21: ['The mean gives one number to stand for a whole set.',
+         'Worked example: for 4, 6 and 8, add them to get 18.',
+         'There are three values, so divide 18 by 3 to get 6.',
+         'If four values have a mean of 5, their total is 20.',
+         'So if three of them add to 14, the missing value is 6.'],
+    22: ['Letters in a formula are called variables, because their values can change.',
+         'Worked example: use P = 4s when the side s is 5 cm.',
+         'P = 4 times 5, so the perimeter is 20 cm.',
+         'For a 7 cm by 3 cm rectangle, A = 7 times 3, or 21 square cm.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

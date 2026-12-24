@@ -838,3 +838,29 @@ UNITS[10] = {
         M('Sharing findings lets others', 'repeat and check them', 'copy without thought', 'stop asking', 'keep them secret'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    17: ['The moon does not make its own light; we see sunlight that it reflects.',
+         'Worked example: when it is noon where you are, it is night on the other side of the Earth.',
+         'As the Earth turns, the sun seems to move across our sky.'],
+    19: ['After an irreversible change, you cannot easily get the starting material back.',
+         'Worked example: melted ice can be frozen again, so melting is reversible.',
+         'A baked cake cannot be turned back into eggs and flour, so baking is irreversible.',
+         'Folding paper can be undone, but burning it cannot.'],
+    20: ['Force is measured in newtons, written N.',
+         'A newton meter is also called a force meter.',
+         'Worked example: hang a bag on the hook and read where the marker stops.',
+         'If it shows 5 N and then 8 N with more books, the second pull is 3 N bigger.',
+         'Do not load it beyond the top of the scale.'],
+    21: ['We choose a material by looking at its properties.',
+         'Worked example: a pan is made of metal because metal carries heat well.',
+         'A tyre is made of rubber because rubber grips the road.',
+         'A window is made of glass because we can see through it.'],
+    22: ['The main stages are infancy, childhood, adolescence and adulthood.',
+         'People grow at different rates, and that is normal.',
+         'Worked example: a baby who was 50 cm long and is 75 cm at one year has grown 25 cm.',
+         'Food, sleep and exercise help the body to grow well.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

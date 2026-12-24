@@ -838,3 +838,30 @@ UNITS[22] = {
         ORDER('Pass counter.', 'start at 0', 'take each mark', 'check 50 or more', 'count passes'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    17: ['Python variables are typed directly in code, without blocks like those in Scratch.',
+         'Worked example: name = input("What is your name? ") stores what is typed.',
+         'Then print(f"Hello {name}") greets that person.',
+         'If someone types 9, int(input()) + 1 gives 10.'],
+    18: ['Python uses indentation to show which lines belong to the if or the else block.',
+         'Worked example: if age >= 18: print("Adult").',
+         'On the next line at the left, else: print("Minor").',
+         'With age set to 11, the program prints Minor.'],
+    20: ['A list keeps many values together in one variable.',
+         'Worked example: scores = [10, 20, 30] holds three scores.',
+         'The value of scores[0] is 10 and scores[2] is 30.',
+         'After scores.append(40), len(scores) is 4.',
+         'A for loop can then print each score in turn.'],
+    21: ['The computer can pick the number with random.randint(1, 100).',
+         'The game joins random numbers, input, loops and if, elif and else.',
+         'Worked example: the secret is 37 and you guess 50, so it says too high.',
+         'Guess 25 and it says too low.'],
+    22: ['An if inside a loop lets the program decide differently each time round.',
+         'Worked example: loop over 3, 8, 5 and 10.',
+         'Add 1 to count when n % 2 == 0.',
+         'The even numbers are 8 and 10, so count ends at 2.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

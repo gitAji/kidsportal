@@ -838,3 +838,32 @@ UNITS[22] = {
         M('Data protection means companies must', 'handle personal data lawfully', 'publish everyone’s data', 'keep data for ever', 'never tell users'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    13: ['Links use the a tag, and HTML stands for HyperText Markup Language.',
+         'Worked example: <h1>My Garden</h1> makes a main heading.',
+         '<p>I grow beans.</p> makes a paragraph under it.',
+         'Each closing tag has a forward slash.'],
+    17: ['Simulations are used in weather forecasting, medicine and video games.',
+         'They let people learn safely without real risk.',
+         'Worked example: a traffic simulation can try a longer green light.',
+         'If the queue gets shorter on screen, planners can study the idea further.'],
+    19: ['A variable is like a labelled box that can hold different things at different times.',
+         'Worked example: set score to 0 at the start of a game.',
+         'After one right answer, set score to score + 10, so it holds 10.',
+         'After another, it holds 20.'],
+    20: ['A function is named, and you can run it as often as you like.',
+         'It saves writing the same instructions again and again.',
+         'This makes programs shorter, easier to read and easier to fix.',
+         'Worked example: double(4) returns 8 and double(10) returns 20.'],
+    21: ['A search engine can answer quickly because the index is built in advance.',
+         'Worked example: you search for school garden ideas.',
+         'The engine finds indexed pages with those words and lists the most useful first.',
+         'Always check who wrote a page before you trust it.'],
+    22: ['Cookies remember things such as your login or your choices.',
+         'Websites often ask permission because some cookies follow your browsing.',
+         'Worked example: you choose dark mode, and a cookie helps the site remember it on your next visit.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences
