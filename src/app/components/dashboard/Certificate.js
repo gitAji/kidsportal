@@ -38,7 +38,26 @@ function awardFor({ isLevel, count, points = 0 }) {
   return { name: msg('Bronze'), title: msg('BRONZE AWARD'), color: [205, 127, 50] };
 }
 
-function download(childData, option) {
+// The logo as in the site header: the pupil beside the two-tone name.
+async function drawLogo(doc) {
+  const mark = new Image();
+  mark.src = '/logo-mark.png';
+  // Without the picture the certificate still has the name.
+  const loaded = await mark.decode().then(() => true, () => false);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(24);
+  const size = loaded ? 17 : 0;
+  const gap = loaded ? 3 : 0;
+  const first = doc.getTextWidth('Wonder');
+  const x = 148.5 - (size + gap + first + doc.getTextWidth('Pupil')) / 2;
+  if (loaded) doc.addImage(mark, 'PNG', x, 17, size, size, undefined, 'FAST');
+  doc.setTextColor(20, 36, 92);
+  doc.text('Wonder', x + size + gap, 28.5);
+  doc.setTextColor(37, 99, 235);
+  doc.text('Pupil', x + size + gap + first, 28.5);
+}
+
+async function download(childData, option) {
   const doc = new jsPDF('landscape');
   const award = awardFor(option);
   const centre = (text, y) => doc.text(text, 148, y, { align: 'center', maxWidth: 240 });
@@ -50,25 +69,27 @@ function download(childData, option) {
   doc.setLineWidth(1);
   doc.rect(14, 14, 269, 182);
 
+  await drawLogo(doc);
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(40);
   doc.setTextColor(30, 64, 175);
-  centre(translate('CERTIFICATE OF COMPLETION'), 45);
+  centre(translate('CERTIFICATE OF COMPLETION'), 52);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(16);
   doc.setTextColor(100, 116, 139);
-  centre(translate('This certificate is proudly presented to'), 65);
+  centre(translate('This certificate is proudly presented to'), 70);
 
   doc.setFont('times', 'italic');
   doc.setFontSize(50);
   doc.setTextColor(15, 23, 42);
-  centre(childData.name, 95);
+  centre(childData.name, 98);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(16);
   doc.setTextColor(100, 116, 139);
-  centre(option.line, 115);
+  centre(option.line, 118);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
