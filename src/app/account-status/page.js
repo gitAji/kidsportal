@@ -2,13 +2,15 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { FaCheck, FaEnvelopeOpenText, FaKey, FaSpinner } from 'react-icons/fa';
+import { FaEnvelopeOpenText, FaKey, FaSpinner } from 'react-icons/fa';
 import { auth } from '@/firebase/config';
 import { resendVerificationEmail } from '@/firebase/auth';
 import { fetchAccountState } from '@/app/utils/accountStatus';
 import { postJson } from '@/app/utils/apiClient';
 import { safeRedirect } from '@/app/utils/safeRedirect';
 import AuthShell, { AuthButton, AuthNotice } from '@/app/components/auth/AuthShell';
+import SignUpSteps from '@/app/components/auth/SignUpSteps';
+import { planSteps } from '@/app/utils/planSignUp';
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -101,18 +103,7 @@ function AccountStatus() {
         >
             {view && (
                 <div className="text-center">
-                    {view.step !== undefined && (
-                        <ol className="mb-6 grid grid-cols-2 gap-2" aria-label={tr("Sign-up progress")}>
-                            {STEPS.map((label, i) => (
-                                <li key={label} aria-current={i === view.step ? 'step' : undefined} className="space-y-2">
-                                    <span className={`flex h-1.5 rounded-full ${i <= view.step ? 'bg-blue-600' : 'bg-slate-200'}`} />
-                                    <span className={`flex items-center justify-center gap-1 text-xs font-bold ${i === view.step ? 'text-blue-700' : 'text-slate-500'}`}>
-                                        {i < view.step && <FaCheck aria-hidden />}{label}
-                                    </span>
-                                </li>
-                            ))}
-                        </ol>
-                    )}
+                    {view.step !== undefined && <SignUpSteps labels={planSteps(next) || STEPS} current={planSteps(next) ? 1 : view.step} />}
                     <p className="mb-6 text-slate-600">
                         {state === 'verify' && <>{tr("We sent a link to")}{' '}<strong className="break-words">{email}</strong>{tr(". Open it, then come back here.")}</>}
                         {state === 'code' && <>{tr("You asked for a code at every sign-in. It was sent to your email.")}</>}

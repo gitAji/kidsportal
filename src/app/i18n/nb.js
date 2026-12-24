@@ -381,7 +381,6 @@ const nb = {
     "Showing prices in": "Viser priser i",
     "(indicative · charged in USD)": "(veiledende · belastes i USD)",
     "Billing period": "Faktureringsperiode",
-    "Save ~26%": "Spar ca. 26 %",
     "Yearly plan — best value! Pay once, learn all year.": "Årsplan — mest for pengene! Betal én gang, lær hele året.",
     "Most Popular": "Mest populær",
     "Start Free Trial": "Start gratis prøveperiode",
@@ -1112,6 +1111,13 @@ const nb = {
     "A paid add-on: on any lesson, your child can ask for a simpler explanation, an example or a challenge question.": "Et betalt tillegg: i hver leksjon kan barnet ditt be om en enklere forklaring, et eksempel eller en utfordring.",
     "Learning tools for children, with the controls kept in your hands.": "Læringsverktøy for barn, der du har kontrollen.",
     "Adverts": "Reklame",
+    "Save ~{percent}%": "Spar ca. {percent} %",
+    "Add AI Tutor": "Legg til AI-lærer",
+    "Start Premium": "Start Premium",
+    "First your account, then your plan.": "Først kontoen din, så abonnementet.",
+    "Your account is ready. One tap adds the AI Tutor.": "Kontoen din er klar. Ett trykk legger til AI-læreren.",
+    "Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.": "Kontoen din er klar. Ett trykk fullfører Premium, og du betaler ingenting før gratismåneden er over.",
+    "Your account is ready. One tap finishes Premium.": "Kontoen din er klar. Ett trykk fullfører Premium.",
 };
 
 export default nb;
