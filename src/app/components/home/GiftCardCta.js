@@ -26,8 +26,8 @@ export default function GiftCardCta() {
           {GIFT_OPTIONS.map((option) => (
             <li key={option.months} className="rounded-3xl bg-white px-5 py-4 text-wp-ink">
               <p className="font-learn text-2xl font-extrabold">{option.label}</p>
-              <p className={`text-sm font-extrabold ${option.months > option.paidMonths ? "text-wp-green" : "text-slate-500"}`}>
-                {option.months > option.paidMonths ? `${option.months - option.paidMonths} month free` : "A great first try"}
+              <p className={`text-sm font-extrabold ${option.months > 1 ? "text-wp-green" : "text-slate-500"}`}>
+                {option.yearly ? "Yearly plan price" : option.months > option.paidMonths ? `${option.months - option.paidMonths} month free` : "A great first try"}
               </p>
             </li>
           ))}

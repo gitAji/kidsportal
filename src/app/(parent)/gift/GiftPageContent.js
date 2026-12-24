@@ -9,7 +9,7 @@ import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
 import { OFFER, withOffer } from "@/lib/offer";
 import { useRegion } from "@/app/utils/region";
 import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
-import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, giftAmount, giftOption, monthlyMinor } from "@/lib/giftCards";
+import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, giftAmount, giftOption, giftSaving, monthlyMinor } from "@/lib/giftCards";
 
 const FIELD = "mt-1.5 w-full rounded-2xl border-2 border-wp-ink/15 bg-white px-4 py-3 font-semibold text-wp-ink focus:border-wp-blue focus:outline-none";
 
@@ -93,7 +93,8 @@ export default function GiftPageContent() {
           <fieldset className="mt-5 grid gap-4 sm:grid-cols-3">
             <legend className="sr-only">How long</legend>
             {GIFT_OPTIONS.map((option) => {
-              const free = option.months - option.paidMonths;
+              const saving = option.yearly ? `Save ${giftSaving(option.months, currency)}%`
+                : option.months > option.paidMonths ? `${option.months - option.paidMonths} month free` : null;
               return (
                 <label key={option.months} className={`relative flex cursor-pointer flex-col rounded-3xl border-2 p-5 transition focus-within:outline focus-within:outline-4 focus-within:outline-wp-sun ${months === option.months ? "border-wp-blue bg-wp-blue/5" : "border-wp-ink/10 hover:border-wp-blue/50"}`}>
                   <input type="radio" name="months" className="sr-only" checked={months === option.months} onChange={() => setMonths(option.months)} />
@@ -104,10 +105,10 @@ export default function GiftPageContent() {
                     </span>
                   </span>
                   <span className="mt-2 font-learn text-4xl font-extrabold text-wp-ink">{formatMoney(price(option.months), currency)}</span>
-                  {free > 0 || offer ? (
+                  {saving || offer ? (
                     <span className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold">
                       <s className="text-slate-500">{formatMoney(monthlyMinor(currency) * option.months, currency)}</s>
-                      {free > 0 && <span className="rounded-full bg-wp-sun px-2.5 py-0.5 font-extrabold text-wp-ink">{free} month free</span>}
+                      {saving && <span className="rounded-full bg-wp-sun px-2.5 py-0.5 font-extrabold text-wp-ink">{saving}</span>}
                       {offer && <span className="rounded-full bg-wp-green/10 px-2.5 py-0.5 font-extrabold text-wp-green">{OFFER.percent}% off</span>}
                     </span>
                   ) : (

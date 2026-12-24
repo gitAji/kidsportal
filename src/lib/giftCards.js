@@ -2,19 +2,25 @@
 // the gift pages, the server and the places that decide who has Premium.
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from './pricingConfig';
 
-// Six months and a year come with one month free.
+// Six months come with one month free. A year costs what a yearly subscription does.
 export const GIFT_OPTIONS = [
     { months: 1, paidMonths: 1, label: '1 month' },
     { months: 6, paidMonths: 5, label: '6 months' },
-    { months: 12, paidMonths: 11, label: '1 year' },
+    { months: 12, yearly: true, label: '1 year' },
 ];
 export const giftOption = (months) => GIFT_OPTIONS.find((o) => o.months === Number(months)) || null;
 
 export const GIFT_CURRENCIES = [...NATIVE_CURRENCIES];
 
-/** The monthly price in the currency's smallest unit ("kr 59" is 5900). */
-export const monthlyMinor = (currency) => Math.round(parseFloat(CURRENCY_PRICES[currency].monthly.replace(/[^\d.]/g, '')) * 100);
-export const giftAmount = (months, currency) => monthlyMinor(currency) * giftOption(months).paidMonths;
+/** A display price in the currency's smallest unit ("kr 59" is 5900). */
+const minorUnits = (price) => Math.round(parseFloat(price.replace(/[^\d.]/g, '')) * 100);
+export const monthlyMinor = (currency) => minorUnits(CURRENCY_PRICES[currency].monthly);
+export const giftAmount = (months, currency) => {
+    const { paidMonths, yearly } = giftOption(months);
+    return yearly ? minorUnits(CURRENCY_PRICES[currency].yearly) : monthlyMinor(currency) * paidMonths;
+};
+/** How much less a gift costs than paying month by month, as a whole percentage. */
+export const giftSaving = (months, currency) => Math.round((1 - giftAmount(months, currency) / (monthlyMinor(currency) * months)) * 100);
 
 export function formatMoney(minor, currency) {
     const { symbol } = CURRENCY_PRICES[currency];
