@@ -838,3 +838,30 @@ UNITS[10] = {
         ORDER('Draw a graph.', 'label axes', 'choose scales', 'plot points', 'draw best line'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    15: ['Worked example: a windy hill village could use turbines, with another source ready for calm days.'],
+    17: ['Cells are the basic building blocks of living things.',
+         'Animal cells have no cell wall and no chloroplasts.',
+         'The stiff wall helps a plant cell to keep its shape.',
+         'Worked example: with an eyepiece of times 10 and an objective of times 40, the magnification is 400.',
+         'A nerve cell is long to carry signals, and a root hair cell has a large surface to take in water.'],
+    20: ['An unbalanced force can speed an object up, slow it down or change its direction.',
+         'Worked example: a box is pushed right with 10 N while friction pulls left with 6 N.',
+         'The resultant is 10 take away 6, which is 4 N to the right.',
+         'The box speeds up.',
+         'If the push falls to 6 N, the forces balance and a moving box keeps a steady speed.'],
+    21: ['Respiration uses glucose and oxygen, and it gives carbon dioxide and water.',
+         'Photosynthesis uses carbon dioxide and water with light energy, and it gives glucose and oxygen.',
+         'They are almost opposite processes.',
+         'Worked example: at night a plant cannot photosynthesise, but it still respires.',
+         'So at night it takes in oxygen and gives out carbon dioxide.'],
+    22: ['In combustion a fuel joins with oxygen and releases energy.',
+         'In thermal decomposition one compound breaks into simpler substances.',
+         'Worked example: methane + oxygen gives carbon dioxide + water, which is combustion.',
+         'Calcium carbonate gives calcium oxide + carbon dioxide when heated, which is decomposition.',
+         'Count the starting substances to tell them apart.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

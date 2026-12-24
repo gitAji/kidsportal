@@ -838,3 +838,42 @@ UNITS[6] = {
         ORDER('List a sample space.', 'fix first outcome', 'try all seconds', 'move to next first', 'count'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    1: ['For example, 2 to the power 3 times 2 to the power 4 is 2 to the power 7.',
+        'Also, 5 to the power 6 divided by 5 to the power 2 is 5 to the power 4.',
+        'Worked example: 45,000 is 4.5 x 10^4 in standard form.',
+        'The small number 0.00072 is 7.2 x 10^-4.'],
+    8: ['A mirror line is the same distance from a point and from its image.',
+        'Worked example: reflect the point (2, 3) in the x-axis to get (2, -3).',
+        'Translate (2, 3) by 4 across and 1 down to get (6, 2).',
+        'Enlarge a 4 cm side by scale factor 3 to get 12 cm.',
+        'Describe a transformation fully so that someone else could repeat it.'],
+    14: ['The graph of such an equation is always a straight line.',
+         'Worked example: for y = 2x + 3, the line crosses the y-axis at 3.',
+         'When x is 1, y is 5, and when x is 3, y is 9.',
+         'The gradient is 4 divided by 2, which is 2.',
+         'So the line rises 2 for every 1 across.'],
+    16: ['For instance, 5,000,000 is 5 x 10^6 and 0.0004 is 4 x 10^-4.',
+         'Worked example: multiply 5 x 10^3 by 4 x 10^2.',
+         'The first parts give 20 and the powers add to give 10^5.',
+         'Since 20 is not below 10, write the answer as 2 x 10^6.'],
+    17: ['Worked example: look at 3, 7, 11, 15, which goes up by 4 each time.',
+         'The 4n list is 4, 8, 12, 16, which is 1 too big each time.',
+         'So the nth term is 4n - 1.',
+         'The tenth term is 39.',
+         'The number 50 is not a term, because 4n - 1 = 50 does not give a whole number.'],
+    21: ['A scatter graph shows whether two quantities are related.',
+         'Positive correlation means both rise together, such as height and shoe size.',
+         'Negative correlation means one falls as the other rises.',
+         'No correlation means there is no clear pattern.',
+         'Worked example: the points (1, 2), (2, 4) and (3, 6) have the mean point (2, 4).'],
+    22: ['Congruent shapes could be placed exactly on top of one another.',
+         'A photo and its enlargement are similar but not congruent.',
+         'Worked example: a triangle with sides 3, 4 and 5 cm is enlarged by scale factor 2.',
+         'The new sides are 6, 8 and 10 cm.',
+         'The angles stay the same.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

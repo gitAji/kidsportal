@@ -838,3 +838,40 @@ UNITS[22] = {
         ORDER('Parts of a URL.', 'https://', 'www.example.com', '/lessons', '/page1'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    16: ['Worked example: when you press print, the operating system passes the job to the printer driver.'],
+    17: ['A picture is a grid of tiny coloured dots called pixels, each stored as binary.',
+         'Sound is recorded by measuring the wave thousands of times each second.',
+         'The stored numbers are later used to rebuild the sound.',
+         'Worked example: a 10 by 10 image in black and white has 100 pixels.',
+         'At 1 bit per pixel it needs 100 bits.'],
+    18: ['Test a program before other people use it.',
+         'Edge cases are unusual or extreme inputs, such as a negative number where a positive one is expected.',
+         'Worked example: a club takes ages 11 to 16.',
+         'Test 13 as normal, 11 and 16 as boundaries, and -3 as invalid.',
+         'Write what you expect before you run each test.',
+         'Good testing makes software more reliable for everyone.'],
+    19: ['Worked example: SELECT name FROM pupils WHERE age = 12 lists the names of the pupils aged 12.'],
+    20: ['A dictionary lets you find a value by its key without searching a whole list.',
+         'Worked example: person = {"name": "Alex", "age": 12}.',
+         'Then person["name"] gives Alex.',
+         'Writing person["age"] = 13 changes the age.',
+         'Writing person["town"] = "Galle" adds a third pair.',
+         'Asking for a missing key causes an error.'],
+    21: ['Each gate follows one simple rule.',
+         'A NOT gate simply reverses its input.',
+         'Worked example: let input A be 1 and input B be 0.',
+         'A AND B gives 0, but A OR B gives 1.',
+         'NOT A gives 0.',
+         'A truth table lists the output for every possible pair of inputs.'],
+    22: ['An IP address works a little like a postal address for a device.',
+         'Numbers are hard to remember, so we type names such as example.com.',
+         'The Domain Name System finds the matching address.',
+         'Worked example: 192.168.1.10 has four numbers, each from 0 to 255.',
+         'It is a typical private address inside a home network.',
+         'A value such as 300 could not appear in an IPv4 address.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

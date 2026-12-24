@@ -838,3 +838,33 @@ UNITS[22] = {
         ORDER('Revise life writing.', 'check focus', 'add detail', 'deepen reflection', 'proofread'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    12: ['Articles, biographies and reports are each written for a particular reader.',
+         'Ask whether the writer is neutral or leaning to one side.',
+         'Look at the evidence, such as facts, statistics and expert opinions.',
+         'Worked example: Our park is the best place in town is an opinion.',
+         'The park opened in 2010 is a fact that can be checked.',
+         'Subheadings and bullet points help readers to find information quickly.'],
+    16: ['Worked example: instead of The film was good, write The chase scene was tense because the music grew faster.'],
+    17: ['Worked example: in a tale of a lost dog, the gate left open is the inciting incident and the rescue is the climax.'],
+    20: ['A symbol adds a layer of meaning beyond the literal events.',
+         'A storm might stand for a troubled mind, and a wilting flower for lost hope.',
+         'Worked example: a character keeps a stopped clock on the wall.',
+         'It could suggest that they cannot move on from one moment.',
+         'Support the idea with other clues from the story.'],
+    21: ['Collect strong evidence and think ahead about what the other side may say.',
+         'Practise speaking clearly and with confidence, because delivery matters too.',
+         'Worked example: the motion is that homework should be banned.',
+         'For it, you might say pupils need time to rest.',
+         'A reply could be that short practice helps memory, so limit homework rather than ban it.'],
+    22: ['You do not need to tell your whole life.',
+         'One meaningful event is often enough.',
+         'Reflect on what you learned or how you changed.',
+         'Worked example: The day I first swam a full length, my arms ached and my heart raced.',
+         'Now I see that I was learning not to give up.',
+         'The first sentence tells what happened and the second reflects on it.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences

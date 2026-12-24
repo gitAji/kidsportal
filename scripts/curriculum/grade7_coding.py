@@ -838,3 +838,40 @@ UNITS[22] = {
         ORDER('Write a recursive function.', 'find base case', 'define smaller step', 'call itself', 'test small inputs'),
     ],
 }
+
+# More detail and a worked example for the shorter lessons.
+MORE = {
+    13: ['Use input to read the choice and if, elif and else to react to it.',
+         'A while loop keeps the game running, and a list can hold possible items.',
+         'Worked example: secret = random.randint(1, 10) picks a number.',
+         'If the guess is below the secret, print Too low.',
+         'Remember to write import random at the top.'],
+    17: ['Reading with mode r does not change the file.',
+         'Worked example: with open("scores.txt", "w") as f, then f.write("75").',
+         'This creates the file or replaces what was in it.',
+         'Later, with open("scores.txt") as f, the call f.read() gives the text 75.',
+         'Use int to turn that text back into a number.'],
+    18: ['Combined structures can describe real information, such as a class register.',
+         'Worked example: students = [{"name": "Alex", "grade": 5}, {"name": "Mala", "grade": 7}].',
+         'Then students[1]["name"] gives Mala.',
+         'A loop such as for s in students can print every name.',
+         'Append a new dictionary to add a student.'],
+    20: ['They are useful for going through every pair from two lists.',
+         'Worked example: for row in range(3), and inside it for col in range(4).',
+         'Print a star with end set to an empty string.',
+         'After the inner loop, call print() once.',
+         'The output is three rows of four stars.'],
+    21: ['A shop or a game can both use an inventory.',
+         'Each item name is a key and its quantity is the value.',
+         'Worked example: inventory = {"sword": 1, "potion": 3}.',
+         'Using a potion means inventory["potion"] = inventory["potion"] - 1, leaving 2.',
+         'The in keyword checks whether an item exists.',
+         'You can add new items at any time.'],
+    22: ['Each call must move closer to the base case.',
+         'Worked example: countdown(n) stops when n is 0.',
+         'Otherwise it prints n and then calls countdown(n - 1).',
+         'Calling countdown(3) prints 3, 2 and 1.',
+         'For factorial, 4 gives 4 x 3 x 2 x 1, which is 24.'],
+}
+for _number, _sentences in MORE.items():
+    UNITS[_number]['lesson'] += _sentences
