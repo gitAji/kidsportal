@@ -8,7 +8,7 @@ import { useChild } from '../../../../../providers/ChildProvider';
 import DrawingCanvas from '../../../../../components/ui/DrawingCanvas';
 import VirtualKeyboard from '../../../../../components/ui/VirtualKeyboard';
 import InteractiveLesson from '../../../../../components/ui/InteractiveLesson';
-import { LearnShell, LanguageToggle, PlayButton, Chip, Mascot, Feedback, ResultScreen, getProfessor, starsFor } from '../../../../../components/learn/ui';
+import { LearnShell, PlayButton, Chip, Mascot, Feedback, ResultScreen, getProfessor, starsFor } from '../../../../../components/learn/ui';
 import { QuestionPrompt, Options, CountingObjects, TypedAnswer, Passage } from '../../../../../components/learn/AnswerArea';
 import { MatchPairs, WordOrder } from '../../../../../components/learn/ActivityAnswers';
 import { getSubjectTheme } from '../../../../../components/learn/theme';
@@ -22,9 +22,14 @@ import { db } from '@/firebase/config';
 import MinimalBackButton from '../../../../../components/child/MinimalBackButton';
 import { trackEvent } from '../../../../../utils/trackEvent';
 import { getNarrationLang } from '../../../../../utils/narrationLang';
+import { useEnglishChoice, useTranslation } from '../../../../../utils/tamilInEnglish';
+import TamilEnglishToggle from '../../../../../components/learn/TamilEnglishToggle';
 import { cleanLabel, isOpenAnswer, isRightAnswer } from '../../../../../utils/lessonText';
-import { isBonusLevel } from '../../../../../utils/levels';
+import { isBonusLevel, isOldSeedLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
+import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
+import { useAutoRead } from '../../../../../utils/autoRead';
+import { playSfx } from '../../../../../utils/sfx';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
 // retaking the same lesson doesn't show an identical, memorizable order.
@@ -83,15 +88,38 @@ export default function TaskContentPage() {
   const [tryRound, setTryRound] = useState(0);
   // The clock starts when the child presses Start, not while the page loads.
   const [started, setStarted] = useState(false);
-  // Tamil opens in Tamil, voice included. A child who asks for English gets the
-  // question's built-in English, read by an English voice.
-  const [showEnglish, setShowEnglish] = useState(false);
-  useEffect(() => { setShowEnglish(false); }, [taskId]);
-  const contentLanguage = isTamilSubject && !showEnglish ? 'ta' : 'en';
+  // The language answers are written in: Tamil for the Tamil course, even while
+  // its questions are being shown in English.
+  const contentLanguage = isTamilSubject ? 'ta' : 'en';
 
-  const correctSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/correct.mp3') : null, []);
-  const incorrectSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/incorrect.mp3') : null, []);
-  const completionSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/completed.mp3') : null, []);
+  const read = useAutoRead(childUser);
+
+  // Questions that carry their own English show it as written. The rest are
+  // translated in one go, sorted by id so that reshuffling them doesn't ask for
+  // the same translation again.
+  const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
+  const source = isTamilSubject && wantsEnglish && taskData?.questions?.length
+    ? taskData.questions.filter(q => !q.en).sort((a, b) => String(a.questionId).localeCompare(String(b.questionId)))
+    : null;
+  const translation = useTranslation(source?.length ? {
+    questions: source.map(q => ({
+      questionText: cleanLabel(q.questionText),
+      passage: q.passage || undefined,
+      options: q.options?.length ? [...q.options].map(String).sort() : undefined,
+    })),
+  } : null);
+  // What a question says in English, or null while it is shown in Tamil.
+  const inEnglish = (question) => {
+    if (isTamilSubject && wantsEnglish && question?.en) {
+      return { ...question.en, questionText: question.en.questionText || cleanLabel(question.questionText), options: question.en.options || {} };
+    }
+    const at = source?.indexOf(question) ?? -1;
+    const found = translation.data?.questions[at];
+    if (!found) return null;
+    const originals = [...(question.options || [])].map(String).sort();
+    const usable = found.options?.length === originals.length && new Set(found.options).size === originals.length;
+    return { ...found, options: usable ? Object.fromEntries(originals.map((o, i) => [o, found.options[i]])) : {} };
+  };
 
   useEffect(() => {
     if (!childUser) { router.push("/child-login"); return; }
@@ -101,11 +129,11 @@ export default function TaskContentPage() {
         // Try Firestore first
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const snap = await getDoc(docRef);
-        // An AI bonus level never replaces a built-in one with the same id.
+        // An AI bonus or old seed level never replaces a built-in one with the same id.
         const { default: dbData } = await import('../../../../../data/db.json');
         const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
           ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
-        if (snap.exists() && !(builtIn && isBonusLevel(snap.data()))) {
+        if (snap.exists() && !(builtIn && (isBonusLevel(snap.data()) || isOldSeedLevel(snap.data())))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
           if (found) {
@@ -321,13 +349,13 @@ export default function TaskContentPage() {
       setScore(s => s + pointsToAdd);
       setCorrectAnswersCount(c => c + 1);
       setShowReviewOption(false);
-      correctSound?.play();
+      playSfx('correct');
       confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
     } else {
       setFeedbackMessage({ type: 'wrong', message });
       setWrongAnswersCount(c => c + 1);
       setShowReviewOption(canRetry);
-      incorrectSound?.play();
+      playSfx('incorrect');
     }
     const historyItem = {
       question: currentQuestion.questionText,
@@ -389,7 +417,7 @@ export default function TaskContentPage() {
     }
 
     const isSuccess = (finalCorrect / total) >= 0.5;
-    if (isSuccess) completionSound?.play();
+    if (isSuccess) playSfx('completed');
     triggerConfetti(isSuccess);
     if (childUser?.uid || childUser?.id) {
       const childId = childUser.uid || childUser.id;
@@ -487,7 +515,7 @@ export default function TaskContentPage() {
   };
 
   const handleLessonComplete = async () => {
-    completionSound?.play();
+    playSfx('completed');
     triggerConfetti(true);
     const childId = childUser?.uid || childUser?.id;
     if (!childId) {
@@ -588,10 +616,7 @@ export default function TaskContentPage() {
 
   const theme = getSubjectTheme(subjectId, taskData.taskId);
   const leave = () => router.back();
-  const title = cleanLabel((showEnglish && taskData.en?.taskName) || taskData.taskName) || taskData.taskName;
-  const languageToggle = isTamilSubject && taskData.questions.some(q => q.en)
-    ? <LanguageToggle english={showEnglish} onClick={() => { stopNarration(); setShowEnglish(v => !v); }} />
-    : null;
+  const title = cleanLabel((wantsEnglish && taskData.en?.taskName) || taskData.taskName) || taskData.taskName;
   const isExam = taskData.type === 'exam';
 
   const backButtons = (again, againLabel) => (
@@ -656,21 +681,25 @@ export default function TaskContentPage() {
           <section className="w-full">
             <h2 className="text-xl font-black text-slate-800 mb-3">{t('detailedRecap')}</h2>
             <ol className="space-y-3">
-              {sessionHistory.slice().reverse().map((item, i) => (
+              {sessionHistory.slice().reverse().map((item, i) => {
+                const english = inEnglish(taskData.questions.find(q => q.questionText === item.question));
+                const show = (answer) => english?.options[answer] || cleanLabel(answer);
+                return (
                 <li key={i} className={`p-4 rounded-2xl border-2 ${item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
                   <p className="flex items-start gap-2 font-bold text-slate-800">
                     <span className={`mt-1 shrink-0 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {item.isCorrect ? <FaCheckCircle aria-label={t('correctText')} /> : <FaTimesCircle aria-label={t('incorrectText')} />}
                     </span>
-                    <span className="whitespace-pre-wrap">{cleanLabel(item.question)}</span>
+                    <span className="whitespace-pre-wrap">{english?.questionText || cleanLabel(item.question)}</span>
                   </p>
                   {!item.isCorrect && (
                     <p className="text-sm font-bold text-slate-600 mt-1 pl-6">
-                      {t('yourAnswer')}: {cleanLabel(item.userAnswer) || t('skipped')} · {t('correctAnswer')}: <span className="text-emerald-700">{cleanLabel(item.correctAnswer)}</span>
+                      {t('yourAnswer')}: {show(item.userAnswer) || t('skipped')} · {t('correctAnswer')}: <span className="text-emerald-700">{show(item.correctAnswer)}</span>
                     </p>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </section>
         )}
@@ -690,7 +719,6 @@ export default function TaskContentPage() {
         onClose={leave}
         step={currentQuestionIndex}
         total={totalQuestions}
-        chips={languageToggle}
         footer={
           <PlayButton tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
             <FaPlay /> {currentQuestionIndex > 0 ? 'Continue' : 'Start'}
@@ -719,11 +747,10 @@ export default function TaskContentPage() {
   }
 
   const answered = ['correct', 'wrong', 'self'].includes(feedbackMessage?.type);
-  const english = showEnglish ? currentQuestion.en : null;
-  const lang = showEnglish ? 'en-GB' : getNarrationLang(subjectId);
-  const questionText = cleanLabel(english?.questionText || currentQuestion.questionText);
-  const inChosenLanguage = (answer) => english?.options?.[answer] || answer;
-  const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
+  const english = inEnglish(currentQuestion);
+  const lang = english ? 'en-GB' : getNarrationLang(subjectId);
+  const questionText = english?.questionText || cleanLabel(currentQuestion.questionText);
+  const answerLabelFor = (answer) => english?.options[answer] || cleanLabel(answer);
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
   // Typed and tracing questions have no tiles, even if empty choices were saved with them.
   const choices = !['identification', 'writing', 'match', 'order'].includes(currentQuestion.type) && currentQuestion.options?.length
@@ -736,7 +763,7 @@ export default function TaskContentPage() {
       <div role="status" className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex-1 min-w-0 max-h-40 overflow-y-auto">
           <p className="font-black text-lg leading-tight text-slate-800">{t('selfCheckTitle')}</p>
-          <p className="font-bold text-sm text-slate-700">{t('modelAnswer')}: <span className="font-black text-emerald-700">{cleanLabel(inChosenLanguage(currentQuestion.correctAnswer))}</span></p>
+          <p className="font-bold text-sm text-slate-700">{t('modelAnswer')}: <span className="font-black text-emerald-700">{answerLabelFor(currentQuestion.correctAnswer)}</span></p>
           <p className="font-bold text-sm text-slate-500">{t('selfCheckAsk')}</p>
         </div>
         <div className="flex gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
@@ -753,7 +780,7 @@ export default function TaskContentPage() {
         title={correct ? t('correctText') : t('incorrectText')}
         message={feedbackMessage.message}
         answerLabel={t('correctAnswer')}
-        answer={!correct && !showReviewOption ? cleanLabel(inChosenLanguage(currentQuestion.correctAnswer)) : null}
+        answer={!correct && !showReviewOption ? answerLabelFor(currentQuestion.correctAnswer) : null}
       >
         {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><FaRedo /> {t('tryAgain')}</PlayButton>}
         <PlayButton id="next-btn" tone={correct ? 'success' : 'danger'} onClick={handleNextQuestion}>
@@ -788,7 +815,6 @@ export default function TaskContentPage() {
         footerTone={feedbackMessage?.type === 'correct' ? 'bg-emerald-50' : feedbackMessage?.type === 'wrong' ? 'bg-rose-50' : 'bg-white'}
         chips={
           <>
-            {languageToggle}
             {taskData.timeLimit ? (
               <div className="relative">
                 <Chip className={timeLeft <= 10 ? 'bg-rose-600 text-white border-rose-700 animate-pulse' : 'bg-white text-slate-600 border-slate-200'} aria-label={t('time_left')}>
@@ -799,14 +825,19 @@ export default function TaskContentPage() {
                 )}
               </div>
             ) : null}
+            <AutoReadToggle {...read} />
             <Chip aria-label={t('scoreLabel')}><FaStar className="text-amber-400" /> {score}</Chip>
           </>
         }
       >
         <motion.div key={currentQuestion.questionId || currentQuestionIndex} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
-          <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>
-            {isExam ? 'Exam' : 'Practice quiz'} · {t('question')} {currentQuestionIndex + 1} / {totalQuestions}
-          </p>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <p className={`font-black uppercase tracking-widest text-xs ${theme.text}`}>
+              {isExam ? 'Exam' : 'Practice quiz'} · {t('question')} {currentQuestionIndex + 1} / {totalQuestions}
+            </p>
+            {isTamilSubject && <TamilEnglishToggle english={wantsEnglish} onChange={setWantsEnglish} translation={translation} />}
+          </div>
+          {translation.failed && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
 
           {(taskData.videoUrl || taskData.audioUrl) && (
             <div className="mb-4 grid gap-3">
@@ -821,19 +852,19 @@ export default function TaskContentPage() {
               count={parseInt(currentQuestion.correctAnswer, 10) || parseInt(currentQuestion.count, 10) || 1}
               clicked={clickedCountingItems}
               onToggle={(idx) => {
-                if (!clickedCountingItems.includes(idx)) new Audio('/sounds/pop.mp3').play().catch(() => {});
+                if (!clickedCountingItems.includes(idx)) playSfx('pop');
                 setClickedCountingItems(prev => (prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]));
               }}
             />
           )}
 
-          {currentQuestion.passage && <Passage text={currentQuestion.passage} lang={lang} />}
+          {currentQuestion.passage && <Passage text={english?.passage || currentQuestion.passage} lang={lang} />}
 
           <QuestionPrompt
             theme={theme}
             text={questionText}
             lang={lang}
-            autoPlay={isEarlyGrade}
+            autoPlay={read.auto && !translation.loading}
             imageUrl={currentQuestion.type !== 'counting' ? currentQuestion.imageUrl : null}
             hint={currentQuestion.type === 'counting' ? t('counting_instruction') : null}
             onListen={() => trackEvent(childUser?.uid || childUser?.id, 'audio_listen_used', { taskId: taskData?.taskId, questionIndex: currentQuestionIndex + 1 })}

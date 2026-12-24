@@ -5,6 +5,7 @@ import { getStripe } from '@/lib/stripe';
 import { sendMail } from '@/lib/mailer';
 import { INVOICE_DETAILS, SUBSCRIPTION_DETAILS, familyBilling, customerIds, invoiceView, stripeReady } from '@/lib/billingDetails';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 const MAX_INVOICES = 2000;
 const bad = (error, status = 400) => Response.json({ error }, { status });
@@ -91,8 +92,9 @@ async function listFamilies() {
 
 export const POST = async (req) => {
     try {
+        if (!adminDb) return notConfigured('admin/payments');
         const admin = await verifySuperAdmin(req);
-        if (!admin || !adminDb) return bad('Unauthorized.', 401);
+        if (!admin) return bad('Unauthorized.', 401);
         const body = await req.json();
 
         if (body.action === 'list') {

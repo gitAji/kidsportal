@@ -153,3 +153,11 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Profile buttons follow the colour the child picked in Settings. */
+.child-accent {
+  background: linear-gradient(135deg, var(--child-primary), color-mix(in srgb, var(--child-primary) 70%, black));
+}
+.child-accent-text {
+  color: color-mix(in srgb, var(--child-primary) 70%, black);
+}

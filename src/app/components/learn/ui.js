@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaTimes, FaCheck, FaStar, FaSpinner, FaLanguage } from 'react-icons/fa';
+import { FaTimes, FaCheck, FaStar } from 'react-icons/fa';
 import CountUpNumber from '../ui/CountUpNumber';
 
 const BUTTON_TONES = {
@@ -71,16 +71,6 @@ export function ChoiceTile({ index, state = 'idle', onClick, disabled, children,
  * and tab bar so a child isn't tapped away mid-question.
  * `embedded` keeps it in the page flow (teacher preview).
  */
-/** Tamil lessons open in Tamil; this switches to the English version and back. */
-export function LanguageToggle({ english, busy, onClick }) {
-  return (
-    <button type="button" onClick={onClick} disabled={busy} aria-pressed={english} className="shrink-0 inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-white border-2 border-orange-200 text-orange-700 font-black text-sm disabled:opacity-60 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400">
-      {busy ? <FaSpinner className="animate-spin" /> : <FaLanguage className="hidden sm:block" />}
-      <span lang={english ? 'ta' : 'en'}>{english ? 'தமிழ்' : 'English'}</span>
-    </button>
-  );
-}
-
 export function LearnShell({ theme, onClose, step, total, chips, footer, footerTone = 'bg-white', embedded = false, children }) {
   const scroller = useRef(null);
   useEffect(() => { scroller.current?.scrollTo(0, 0); }, [step]);

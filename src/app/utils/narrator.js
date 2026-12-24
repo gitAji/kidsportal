@@ -14,7 +14,8 @@ const DEVICE_PRIORITY = {
   ta: ['Google தமிழ்', 'Google Tamil', 'Pallavi', 'Vani', 'Natural', 'Premium'],
 };
 const MALE_VOICE = /\b(male|daniel|arthur|oliver|ryan|thomas|george|david|mark|guy|alex|fred|aaron|gordon|rishi|valluvar)\b/i;
-const TAMIL_LETTERS = /[\u0B80-\u0BFF]/g;
+const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
+const count = (text, pattern) => (text.match(pattern) || []).length;
 // Must match MAX_CHARS in api/tts/route.js.
 const MAX_NEURAL_CHARS = 900;
 
@@ -30,13 +31,28 @@ export function speechText(text) {
     .trim();
 }
 
-// Mostly Tamil is read by a Tamil voice. An English sentence that merely quotes a
-// Tamil word stays with the English one.
-export const resolveLang = (text, lang = 'en-GB') => {
-  const tamil = (String(text || '').match(TAMIL_LETTERS) || []).length;
-  const latin = (String(text || '').match(/[A-Za-z]/g) || []).length;
-  return tamil > latin ? 'ta-IN' : lang;
-};
+// The language most of the text is written in: an English sentence that quotes
+// a Tamil word is still English.
+export function resolveLang(text, lang = 'en-GB') {
+  const value = String(text || '');
+  const tamil = count(value, /[\u0B80-\u0BFF]/g);
+  const latin = count(value, /[A-Za-z]/g);
+  if (tamil > latin) return 'ta-IN';
+  return latin && langCodeOf(lang) === 'ta' ? 'en-GB' : lang;
+}
+
+// Splits mixed text into runs of one script, so each gets its own device voice.
+export function splitByScript(text, lang) {
+  const runs = [];
+  for (const { 0: word, index } of String(text).matchAll(/\S+/g)) {
+    const own = TAMIL_SCRIPT.test(word) ? 'ta-IN' : /[A-Za-z]/.test(word) ? 'en-GB' : null;
+    const last = runs[runs.length - 1];
+    // Numbers and punctuation stay with whatever came before them.
+    if (last && (!own || langCodeOf(own) === langCodeOf(last.lang))) last.end = index + word.length;
+    else runs.push({ lang: own || lang, start: index, end: index + word.length });
+  }
+  return runs.map((run) => ({ lang: run.lang, start: run.start, text: String(text).slice(run.start, run.end) }));
+}
 
 export function pickVoice(voices, lang) {
   const code = langCodeOf(lang);
@@ -78,6 +94,17 @@ if (inBrowser()) {
 let player = null;
 let current = null;
 
+// The word being read right now, for ReadAlong.
+let spoken = null;
+const listeners = new Set();
+export const subscribeSpoken = (listener) => { listeners.add(listener); return () => listeners.delete(listener); };
+export const getSpoken = () => spoken;
+function setSpoken(next) {
+  if (next?.text === spoken?.text && next?.index === spoken?.index) return;
+  spoken = next;
+  listeners.forEach((listener) => listener());
+}
+
 const getPlayer = () => (player ||= new Audio());
 
 // Browsers (iOS Safari above all) only let audio start from a tap. Call this
@@ -89,6 +116,9 @@ export function unlockAudio() {
   audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   audio.play().catch(() => {});
 }
+
+// The first tap anywhere is enough, whichever screen a child arrives on.
+if (inBrowser()) window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
 
 function detachPlayer() {
   if (!player) return;
@@ -115,8 +145,12 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
   if (!clean || !inBrowser()) return { stop() {} };
   const voiceLang = resolveLang(clean, lang);
 
+  const follow = (index, length) => {
+    setSpoken(index < 0 ? null : { text: clean, index });
+    onWord?.(index, length);
+  };
   const session = {
-    finish() { onWord?.(-1, 0); onEnd?.(); },
+    finish() { follow(-1, 0); onEnd?.(); },
   };
   current = session;
   const done = () => {
@@ -131,26 +165,33 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     onDevice = true;
     detachPlayer();
     if (!hasDeviceSpeech()) return done();
-    const voice = pickVoice(window.speechSynthesis.getVoices(), voiceLang);
+    const voices = window.speechSynthesis.getVoices();
+    const voice = pickVoice(voices, voiceLang);
     if (!voice && langCodeOf(voiceLang) !== 'en') {
       failed.add(langCodeOf(voiceLang));
       window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
       return done();
     }
 
-    const utterance = new SpeechSynthesisUtterance(clean);
-    utterance.lang = voiceLang;
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.92;
-    utterance.onstart = () => onStart?.();
-    utterance.onend = done;
-    utterance.onerror = done;
-    if (onWord) {
+    // Without a voice for every script, one voice reads the whole line.
+    let runs = splitByScript(clean, voiceLang).map((run) => ({ ...run, voice: pickVoice(voices, run.lang) }));
+    if (runs.length < 2 || runs.some((run) => !run.voice)) runs = [{ text: clean, start: 0, lang: voiceLang, voice }];
+
+    // Kept on the session: Chrome drops events of utterances nothing refers to.
+    session.utterances = runs.map((run, i) => {
+      const utterance = new SpeechSynthesisUtterance(run.text);
+      utterance.lang = run.lang;
+      if (run.voice) utterance.voice = run.voice;
+      utterance.rate = 0.92;
+      if (i === 0) utterance.onstart = () => onStart?.();
+      if (i === runs.length - 1) utterance.onend = done;
+      utterance.onerror = done;
       utterance.onboundary = (e) => {
-        if (e.name === 'word' || e.name === undefined) onWord(e.charIndex, e.charLength || 0);
+        if (current === session && (e.name === 'word' || e.name === undefined)) follow(run.start + e.charIndex, e.charLength || 0);
       };
-    }
-    window.speechSynthesis.speak(utterance);
+      return utterance;
+    });
+    session.utterances.forEach((utterance) => window.speechSynthesis.speak(utterance));
   };
 
   if (neuralState === false || clean.length > MAX_NEURAL_CHARS) {
@@ -158,20 +199,18 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
   } else {
     const audio = getPlayer();
     // Browsers and the CDN keep audio for a year: raise v when the sound changes.
-    audio.src = `/api/tts?v=2&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
+    audio.src = `/api/tts?v=${TAMIL_SCRIPT.test(clean) ? 3 : 2}&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
     audio.onplaying = () => onStart?.();
     audio.onended = done;
     audio.onerror = useDevice;
-    if (onWord) {
-      // Audio files carry no word timings, so follow along proportionally.
-      audio.ontimeupdate = () => {
-        if (!audio.duration || !Number.isFinite(audio.duration)) return;
-        const at = Math.floor((audio.currentTime / audio.duration) * clean.length);
-        const start = clean.lastIndexOf(' ', at) + 1;
-        const end = clean.indexOf(' ', start);
-        onWord(start, (end === -1 ? clean.length : end) - start);
-      };
-    }
+    // Audio files carry no word timings, so follow along proportionally.
+    audio.ontimeupdate = () => {
+      if (!audio.duration || !Number.isFinite(audio.duration)) return;
+      const at = Math.floor((audio.currentTime / audio.duration) * clean.length);
+      const start = clean.lastIndexOf(' ', at) + 1;
+      const end = clean.indexOf(' ', start);
+      follow(start, (end === -1 ? clean.length : end) - start);
+    };
     audio.play().catch((err) => {
       if (err.name === 'NotAllowedError') done(); // needs a tap first
       else if (err.name !== 'AbortError') useDevice();

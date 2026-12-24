@@ -24,8 +24,8 @@ export default function TamilLabPage() {
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-16 left-[8%] text-fuchsia-100 opacity-60 text-7xl rotate-[-10deg] font-black">அ</div>
-        <div className="absolute bottom-16 right-[9%] text-pink-100 opacity-60 text-7xl rotate-12"><FaScroll /></div>
+        <div className="absolute top-16 left-[8%] text-emerald-100 opacity-60 text-7xl rotate-[-10deg] font-black">அ</div>
+        <div className="absolute bottom-16 right-[9%] text-emerald-100 opacity-60 text-7xl rotate-12"><FaScroll /></div>
       </div>
       <MinimalBackButton />
       <div className="px-4 py-8 relative z-10">
@@ -34,10 +34,10 @@ export default function TamilLabPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 bg-fuchsia-100 text-fuchsia-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
             <FaLanguage /> Build Lab
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 to-pink-600 drop-shadow-sm">
+          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-green-700 drop-shadow-sm">
             Tap Words, Build Tamil Sentences!
           </h1>
           <p className="text-slate-500 font-medium mt-3 max-w-xl mx-auto">
@@ -45,7 +45,7 @@ export default function TamilLabPage() {
           </p>
         </motion.div>
 
-        <TileBuilder levels={tamilLevels} accent="fuchsia" promptLabel="இதை உருவாக்குங்கள்" tileDir="ltr" />
+        <TileBuilder levels={tamilLevels} accent="emerald" promptLabel="இதை உருவாக்குங்கள்" tileDir="ltr" />
       </div>
     </div>
   );

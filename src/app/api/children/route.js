@@ -22,8 +22,8 @@ export async function POST(request) {
 
         const body = await request.json();
         const name = text(body.name);
-        const username = text(body.username);
-        const password = typeof body.password === 'string' ? body.password : '';
+        const username = text(body.username).toLowerCase().replace(/\s+/g, '');
+        const password = typeof body.password === 'string' ? body.password.trim() : '';
         if (!name || !username || username.includes('/') || !password) {
             return Response.json({ error: 'A name, username and password are required.' }, { status: 400 });
         }
@@ -33,6 +33,7 @@ export async function POST(request) {
             age: Number.parseInt(body.age, 10) || null,
             weight: Number.parseFloat(body.weight) || null,
             grade: text(body.grade),
+            gender: ['girl', 'boy'].includes(body.gender) ? body.gender : '',
             username,
             avatar: text(body.avatar) || 'default',
             password,

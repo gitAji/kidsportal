@@ -12,7 +12,7 @@ import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton
 
 const PAGE_ERRORS = {
   unauthorized_parent: "That account is not set up as a parent account. Log in with your parent email.",
-  system: "Something went wrong while checking your account. Please log in again.",
+  system: "We couldn't check your account. Please try again in a few minutes, and contact support if it keeps happening.",
 };
 
 export default function ParentLoginPage() {

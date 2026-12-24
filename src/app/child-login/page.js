@@ -41,7 +41,7 @@ function StudentLogin() {
       const res = await fetch("/api/child-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: username.trim().toLowerCase(), password: password.trim() }),
+        body: JSON.stringify({ username: username.trim(), password: password.trim() }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Login failed.");

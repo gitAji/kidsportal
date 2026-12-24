@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 
 function speak(text) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -61,7 +62,7 @@ export default function AngleExplorer({ angles, onComplete }) {
   const secondRayEnd = rayEnd(deg);
 
   useEffect(() => {
-    const timer = setTimeout(() => speak(`Tap the curve between the two lines to measure this angle.`), 300);
+    const timer = setTimeout(() => { if (autoReadNow()) speak(`Tap the curve between the two lines to measure this angle.`); }, 300);
     return () => clearTimeout(timer);
   }, [index]);
 

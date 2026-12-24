@@ -4,7 +4,7 @@
 //   interactive visual) → Quick check → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaVolumeMute, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
@@ -12,31 +12,29 @@ import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
 import { splitSentences, quickChecksFor, cleanLabel, isCode } from '@/app/utils/lessonText';
 import { unlockAudio } from '@/app/utils/narrator';
-import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor, LanguageToggle } from '../learn/ui';
+import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
 import { aiHeaders } from '../../utils/apiClient';
+import ReadAlong from './ReadAlong';
+import AutoReadToggle from './AutoReadToggle';
+import { useAutoRead } from '@/app/utils/autoRead';
+import { useEnglishChoice, useTranslation } from '@/app/utils/tamilInEnglish';
+import TamilEnglishToggle from '@/app/components/learn/TamilEnglishToggle';
+import { playSfx } from '@/app/utils/sfx';
 
 const SWIPE_THRESHOLD = 80;
-const AUTOREAD_KEY = 'kp_autoread';
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
-
-const playSound = (name) => { new Audio(`/sounds/${name}.mp3`).play().catch(() => {}); };
 
 export default function InteractiveLesson({ taskData, childUser, onComplete, onClose }) {
     const { t } = useLanguage();
     const [pos, setPos] = useState(-1); // -1 is the start screen
     const [stars, setStars] = useState(0);
-    const [autoRead, setAutoRead] = useState(true);
-    const [wordRange, setWordRange] = useState(null);
+    const read = useAutoRead(childUser);
     const [tried, setTried] = useState([]);
     const [solved, setSolved] = useState(false);
     const [showTutor, setShowTutor] = useState(false);
     const [aiResponse, setAiResponse] = useState('');
     const [aiLoading, setAiLoading] = useState(false);
-    const [showEnglish, setShowEnglish] = useState(false);
-    const [translated, setTranslated] = useState(null);
-    const [translating, setTranslating] = useState(false);
-    const [translateError, setTranslateError] = useState(false);
     const finished = useRef(false);
     const seen = useRef(new Set());
 
@@ -49,11 +47,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const isYoung = gradeNum <= 3;
     const professor = getProfessor(childUser, t);
     const conceptVisual = getConceptVisual(taskData?.taskId);
-    const title = cleanLabel((showEnglish && taskData?.en?.taskName) || taskData?.taskName) || 'Lesson';
 
-    // Built-in Tamil lessons carry their English; others are translated on request.
-    const english = taskData?.en?.content || translated;
-    const content = showEnglish && english ? english : taskData?.content || '';
+    const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childId);
+    // A lesson that carries its own English shows it as written; others are translated.
+    const ownEnglish = taskData?.en?.content;
+    const translation = useTranslation(isTamil && wantsEnglish && !ownEnglish && taskData?.content ? { text: taskData.content } : null);
+    const englishText = isTamil && wantsEnglish ? ownEnglish || translation.data?.translatedText : '';
+    const showEnglish = !!englishText;
+    const content = englishText || taskData?.content || '';
+    const title = cleanLabel((showEnglish && taskData?.en?.taskName) || taskData?.taskName) || 'Lesson';
     const sentences = useMemo(() => splitSentences(content), [content]);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
     const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
@@ -67,15 +69,8 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const lang = isTamil && !showEnglish ? 'ta-IN' : 'en-GB';
 
     useEffect(() => {
-        setAutoRead(localStorage.getItem(AUTOREAD_KEY) !== 'off');
-    }, []);
-
-    useEffect(() => {
         setPos(-1);
         setStars(0);
-        setShowEnglish(false);
-        setTranslated(null);
-        setTranslateError(false);
         finished.current = false;
         seen.current = new Set();
     }, [taskData?.taskId]);
@@ -83,7 +78,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     useEffect(() => {
         setTried([]);
         setSolved(false);
-        setWordRange(null);
         setShowTutor(false);
         setAiResponse('');
     }, [pos]);
@@ -108,35 +102,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const next = () => (pos >= plan.length - 1 ? finish() : setPos(p => p + 1));
     const back = () => setPos(p => Math.max(-1, p - 1));
 
-    const toggleAutoRead = () => {
-        const on = !autoRead;
-        setAutoRead(on);
-        localStorage.setItem(AUTOREAD_KEY, on ? 'on' : 'off');
-    };
-
-    const toggleLanguage = async () => {
-        // The two versions needn't have the same number of cards or checks.
-        setTried([]);
-        setSolved(false);
-        setWordRange(null);
-        if (showEnglish || english) return setShowEnglish(v => !v);
-        setTranslating(true);
-        setTranslateError(false);
-        try {
-            const res = await fetch('/api/translate', {
-                method: 'POST',
-                headers: await aiHeaders(),
-                body: JSON.stringify({ text: taskData?.content || '', targetLanguage: 'en' }),
-            });
-            const data = await res.json();
-            if (!data.translatedText) throw new Error('no translation');
-            setTranslated(data.translatedText);
-            setShowEnglish(true);
-            trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
-        } catch {
-            setTranslateError(true);
-        }
-        setTranslating(false);
+    const chooseEnglish = (on) => {
+        setWantsEnglish(on);
+        if (on) trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
     };
 
     const askTutor = async (actionType) => {
@@ -162,26 +130,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         if (option === step.check.answer) {
             setSolved(true);
             if (tried.length === 0) setStars(s => s + 1);
-            playSound('correct');
+            playSfx('correct');
         } else {
             setTried(list => [...list, option]);
-            playSound('incorrect');
+            playSfx('incorrect');
         }
-    };
-
-    // Highlights the word being narrated.
-    const readAlong = (text) => {
-        if (!wordRange || wordRange.charIndex >= text.length) return text;
-        const { charIndex, charLength } = wordRange;
-        const space = text.indexOf(' ', charIndex);
-        const end = charLength > 0 ? charIndex + charLength : space === -1 ? text.length : space;
-        return (
-            <>
-                {text.slice(0, charIndex)}
-                <span className="rounded-md bg-amber-200 -mx-0.5 px-0.5">{text.slice(charIndex, end)}</span>
-                {text.slice(end)}
-            </>
-        );
     };
 
     const shell = {
@@ -192,10 +145,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         total: plan.length,
         chips: (
             <>
-                {isTamil && <LanguageToggle english={showEnglish} busy={translating} onClick={toggleLanguage} />}
-                <button type="button" onClick={toggleAutoRead} aria-pressed={autoRead} aria-label={autoRead ? 'Turn auto-read off' : 'Turn auto-read on'} className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400">
-                    {autoRead ? <FaVolumeUp size={20} /> : <FaVolumeMute size={20} />}
-                </button>
+                <AutoReadToggle {...read} />
                 <Chip aria-label="Stars collected"><FaStar className="text-amber-400" /> {stars}</Chip>
             </>
         ),
@@ -271,7 +221,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25`}
                         />
                         <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words">
-                            {solved ? check.sentence : check.prompt}
+                            <ReadAlong text={solved ? check.sentence : check.prompt} as={solved ? undefined : check.prompt.replace('_____', lang === 'ta-IN' ? '…' : 'blank')} />
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -284,7 +234,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                                 onClick={() => choose(option)}
                                 after={<AudioPlayer text={option} lang={lang} customClassName={LISTEN_BUTTON} icon={<FaVolumeUp />} />}
                             >
-                                {option}
+                                <ReadAlong text={option} />
                             </ChoiceTile>
                         ))}
                     </div>
@@ -314,8 +264,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
             >
                 <div className="flex items-center justify-between gap-2 mb-3">
                     <p className={`font-black uppercase tracking-widest text-xs ${theme.text}`}>{title} · {step.i + 1} / {sentences.length}</p>
+                    {isTamil && <TamilEnglishToggle english={wantsEnglish} onChange={chooseEnglish} translation={translation} />}
                 </div>
-                {translateError && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
+                {translation.failed && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
 
                 <AnimatePresence mode="wait">
                     <motion.article
@@ -341,16 +292,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             <p className={isCode(step.sentence)
                                 ? 'whitespace-pre-wrap break-words rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50'
                                 : `font-black text-slate-800 leading-snug break-words whitespace-pre-line ${isYoung ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
-                                {readAlong(step.sentence)}
+                                <ReadAlong text={step.sentence} />
                             </p>
                             <div className="mt-5 flex justify-center">
                                 <AudioPlayer
                                     text={step.sentence}
                                     lang={lang}
                                     label="Listen"
-                                    autoPlay={autoRead}
+                                    autoPlay={read.auto}
                                     onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: step.i + 1 })}
-                                    onWordBoundary={(charIndex, charLength) => setWordRange(charIndex < 0 ? null : { charIndex, charLength })}
                                     customClassName={`inline-flex items-center gap-2 min-h-12 px-6 rounded-full ${theme.soft} ${theme.text} border-2 ${theme.border} border-b-[5px] font-black text-lg active:translate-y-[3px] active:border-b-2`}
                                 />
                             </div>
@@ -387,7 +337,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                         {aiLoading && <p role="status" className="mt-4 text-center font-bold text-violet-700"><FaSpinner className="inline animate-spin mr-2" />Thinking…</p>}
                         {aiResponse && (
                             <div className="mt-4 rounded-2xl bg-violet-50 border border-violet-200 p-4">
-                                <p className="font-bold text-slate-700 leading-relaxed break-words">{aiResponse}</p>
+                                <p className="font-bold text-slate-700 leading-relaxed break-words"><ReadAlong text={aiResponse} /></p>
                                 <div className="mt-3 flex justify-end">
                                     <AudioPlayer text={aiResponse} label="Listen" customClassName="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border border-violet-200 text-violet-700 font-black text-sm" icon={<FaVolumeUp />} />
                                 </div>

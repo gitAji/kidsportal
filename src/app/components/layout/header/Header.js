@@ -188,7 +188,7 @@ export default function Header({
             {user ? (
               <div className="flex items-center gap-2">
                 {/* Bell */}
-                <div className="relative" ref={notificationRef}>
+                <div className="sm:relative" ref={notificationRef}>
                   <button
                     onClick={toggleNotificationDropdown}
                     aria-label={`Notifications, ${notificationCount} unread`}
@@ -202,8 +202,9 @@ export default function Header({
                       </span>
                     )}
                   </button>
+                  {/* On phones the panel spans the header, so it cannot run off the screen. */}
                   {isNotificationDropdownOpen && (
-                    <div className="absolute right-0 mt-3 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+                    <div className="absolute inset-x-3 top-full mt-2 sm:left-auto sm:right-0 sm:mt-3 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
                       <div className="px-5 py-3 border-b border-slate-100">
                         <h3 className="text-sm font-bold text-slate-800">Notifications</h3>
                       </div>

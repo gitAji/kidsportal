@@ -8,6 +8,7 @@ import { PlayButton } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
 import { getWeakSpots } from '@/app/utils/reviewQueue';
 import { getNarrationLang } from '@/app/utils/narrationLang';
+import ReadAlong from '../ui/ReadAlong';
 
 const subjectDisplayNames = {
     english: 'English', math: 'Math', science: 'Science', tamil: 'Tamil',
@@ -105,7 +106,7 @@ export default function ReviewReminderCard({ childUser }) {
                                 icon={<FaVolumeUp />}
                                 customClassName={`shrink-0 w-12 h-12 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25`}
                             />
-                            <p className="flex-1 min-w-0 font-black text-lg text-slate-800 leading-snug break-words">{current.question}</p>
+                            <p className="flex-1 min-w-0 font-black text-lg text-slate-800 leading-snug break-words"><ReadAlong text={current.question} as={revealed ? `${current.question} ${current.correctAnswer}` : undefined} /></p>
                         </div>
 
                         {revealed ? (

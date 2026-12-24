@@ -17,8 +17,9 @@ export default function SortBuilder({ levels, accent = 'emerald' }) {
   const [showHint, setShowHint] = useState(false);
 
   const accentClasses = {
-    emerald: { active: 'bg-emerald-600 border-emerald-600 shadow-emerald-200/50', text: 'text-emerald-600', ring: 'border-emerald-200', grad: 'from-emerald-500 to-teal-600', chip: 'bg-emerald-50 border-emerald-300' },
-  }[accent] || { active: 'bg-emerald-600 border-emerald-600 shadow-emerald-200/50', text: 'text-emerald-600', ring: 'border-emerald-200', grad: 'from-emerald-500 to-teal-600', chip: 'bg-emerald-50 border-emerald-300' };
+    emerald: { active: 'bg-emerald-700 border-emerald-700 shadow-emerald-200/50', text: 'text-emerald-700', ring: 'border-emerald-200', grad: 'from-emerald-600 to-green-700', chip: 'bg-emerald-50 border-emerald-300' },
+    amber: { active: 'bg-amber-700 border-amber-700 shadow-amber-200/50', text: 'text-amber-700', ring: 'border-amber-200', grad: 'from-amber-600 to-amber-700', chip: 'bg-amber-50 border-amber-300' },
+  }[accent];
 
   const isComplete = level.items.every((item) => placements[item.id]);
   const unplacedItems = level.items.filter((item) => !placements[item.id]);

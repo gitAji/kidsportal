@@ -4,6 +4,9 @@
 //   GET /api/tts              -> { available }
 //   GET /api/tts?l=en&t=text  -> audio (cached)
 //
+// Text with Tamil in it is read by the fuller speech model first, because the
+// light one sounds noticeably less natural in Tamil.
+//
 // Only the text itself is sent to the speech model: it reads out whatever it is
 // given, so directions such as "read this like a teacher" would be spoken too.
 //
@@ -27,8 +30,11 @@ const VOICE = process.env.GEMINI_TTS_VOICE || 'Sulafat';
 const MODELS = process.env.GEMINI_TTS_MODEL
     ? [process.env.GEMINI_TTS_MODEL]
     : ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
-// Index of the first model that hasn't answered "not found".
-let firstModel = 0;
+const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
+const TAMIL_VOICE = process.env.GEMINI_TTS_TAMIL_VOICE || VOICE;
+const TAMIL_MODELS = [...new Set([process.env.GEMINI_TTS_TAMIL_MODEL || 'gemini-3.8-flash-tts', ...MODELS])];
+// Models that have answered "not found", so they aren't asked again.
+const missing = new Set();
 const memoryCache = new Map();
 const MEMORY_LIMIT = 100;
 const memoryUsage = { day: '', chars: 0 };
@@ -101,38 +107,50 @@ function toWav(pcm, sampleRate) {
     return Buffer.concat([header, pcm]);
 }
 
-async function synthesize(text) {
-    for (let i = firstModel; i < MODELS.length; i++) {
-        const model = MODELS[i];
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text }] }],
-                generationConfig: {
-                    responseModalities: ['AUDIO'],
-                    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
-                },
-            }),
-            signal: AbortSignal.timeout(20_000),
-        });
-        if (!res.ok) {
-            console.warn(`[tts] ${model} answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
-            if (res.status === 404 && i + 1 < MODELS.length) firstModel = i + 1;
-            if (res.status === 404 || res.status === 400) continue;
-            return null;
+// Resolves to { audio, temporary }, or null. `temporary` means a better model
+// was only busy or slow, so this recording must not be kept.
+async function synthesize(text, models, voiceName) {
+    let temporary = false;
+    for (const model of models) {
+        if (missing.has(model)) continue;
+        let part;
+        try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text }] }],
+                    generationConfig: {
+                        responseModalities: ['AUDIO'],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+                    },
+                }),
+                signal: AbortSignal.timeout(20_000),
+            });
+            if (!res.ok) {
+                console.warn(`[tts] ${model} answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
+                if (res.status === 404) missing.add(model);
+                else if (res.status === 429 || res.status >= 500) temporary = true;
+                continue;
+            }
+            part = (await res.json()).candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData;
+        } catch (e) {
+            console.warn(`[tts] ${model} failed: ${e.message}`);
+            temporary = true;
+            continue;
         }
-        const part = (await res.json()).candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData;
-        if (!part?.data) return null;
-        const audio = Buffer.from(part.data, 'base64');
-        if (audio.subarray(0, 4).toString() === 'RIFF') return audio;
-        return toWav(audio, Number(/rate=(\d+)/.exec(part.mimeType || '')?.[1]) || 24000);
+        if (!part?.data) continue;
+        let audio = Buffer.from(part.data, 'base64');
+        if (audio.subarray(0, 4).toString() !== 'RIFF') {
+            audio = toWav(audio, Number(/rate=(\d+)/.exec(part.mimeType || '')?.[1]) || 24000);
+        }
+        return { audio, temporary };
     }
     return null;
 }
 
 // Safari only plays media from servers that honour byte ranges.
-function audioResponse(audio, range) {
+function audioResponse(audio, range, temporary) {
     const headers = { 'Content-Type': 'audio/wav', 'Accept-Ranges': 'bytes' };
     const match = /^bytes=(\d*)-(\d*)$/.exec(range || '');
     if (match && (match[1] || match[2])) {
@@ -150,14 +168,13 @@ function audioResponse(audio, range) {
             },
         });
     }
+    const caching = temporary ? { 'Cache-Control': 'no-store' } : {
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Netlify-CDN-Cache-Control': 'public, durable, max-age=31536000, immutable',
+        'Netlify-Vary': 'query',
+    };
     return new NextResponse(audio, {
-        headers: {
-            ...headers,
-            'Content-Length': String(audio.length),
-            'Cache-Control': 'public, max-age=31536000, immutable',
-            'Netlify-CDN-Cache-Control': 'public, durable, max-age=31536000, immutable',
-            'Netlify-Vary': 'query',
-        },
+        headers: { ...headers, ...caching, 'Content-Length': String(audio.length) },
     });
 }
 
@@ -177,15 +194,20 @@ export async function GET(request) {
     if (!text || text.length > MAX_CHARS) return fail(400, 'Invalid text.');
 
     try {
-        const key = createHash('sha256').update(`v2|${VOICE}|${text}`).digest('hex');
+        const tamil = TAMIL_SCRIPT.test(text);
+        const voice = tamil ? TAMIL_VOICE : VOICE;
+        const version = tamil ? 'v3' : 'v2';
+        const key = createHash('sha256').update(`${version}|${voice}|${text}`).digest('hex');
         let audio = await readCache(key);
+        let temporary = false;
         if (!audio) {
             if (!(await withinBudget(text.length))) return fail(429, 'Daily narration limit reached.');
-            audio = await synthesize(text);
-            if (!audio) return fail(502, 'Could not create audio.');
-            await writeCache(key, audio);
+            const made = await synthesize(text, tamil ? TAMIL_MODELS : MODELS, voice);
+            if (!made) return fail(502, 'Could not create audio.');
+            ({ audio, temporary } = made);
+            if (!temporary) await writeCache(key, audio);
         }
-        return audioResponse(audio, request.headers.get('range'));
+        return audioResponse(audio, request.headers.get('range'), temporary);
     } catch (e) {
         console.error('[tts]', e);
         return fail(500, 'Could not create audio.');

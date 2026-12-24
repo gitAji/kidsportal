@@ -6,6 +6,8 @@ import confetti from 'canvas-confetti';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
+import ReadAlong from '../ui/ReadAlong';
+import { useAutoRead } from '../../utils/autoRead';
 
 function shuffle(arr) {
   const a = [...arr];
@@ -25,6 +27,7 @@ function buildDeck(pairs) {
 }
 
 export default function MemoryPairsGame({ game, onFinish, gradeId }) {
+  const read = useAutoRead();
   const { instruction, pairs } = game.data;
   const showVoice = isEarlyGrade(gradeId);
   const [deck, setDeck] = useState(() => buildDeck(pairs));
@@ -101,9 +104,9 @@ export default function MemoryPairsGame({ game, onFinish, gradeId }) {
           {game.title} — {matched.length} / {totalPairs} pairs
         </p>
         <div className="flex items-center justify-center gap-2 mb-8">
-          <p className="text-center text-slate-500 font-bold">{instruction}</p>
+          <p className="text-center text-slate-500 font-bold"><ReadAlong text={instruction} /></p>
           {showVoice && instruction && (
-            <AudioPlayer text={instruction} lang="en-GB" customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
+            <AudioPlayer text={instruction} lang="en-GB" autoPlay={read.auto} customClassName="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-all flex-shrink-0" />
           )}
         </div>
 

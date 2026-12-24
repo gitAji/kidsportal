@@ -7,6 +7,7 @@ import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { safeErrorResponse } from '@/lib/apiError';
 import { reportRequestRef, isDocId, toMillis } from '@/lib/reportRequests';
 import { notifyUser } from '@/lib/notify';
+import { notConfigured } from '@/lib/notConfigured';
 
 // Firestore timestamps become { seconds }, which the report already reads.
 function plain(value) {
@@ -19,9 +20,9 @@ function plain(value) {
 }
 
 async function guard(request) {
+    if (!adminDb) return { error: notConfigured('admin/reports') };
     const admin = await verifySuperAdmin(request);
     if (!admin) return { error: NextResponse.json({ error: 'Unauthorized.' }, { status: 401 }) };
-    if (!adminDb) return { error: NextResponse.json({ error: 'Admin database not configured.' }, { status: 500 }) };
     return { admin };
 }
 

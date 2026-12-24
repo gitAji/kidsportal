@@ -22,7 +22,7 @@ export default function SuperAdminLoginPage() {
             if (user) {
                 const email = user.email?.toLowerCase();
                 // Check whitelist
-                if (SUPER_ADMIN_EMAILS.includes(email)) {
+                if (user.emailVerified && SUPER_ADMIN_EMAILS.includes(email)) {
                     router.replace("/super-admin");
                     setVerifying(false);
                     return;
@@ -36,6 +36,9 @@ export default function SuperAdminLoginPage() {
                         return;
                     }
                 } catch { }
+                if (SUPER_ADMIN_EMAILS.includes(email)) {
+                    setError("Your email address isn't confirmed yet. Use Continue with Google below.");
+                }
             }
             setVerifying(false);
         });

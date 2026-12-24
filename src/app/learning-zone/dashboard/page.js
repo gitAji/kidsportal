@@ -44,7 +44,7 @@ function DashboardTabs() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl font-black text-sm transition-all ${
                   isActive
-                    ? "bg-white text-blue-600 shadow-md"
+                    ? "bg-white child-accent-text shadow-md"
                     : "text-slate-400 hover:text-slate-600"
                 }`}
               >

@@ -1,13 +1,15 @@
 import { postJson } from '@/app/utils/apiClient';
 import { GRADE_OPTIONS, gradeForAge, generatePassword } from '@/app/utils/childDefaults';
 import React, { useState, useEffect, useRef } from 'react';
-import { doc, getDoc, updateDoc, runTransaction } from 'firebase/firestore';
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { debounce } from 'lodash';
+import { GENDER_OPTIONS } from '@/app/utils/kidProfile';
 import { motion } from 'framer-motion';
+import { cleanUsername, renameChild } from '@/app/utils/childUsername';
 
 const avatars = [
   { id: 'paw', label: 'Paw', icon: <FaPaw />, color: 'from-orange-400 to-red-400' },
@@ -23,6 +25,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   const [name, setName] = useState(childToEdit?.name || '');
   const [age, setAge] = useState(childToEdit?.age || '');
   const [weight, setWeight] = useState(childToEdit?.weight || '');
+  const [gender, setGender] = useState(childToEdit?.gender || '');
   const [grade, setGrade] = useState(childToEdit?.grade || '');
   const [username, setUsername] = useState(childToEdit?.username || '');
   const [password, setPassword] = useState('');
@@ -52,7 +55,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       try {
         const usernameDoc = await getDoc(usernameDocRef);
         setUsernameStatus(
-          usernameDoc.exists()
+          usernameDoc.exists() && usernameDoc.data().childId !== currentChildToEdit?.id
             ? { status: 'taken', message: 'That username is taken. Try another.' }
             : { status: 'available', message: 'Username is free.' }
         );
@@ -110,23 +113,14 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
 
     try {
       let childRef;
-      let usernameDocRef = doc(db, 'child_usernames', username);
-
       if (childToEdit) {
         // Update existing
         childRef = doc(db, "users", parentUid, "children", childToEdit.id);
-        const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, grade, username, avatar: selectedAvatar, sequentialProgression };
-        if (password) updates.password = password;
+        const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, gender, grade, username, avatar: selectedAvatar, sequentialProgression };
+        if (password.trim()) updates.password = password.trim();
 
         if (username !== childToEdit.username) {
-          const oldUsernameDocRef = doc(db, 'child_usernames', childToEdit.username);
-          await runTransaction(db, async (t) => {
-            const newUsernameDoc = await t.get(usernameDocRef);
-            if (newUsernameDoc.exists()) throw new Error("This username is already taken.");
-            t.delete(oldUsernameDocRef);
-            t.set(usernameDocRef, { parentUid, childId: childToEdit.id });
-            t.update(childRef, updates);
-          });
+          await renameChild(db, { parentUid, childId: childToEdit.id, childRef, from: childToEdit.username, to: username, updates });
         } else {
           await updateDoc(childRef, updates);
         }
@@ -135,7 +129,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       } else {
         // Create new (on the server, which picks the profile's id)
         const { child } = await postJson('/api/children', {
-          name, age, weight, grade, username, password, avatar: selectedAvatar, sequentialProgression,
+          name, age, weight, gender, grade, username, password, avatar: selectedAvatar, sequentialProgression,
         });
         if (onSaveSuccess) onSaveSuccess(child);
         setSaved(true);
@@ -202,6 +196,13 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
             </div>
             <p id="childGrade-hint" className="text-xs font-medium text-slate-500">The grade is suggested from the age. Change it if your child is ahead or behind.</p>
             <div>
+              <label htmlFor="childGender" className={label}>Gender <span className="font-medium text-slate-500">(optional)</span></label>
+              <select id="childGender" className={input('childGender')} value={gender} onChange={(e) => setGender(e.target.value)} aria-describedby="childGender-hint">
+                {GENDER_OPTIONS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
+              </select>
+              <p id="childGender-hint" className="mt-1.5 text-xs font-medium text-slate-500">Only picks your child’s starting buddy and colour. Lessons are the same for everyone.</p>
+            </div>
+            <div>
               <label htmlFor="childWeight" className={label}>Weight in kg <span className="font-medium text-slate-500">(optional)</span></label>
               <input type="number" inputMode="decimal" min="0" step="0.1" id="childWeight" className={input('childWeight')} value={weight}
                 onChange={(e) => setWeight(e.target.value)} />
@@ -232,7 +233,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
               <label htmlFor="childUsername" className={label}>Username</label>
               <div className="relative">
                 <input type="text" id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${input('childUsername')} pr-11`} value={username}
-                  onChange={(e) => { setUsername(e.target.value.toLowerCase().replace(/\s+/g, '')); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
+                  onChange={(e) => { setUsername(cleanUsername(e.target.value)); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
                 <span aria-hidden className="absolute right-4 top-1/2 -translate-y-1/2 text-lg">
                   {usernameStatus.status === 'checking' && <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />}
                   {usernameStatus.status === 'taken' && <FaTimesCircle className="text-rose-500" />}

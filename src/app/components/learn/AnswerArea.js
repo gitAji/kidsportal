@@ -6,6 +6,7 @@ import { FaCheck, FaVolumeUp, FaKeyboard, FaPaintBrush } from 'react-icons/fa';
 import AudioPlayer from '../ui/AudioPlayer';
 import { ChoiceTile } from './ui';
 import { cleanLabel, isCode } from '../../utils/lessonText';
+import ReadAlong from '../ui/ReadAlong';
 
 export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, autoPlay }) {
   // Code questions are stored as the question, a new line, then the program.
@@ -27,7 +28,7 @@ export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, au
           icon={<FaVolumeUp className="text-xl" />}
           customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25 active:translate-y-[3px] active:border-b-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400`}
         />
-        <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words whitespace-pre-line self-center">{showCode ? first : text}</h2>
+        <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words whitespace-pre-line self-center">{showCode ? first : <ReadAlong text={text} />}</h2>
       </div>
       {showCode && <pre className="mt-3 overflow-x-auto rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50">{code}</pre>}
       {hint && <p className="mt-2 font-bold text-slate-500">{hint}</p>}
@@ -39,7 +40,7 @@ export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, au
 export function Passage({ text, lang }) {
   return (
     <div className="mb-4 flex items-start gap-3 rounded-2xl border-2 border-sky-200 bg-sky-50 p-4">
-      <p className="flex-1 min-w-0 whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-800">{text}</p>
+      <p className="flex-1 min-w-0 whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-800"><ReadAlong text={text} /></p>
       <AudioPlayer
         text={text}
         lang={lang}
@@ -51,13 +52,13 @@ export function Passage({ text, lang }) {
 }
 
 // Multiple-choice tiles. `reveal` shows the right answer once no retry is left.
-// `labels` shows a choice in another language; the choice itself is unchanged.
+// `labels` shows an option in another language; the option itself is still what's chosen.
 export function Options({ options, labels, correctAnswer, selected, answered, correct, reveal, lang, onSelect }) {
   const items = (options || []).filter(o => o !== null && o !== undefined && String(o).trim() !== '');
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {items.map((option, index) => {
-        const label = cleanLabel(labels?.[option] || option) || String(option);
+        const label = labels?.[option] || cleanLabel(option) || String(option);
         const isSelected = selected === option;
         let state = isSelected ? 'selected' : 'idle';
         if (answered) {
@@ -81,7 +82,7 @@ export function Options({ options, labels, correctAnswer, selected, answered, co
               />
             }
           >
-            {label}
+            <ReadAlong text={label} />
           </ChoiceTile>
         );
       })}

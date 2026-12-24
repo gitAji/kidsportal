@@ -1,6 +1,7 @@
 import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { createChildToken } from '@/lib/childSession';
+import { notConfigured } from '@/lib/notConfigured';
 
 export const POST = async (req) => {
     try {
@@ -13,16 +14,20 @@ export const POST = async (req) => {
         // Defense-in-depth trim (the client already trims) — a stray space from
         // a mobile keyboard's predictive-text bar shouldn't silently break an
         // otherwise-correct login.
-        username = username.trim();
-        password = password.trim();
+        username = String(username).trim();
+        password = String(password).trim();
 
-        if (!adminDb) {
-            console.error("Child login failed: adminDb is not initialized — check FIREBASE_ADMIN_* env vars.");
-            return new Response(JSON.stringify({ error: "An error occurred during login." }), { status: 500 });
+        if (!adminDb) return notConfigured('child-login');
+        if (username.includes('/')) {
+            return new Response(JSON.stringify({ error: "Invalid username or password." }), { status: 401 });
         }
 
+        // Usernames are saved in small letters. Some older ones kept their
+        // capitals, so also try exactly what was typed.
         const usernameKey = username.toLowerCase();
-        const usernameDoc = await adminDb.collection("child_usernames").doc(usernameKey).get();
+        const registry = adminDb.collection("child_usernames");
+        let usernameDoc = await registry.doc(usernameKey).get();
+        if (!usernameDoc.exists && username !== usernameKey) usernameDoc = await registry.doc(username).get();
 
         if (!usernameDoc.exists) {
             // Not a leak to the client (still a generic 401), but this is the exact
@@ -43,7 +48,8 @@ export const POST = async (req) => {
         const childData = childDoc.data();
 
         // Verify Password
-        if (childData.password !== password) {
+        // Trimmed on both sides: a password saved with a stray space still works.
+        if (String(childData.password ?? '').trim() !== password) {
             console.warn(`Child login: wrong password for "${usernameKey}".`);
             return new Response(JSON.stringify({ error: "Invalid username or password." }), { status: 401 });
         }
@@ -87,6 +93,6 @@ export const POST = async (req) => {
 
     } catch (error) {
         console.error("Child Login API Error:", error);
-        return new Response(JSON.stringify({ error: "An error occurred during login." }), { status: 500 });
+        return new Response(JSON.stringify({ error: "We couldn't check your login because of a problem on our server. Please try again later." }), { status: 500 });
     }
 };

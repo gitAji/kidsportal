@@ -271,7 +271,7 @@ const ChildrenList = ({ refreshKey } = {}) => {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {children.map((child, index) => {
           const lastActive = formatLastActive(child.lastActive);
           return (
@@ -290,21 +290,24 @@ const ChildrenList = ({ refreshKey } = {}) => {
                   <div className="min-w-0">
                     <h3 className="text-base sm:text-lg font-semibold text-slate-800 truncate">{child.name}</h3>
                     <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                      <span className="text-[11px] font-medium text-blue-600">Grade {child.grade} Explorer</span>
+                      <span className="text-[11px] font-medium text-blue-600">{child.grade} Explorer</span>
                       {lastActive && (
                         <span className="text-[11px] text-slate-400">• {lastActive}</span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-2 flex-wrap">
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
-                        <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
-                      </div>
-                      {child.password && (
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Password">
-                          <FaKey className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.password}</span>
+                    <details className="mt-1">
+                      <summary className="cursor-pointer py-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600">Login details</summary>
+                      <div className="flex items-center gap-2 mt-1 flex-wrap">
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
+                          <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
                         </div>
-                      )}
-                    </div>
+                        {child.password && (
+                          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Password">
+                            <FaKey className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.password}</span>
+                          </div>
+                        )}
+                      </div>
+                    </details>
                   </div>
                 </div>
 

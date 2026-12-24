@@ -6,7 +6,7 @@ import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLoc
 import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
-import { isBonusLevel } from '../../../../utils/levels';
+import { isBonusLevel, isOldSeedLevel } from '../../../../utils/levels';
 import { useChild } from '../../../../providers/ChildProvider';
 import { loadStats } from '../../../../utils/achievements';
 import MinimalBackButton from '../../../../components/child/MinimalBackButton';
@@ -69,10 +69,10 @@ export default function LevelTasksPage() {
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const docSnap = await getDoc(docRef);
 
-        // An AI bonus level never replaces a built-in one with the same id.
+        // An AI bonus or old seed level never replaces a built-in one with the same id.
         const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
           ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
-        if (docSnap.exists() && !(builtIn && isBonusLevel(docSnap.data()))) {
+        if (docSnap.exists() && !(builtIn && (isBonusLevel(docSnap.data()) || isOldSeedLevel(docSnap.data())))) {
           setLevelData(docSnap.data());
         } else {
           console.log("No such level document in Firestore! Falling back to local data...");
@@ -172,7 +172,7 @@ export default function LevelTasksPage() {
 
       <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
         <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
-        <p className="font-black uppercase tracking-widest text-xs text-white/80">{theme.label} · {levelData.levelName?.split(':')[0] || 'Level'}</p>
+        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[theme.label, levelData.levelName?.includes(':') && levelData.levelName.split(':')[0]].filter(Boolean).join(' · ')}</p>
         <h1 className="text-3xl font-black leading-tight mt-1">{levelTitle}</h1>
         {levelData.xpReward > 0 && !allTasksDone && (
           <p className="inline-flex items-center gap-2 mt-3 rounded-full bg-white/20 px-4 py-1 font-black text-sm">

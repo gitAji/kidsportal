@@ -10,21 +10,16 @@ import AddChildForm from "./AddChildForm";
 import LiveNotifications from './LiveNotifications';
 import { DashboardSkeleton } from "../ui/SkeletonLoader";
 import Modal from "../ui/Modal";
-import { getChildStats, getChildAchievements } from "@/app/utils/firestoreService";
-import { loadStats, loadUnlockedAchievements } from "@/app/utils/achievements";
-import { computeLevelProgress } from "@/app/utils/childProgress";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
 import { childLimitForPlan } from "@/lib/pricingConfig";
-import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
-import { FaPlus, FaBell, FaUserFriends, FaUserCircle, FaCrown, FaCheckCircle, FaStar, FaTrophy, FaClock, FaChartLine, FaGraduationCap, FaLock } from 'react-icons/fa';
+import { FaPlus, FaBell, FaUserFriends, FaUserCircle, FaCrown, FaLock } from 'react-icons/fa';
 
 const ParentDashboard = () => {
   const [showAddChildModal, setShowAddChildModal] = useState(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
   const [parentData, setParentData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [overview, setOverview] = useState(null);
-  const [overviewLoading, setOverviewLoading] = useState(true);
+  const [childCount, setChildCount] = useState(0);
   const [childrenRefreshKey, setChildrenRefreshKey] = useState(0);
   const router = useRouter();
 
@@ -32,7 +27,7 @@ const ParentDashboard = () => {
   // editing a learner) never trigger the onSnapshot listener on the parent
   // doc below. Pulled out so it can also be called directly right after a
   // save, instead of waiting for a parent-doc change that will never come.
-  const refreshChildrenAndOverview = useCallback(async (data) => {
+  const refreshChildren = useCallback(async (data) => {
     if (!auth.currentUser) return;
     const childrenCollectionRef = collection(db, 'users', auth.currentUser.uid, 'children');
     const childrenSnapshot = await getDocs(query(childrenCollectionRef));
@@ -42,32 +37,7 @@ const ParentDashboard = () => {
     }));
     setParentData({ ...data, children: childrenData });
 
-    // Family-wide learning overview (mirrors the totals shown on /analytics)
-    const learningSubjects = Array.isArray(data.learningSubjects) && data.learningSubjects.length > 0
-      ? data.learningSubjects
-      : DEFAULT_LEARNING_SUBJECTS;
-    let tasks = 0, score = 0, achievements = 0, minutes = 0, levelsDone = 0, levelsTotal = 0;
-    for (const kid of childrenData) {
-      let s;
-      try {
-        const fs = await getChildStats(kid.id);
-        const fa = await getChildAchievements(kid.id);
-        s = Object.keys(fs).length ? fs : loadStats(kid.id);
-        achievements += fa.length || loadUnlockedAchievements(kid.id).length;
-      } catch {
-        s = loadStats(kid.id);
-        achievements += loadUnlockedAchievements(kid.id).length;
-      }
-      tasks += s.totalTasksCompleted || 0;
-      score += s.totalScore || 0;
-      minutes += Math.round((s.totalTimeTaken || 0) / 60);
-      const completedTaskIds = new Set(s.completedTasks_list || []);
-      const progress = computeLevelProgress(kid, learningSubjects, completedTaskIds);
-      levelsDone += progress.completedLevels;
-      levelsTotal += progress.totalLevels;
-    }
-    setOverview({ tasks, score, achievements, minutes, levelsDone, levelsTotal, childCount: childrenData.length });
-    setOverviewLoading(false);
+    setChildCount(childrenData.length);
   }, []);
 
   useEffect(() => {
@@ -75,23 +45,22 @@ const ParentDashboard = () => {
       const parentDocRef = doc(db, 'users', auth.currentUser.uid);
       const unsubscribe = onSnapshot(parentDocRef, async (docSnap) => {
         if (docSnap.exists()) {
-          await refreshChildrenAndOverview(docSnap.data());
+          await refreshChildren(docSnap.data());
         } else {
           setParentData(null);
-          setOverviewLoading(false);
         }
         setLoading(false);
       });
       return () => unsubscribe();
     }
-  }, [refreshChildrenAndOverview]);
+  }, [refreshChildren]);
 
   // A learner was just added or edited — re-pull the children subcollection
   // and bump ChildrenList's refresh key so both update immediately, with no
   // page reload.
   const handleChildSaved = () => {
     setShowAddChildModal(false);
-    if (parentData) refreshChildrenAndOverview(parentData);
+    if (parentData) refreshChildren(parentData);
     setChildrenRefreshKey((k) => k + 1);
   };
 
@@ -99,7 +68,6 @@ const ParentDashboard = () => {
 
   const displayName = auth.currentUser?.displayName || auth.currentUser?.email?.split('@')[0] || 'Parent';
   const childLimit = childLimitForPlan(resolveSubscription(parentData)?.plan);
-  const childCount = overview?.childCount ?? 0;
   const atChildLimit = childCount >= childLimit;
 
   return (
@@ -134,12 +102,6 @@ const ParentDashboard = () => {
                 ? <><FaLock className="text-xs" /> Add Learner</>
                 : <><FaPlus className="text-xs" /> Add Learner</>}
             </button>
-            <Link
-              href="/analytics"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 text-slate-600 font-medium text-sm hover:border-slate-300 hover:bg-slate-50 transition-colors bg-white order-2 sm:order-1"
-            >
-              <FaChartLine className="text-xs" /> All Reports
-            </Link>
             <p className="text-[11px] text-slate-400 text-center sm:text-right order-3">
               {childCount} / {childLimit} learners used
             </p>
@@ -149,28 +111,6 @@ const ParentDashboard = () => {
 
       {/* ── Content ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
-
-        {/* Family learning overview */}
-        {overviewLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-20 bg-white rounded-xl border border-slate-200 animate-pulse" />
-            ))}
-          </div>
-        ) : overview && overview.childCount > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <OverviewCard icon={<FaCheckCircle />} label="Tasks Completed" value={overview.tasks} color="emerald" />
-            <OverviewCard
-              icon={<FaGraduationCap />}
-              label="Levels Completed"
-              value={overview.levelsTotal > 0 ? `${overview.levelsDone}/${overview.levelsTotal}` : "—"}
-              color="blue"
-            />
-            <OverviewCard icon={<FaStar />} label="Family XP" value={overview.score.toLocaleString()} color="amber" />
-            <OverviewCard icon={<FaTrophy />} label="Badges Earned" value={overview.achievements} color="violet" />
-            <OverviewCard icon={<FaClock />} label="Learning Minutes" value={`${overview.minutes}m`} color="blue" />
-          </div>
-        ) : null}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -246,29 +186,6 @@ const ParentDashboard = () => {
     </div>
   );
 };
-
-// ── Family Overview Stat Card ──────────────────────────────────────
-function OverviewCard({ icon, label, value, color = "blue" }) {
-  const palette = {
-    blue: { text: "text-blue-600", icon: "bg-blue-50" },
-    amber: { text: "text-amber-600", icon: "bg-amber-50" },
-    violet: { text: "text-violet-600", icon: "bg-violet-50" },
-    emerald: { text: "text-emerald-600", icon: "bg-emerald-50" },
-  };
-  const p = palette[color];
-
-  return (
-    <div className="bg-white rounded-xl p-5 border border-slate-200 flex items-center gap-4">
-      <div className={`w-10 h-10 ${p.icon} rounded-lg flex items-center justify-center ${p.text} text-base flex-shrink-0`}>
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <p className="text-xl font-semibold text-slate-800 leading-tight truncate">{value}</p>
-        <p className="text-xs text-slate-500 mt-0.5">{label}</p>
-      </div>
-    </div>
-  );
-}
 
 // ── Shared Section Card ────────────────────────────────────────────
 function SectionCard({ icon, title, children, flex = false }) {

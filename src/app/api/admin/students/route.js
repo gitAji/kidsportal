@@ -14,6 +14,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 function toMillis(ts) {
     if (!ts) return null;
@@ -42,12 +43,10 @@ async function findChild(parentUid, childId) {
 }
 
 export async function GET(request) {
+    if (!adminDb) return notConfigured('admin/students');
     const admin = await verifySuperAdmin(request);
     if (!admin) {
         return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-    }
-    if (!adminDb) {
-        return NextResponse.json({ error: 'Admin database not configured.' }, { status: 500 });
     }
 
     try {
@@ -137,12 +136,10 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+    if (!adminDb) return notConfigured('admin/students');
     const admin = await verifySuperAdmin(request);
     if (!admin) {
         return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-    }
-    if (!adminDb) {
-        return NextResponse.json({ error: 'Admin database not configured.' }, { status: 500 });
     }
 
     try {

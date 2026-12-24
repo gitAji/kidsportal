@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures';
 import db from '../src/app/data/db.json';
 import { isOpenAnswer, isRightAnswer, cleanLabel, splitSentences } from '../src/app/utils/lessonText';
+import { resolveLang, splitByScript } from '../src/app/utils/narrator';
 
 const english = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('english'));
 const level = english.levels[0];
@@ -114,4 +115,95 @@ test('code, lists and maths symbols survive the lesson and question text', () =>
   const half = { correctAnswer: '1/2', accept: ['3/6'] };
   expect(isRightAnswer(half, '3/6')).toBe(true);
   expect(isRightAnswer(half, '2/6')).toBe(false);
+});
+
+test('the voice follows the language most of a line is written in', () => {
+    expect(resolveLang('அம்மா', 'en-GB')).toBe('ta-IN');
+    expect(resolveLang('The first letter is அ.', 'ta-IN')).toBe('en-GB');
+    expect(resolveLang('12', 'ta-IN')).toBe('ta-IN');
+    expect(splitByScript('The letters are அ and ஆ.', 'en-GB').map((run) => [run.lang, run.text, run.start])).toEqual([
+        ['en-GB', 'The letters are', 0], ['ta-IN', 'அ', 16], ['en-GB', 'and', 18], ['ta-IN', 'ஆ.', 22],
+    ]);
+});
+
+test('a Tamil quiz can be shown in English and is still graded on the Tamil answer', async ({ page, context }) => {
+    const subject = db.grades.find((g) => g.gradeId === 'grade-1').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const tamil = subject.levels[0].tasks.find((t) => t.type === 'quiz');
+    // A stand-in translator that marks what it was given.
+    await context.route('**/api/translate', (r) => r.fulfill({ json: {
+        questions: r.request().postDataJSON().questions.map((q) => ({
+            questionText: `In English: ${q.questionText}`, options: q.options?.map((o) => `${o} (en)`),
+        })),
+    } }));
+    await page.addInitScript(() => localStorage.setItem('childUser',
+        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-1' })));
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 1' } } }));
+    await page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tamil.taskId}`);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+
+    // Tamil until the child asks for English.
+    const heading = page.locator('main h2').first();
+    await expect(heading).not.toContainText('In English');
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(heading).toContainText('In English');
+    await page.getByRole('button', { name: 'தமிழ்' }).click();
+    await expect(heading).not.toContainText('In English');
+    await page.getByRole('button', { name: 'English' }).click();
+
+    for (let n = 0; n < tamil.questions.length; n++) {
+        await expect(page.getByText(`${n + 1} / ${tamil.questions.length}`)).toBeVisible();
+        await expect(heading).toContainText('In English');
+        const shown = (await heading.innerText()).replace('In English: ', '').trim();
+        const question = tamil.questions.find((q) => cleanLabel(q.questionText) === shown);
+        await page.locator('main button:has(span.shrink-0)')
+            .filter({ has: page.getByText(`${question.correctAnswer} (en)`, { exact: true }) }).click();
+    }
+    await expect(page.getByRole('button', { name: /practi[cs]e again/i })).toBeVisible();
+    await expect.poll(() => saved.length).toBe(1);
+    expect(saved[0].sessionHistory.filter((item) => !item.isCorrect)).toEqual([]);
+});
+
+test('a Tamil quiz with its own English shows it without asking a translator', async ({ page, context }) => {
+    const subject = db.grades.find((g) => g.gradeId === 'grade-3').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const level = subject.levels.find((l) => l.levelId === 'tamil-3-level-1');
+    const quiz = level.tasks.find((t) => t.type === 'quiz');
+    let asked = 0;
+    await context.route('**/api/translate', (r) => { asked++; return r.fulfill({ status: 500, json: {} }); });
+    await page.addInitScript(() => localStorage.setItem('childUser',
+        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-3' })));
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 3' } } }));
+    await page.goto(`/learning-zone/subjects/${subject.subjectId}/${level.levelId}/${quiz.taskId}`);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+
+    const heading = page.locator('main h2').first();
+    await expect(heading).toContainText(/[\u0B80-\u0BFF]/);
+    const tamilText = (await heading.innerText()).trim();
+    const question = quiz.questions.find((q) => q.questionText === tamilText);
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(heading).toHaveText(question.en.questionText);
+    expect(asked).toBe(0);
+});
+
+test('English chosen in a Tamil lesson is remembered for its quiz', async ({ page, context }) => {
+    const subject = db.grades.find((g) => g.gradeId === 'grade-1').subjects.find((s) => s.subjectId.startsWith('tamil'));
+    const tasks = subject.levels[0].tasks;
+    const open = (type) => page.goto(`/learning-zone/subjects/${subject.subjectId}/${subject.levels[0].levelId}/${tasks.find((t) => t.type === type).taskId}`);
+    await context.route('**/api/translate', (r) => {
+        const { questions } = r.request().postDataJSON();
+        return r.fulfill({ json: questions
+            ? { questions: questions.map((q) => ({ questionText: 'A question in English', options: q.options })) }
+            : { translatedText: 'There are twelve vowels in Tamil. The first two are அ and ஆ.' } });
+    });
+    await page.addInitScript(() => localStorage.setItem('childUser',
+        JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-1' })));
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 1' } } }));
+
+    await open('lesson');
+    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.getByText('There are twelve vowels in Tamil.')).toBeVisible();
+
+    await open('quiz');
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    await expect(page.locator('main h2').first()).toContainText('A question in English');
 });
