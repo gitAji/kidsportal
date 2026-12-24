@@ -17,6 +17,9 @@ import { resolveSubscription } from "@/lib/subscriptionStatus";
 import { childLimitForPlan } from "@/lib/pricingConfig";
 import { FaBell, FaLock } from 'react-icons/fa';
 
+// "A, B and C"
+const names = new Intl.ListFormat('en-GB');
+
 const ParentDashboard = () => {
   const [showAddChildModal, setShowAddChildModal] = useState(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
@@ -68,7 +71,8 @@ const ParentDashboard = () => {
 
   if (loading) return <DashboardSkeleton />;
 
-  const displayName = auth.currentUser?.displayName || auth.currentUser?.email?.split('@')[0] || 'Parent';
+  // Never the front half of an email address: with no name saved, greet without one.
+  const name = auth.currentUser?.displayName?.trim() || parentData?.firstName?.trim();
   const subscription = resolveSubscription(parentData);
   const childLimit = childLimitForPlan(subscription?.plan);
   const paidUp = ['premium_monthly', 'premium_yearly'].includes(subscription?.plan) && subscription?.status === 'active';
@@ -80,7 +84,7 @@ const ParentDashboard = () => {
   const week = (parentData?.children || []).map((child) => ({ name: child.name, count: weekActivity(child).count }));
   const busy = week.filter((w) => w.count);
   const summary = busy.length
-    ? `This week ${busy.map((w) => `${w.name} finished ${activities(w.count)}`).join(' and ')}.`
+    ? `This week ${names.format(busy.map((w) => `${w.name} finished ${activities(w.count)}`))}.`
     : 'Nothing finished yet this week. A few minutes today gets it started.';
 
   return (
@@ -89,11 +93,11 @@ const ParentDashboard = () => {
         {childCount === 0 ? (
           <>
             <NewNotifications />
-            <FirstRun greeting={`${greeting}, ${displayName}`} onAdd={addChild} />
+            <FirstRun greeting={name ? `${greeting}, ${name}` : greeting} onAdd={addChild} />
           </>
         ) : (
           <>
-            <DashboardHero eyebrow={greeting} title={displayName} text={summary} />
+            <DashboardHero eyebrow={greeting} title={name || 'Welcome back'} text={summary} />
             <NewNotifications />
             <section aria-labelledby="learners">
               <h2 id="learners" className="mb-4 font-learn text-2xl font-extrabold text-wp-ink">Your learners</h2>
