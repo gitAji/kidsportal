@@ -54,13 +54,16 @@ export default function OverviewTabContent() {
     if (!childUser) return;
     let cancelled = false;
     const own = childUser.learningSubjects || DEFAULT_LEARNING_SUBJECTS;
-    setSubjects(getSubjectsByGrade(childUser.gradeId, own));
+    const show = (chosen) => getSubjectsByGrade(childUser.gradeId, chosen)
+      .then((list) => { if (!cancelled) setSubjects(list); })
+      .catch((err) => console.error('Error loading lessons:', err));
+    show(own);
     // The parent's subject choice and the last task, when they arrive.
     if (childUser.parentUid) {
       getDoc(doc(db, 'users', childUser.parentUid))
         .then((parent) => {
           const chosen = parent.data()?.learningSubjects;
-          if (!cancelled && chosen) setSubjects(getSubjectsByGrade(childUser.gradeId, chosen));
+          if (!cancelled && chosen) show(chosen);
         })
         .catch(() => {});
     }

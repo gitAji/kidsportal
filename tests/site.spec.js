@@ -66,3 +66,15 @@ test('choosing a paid plan without an account leads to sign-up, not log-in', asy
     // Someone who already has an account can still log in and come back to the plan.
     await expect(page.getByRole('link', { name: 'Parent log in' })).toHaveAttribute('href', /^\/login\?redirect=%2Fpricing%3Ffinish%3Dpremium%26billing%3Dmonthly%26currency%3DUSD$/);
 });
+
+test('lessons are served one class at a time, and public pages stay light', async ({ request }) => {
+    const grade = await (await request.get('/api/curriculum/grade-3')).json();
+    expect(grade.gradeId).toBe('grade-3');
+    expect(grade.subjects.length).toBeGreaterThan(0);
+    expect((await request.get('/api/curriculum/grade-99')).status()).toBe(404);
+    for (const path of ['/', '/learning']) {
+        const html = await (await request.get(path)).text();
+        expect(html.length, path).toBeLessThan(600_000);
+        expect(html, path).not.toContain('correctAnswer');
+    }
+});

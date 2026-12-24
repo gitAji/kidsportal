@@ -6,6 +6,7 @@ import { FcGoogle } from "react-icons/fc";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
+import { SHOW_LANGUAGES } from '@/app/i18n/config';
 import Logo from "@/app/components/ui/Logo";
 
 // One look for every sign-in and sign-up screen. Only the accent colour and
@@ -59,7 +60,7 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
         </Link>
         <nav className="flex items-center gap-3 sm:gap-4">
           <LanguageSwitch />
-          <Link href="/cookies" className="hidden py-2 sm:inline text-sm font-bold text-slate-500 hover:text-slate-800">
+          <Link href="/cookies" className={`${SHOW_LANGUAGES ? "hidden sm:inline" : ""} py-2 text-sm font-bold text-slate-500 hover:text-slate-800`}>
             {tr("Cookies")}
           </Link>
           <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
