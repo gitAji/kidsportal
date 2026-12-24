@@ -197225,10 +197225,10 @@
                       "correctAnswer": "tidies clones leaving the screen",
                       "type": "multiple-choice",
                       "options": [
-                        "makes more clones",
+                        "makes many more clones at the edge",
                         "tidies clones leaving the screen",
-                        "changes backdrop",
-                        "plays music"
+                        "changes the backdrop of the stage",
+                        "plays music each time one moves"
                       ]
                     },
                     {
@@ -199561,10 +199561,10 @@
                       "correctAnswer": "continue without restarting all",
                       "type": "multiple-choice",
                       "options": [
-                        "edit code",
-                        "skip playing",
+                        "edit the code of the game",
+                        "skip the whole of the game",
                         "continue without restarting all",
-                        "lose score"
+                        "lose all of their score"
                       ]
                     },
                     {
