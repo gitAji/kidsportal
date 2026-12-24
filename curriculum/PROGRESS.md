@@ -10,6 +10,6 @@ Nothing here has been checked by a teacher.
 |---|---|---|---|---|---|---|---|
 | Preschool | new | – | new | new | – | – | – |
 | 1 | done | done | done (needs Tamil teacher) | done | done | done | done |
-| 2 | to do | done | to do | to do | to do | to do | to do |
+| 2 | done | done | to do | to do | to do | to do | to do |
 | 3 | done earlier | to do | to do | to do | to do | to do | to do |
 | 4 to 10 | to do | to do | to do | to do | to do | to do | – |
