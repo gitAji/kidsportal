@@ -66,6 +66,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                   <motion.button
                     key="front"
                     onClick={() => flip(i)}
+                    data-guide={i === CARDS.findIndex((_, n) => !flipped.has(n)) ? `flip-${i}` : undefined}
                     aria-label="Tap to reveal this word"
                     exit={{ scale: 0.3, opacity: 0 }}
                     transition={{ duration: 0.2, ease: 'easeIn' }}
@@ -118,6 +119,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
           </button>
           <button
             onClick={onComplete}
+            data-guide="flipped-all"
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg"
           >
             <FaCheckCircle /> Done!
