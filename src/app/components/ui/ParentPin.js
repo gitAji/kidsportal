@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { auth } from '@/firebase/config';
 import { childHeaders, postJson } from '@/app/utils/apiClient';
 import { proveIdentity } from '@/app/utils/proveIdentity';
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 const input = 'w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400';
 const label = 'mb-1.5 block text-xs font-bold text-slate-600';
@@ -13,6 +15,7 @@ const digits = (value) => value.replace(/\D/g, '').slice(0, 4);
 
 /** Sets or replaces the PIN that unlocks the children's passwords. */
 export default function ParentPin() {
+  const tr = useT();
     const [isSet, setIsSet] = useState(null);
     const [open, setOpen] = useState(false);
     const [password, setPassword] = useState('');
@@ -37,7 +40,7 @@ export default function ParentPin() {
 
     const save = async () => {
         if (busy || !ready) return;
-        if (pin !== again) return say('The two PINs do not match.', true);
+        if (pin !== again) return say(msg('The two PINs do not match.'), true);
         setBusy(true);
         say('');
         try {
@@ -48,9 +51,9 @@ export default function ParentPin() {
             setPassword('');
             setPin('');
             setAgain('');
-            say('Your PIN is saved.');
+            say(msg('Your PIN is saved.'));
         } catch (err) {
-            say(WRONG_PASSWORD.includes(err.code) ? 'That account password is not right.' : err.message, true);
+            say(WRONG_PASSWORD.includes(err.code) ? msg('That account password is not right.') : err.message, true);
         } finally {
             setBusy(false);
         }
@@ -68,39 +71,38 @@ export default function ParentPin() {
 
     return (
         <section id="parent-pin" ref={section} className="scroll-mt-24 space-y-4 rounded-2xl border border-slate-100 bg-white p-6">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">Parent PIN</h3>
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">{tr("Parent PIN")}</h3>
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="max-w-md text-xs text-slate-500">
-                    Use this 4-digit PIN to see your children&apos;s passwords, and in the learning zone to give more
-                    time or unlock a level. Keep it to yourself.
-                    {isSet && <span className="mt-1 block font-bold text-emerald-700">A PIN is set.</span>}
+                    {tr("Use this 4-digit PIN to see your children's passwords, and in the learning zone to give more time or unlock a level. Keep it to yourself.")}
+                    {isSet && <span className="mt-1 block font-bold text-emerald-700">{tr("A PIN is set.")}</span>}
                 </p>
                 {isSet && !open && (
                     <button type="button" className="min-h-[44px] rounded-xl border border-slate-200 px-5 text-sm font-bold text-slate-600 hover:bg-slate-50"
-                        onClick={() => { setOpen(true); say(''); }}>Change PIN</button>
+                        onClick={() => { setOpen(true); say(''); }}>{tr("Change PIN")}</button>
                 )}
             </div>
 
             {open && (
                 <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
-                        {pinField('newPin', 'New PIN', pin, setPin)}
-                        {pinField('repeatPin', 'Repeat PIN', again, setAgain)}
+                        {pinField('newPin', tr('New PIN'), pin, setPin)}
+                        {pinField('repeatPin', tr('Repeat PIN'), again, setAgain)}
                     </div>
                     {hasPassword && (
                         <div>
-                            <label htmlFor="pinAccountPassword" className={label}>Your account password</label>
+                            <label htmlFor="pinAccountPassword" className={label}>{tr("Your account password")}</label>
                             <input id="pinAccountPassword" type="password" autoComplete="current-password" className={input}
                                 value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={onEnter} />
                         </div>
                     )}
                     <button type="button" className={button} disabled={busy || !ready} onClick={save}>
-                        {hasPassword ? 'Save PIN' : 'Confirm with Google and save'}
+                        {hasPassword ? tr("Save PIN") : tr("Confirm with Google and save")}
                     </button>
                 </div>
             )}
 
-            <p role="status" className={`min-h-[1rem] text-xs font-bold ${note.error ? 'text-rose-600' : 'text-emerald-700'}`}>{note.text}</p>
+            <p role="status" className={`min-h-[1rem] text-xs font-bold ${note.error ? 'text-rose-600' : 'text-emerald-700'}`}>{tr(note.text)}</p>
         </section>
     );
 }

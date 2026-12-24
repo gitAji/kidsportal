@@ -1,7 +1,9 @@
 "use client";
 import React, { useEffect } from 'react';
+import { useT } from '@/app/i18n';
 
 const Modal = ({ children, onClose, unstyled = false }) => {
+  const tr = useT();
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -18,7 +20,7 @@ const Modal = ({ children, onClose, unstyled = false }) => {
             {children}
             <button
               type="button"
-              aria-label="Close"
+              aria-label={tr("Close")}
               className="absolute top-3 right-3 h-11 w-11 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors z-[102] text-3xl leading-none"
               onClick={onClose}
             >

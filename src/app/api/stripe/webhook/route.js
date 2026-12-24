@@ -7,6 +7,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { Timestamp } from 'firebase-admin/firestore';
 import { safeErrorResponse } from '@/lib/apiError';
 import { claimOnce, notifyUser, notifyAdmins, notifyUpgrade } from '@/lib/notify';
+import { msg } from '@/app/i18n/msg';
 
 // Helper to find Firebase UID from various possible sources in the Stripe event
 async function getFirebaseUid(stripe, event) {
@@ -254,7 +255,7 @@ export async function POST(request) {
                 const subscription = event.data.object;
                 console.log(`Webhook: customer.subscription.deleted for ${subscription.id}`);
                 if (uid && await claimOnce(`cancel_${subscription.id}`)) {
-                    await notifyUser(uid, { title: 'Your WonderPupil subscription has ended', message: 'Your subscription has been canceled. You can resubscribe from the pricing page at any time.' });
+                    await notifyUser(uid, { title: msg('Your WonderPupil subscription has ended'), message: msg('Your subscription has been canceled. You can resubscribe from the pricing page at any time.') });
                     await notifyAdmins({ title: 'Subscription canceled', message: `Subscription ${subscription.id} was canceled (user ${uid}).` });
                 }
 
@@ -300,7 +301,7 @@ export async function POST(request) {
                 console.log(`Webhook: invoice.payment_failed for ${invoice.id}`);
                 if (uid && adminDb) {
                     if (await claimOnce(`payfail_${invoice.id}`)) {
-                        await notifyUser(uid, { title: 'Your WonderPupil payment did not go through', message: 'We could not take your latest payment. Please check your card in your billing settings.' });
+                        await notifyUser(uid, { title: msg('Your WonderPupil payment did not go through'), message: msg('We could not take your latest payment. Please check your card in your billing settings.') });
                     }
                     // Record the failed payment in history
                     await recordPaymentInFirestore(uid, invoice);

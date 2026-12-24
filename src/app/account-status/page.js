@@ -9,15 +9,18 @@ import { fetchAccountState } from '@/app/utils/accountStatus';
 import { postJson } from '@/app/utils/apiClient';
 import { safeRedirect } from '@/app/utils/safeRedirect';
 import AuthShell, { AuthButton, AuthNotice } from '@/app/components/auth/AuthShell';
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
-const STEPS = ['Verify email', 'Start learning'];
+const STEPS = [msg('Verify email'), msg('Start learning')];
 const VIEWS = {
-    verify: { icon: <FaEnvelopeOpenText />, title: 'Check your inbox', step: 0 },
-    code: { icon: <FaKey />, title: 'Enter your sign-in code' },
+    verify: { icon: <FaEnvelopeOpenText />, title: msg('Check your inbox'), step: 0 },
+    code: { icon: <FaKey />, title: msg('Enter your sign-in code') },
 };
 const secondary = 'w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60';
 
 function AccountStatus() {
+  const tr = useT();
     const router = useRouter();
     const next = useSearchParams().get('next');
     // Only ever send people to a page of this site.
@@ -45,7 +48,7 @@ function AccountStatus() {
     useEffect(() => onAuthStateChanged(auth, (user) => {
         if (!user) { router.replace('/login'); return; }
         setEmail(user.email || '');
-        check().catch(() => say('Could not check your account. Try again.', true));
+        check().catch(() => say(msg('Could not check your account. Try again.'), true));
     }), [router, check]);
 
     useEffect(() => {
@@ -57,7 +60,7 @@ function AccountStatus() {
     const sendCode = useCallback(async () => {
         try {
             await postJson('/api/account/login-check', { action: 'send' });
-            say('We sent a 6-digit code to your email.');
+            say(msg('We sent a 6-digit code to your email.'));
         } catch (err) {
             say(err.message, true);
         }
@@ -75,7 +78,7 @@ function AccountStatus() {
         try {
             await action();
         } catch (err) {
-            say(err.message || 'Something went wrong. Try again.', true);
+            say(err.message || msg('Something went wrong. Try again.'), true);
         } finally {
             setBusy(false);
         }
@@ -93,13 +96,13 @@ function AccountStatus() {
     return (
         <AuthShell
             icon={view ? view.icon : <FaSpinner className="animate-spin" />}
-            title={view ? view.title : 'Checking your account…'}
-            footer={<button onClick={() => signOut(auth).then(() => router.replace('/login'))} className="py-2 font-bold text-slate-500 underline hover:text-slate-700">Sign out</button>}
+            title={view ? tr(view.title) : tr("Checking your account…")}
+            footer={<button onClick={() => signOut(auth).then(() => router.replace('/login'))} className="py-2 font-bold text-slate-500 underline hover:text-slate-700">{tr("Sign out")}</button>}
         >
             {view && (
                 <div className="text-center">
                     {view.step !== undefined && (
-                        <ol className="mb-6 grid grid-cols-2 gap-2" aria-label="Sign-up progress">
+                        <ol className="mb-6 grid grid-cols-2 gap-2" aria-label={tr("Sign-up progress")}>
                             {STEPS.map((label, i) => (
                                 <li key={label} aria-current={i === view.step ? 'step' : undefined} className="space-y-2">
                                     <span className={`flex h-1.5 rounded-full ${i <= view.step ? 'bg-blue-600' : 'bg-slate-200'}`} />
@@ -111,31 +114,31 @@ function AccountStatus() {
                         </ol>
                     )}
                     <p className="mb-6 text-slate-600">
-                        {state === 'verify' && <>We sent a link to <strong className="break-words">{email}</strong>. Open it, then come back here.</>}
-                        {state === 'code' && <>You asked for a code at every sign-in. It was sent to your email.</>}
+                        {state === 'verify' && <>{tr("We sent a link to")}{' '}<strong className="break-words">{email}</strong>{tr(". Open it, then come back here.")}</>}
+                        {state === 'code' && <>{tr("You asked for a code at every sign-in. It was sent to your email.")}</>}
                     </p>
 
                     <div className="space-y-3">
                         {state === 'verify' && (
                             <>
-                                <AuthButton type="button" disabled={busy} onClick={() => run(async () => { if ((await check()) === 'verify') say('Not verified yet. Open the link in the email first.', true); })}>I have verified my email</AuthButton>
-                                <button className={secondary} disabled={busy} onClick={() => run(async () => { await resendVerificationEmail(); say('Sent again. Check your spam folder too.'); })}>Send the email again</button>
+                                <AuthButton type="button" disabled={busy} onClick={() => run(async () => { if ((await check()) === 'verify') say(msg('Not verified yet. Open the link in the email first.'), true); })}>{tr("I have verified my email")}</AuthButton>
+                                <button className={secondary} disabled={busy} onClick={() => run(async () => { await resendVerificationEmail(); say(msg('Sent again. Check your spam folder too.')); })}>{tr("Send the email again")}</button>
                             </>
                         )}
                         {state === 'code' && (
                             <form onSubmit={submitCode} className="space-y-3">
-                                <label htmlFor="signin-code" className="sr-only">6-digit code</label>
+                                <label htmlFor="signin-code" className="sr-only">{tr("6-digit code")}</label>
                                 <input id="signin-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code}
                                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
                                     className="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-center text-2xl font-black tracking-[0.4em] outline-none focus:border-blue-500" />
-                                <AuthButton disabled={busy || code.length !== 6}>Continue</AuthButton>
-                                <button type="button" className={secondary} disabled={busy} onClick={() => run(sendCode)}>Send a new code</button>
+                                <AuthButton disabled={busy || code.length !== 6}>{tr("Continue")}</AuthButton>
+                                <button type="button" className={secondary} disabled={busy} onClick={() => run(sendCode)}>{tr("Send a new code")}</button>
                             </form>
                         )}
                     </div>
                 </div>
             )}
-            {note.text && <div className="mt-4"><AuthNotice tone={note.error ? 'error' : 'success'}>{note.text}</AuthNotice></div>}
+            {note.text && <div className="mt-4"><AuthNotice tone={note.error ? 'error' : 'success'}>{tr(note.text)}</AuthNotice></div>}
         </AuthShell>
     );
 }

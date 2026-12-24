@@ -4,14 +4,16 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 import { FaTrophy, FaCheck, FaTimes, FaMinus, FaExpandAlt, FaCompressAlt, FaRocket } from "react-icons/fa";
 
 const QUESTIONS = [
-  { question: "Which shape has exactly 3 sides and 3 angles?", answer: "Triangle", explain: "A triangle has 3 sides and 3 angles." },
-  { question: "Which shape has no corners at all, so it rolls smoothly?", answer: "Circle", explain: "A circle has no corners, so it rolls smoothly." },
-  { question: "Which shape has 4 equal sides and 4 corners?", answer: "Square", explain: "A square has 4 equal sides and 4 corners." },
+  { question: msg("Which shape has exactly 3 sides and 3 angles?"), answer: "Triangle", explain: msg("A triangle has 3 sides and 3 angles.") },
+  { question: msg("Which shape has no corners at all, so it rolls smoothly?"), answer: "Circle", explain: msg("A circle has no corners, so it rolls smoothly.") },
+  { question: msg("Which shape has 4 equal sides and 4 corners?"), answer: "Square", explain: msg("A square has 4 equal sides and 4 corners.") },
 ];
-const SHAPES = ["Square", "Triangle", "Circle"];
+const SHAPES = [msg("Square"), msg("Triangle"), msg("Circle")];
 // Long enough to read why the answer was right before the next one appears.
 const NEXT_AFTER_MS = 1800;
 
@@ -30,8 +32,9 @@ function ShapeGlyph({ shape, active }) {
 }
 
 function TrafficLight({ label, color, onClick, children }) {
+  const tr = useT();
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="w-7 h-7 flex items-center justify-center rounded-full">
+    <button type="button" onClick={onClick} aria-label={tr(label)} title={tr(label)} className="w-7 h-7 flex items-center justify-center rounded-full">
       <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] text-black/60 ${color}`}>
         <span aria-hidden="true" className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100">{children}</span>
       </span>
@@ -40,6 +43,7 @@ function TrafficLight({ label, color, onClick, children }) {
 }
 
 export default function ActivityWindow() {
+  const tr = useT();
   const [view, setView] = useState("open"); // open | minimised | maximised | closed
   const [step, setStep] = useState(0); // QUESTIONS.length once all are answered
   const [selected, setSelected] = useState(null);
@@ -72,19 +76,19 @@ export default function ActivityWindow() {
   const titleBar = (large) => (
     <div className="flex items-center gap-2 px-3 py-2 bg-slate-100 border-b border-slate-200">
       <div className="group flex items-center">
-        <TrafficLight label="Close activity" color="bg-[#ff5f57]" onClick={() => setView("closed")}><FaTimes /></TrafficLight>
+        <TrafficLight label={msg("Close activity")} color="bg-[#ff5f57]" onClick={() => setView("closed")}><FaTimes /></TrafficLight>
         <TrafficLight
-          label={view === "minimised" ? "Show activity" : "Minimise activity"}
+          label={view === "minimised" ? msg("Show activity") : msg("Minimise activity")}
           color="bg-[#febc2e]"
           onClick={() => setView(view === "minimised" ? "open" : "minimised")}
         ><FaMinus /></TrafficLight>
         <TrafficLight
-          label={large ? "Restore activity size" : "Maximise activity"}
+          label={large ? msg("Restore activity size") : msg("Maximise activity")}
           color="bg-[#28c840]"
           onClick={() => setView(large ? "open" : "maximised")}
         >{large ? <FaCompressAlt /> : <FaExpandAlt />}</TrafficLight>
       </div>
-      <p className="flex-1 min-w-0 truncate text-center text-xs font-bold text-slate-500">Math Wizards: Geometry Quest</p>
+      <p className="flex-1 min-w-0 truncate text-center text-xs font-bold text-slate-500">{tr("Math Wizards: Geometry Quest")}</p>
       {/* balances the buttons so the title stays centred */}
       <span aria-hidden="true" className="w-[84px] shrink-0 hidden sm:block" />
     </div>
@@ -92,8 +96,8 @@ export default function ActivityWindow() {
 
   const question = quiz && (
     <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 mb-5">
-      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Question {step + 1} of {QUESTIONS.length}</p>
-      <p className="font-bold text-slate-800 text-base sm:text-lg leading-snug mb-5">{quiz.question}</p>
+      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">{tr("Question {number} of {total}", { number: step + 1, total: QUESTIONS.length })}</p>
+      <p className="font-bold text-slate-800 text-base sm:text-lg leading-snug mb-5">{tr(quiz.question)}</p>
 
       <div className="grid grid-cols-3 gap-3">
         {SHAPES.map((label) => {
@@ -112,7 +116,7 @@ export default function ActivityWindow() {
               } ${selected ? "cursor-default" : "hover:border-indigo-200 hover:-translate-y-0.5 cursor-pointer"}`}
             >
               <ShapeGlyph shape={label} active={!isCorrect || right} />
-              <span className={`text-xs font-bold ${right ? "text-emerald-700" : wrong ? "text-red-600" : "text-slate-500"}`}>{label}</span>
+              <span className={`text-xs font-bold ${right ? "text-emerald-700" : wrong ? "text-red-600" : "text-slate-500"}`}>{tr(label)}</span>
               {(right || wrong) && (
                 <span className={`absolute -top-2 -right-2 w-5 h-5 rounded-full text-white flex items-center justify-center text-[10px] ${right ? "bg-emerald-500" : "bg-red-500"}`}>
                   {right ? <FaCheck /> : <FaTimes />}
@@ -126,10 +130,10 @@ export default function ActivityWindow() {
       <div aria-live="polite">
         {selected && (
           <div className={`mt-4 flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-sm font-bold ${isCorrect ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}`}>
-            <span>{isCorrect ? `🎉 Correct! ${quiz.explain}` : "Not quite. Have another look!"}</span>
+            <span>{isCorrect ? `🎉 ${tr("Correct!")} ${tr(quiz.explain)}` : tr("Not quite. Have another look!")}</span>
             {!isCorrect && (
               <button type="button" onClick={() => setSelected(null)} className="flex-shrink-0 underline underline-offset-2 hover:opacity-70">
-                Retry
+                {tr("Retry")}
               </button>
             )}
           </div>
@@ -141,10 +145,10 @@ export default function ActivityWindow() {
   const signUp = (
     <div className="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-2xl p-6 border border-indigo-100 mb-5 text-center">
       <p className="text-4xl mb-2" aria-hidden="true">🏆</p>
-      <p className="font-black text-slate-800 text-lg mb-1">Brilliant! You got all {QUESTIONS.length}.</p>
-      <p className="text-slate-500 text-sm font-medium mb-5">Sign up today and keep the learning going.</p>
+      <p className="font-black text-slate-800 text-lg mb-1">{tr("Brilliant! You got all {total}.", { total: QUESTIONS.length })}</p>
+      <p className="text-slate-500 text-sm font-medium mb-5">{tr("Sign up today and keep the learning going.")}</p>
       <Link href="/register" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 !text-white font-bold shadow-lg shadow-sky-200/60 hover:-translate-y-0.5 transition-all">
-        <FaRocket aria-hidden="true" /> Sign up today
+        <FaRocket aria-hidden="true" /> {tr("Sign up today")}
       </Link>
     </div>
   );
@@ -154,25 +158,25 @@ export default function ActivityWindow() {
       <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
         <div className="flex items-center gap-3 min-w-0">
           <span aria-hidden="true" className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 flex items-center justify-center text-xl flex-shrink-0">🧮</span>
-          <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">Interactive Activity</p>
+          <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">{tr("Interactive Activity")}</p>
         </div>
-        <span className="flex-shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">Ages 6-10</span>
+        <span className="flex-shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">{tr("Ages 6-10")}</span>
       </div>
 
       {quiz ? question : signUp}
 
       <div className="flex items-center gap-3 sm:gap-4">
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-bold text-slate-400 mb-2">Child Progress Tracking</p>
-          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label="Questions solved" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={step + (isCorrect ? 1 : 0)}>
+          <p className="text-[11px] font-bold text-slate-400 mb-2">{tr("Child Progress Tracking")}</p>
+          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label={tr("Questions solved")} aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={step + (isCorrect ? 1 : 0)}>
             <div className="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-500" style={{ width: `${((step + (isCorrect ? 1 : 0)) / QUESTIONS.length) * 100}%` }} />
           </div>
         </div>
         <div className="flex-shrink-0 flex items-center gap-2 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
           <span aria-hidden="true" className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs"><FaTrophy /></span>
           <div className="leading-tight">
-            <p className="text-[9px] font-black text-amber-600 uppercase tracking-widest">Daily Streak</p>
-            <p className="text-xs font-bold text-slate-800">7 Days!</p>
+            <p className="text-[9px] font-black text-amber-600 uppercase tracking-widest">{tr("Daily Streak")}</p>
+            <p className="text-xs font-bold text-slate-800">{tr("7 Days!")}</p>
           </div>
         </div>
       </div>
@@ -184,7 +188,7 @@ export default function ActivityWindow() {
   if (view === "closed") {
     return (
       <button type="button" onClick={() => setView("open")} className="relative flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-lg font-bold text-slate-700 hover:-translate-y-0.5 transition-all">
-        <span aria-hidden="true">🧮</span> Try a question
+        <span aria-hidden="true">🧮</span> {tr("Try a question")}
       </button>
     );
   }
@@ -205,7 +209,7 @@ export default function ActivityWindow() {
       {maximised && (
         <dialog
           ref={dialog}
-          aria-label="Math Wizards: Geometry Quest"
+          aria-label={tr("Math Wizards: Geometry Quest")}
           onClose={() => setView((v) => (v === "maximised" ? "open" : v))}
           onClick={(e) => e.target === dialog.current && setView("open")}
           className="m-auto p-0 bg-transparent w-[min(42rem,calc(100vw-1.5rem))] max-h-[92vh] backdrop:bg-slate-900/60"

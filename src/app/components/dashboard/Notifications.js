@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBell, FaCheck, FaExclamationCircle } from 'react-icons/fa';
+import { useT, dateLocale } from '@/app/i18n';
 
 const Notifications = ({ notifications }) => {
+  const tr = useT();
   return (
     <div className="p-2 h-full flex flex-col items-center justify-center">
       {notifications && notifications.length > 0 ? (
@@ -24,10 +26,10 @@ const Notifications = ({ notifications }) => {
                 </div>
                 <div className="flex-1">
                   <p className={`text-sm ${notification.read ? 'text-slate-600' : 'text-slate-800 font-bold'}`}>
-                    {notification.message}
+                    {tr(notification.message)}
                   </p>
                   <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mt-1">
-                    {new Date(notification.timestamp?.seconds * 1000).toLocaleString(undefined, {
+                    {new Date(notification.timestamp?.seconds * 1000).toLocaleString(dateLocale(), {
                       month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                     })}
                   </p>
@@ -39,8 +41,8 @@ const Notifications = ({ notifications }) => {
       ) : (
         <div className="flex flex-col items-center justify-center text-center p-8 text-slate-400">
           <FaBell className="text-5xl mb-4 text-slate-300 opacity-50" />
-          <p className="font-medium text-lg">All caught up!</p>
-          <p className="text-sm">No new notifications right now.</p>
+          <p className="font-medium text-lg">{tr("All caught up!")}</p>
+          <p className="text-sm">{tr("No new notifications right now.")}</p>
         </div>
       )}
     </div>

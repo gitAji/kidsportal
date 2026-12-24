@@ -1,5 +1,6 @@
 // The visitor's cookie choice, and what each category actually stores.
 // Keep CATEGORIES in step with the code: it is what visitors are told.
+import { msg } from '@/app/i18n/msg';
 import { useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'cookie-consent';
@@ -10,35 +11,35 @@ export const OPEN_SETTINGS = 'cookie-settings-open';
 
 export const CATEGORIES = [
   {
-    id: 'essential', title: 'Essential', required: true,
-    summary: 'Signing in, staying safe and remembering this choice. The site cannot work without these.',
+    id: 'essential', title: msg('Essential'), required: true,
+    summary: msg('Signing in, staying safe and remembering this choice. The site cannot work without these.'),
     items: [
-      { name: 'Parent sign-in', what: 'Keeps you signed in on this browser (Google Firebase).', kept: 'Until you sign out' },
-      { name: 'Child sign-in', what: 'Remembers which child is learning and proves they signed in.', kept: 'Sign-in proof works for 30 days' },
-      { name: 'Your cookie choice', what: 'So we do not ask on every visit.', kept: '12 months' },
+      { name: msg('Parent sign-in'), what: msg('Keeps you signed in on this browser (Google Firebase).'), kept: msg('Until you sign out') },
+      { name: msg('Child sign-in'), what: msg('Remembers which child is learning and proves they signed in.'), kept: msg('Sign-in proof works for 30 days') },
+      { name: msg('Your cookie choice'), what: msg('So we do not ask on every visit.'), kept: msg('12 months') },
     ],
   },
   {
-    id: 'learning', title: 'Learning progress and settings', required: true,
-    summary: 'Saved on this device so your child can carry on where they stopped.',
+    id: 'learning', title: msg('Learning progress and settings'), required: true,
+    summary: msg('Saved on this device so your child can carry on where they stopped.'),
     items: [
-      { name: 'Unfinished quizzes and exams', what: 'The questions already answered.', kept: 'Until the quiz is finished' },
-      { name: 'Badges, streaks and game scores', what: 'Shown in the learning area.', kept: 'Until you clear this browser' },
-      { name: 'Settings and tips', what: 'Read-aloud on or off, tips already seen, review reminders.', kept: 'Until you clear this browser' },
+      { name: msg('Unfinished quizzes and exams'), what: msg('The questions already answered.'), kept: msg('Until the quiz is finished') },
+      { name: msg('Badges, streaks and game scores'), what: msg('Shown in the learning area.'), kept: msg('Until you clear this browser') },
+      { name: msg('Settings and tips'), what: msg('Read-aloud on or off, tips already seen, review reminders.'), kept: msg('Until you clear this browser') },
     ],
   },
   {
-    id: 'analytics', title: 'Analytics',
-    summary: 'Helps us see which pages are used so we can improve them. Always off in your child\u2019s learning area.',
+    id: 'analytics', title: msg('Analytics'),
+    summary: msg('Helps us see which pages are used so we can improve them. Always off in your child\u2019s learning area.'),
     items: [
-      { name: 'Google Analytics (_ga cookies)', what: 'Counts visits and pages viewed. Google processes this data.', kept: 'Up to 2 years' },
+      { name: msg('Google Analytics (_ga cookies)'), what: msg('Counts visits and pages viewed. Google processes this data.'), kept: msg('Up to 2 years') },
     ],
   },
   {
-    id: 'location', title: 'Country detection',
-    summary: 'Pre-selects your country at the bottom of the page. You can always pick it yourself.',
+    id: 'location', title: msg('Country detection'),
+    summary: msg('Pre-selects your country at the bottom of the page. You can always pick it yourself.'),
     items: [
-      { name: 'geojs.io lookup', what: 'Sends your IP address to geojs.io to guess your country. Nothing is stored.', kept: 'Not stored' },
+      { name: msg('geojs.io lookup'), what: msg('Sends your IP address to geojs.io to guess your country. Nothing is stored.'), kept: msg('Not stored') },
     ],
   },
 ];

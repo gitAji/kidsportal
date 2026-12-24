@@ -8,8 +8,10 @@ import { FaExclamationTriangle, FaTimes } from "react-icons/fa";
 import { auth } from "@/firebase/config";
 import ChildReport from "./ChildReport";
 import RequestReportCard from "./RequestReportCard";
+import { useT } from '@/app/i18n';
 
 export default function LearnerReport({ parentUid, data }) {
+  const tr = useT();
   const { child, stats, achievements, history, subjects } = data;
   const childId = child.id;
   const [resetTarget, setResetTarget] = useState(null); // { levelId, levelName, subjectName, taskIds } | null
@@ -37,12 +39,12 @@ export default function LearnerReport({ parentUid, data }) {
         }),
       });
       if (!res.ok) throw new Error("Request failed");
-      setResetMessage({ type: "success", text: `${resetTarget.levelName} has been reset — it'll show as not completed next time they open it.` });
+      setResetMessage({ type: "success", text: tr("{level} has been reset — it'll show as not completed next time they open it.", { level: resetTarget.levelName }) });
       setResetTarget(null);
       await data.reload();
     } catch (e) {
       console.error("Failed to reset level:", e);
-      setResetMessage({ type: "error", text: "Couldn't reset this level right now. Please try again." });
+      setResetMessage({ type: "error", text: tr("Couldn't reset this level right now. Please try again.") });
     }
     setResetting(false);
   }
@@ -81,9 +83,9 @@ export default function LearnerReport({ parentUid, data }) {
                   <FaTimes />
                 </button>
               </div>
-              <h3 className="text-base font-black text-slate-800 mb-1">Reset &quot;{resetTarget.levelName}&quot;?</h3>
+              <h3 className="text-base font-black text-slate-800 mb-1">{tr("Reset \"")}{resetTarget.levelName}&quot;?</h3>
               <p className="text-sm text-slate-500 font-medium mb-4">
-                This marks the level as not completed so {child.name} can try it again, and clears its past quiz/exam attempts from this report. Any XP or stars already earned stay — this doesn&apos;t take those away.
+                {tr("This marks the level as not completed so")}{' '}{child.name}{' '}{tr("can try it again, and clears its past quiz/exam attempts from this report. Any XP or stars already earned stay — this doesn't take those away.")}
               </p>
               <div className="flex gap-3">
                 <button
@@ -91,14 +93,14 @@ export default function LearnerReport({ parentUid, data }) {
                   disabled={resetting}
                   className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-colors disabled:opacity-50"
                 >
-                  Cancel
+                  {tr("Cancel")}
                 </button>
                 <button
                   onClick={handleResetLevel}
                   disabled={resetting}
                   className="flex-1 px-4 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm hover:bg-rose-600 transition-colors disabled:opacity-50"
                 >
-                  {resetting ? "Resetting…" : "Reset Level"}
+                  {resetting ? tr("Resetting…") : tr("Reset Level")}
                 </button>
               </div>
             </motion.div>

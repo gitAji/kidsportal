@@ -22,15 +22,19 @@ import {
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
+import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
 
 const menuItems = [
-    { name: "Dashboard", icon: <FaHome />, path: "/dashboard" },
-    { name: "Billing", icon: <FaCreditCard />, path: "/billing" },
-    { name: "Support", icon: <FaTicketAlt />, path: "/support" },
-    { name: "Settings", icon: <FaUserCog />, path: "/profile" },
+    { name: msg("Dashboard"), icon: <FaHome />, path: "/dashboard" },
+    { name: msg("Billing"), icon: <FaCreditCard />, path: "/billing" },
+    { name: msg("Support"), icon: <FaTicketAlt />, path: "/support" },
+    { name: msg("Settings"), icon: <FaUserCog />, path: "/profile" },
 ];
 
 export default function ParentSidebar() {
+  const tr = useT();
     const pathname = usePathname();
     const [isCollapsed, setIsCollapsed] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -100,6 +104,10 @@ export default function ParentSidebar() {
                 </Link>
             </div>
 
+            <div className={`px-3 md:px-4 ${isCollapsed && !isMobileOpen ? 'flex justify-center' : ''}`}>
+                <LanguageSwitch className={isCollapsed && !isMobileOpen ? 'flex-col' : ''} />
+            </div>
+
             {/* Navigation */}
             <nav className="flex-grow px-3 md:px-4 mt-2 md:mt-4 space-y-1 md:space-y-2 overflow-y-auto custom-scrollbar">
                 {menuItems.map((item) => {
@@ -115,7 +123,7 @@ export default function ParentSidebar() {
                                 <div className={`text-lg md:text-xl flex-shrink-0 ${isActive ? "text-blue-600" : "text-slate-400 group-hover:text-blue-500"}`}>
                                     {item.icon}
                                 </div>
-                                {(!isCollapsed || isMobileOpen) && <span className="text-sm font-semibold whitespace-nowrap">{item.name}</span>}
+                                {(!isCollapsed || isMobileOpen) && <span className="text-sm font-semibold whitespace-nowrap">{tr(item.name)}</span>}
 
                                 {isActive && (
                                     <motion.div
@@ -135,7 +143,7 @@ export default function ParentSidebar() {
                     <div className="text-base flex-shrink-0">
                         <FaExternalLinkAlt />
                     </div>
-                    {(!isCollapsed || isMobileOpen) && <span className="text-xs font-bold">Main Site</span>}
+                    {(!isCollapsed || isMobileOpen) && <span className="text-xs font-bold">{tr("Main Site")}</span>}
                 </Link>
 
                 <button
@@ -145,7 +153,7 @@ export default function ParentSidebar() {
                     <div className="text-lg md:text-xl flex-shrink-0">
                         <FaSignOutAlt />
                     </div>
-                    {(!isCollapsed || isMobileOpen) && <span className="text-sm font-bold">Sign Out</span>}
+                    {(!isCollapsed || isMobileOpen) && <span className="text-sm font-bold">{tr("Sign Out")}</span>}
                 </button>
             </div>
         </>
@@ -157,10 +165,13 @@ export default function ParentSidebar() {
             <button
                 onClick={() => setIsMobileOpen(true)}
                 className="md:hidden fixed top-4 left-4 z-[60] w-10 h-10 bg-white rounded-xl shadow-lg border border-slate-100 flex items-center justify-center text-slate-500 hover:text-blue-600 transition-colors"
-                aria-label="Open menu"
+                aria-label={tr("Open menu")}
             >
                 <FaBars />
             </button>
+
+            {/* On phones the sidebar is closed, so the switch also sits at the top. */}
+            <LanguageSwitch className="md:hidden fixed top-4 right-4 z-[60] shadow-lg" />
 
             {/* Desktop sidebar */}
             <motion.div

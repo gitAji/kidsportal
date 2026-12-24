@@ -10,6 +10,7 @@
     "test": "playwright test",
     "lint": "next lint",
     "check:content": "node scripts/check-content.mjs",
+    "check:translations": "node scripts/check-translations.mjs",
     "json-server": "json-server --watch db.json --host 0.0.0.0 --port 3001 --no-cors"
   },
   "dependencies": {

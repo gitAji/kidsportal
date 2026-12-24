@@ -12,10 +12,14 @@ import { db } from "@/firebase/config";
 import { motion, AnimatePresence } from "framer-motion";
 import { faChartBar, faUser, faSignOutAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useT, dateLocale } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
+import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
 
 export default function Header({
   setIsHowItWorksOpen,
 }) {
+  const tr = useT();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -127,8 +131,8 @@ export default function Header({
                 <div className="w-24 h-24 bg-sky-100 rounded-full animate-pulse absolute blur-2xl opacity-50" />
                 <Image src="/logo-horizontal.png" alt="WonderPupil" width={259} height={48} className="relative z-10 w-auto h-12" />
               </div>
-              <h2 className="text-3xl font-bold text-slate-800 mb-2">Logging you out securely…</h2>
-              <p className="text-slate-500 font-semibold uppercase tracking-[3px] text-xs">See you soon! 👋</p>
+              <h2 className="text-3xl font-bold text-slate-800 mb-2">{tr("Logging you out securely…")}</h2>
+              <p className="text-slate-500 font-semibold uppercase tracking-[3px] text-xs">{tr("See you soon! 👋")}</p>
               <div className="mt-12 flex justify-center gap-2">
                 {[0, 1, 2].map((i) => (
                   <motion.div
@@ -151,17 +155,18 @@ export default function Header({
         <div className="bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 text-white text-[11px] font-semibold">
           <div className="container mx-auto px-4 py-2 flex flex-wrap justify-between items-center gap-x-4">
             <div className="flex items-center gap-4 sm:gap-6">
-              <span className="flex items-center gap-1.5"><FaShieldAlt className="text-[10px]" /> Safe &amp; Ad-Free</span>
-              <span className="hidden sm:flex items-center gap-1.5"><span>🏅</span> Trusted by 10,000+ Families</span>
-              <span className="hidden md:flex items-center gap-1.5"><FaStar className="text-yellow-300 text-[10px]" /> 4.9 / 5 Rating</span>
+              <span className="flex items-center gap-1.5"><FaShieldAlt className="text-[10px]" />{' '}{tr("Safe & Ad-Free")}</span>
+              <span className="hidden sm:flex items-center gap-1.5"><span>🏅</span>{' '}{tr("Trusted by 10,000+ Families")}</span>
+              <span className="hidden md:flex items-center gap-1.5"><FaStar className="text-yellow-300 text-[10px]" />{' '}{tr("4.9 / 5 Rating")}</span>
             </div>
             <div className="flex items-center gap-4">
               <Link href="/cookies" className="flex items-center gap-1.5 py-2 -my-2 !text-white hover:underline">
-                <FaCookieBite className="text-[10px]" /> Cookie settings
+                <FaCookieBite className="text-[10px]" />{' '}{tr("Cookie settings")}
               </Link>
               <button onClick={setIsHowItWorksOpen} className="flex items-center gap-1.5 py-2 -my-2 hover:underline">
-                <FaQuestionCircle className="text-[10px]" /> How It Works
+                <FaQuestionCircle className="text-[10px]" />{' '}{tr("How It Works")}
               </button>
+              <LanguageSwitch onDark className="-my-1" />
             </div>
           </div>
         </div>
@@ -176,11 +181,11 @@ export default function Header({
 
           {/* Desktop links */}
           <nav className="hidden lg:flex items-center gap-1">
-            <Link href="/" className={navLink("/")}>Home</Link>
-            <Link href="/about" className={navLink("/about")}>About</Link>
-            {!user && <Link href="/learning" className={navLink("/learning")}>Curriculum</Link>}
-            <Link href="/pricing" className={navLink("/pricing")}>Pricing</Link>
-            <Link href="/help" className={navLink("/help")}>Help</Link>
+            <Link href="/" className={navLink("/")}>{tr("Home")}</Link>
+            <Link href="/about" className={navLink("/about")}>{tr("About")}</Link>
+            {!user && <Link href="/learning" className={navLink("/learning")}>{tr("Curriculum")}</Link>}
+            <Link href="/pricing" className={navLink("/pricing")}>{tr("Pricing")}</Link>
+            <Link href="/help" className={navLink("/help")}>{tr("Help")}</Link>
           </nav>
 
           {/* Right actions */}
@@ -206,15 +211,15 @@ export default function Header({
                   {isNotificationDropdownOpen && (
                     <div className="absolute inset-x-3 top-full mt-2 sm:left-auto sm:right-0 sm:mt-3 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
                       <div className="px-5 py-3 border-b border-slate-100">
-                        <h3 className="text-sm font-bold text-slate-800">Notifications</h3>
+                        <h3 className="text-sm font-bold text-slate-800">{tr("Notifications")}</h3>
                       </div>
                       <div className="max-h-64 overflow-y-auto">
                         {notifications.length === 0
-                          ? <p className="px-5 py-6 text-center text-xs text-slate-400">You&apos;re all caught up! 🎉</p>
+                          ? <p className="px-5 py-6 text-center text-xs text-slate-400">{tr("You're all caught up! 🎉")}</p>
                           : notifications.map((n) => (
                             <div key={n.id} className="px-5 py-3 hover:bg-slate-50 border-b border-slate-50 last:border-0">
-                              <p className="text-xs font-medium text-slate-700 mb-0.5">{n.message}</p>
-                              <span className="text-[10px] text-slate-400">{new Date(n.timestamp?.toDate()).toLocaleDateString()}</span>
+                              <p className="text-xs font-medium text-slate-700 mb-0.5">{tr(n.message)}</p>
+                              <span className="text-[10px] text-slate-400">{new Date(n.timestamp?.toDate()).toLocaleDateString(dateLocale())}</span>
                             </div>
                           ))
                         }
@@ -227,18 +232,18 @@ export default function Header({
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={toggleDropdown}
-                    aria-label="Account menu"
+                    aria-label={tr("Account menu")}
                     aria-expanded={isDropdownOpen}
                     className="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-2xl hover:bg-slate-50 border border-slate-100 transition-all"
                   >
                     <div className="w-9 h-9 rounded-xl overflow-hidden border-2 border-sky-100">
                       {user.photoURL
-                        ? <Image src={user.photoURL} alt="Avatar" width={36} height={36} className="w-full h-full object-cover" />
+                        ? <Image src={user.photoURL} alt={tr("Avatar")} width={36} height={36} className="w-full h-full object-cover" />
                         : <div className="w-full h-full bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white"><FaUserCircle className="text-xl" /></div>
                       }
                     </div>
                     <span className="hidden lg:block text-xs font-bold text-slate-700 max-w-[80px] truncate">
-                      {user.displayName || "Parent"}
+                      {user.displayName || tr("Parent")}
                     </span>
                     <FaCaretDown className={`text-slate-400 text-[10px] transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
                   </button>
@@ -250,17 +255,17 @@ export default function Header({
                       className="absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50"
                     >
                       <div className="px-4 py-3 border-b border-slate-50 mb-1">
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Signed in as</p>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">{tr("Signed in as")}</p>
                         <p className="text-xs font-bold text-slate-800 truncate">{user.email}</p>
                       </div>
                       <Link href="/dashboard" onClick={toggleDropdown} className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all">
-                        <FontAwesomeIcon icon={faChartBar} className="w-4" /> Dashboard
+                        <FontAwesomeIcon icon={faChartBar} className="w-4" />{' '}{tr("Dashboard")}
                       </Link>
                       <Link href="/profile" onClick={toggleDropdown} className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-                        <FontAwesomeIcon icon={faUser} className="w-4" /> My Profile
+                        <FontAwesomeIcon icon={faUser} className="w-4" />{' '}{tr("My Profile")}
                       </Link>
                       <button onClick={handleLogout} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-all border-t border-slate-50 mt-1">
-                        <FontAwesomeIcon icon={faSignOutAlt} className="w-4" /> Sign Out
+                        <FontAwesomeIcon icon={faSignOutAlt} className="w-4" />{' '}{tr("Sign Out")}
                       </button>
                     </motion.div>
                   )}
@@ -269,13 +274,13 @@ export default function Header({
             ) : (
               <div className="flex items-center gap-2">
                 <Link href="/child-login" className="hidden sm:flex items-center gap-1.5 whitespace-nowrap text-teal-600 font-bold text-xs px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-100 transition-all">
-                  <FaGraduationCap /> Student Login
+                  <FaGraduationCap />{' '}{tr("Student Login")}
                 </Link>
                 <Link href="/login" className="hidden sm:block whitespace-nowrap text-slate-600 font-bold text-sm px-3 xl:px-4 py-2.5 rounded-xl hover:bg-slate-100 transition-all">
-                  Parent Log In
+                  {tr("Parent Log In")}
                 </Link>
                 <Link href="/register" className="bg-gradient-to-r from-sky-500 to-indigo-500 text-white py-2.5 px-3 sm:px-7 whitespace-nowrap rounded-xl font-bold text-sm shadow-md shadow-sky-200/60 hover:-translate-y-0.5 hover:shadow-sky-300/60 active:translate-y-0 transition-all">
-                  Start Free →
+                  {tr("Start Free →")}
                 </Link>
               </div>
             )}
@@ -284,7 +289,7 @@ export default function Header({
             <button
               className="lg:hidden w-11 h-11 bg-slate-100 flex items-center justify-center rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all ml-1"
               onClick={() => setIsMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label={tr("Open menu")}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 7h16M4 12h16M4 17h16" />
@@ -315,7 +320,7 @@ export default function Header({
                 </Link>
                 <button
                   className="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-all"
-                  aria-label="Close menu"
+                  aria-label={tr("Close menu")}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -327,13 +332,13 @@ export default function Header({
               {/* Nav items */}
               <nav className="flex flex-col p-3 gap-1 flex-grow">
                 {[
-                  { href: "/", label: "Home", icon: <FaHome /> },
-                  { href: "/about", label: "About Us", icon: <FaInfoCircle /> },
-                  ...(!user ? [{ href: "/learning", label: "Curriculum", icon: <FaGraduationCap /> }] : []),
-                  { href: "/pricing", label: "Pricing", icon: <FaStar /> },
-                  { href: "/help", label: "Help", icon: <FaQuestionCircle /> },
-                  { href: "/contact", label: "Contact", icon: <FaEnvelope /> },
-                  { href: "/cookies", label: "Cookie settings", icon: <FaCookieBite /> },
+                  { href: "/", label: msg("Home"), icon: <FaHome /> },
+                  { href: "/about", label: msg("About Us"), icon: <FaInfoCircle /> },
+                  ...(!user ? [{ href: "/learning", label: msg("Curriculum"), icon: <FaGraduationCap /> }] : []),
+                  { href: "/pricing", label: msg("Pricing"), icon: <FaStar /> },
+                  { href: "/help", label: msg("Help"), icon: <FaQuestionCircle /> },
+                  { href: "/contact", label: msg("Contact"), icon: <FaEnvelope /> },
+                  { href: "/cookies", label: msg("Cookie settings"), icon: <FaCookieBite /> },
                 ].map(({ href, label, icon }) => (
                   <Link
                     key={href}
@@ -346,7 +351,7 @@ export default function Header({
                     <span className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${pathname === href ? "bg-sky-100 text-sky-500" : "bg-slate-100 text-slate-400"}`}>
                       {icon}
                     </span>
-                    {label}
+                    {tr(label)}
                   </Link>
                 ))}
 
@@ -354,17 +359,17 @@ export default function Header({
                 {user && (
                   <div className="mt-3 pt-3 border-t border-slate-100 space-y-1">
                     <div className="px-4 py-2 mb-1">
-                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-0.5">Signed in as</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-0.5">{tr("Signed in as")}</p>
                       <p className="text-xs font-bold text-slate-700 truncate">{user.displayName || user.email}</p>
                     </div>
                     <Link href="/dashboard" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-sky-100 text-sky-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faChartBar} /></span> Dashboard
+                      <span className="w-9 h-9 rounded-xl bg-sky-100 text-sky-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faChartBar} /></span>{' '}{tr("Dashboard")}
                     </Link>
                     <Link href="/profile" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faUser} /></span> My Profile
+                      <span className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faUser} /></span>{' '}{tr("My Profile")}
                     </Link>
                     <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="flex items-center gap-3.5 w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faSignOutAlt} /></span> Sign Out
+                      <span className="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faSignOutAlt} /></span>{' '}{tr("Sign Out")}
                     </button>
                   </div>
                 )}
@@ -373,13 +378,13 @@ export default function Header({
                 {!user && (
                   <div className="mt-auto pt-4 border-t border-slate-100 space-y-3 px-2">
                     <Link href="/child-login" onClick={() => setIsMenuOpen(false)} className="w-full py-3.5 bg-teal-50 text-teal-700 border border-teal-200 rounded-xl font-bold text-sm hover:bg-teal-100 transition-all flex items-center justify-center gap-2">
-                      <FaGraduationCap /> Student Login
+                      <FaGraduationCap />{' '}{tr("Student Login")}
                     </Link>
                     <Link href="/login" onClick={() => setIsMenuOpen(false)} className="block w-full py-3.5 text-center bg-white text-slate-700 border border-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 transition-all">
-                      Parent Log In
+                      {tr("Parent Log In")}
                     </Link>
                     <Link href="/register" onClick={() => setIsMenuOpen(false)} className="block w-full py-3.5 text-center bg-gradient-to-r from-sky-500 to-indigo-500 text-white rounded-xl font-bold text-sm shadow-md shadow-sky-200/50 transition-all">
-                      Start Free →
+                      {tr("Start Free →")}
                     </Link>
                   </div>
                 )}
