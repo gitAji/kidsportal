@@ -21,7 +21,7 @@ UNITS[1] = {
         M('What helps you know the time?', 'a clock', 'a spoon', 'a sock', 'a leaf'),
         M('When should you pack your school bag?', 'the night before', 'after school starts', 'next month', 'never'),
         M('Why are routines useful?', 'they help us remember', 'they make us late', 'they hide things', 'they stop sleep'),
-        N('School starts at 8. You wake at 7. How many hours before?', 1, 'hour'),
+        N('School starts at 8. You wake at 7. How many hours before?', 1),
         M('A planner is used to', 'list what to do', 'cook rice', 'draw a circle only', 'wash clothes'),
         PAIRS('Match the time to the activity.', 'morning = get dressed', 'noon = eat lunch', 'night = sleep'),
         M('If you are often late, you could', 'get ready earlier', 'wake up later', 'skip breakfast always', 'hide your shoes'),

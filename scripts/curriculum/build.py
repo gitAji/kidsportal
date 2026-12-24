@@ -30,9 +30,19 @@ def M(text, answer, *wrong):
 
 def N(text, answer, unit=''):
     """A number answer; the wrong ones are its near neighbours."""
-    near = [n for n in (answer - 1, answer + 1, answer - 2, answer + 2, answer + 10, answer + 3) if n >= 0 and n != answer]
+    near = [n for n in (answer - 1, answer + 1, answer - 2, answer + 2, answer + 10, answer + 3)
+            if (n >= 0 or answer < 0) and n != answer]
     wrong = shuffle(text, near[:5])[:3]
-    return ('mc', text, f'{answer}{unit}', [f'{w}{unit}' for w in wrong])
+
+    def show(n):
+        # £ goes in front; p and c hug the number; other units take a space.
+        if unit == '£':
+            return f'£{n}'
+        if unit in ('', 'p', 'c') or unit.startswith(' '):
+            return f'{n}{unit}'
+        return f'{n} {unit}'
+
+    return ('mc', text, show(answer), [show(w) for w in wrong])
 
 
 def R(passage, text, answer, *wrong):
