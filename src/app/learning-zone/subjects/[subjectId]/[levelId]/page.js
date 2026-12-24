@@ -1,11 +1,15 @@
 "use client";
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import dbData from '../../../../data/db.json';
+import { loadGrade, findSubject } from '../../../../utils/curriculum';
+import LoadFailed from '../../../../components/child/LoadFailed';
 import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLock, FaPlay, FaRedo, FaBrain } from 'react-icons/fa';
 import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
+import { useSubjectWords } from '../../../../utils/subjectWords';
+import { useEnglishChoice } from '../../../../utils/tamilInEnglish';
+import TamilEnglishToggle from '../../../../components/learn/TamilEnglishToggle';
 import { isBonusLevel, isOldSeedLevel } from '../../../../utils/levels';
 import { useChild } from '../../../../providers/ChildProvider';
 import { loadStats } from '../../../../utils/achievements';
@@ -29,11 +33,16 @@ export default function LevelTasksPage() {
   const [levelData, setLevelData] = useState(null);
   const [childStats, setChildStats] = useState({});
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   const params = useParams();
   const { subjectId, levelId } = params;
   const [shakeTaskId, setShakeTaskId] = useState(null);
   const [showAiPractice, setShowAiPractice] = useState(false);
+  const isTamil = /tamil/i.test(String(subjectId || ''));
+  const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
+  const words = useSubjectWords(isTamil, wantsEnglish);
+  const { say } = words;
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
   const refreshStats = useCallback(() => {
@@ -65,13 +74,21 @@ export default function LevelTasksPage() {
       }
 
       setLoading(true);
+      let gradeData;
+      try {
+        gradeData = await loadGrade(childUser.gradeId);
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
       try {
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const docSnap = await getDoc(docRef);
 
         // An AI bonus or old seed level never replaces a built-in one with the same id.
-        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
-          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        const builtIn = findSubject(gradeData, subjectId)?.levels?.some(l => l.levelId === levelId);
         if (docSnap.exists() && !(builtIn && (isBonusLevel(docSnap.data()) || isOldSeedLevel(docSnap.data())))) {
           setLevelData(docSnap.data());
         } else {
@@ -79,7 +96,6 @@ export default function LevelTasksPage() {
           const cleanSubjectId = subjectId?.toLowerCase().replace(/ /g, '-');
           const cleanLevelId = levelId?.toLowerCase().replace(/ /g, '-');
 
-          const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
           const subject = gradeData?.subjects?.find(s =>
             s.subjectId?.toLowerCase() === cleanSubjectId ||
             s.subjectName?.toLowerCase() === cleanSubjectId
@@ -97,7 +113,6 @@ export default function LevelTasksPage() {
         const cleanSubjectId = subjectId?.toLowerCase().replace(/ /g, '-');
         const cleanLevelId = levelId?.toLowerCase().replace(/ /g, '-');
 
-        const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
         const subject = gradeData?.subjects?.find(s =>
           s.subjectId?.toLowerCase() === cleanSubjectId ||
           s.subjectName?.toLowerCase() === cleanSubjectId
@@ -150,12 +165,14 @@ export default function LevelTasksPage() {
   }, [levelData, childStats, isLessonDone]);
 
   if (loading) return <PathSkeleton label="Getting your tasks ready…" />;
+  if (loadFailed) return <LoadFailed />;
   if (!levelData) return <div className="text-center p-10 font-bold text-2xl text-gray-600">Level not found.</div>;
 
   const theme = getSubjectTheme(subjectId);
   const tasks = levelData.tasks || [];
   const completedIds = childStats?.completedTasks_list || [];
-  const levelTitle = levelData.levelName?.includes(':') ? levelData.levelName.split(':')[1].trim() : levelData.levelName;
+  const levelName = words.levelName(levelData);
+  const levelTitle = levelName?.includes(':') ? levelName.split(':')[1].trim() : levelName;
 
   const openTask = (task, locked) => {
     if (locked) {
@@ -172,11 +189,11 @@ export default function LevelTasksPage() {
 
       <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
         <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
-        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[theme.label, levelData.levelName?.includes(':') && levelData.levelName.split(':')[0]].filter(Boolean).join(' · ')}</p>
+        <p className="font-black uppercase tracking-widest text-xs text-white/80">{[theme.label, levelName?.includes(':') && levelName.split(':')[0]].filter(Boolean).join(' · ')}</p>
         <h1 className="text-3xl font-black leading-tight mt-1">{levelTitle}</h1>
         {levelData.xpReward > 0 && !allTasksDone && (
           <p className="inline-flex items-center gap-2 mt-3 rounded-full bg-white/20 px-4 py-1 font-black text-sm">
-            <FaStar className="text-yellow-300" /> Finish to earn {levelData.xpReward} XP
+            <FaStar className="text-yellow-300" /> {say('Finish to earn {n} XP', { n: levelData.xpReward })}
           </p>
         )}
         {tasks.length > 0 && (
@@ -189,14 +206,20 @@ export default function LevelTasksPage() {
         )}
       </motion.header>
 
+      {isTamil && (
+        <div className="mt-3 flex justify-end">
+          <TamilEnglishToggle english={wantsEnglish} onChange={setWantsEnglish} translation={{}} />
+        </div>
+      )}
+
       {allTasksDone && (
         <motion.section initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
           <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
-          <h2 className="text-2xl font-black text-emerald-900">Level complete!</h2>
-          <p className="font-bold text-emerald-700 mb-4">The next level is now unlocked.</p>
+          <h2 className="text-2xl font-black text-emerald-900">{say('Level complete!')}</h2>
+          <p className="font-bold text-emerald-700 mb-4">{say('The next level is now unlocked.')}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <PlayButton onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}>Next level</PlayButton>
-            <PlayButton tone="plain" onClick={() => setShowAiPractice(true)}><FaBrain /> AI practice round</PlayButton>
+            <PlayButton onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}>{say('Next level')}</PlayButton>
+            <PlayButton tone="plain" onClick={() => setShowAiPractice(true)}><FaBrain /> {say('AI practice round')}</PlayButton>
           </div>
         </motion.section>
       )}
@@ -240,12 +263,12 @@ export default function LevelTasksPage() {
               >
                 <span className="flex-1 min-w-0">
                   <span className={`block font-black uppercase tracking-widest text-[11px] ${isLocked ? 'text-slate-400' : theme.text}`}>
-                    Step {index + 1} · {step.label}{isDone ? ` · ${step.done}!` : ''}
+                    {say('Step {n}', { n: index + 1 })} · {say(step.label)}{isDone ? ` · ${say(step.done)}!` : ''}
                   </span>
                   <span className={`block font-black text-lg leading-snug break-words ${isLocked ? 'text-slate-400' : 'text-slate-800'}`}>
-                    {cleanLabel(task.taskName) || task.taskName}
+                    {cleanLabel(words.taskName(task)) || task.taskName}
                   </span>
-                  {isLocked && <span className="block text-sm font-bold text-slate-400">Finish the lesson first</span>}
+                  {isLocked && <span className="block text-sm font-bold text-slate-400">{say('Finish the lesson first')}</span>}
                 </span>
                 {!isLocked && (
                   <span className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${isNext ? `${theme.solid} text-white` : `${theme.soft} ${theme.text}`}`}>

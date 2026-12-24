@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaTimesCircle } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { gameWords } from '@/app/utils/tamilGameWords';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -21,7 +22,8 @@ function speak(text, lang) {
 // an explanation of why, tapping a wrong one nudges to try again —
 // practising the actual judgement call a "what should you do if..."
 // lesson is after, instead of reading a paragraph that states the rule.
-export default function ScenarioPicker({ rounds, lang, onComplete }) {
+export default function ScenarioPicker({ rounds, lang, english, onComplete }) {
+  const { say, show } = gameWords(lang, english);
   const ROUNDS = useMemo(() => (rounds && rounds.length > 0 ? rounds : [
     { situation: 'A stranger offers you sweets and asks you to get in their car.', options: ['Get in the car', 'Say no and find a trusted adult', 'Take the sweets first'], correctIndex: 1, why: "It's never safe to go anywhere with a stranger, even if they offer something nice." },
   ]), [rounds]);
@@ -37,16 +39,16 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
     setChosen(i);
     if (i === round.correctIndex) {
       setStatus('correct');
-      speak(round.why || round.options[i], lang);
+      speak(show(round.why || round.options[i]), lang);
     } else {
       setStatus('wrong');
-      speak("That's not the safest choice — try again!", lang);
+      speak(say("That's not the safest choice — try again!"), lang);
       setTimeout(() => { setStatus('idle'); setChosen(null); }, 800);
     }
   }, [status, round, lang]);
 
   const next = () => { setIndex((i) => i + 1); setChosen(null); setStatus('idle'); };
-  const replay = () => speak(round.why || round.options[round.correctIndex], lang);
+  const replay = () => speak(show(round.why || round.options[round.correctIndex]), lang);
 
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 flex flex-col items-center">
@@ -57,7 +59,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
       </div>
 
       <div className="w-full max-w-md bg-slate-50 border-2 border-slate-100 rounded-3xl px-6 py-5 mb-5 text-center">
-        <p className="font-bold text-slate-800 leading-snug">{round.situation}</p>
+        <p className="font-bold text-slate-800 leading-snug">{show(round.situation)}</p>
       </div>
 
       <div className="w-full max-w-md flex flex-col gap-2.5 mb-4">
@@ -81,7 +83,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
             >
               {isRight && <FaCheckCircle className="flex-shrink-0" />}
               {isWrong && <FaTimesCircle className="flex-shrink-0" />}
-              {opt}
+              {show(opt)}
             </motion.button>
           );
         })}
@@ -89,7 +91,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
 
       {status === 'correct' && (
         <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md text-center mb-2">
-          <p className="text-sm font-bold text-emerald-600 mb-2">{round.why}</p>
+          <p className="text-sm font-bold text-emerald-600 mb-2">{show(round.why)}</p>
           <button onClick={replay} aria-label="Listen" className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
             <FaVolumeUp className="text-xs" />
           </button>
@@ -102,7 +104,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
             onClick={isLast ? onComplete : next}
             data-guide={`chosen-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {isLast ? 'Done!' : 'Next Round'} <FaArrowRight className="text-xs" />
+            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

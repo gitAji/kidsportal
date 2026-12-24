@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from 'react';
 import { mergeLevels } from '@/app/utils/levels';
-import dbData from '../data/db.json';
+import { loadGrade, findSubject } from '../utils/curriculum';
 import { collection, doc, getDocs, query, where, serverTimestamp, collectionGroup } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import { FaArrowLeft, FaCopy, FaLightbulb, FaPlus, FaSave, FaTimes, FaTrash } from 'react-icons/fa';
@@ -192,15 +192,18 @@ function TeacherAdminPageContent() {
             let data = snap.docs.map(doc => ({ ...doc.data(), _docId: doc.id }));
 
             // The same list children see: the built-in levels plus anything saved.
-            const builtIn = dbData.grades.find(g => g.gradeId === selectedGrade)?.subjects?.find(s => s.subjectId === fullSubjectId);
+            const builtIn = findSubject(await loadGrade(selectedGrade), fullSubjectId);
             const sorted = mergeLevels(builtIn?.levels, data);
             setLevels(sorted);
             setSavedSnapshot(JSON.stringify(sorted));
         } catch (e) {
             console.error("Firestore sync failed, falling back to local:", e);
             // Fallback to local data on permission error or network failure
-            const gData = dbData.grades.find(g => g.gradeId === selectedGrade);
-            const sub = gData?.subjects?.find(s => s.subjectId === fullSubjectId);
+            const gData = await loadGrade(selectedGrade).catch(() => {
+                alert("The lessons did not load. Check your internet and try again.");
+                return null;
+            });
+            const sub = findSubject(gData, fullSubjectId);
             if (sub?.levels) {
                 const sorted = [...sub.levels].sort(byPosition);
                 setLevels(sorted);
@@ -407,11 +410,17 @@ function TeacherAdminPageContent() {
         setExpandedLevel(null);
     };
 
-    const seedFromLocal = () => {
+    const seedFromLocal = async () => {
         if (levels.length && !confirm("Replace the lessons on this screen with our ready-made ones? Nothing changes for children until you press Save.")) return;
         const fullSubjectId = getFullSubjectId();
-        const gData = dbData.grades.find(g => g.gradeId === selectedGrade);
-        const sub = gData?.subjects?.find(s => s.subjectId === fullSubjectId);
+        let gData;
+        try {
+            gData = await loadGrade(selectedGrade);
+        } catch {
+            alert("The lessons did not load. Check your internet and try again.");
+            return;
+        }
+        const sub = findSubject(gData, fullSubjectId);
         if (sub?.levels) {
             // Saved lessons that the ready-made set does not include are removed on Save.
             const kept = new Set(sub.levels.map((l) => l.levelId));

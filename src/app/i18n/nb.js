@@ -811,7 +811,7 @@ const nb = {
     "“I can write a Python program that asks questions.”": "«Jeg kan skrive et Python-program som stiller spørsmål.»",
     "Pathfinders": "Stifinnere",
     "Ages 14-17 · 20-30 min lessons": "14–17 år · leksjoner på 20–30 min",
-    "Analysis and exam readiness (IGCSE / O-Level standard)": "Analyse og eksamensforberedelse (nivå som IGCSE / O-Level)",
+    "Analysis and exam readiness (senior exam standard)": "Analyse og eksamensforberedelse (nivå for avsluttende eksamen)",
     "“I can write a well-argued essay under time limits.”": "«Jeg kan skrive et godt begrunnet essay på tid.»",
     "Locked": "Låst",
     "Not started yet.": "Ikke påbegynt ennå.",

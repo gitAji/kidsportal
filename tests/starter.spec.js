@@ -64,6 +64,60 @@ test('a pre-school child is shown where to tap, traces letters and matches pictu
     await expect(page.getByRole('button', { name: /back to/i })).toBeVisible();
 });
 
+// Pre-school science: find the thing asked for, then sort things into two baskets.
+test('a pre-school child finds a stone and sorts things into hard and soft', async ({ page, context }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await signIn(context, 'grade-0', { lessonsCompleted: 5 });
+    const science = db.grades.find((g) => g.gradeId === 'grade-0').subjects.find((s) => s.subjectId === 'science-0');
+    const stones = science.levels[1];
+    await page.goto(`/learning-zone/subjects/science-0/${stones.levelId}/${stones.tasks[0].taskId}`);
+    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    const next = page.getByRole('button', { name: 'Next', exact: true });
+    const ask = page.getByRole('heading', { name: 'Tap the stone.' });
+    while (!(await ask.isVisible())) {
+        await next.click();
+        await page.waitForTimeout(400);
+    }
+
+    await page.locator('button[data-word="the leaf"]').click();
+    await expect(page.getByText('That is the leaf.')).toBeVisible();
+    await page.locator('button[data-word="the stone"]').click();
+    await next.click();
+    await page.locator('button[data-word="the leaf"]').click();
+    await next.click();
+
+    const thing = page.getByTestId('sort-thing');
+    for (let n = 0; n < 6; n++) {
+        const bin = await thing.getAttribute('data-bin');
+        await page.locator(`button[data-bin="${bin}"]:not([data-testid])`).click();
+        await page.waitForTimeout(300);
+    }
+    await expect(page.getByText('Well done!')).toBeVisible();
+    await next.click();
+    await expect(page.getByRole('button', { name: /back to/i })).toBeVisible();
+});
+
+test('the hand points a new child to the thing to find', async ({ page, context }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await signIn(context, 'grade-0');
+    const science = db.grades.find((g) => g.gradeId === 'grade-0').subjects.find((s) => s.subjectId === 'science-0');
+    const stones = science.levels[1];
+    await page.goto(`/learning-zone/subjects/science-0/${stones.levelId}/${stones.tasks[0].taskId}`);
+    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    const ask = page.getByRole('heading', { name: 'Tap the stone.' });
+    while (!(await ask.isVisible())) {
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await page.waitForTimeout(400);
+    }
+
+    const stone = page.locator('button[data-word="the stone"]');
+    await expect(stone).toHaveAttribute('data-guide', 'find-the stone');
+    const hand = page.getByTestId('guide-hand');
+    await expect(hand).toBeVisible({ timeout: 10_000 });
+    const [at, target] = [await hand.boundingBox(), await stone.boundingBox()];
+    expect(Math.abs(at.x + at.width / 2 - (target.x + target.width / 2))).toBeLessThan(target.width / 2);
+});
+
 test('a single line does not count as tracing a letter', async ({ page, context }) => {
     await signIn(context, 'grade-0');
     await page.goto(url);
@@ -126,7 +180,7 @@ test('the Listen button of every lesson card is above the bottom bar of a small 
     await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
     const listen = page.locator('main button', { hasText: 'Listen' });
     for (let n = 1; n <= 3; n++) {
-        await expect(page.getByText(`${n} / 3`, { exact: false })).toBeVisible();
+        await expect(page.getByText(new RegExp(`\\b${n} / \\d+`))).toBeVisible();
         await expect(listen).toHaveCount(1);
         await expect(listen).toBeInViewport({ ratio: 1 });
         await page.locator('footer button').last().click();
