@@ -23,4 +23,4 @@ Nothing here has been checked by a teacher.
 ## Follow-up
 
 - Tamil Grades 4 to 9: the new lessons are shorter than the originals they replaced (mainly levels 1 to 10). Add the missing detail in Tamil and English, one grade at a time. Grade 10 is done.
-- Grades 4 to 10, English, Maths, Science, Computer Science and Coding: many advanced-level lessons are under 100 words. Extend them with more detail and a worked example, as the MORE block in scripts/curriculum/grade10_science.py does. Done: Grades 4 to 8, and Grade 10 Science, Computer Science and Coding.
+- Grades 4 to 10, English, Maths, Science, Computer Science and Coding: many advanced-level lessons are under 100 words. Extend them with more detail and a worked example, as the MORE block in scripts/curriculum/grade10_science.py does. Done: Grades 4 to 9, and Grade 10 Science, Computer Science and Coding.
