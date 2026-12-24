@@ -93093,13 +93093,13 @@
             },
             {
               "levelId": "english-3-level-13",
-              "levelName": "Year 3 and 4 Spellings",
+              "levelName": "Tricky Spellings",
               "isLocked": false,
               "moduleName": "Module 3: Word Building",
               "tasks": [
                 {
                   "taskId": "english-3-level-13-lesson",
-                  "taskName": "Lesson: Year 3 and 4 Spellings",
+                  "taskName": "Lesson: Tricky Spellings",
                   "type": "lesson",
                   "content": "Some words do not follow the usual spelling patterns. Look at the word, say it, cover it, write it and then check it. Splitting a word into parts helps, like dif-fer-ent. Learn a few words each week.",
                   "checks": [
@@ -174230,7 +174230,7 @@
                   "taskId": "english-5-level-8-lesson",
                   "taskName": "Lesson: SPaG Review",
                   "type": "lesson",
-                  "content": "This unit reviews the statutory Year 6 grammar and punctuation requirements: using the passive and subjunctive appropriately, punctuating bullet points and speech correctly, and using semicolons, colons and dashes to signal a range of relationships between clauses. It also revises expanded noun phrases, relative clauses, and the correct use of commas to clarify meaning, such as separating a subordinate clause from the main clause. Confident, accurate use of these features across a whole piece of writing is expected by the end of primary school.\n\nNow the key points to remember.\n\nSPaG stands for spelling, punctuation and grammar. A sentence needs a subject and a verb. The verb must agree with the subject. Apostrophes show belonging or missing letters. The word its shows belonging without an apostrophe. The word their also shows belonging. Proofread slowly after writing. Reading aloud helps to catch errors.",
+                  "content": "This unit reviews key grammar and punctuation skills: using the passive and subjunctive appropriately, punctuating bullet points and speech correctly, and using semicolons, colons and dashes to signal a range of relationships between clauses. It also revises expanded noun phrases, relative clauses, and the correct use of commas to clarify meaning, such as separating a subordinate clause from the main clause. Confident, accurate use of these features across a whole piece of writing is expected by the end of primary school.\n\nNow the key points to remember.\n\nSPaG stands for spelling, punctuation and grammar. A sentence needs a subject and a verb. The verb must agree with the subject. Apostrophes show belonging or missing letters. The word its shows belonging without an apostrophe. The word their also shows belonging. Proofread slowly after writing. Reading aloud helps to catch errors.",
                   "questions": [],
                   "checks": [
                     {
@@ -184706,7 +184706,7 @@
                   "taskId": "math-5-level-10-lesson",
                   "taskName": "Lesson: Reasoning Papers",
                   "type": "lesson",
-                  "content": "SATs-style reasoning questions combine several steps, so read them carefully, decide which operations you need, and check your final answer makes sense. For example: 'A shop sells pens in packs of 6 for £2.40 - what is the cost of one pen?' Divide £2.40 by 6 to get £0.40 per pen. Working through problems in small, clear steps helps avoid mistakes.\n\nNow the key points to remember.\n\nReasoning means explaining why an answer is right. Read the whole question first. Look for a pattern or a rule. Try a small case to test an idea. One counter-example shows a rule is false. Draw a diagram if it helps. Show each step of your working. Check the answer against the question.",
+                  "content": "Exam-style reasoning questions combine several steps, so read them carefully, decide which operations you need, and check your final answer makes sense. For example: 'A shop sells pens in packs of 6 for £2.40 - what is the cost of one pen?' Divide £2.40 by 6 to get £0.40 per pen. Working through problems in small, clear steps helps avoid mistakes.\n\nNow the key points to remember.\n\nReasoning means explaining why an answer is right. Read the whole question first. Look for a pattern or a rule. Try a small case to test an idea. One counter-example shows a rule is false. Draw a diagram if it helps. Show each step of your working. Check the answer against the question.",
                   "questions": [],
                   "checks": [
                     {
@@ -190843,7 +190843,7 @@
                   "taskId": "science-5-level-9-lesson",
                   "taskName": "Lesson: Science Reasoning",
                   "type": "lesson",
-                  "content": "Science reasoning questions test how well you can apply scientific knowledge to new situations, interpret data from tables and graphs, and explain your thinking using evidence. This often involves reading a short passage or looking at results, then answering questions that ask you to identify patterns, make comparisons, or explain why something happened using the correct scientific vocabulary. Practising these skills, similar to those used in KS2 SATs, helps you show not just what you know, but how well you can think and reason like a scientist.\n\nNow the key points to remember.\n\nScience reasoning means using evidence. First describe what you observe. Then explain why it happens. Use correct scientific words. Link cause and effect with because. Compare with what you already know. Check whether another explanation fits. Make your claim only as strong as the evidence.",
+                  "content": "Science reasoning questions test how well you can apply scientific knowledge to new situations, interpret data from tables and graphs, and explain your thinking using evidence. This often involves reading a short passage or looking at results, then answering questions that ask you to identify patterns, make comparisons, or explain why something happened using the correct scientific vocabulary. Practising these skills, like those used in science exams, helps you show not just what you know, but how well you can think and reason like a scientist.\n\nNow the key points to remember.\n\nScience reasoning means using evidence. First describe what you observe. Then explain why it happens. Use correct scientific words. Link cause and effect with because. Compare with what you already know. Check whether another explanation fits. Make your claim only as strong as the evidence.",
                   "questions": [],
                   "checks": [
                     {
@@ -201693,7 +201693,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-5-level-10",
@@ -201982,7 +201982,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-5-level-11",
@@ -241145,7 +241145,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-6-level-10",
@@ -241428,7 +241428,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-6-level-11",
@@ -280818,7 +280818,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-7-level-10",
@@ -281096,7 +281096,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-7-level-11",
@@ -303445,14 +303445,14 @@
             },
             {
               "levelId": "math-8-level-10",
-              "levelName": "GCSE Foundations Review",
+              "levelName": "Exam Foundations Review",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "math-8-level-10-lesson",
-                  "taskName": "Lesson: GCSE Foundations Review",
+                  "taskName": "Lesson: Exam Foundations Review",
                   "type": "lesson",
-                  "content": "This unit consolidates key GCSE foundation skills across number, algebra and geometry as final preparation before starting the GCSE course. For example, a mixed problem might combine percentages and equations: 'Solve 4x - 9 = 15' gives x = 6, while 'Find 35% of 220' gives 77 - both are core skills that come up throughout the GCSE syllabus.\n\nNow the key points to remember.\n\nThis review mixes number, algebra, geometry and data. Read each question carefully. Write down the values you are given. Choose the method or formula. Show each step of working. Keep full accuracy until the end. Round only the final answer. Check that the result is sensible.",
+                  "content": "This unit consolidates key foundation skills across number, algebra and geometry as final preparation before starting senior study. For example, a mixed problem might combine percentages and equations: 'Solve 4x - 9 = 15' gives x = 6, while 'Find 35% of 220' gives 77 - both are core skills that come up throughout senior study.\n\nNow the key points to remember.\n\nThis review mixes number, algebra, geometry and data. Read each question carefully. Write down the values you are given. Choose the method or formula. Show each step of working. Keep full accuracy until the end. Round only the final answer. Check that the result is sensible.",
                   "questions": [],
                   "checks": [
                     {
@@ -309890,14 +309890,14 @@
             },
             {
               "levelId": "science-8-level-10",
-              "levelName": "GCSE Foundations",
+              "levelName": "Exam Foundations",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-8-level-10-lesson",
-                  "taskName": "Lesson: GCSE Foundations",
+                  "taskName": "Lesson: Exam Foundations",
                   "type": "lesson",
-                  "content": "GCSE science builds on the working scientifically skills used throughout biology, chemistry and physics, including planning valid investigations, using apparatus accurately and safely, and analysing and evaluating data using mathematical skills such as calculating means, identifying anomalies and understanding significant figures. Understanding and correctly using scientific units, standard form for very large or small numbers, and rearranging simple equations are essential mathematical foundations that are tested across all three science disciplines. Being able to interpret graphs and tables of results, and to explain conclusions using specific scientific vocabulary and evidence, links directly to the required practicals and exam-style questions that are common to biology, chemistry and physics at GCSE.\n\nNow the key points to remember.\n\nA fair test changes one variable and measures another. The variable you change is the independent variable. The variable you measure is the dependent variable. Control variables are kept the same. For the mean of 12, 14 and 16, add them and divide by 3 to get 14. An anomaly is a result that does not fit the pattern. Repeating readings helps you find anomalies and improves the mean. Standard form writes 45000 as 4.5 times 10 to the power 4.",
+                  "content": "Science at this stage builds on the working scientifically skills used throughout biology, chemistry and physics, including planning valid investigations, using apparatus accurately and safely, and analysing and evaluating data using mathematical skills such as calculating means, identifying anomalies and understanding significant figures. Understanding and correctly using scientific units, standard form for very large or small numbers, and rearranging simple equations are essential mathematical foundations that are tested across all three science disciplines. Being able to interpret graphs and tables of results, and to explain conclusions using specific scientific vocabulary and evidence, links directly to the required practicals and exam-style questions that are common to biology, chemistry and physics at senior level.\n\nNow the key points to remember.\n\nA fair test changes one variable and measures another. The variable you change is the independent variable. The variable you measure is the dependent variable. Control variables are kept the same. For the mean of 12, 14 and 16, add them and divide by 3 to get 14. An anomaly is a result that does not fit the pattern. Repeating readings helps you find anomalies and improves the mean. Standard form writes 45000 as 4.5 times 10 to the power 4.",
                   "questions": [],
                   "checks": [
                     {
@@ -320506,18 +320506,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-8-level-10",
-              "levelName": "GCSE Readiness: Computational Thinking Review",
+              "levelName": "Exam Readiness: Computational Thinking Review",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-8-level-10-lesson",
-                  "taskName": "Lesson: GCSE Readiness: Computational Thinking Review",
+                  "taskName": "Lesson: Exam Readiness: Computational Thinking Review",
                   "type": "lesson",
-                  "content": "This final unit of Key Stage 3 draws together everything studied across secondary computing so far, since GCSE Computer Science builds directly on these foundations rather than starting from nothing. Computational thinking skills, decomposition, pattern recognition, abstraction and algorithm design, remain the starting point for tackling any new problem, whether it involves writing a program, designing a database, or explaining how a network works. Programming skills, from variables, selection and loops through to functions, lists and file handling in Python, form the practical core of the subject, and being able to trace code confidently, predicting exactly what a program will output line by line, is a skill examiners test directly and repeatedly. Data representation, covering binary, hexadecimal, and how text, images and sound are stored, connects directly to understanding file sizes and compression, both of which come up again at GCSE in more mathematical depth. Computer systems knowledge, including the fetch-decode-execute cycle, memory, storage and operating systems, explains why some computers perform better than others and how hardware and software depend on each other to function. Networking and cyber security knowledge, from packets and protocols through to malware and social engineering, reflects genuinely important real-world skills as more of everyday life moves online. Finally, understanding legal, ethical and environmental issues, alongside databases and SQL, shows that computing is not only a technical subject but one with real consequences for people and the planet. Reviewing these topics together, rather than as separate isolated units, and practising exam-style questions that combine ideas from more than one area, is the best possible preparation for the greater depth and increased precision expected at GCSE.\n\nNow the key points to remember.\n\nComputational thinking helps you solve problems a computer can carry out. Decomposition breaks a big problem into smaller parts. Pattern recognition spots what the parts have in common. Abstraction keeps the important details and ignores the rest. An algorithm sets out the steps in order. A flowchart uses a diamond for a decision. Test a program with normal, boundary and invalid data. For marks from 0 to 100, test 50, then 0 and 100, then 101.",
+                  "content": "This final unit of the stage draws together everything studied across secondary computing so far, since senior Computer Science builds directly on these foundations rather than starting from nothing. Computational thinking skills, decomposition, pattern recognition, abstraction and algorithm design, remain the starting point for tackling any new problem, whether it involves writing a program, designing a database, or explaining how a network works. Programming skills, from variables, selection and loops through to functions, lists and file handling in Python, form the practical core of the subject, and being able to trace code confidently, predicting exactly what a program will output line by line, is a skill examiners test directly and repeatedly. Data representation, covering binary, hexadecimal, and how text, images and sound are stored, connects directly to understanding file sizes and compression, both of which come up again at senior level in more mathematical depth. Computer systems knowledge, including the fetch-decode-execute cycle, memory, storage and operating systems, explains why some computers perform better than others and how hardware and software depend on each other to function. Networking and cyber security knowledge, from packets and protocols through to malware and social engineering, reflects genuinely important real-world skills as more of everyday life moves online. Finally, understanding legal, ethical and environmental issues, alongside databases and SQL, shows that computing is not only a technical subject but one with real consequences for people and the planet. Reviewing these topics together, rather than as separate isolated units, and practising exam-style questions that combine ideas from more than one area, is the best possible preparation for the greater depth and increased precision expected at senior level.\n\nNow the key points to remember.\n\nComputational thinking helps you solve problems a computer can carry out. Decomposition breaks a big problem into smaller parts. Pattern recognition spots what the parts have in common. Abstraction keeps the important details and ignores the rest. An algorithm sets out the steps in order. A flowchart uses a diamond for a decision. Test a program with normal, boundary and invalid data. For marks from 0 to 100, test 50, then 0 and 100, then 101.",
                   "questions": [],
                   "checks": [
                     {
@@ -320674,13 +320674,13 @@
                   "questions": [
                     {
                       "questionId": "computerscience-8-level-10-exam-q2",
-                      "questionText": "Explain why reviewing topics together, rather than as separate isolated units, is good preparation for GCSE.",
-                      "correctAnswer": "GCSE exam questions often combine ideas from more than one area, so being able to connect topics matters as much as knowing each one separately",
+                      "questionText": "Explain why reviewing topics together, rather than as separate isolated units, is good preparation for senior study.",
+                      "correctAnswer": "Exam questions often combine ideas from more than one area, so being able to connect topics matters as much as knowing each one separately",
                       "type": "identification"
                     },
                     {
                       "questionId": "computerscience-8-level-10-exam-q4",
-                      "questionText": "Give one example of a programming construct that forms part of the practical core of GCSE Computer Science.",
+                      "questionText": "Give one example of a programming construct that forms part of the practical core of senior Computer Science.",
                       "correctAnswer": "Any valid construct, such as variables, selection (if/elif/else), loops, functions, or lists",
                       "type": "identification"
                     },
@@ -320783,7 +320783,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 4: Cyber Security & GCSE Readiness"
+              "moduleName": "Module 4: Cyber Security & Exam Readiness"
             },
             {
               "levelId": "computerscience-8-level-11",
@@ -330643,7 +330643,7 @@
                   "taskId": "english-9-level-1-lesson",
                   "taskName": "Lesson: Non-Fiction Reading & Viewpoint Analysis",
                   "type": "lesson",
-                  "content": "GCSE English Language Paper 2 asks you to read non-fiction texts, such as articles, letters, speeches, biographies and travel writing, and work out what the writer thinks and how they get their point across. Start by separating explicit information, facts stated directly, from implicit information, ideas the writer suggests without saying them outright. A writer's viewpoint is their overall attitude or opinion on a subject, and you find it by looking closely at word choices. Positive or negative connotations reveal bias: describing a decision as bold and visionary shows approval, while calling it reckless shows criticism. Tone is the writer's attitude expressed through style, and it might be angry, nostalgic, ironic, humorous or urgent. Look for patterns of language across the whole text rather than judging from a single sentence. When you compare two non-fiction texts, focus on both what each writer's viewpoint is and how they present it differently. One writer might use personal anecdotes to build sympathy, while another uses statistics to sound authoritative. Always support your points with a short, well-chosen quotation and explain the effect of specific words or phrases, rather than simply retelling what the text says. Examiners reward analysis of method over summary of content, so keep asking yourself: what has the writer done here, and why might they have done it? Practise annotating texts by underlining strong or unusual words and jotting a one-word note on the effect each creates.",
+                  "content": "A non-fiction reading paper asks you to read non-fiction texts, such as articles, letters, speeches, biographies and travel writing, and work out what the writer thinks and how they get their point across. Start by separating explicit information, facts stated directly, from implicit information, ideas the writer suggests without saying them outright. A writer's viewpoint is their overall attitude or opinion on a subject, and you find it by looking closely at word choices. Positive or negative connotations reveal bias: describing a decision as bold and visionary shows approval, while calling it reckless shows criticism. Tone is the writer's attitude expressed through style, and it might be angry, nostalgic, ironic, humorous or urgent. Look for patterns of language across the whole text rather than judging from a single sentence. When you compare two non-fiction texts, focus on both what each writer's viewpoint is and how they present it differently. One writer might use personal anecdotes to build sympathy, while another uses statistics to sound authoritative. Always support your points with a short, well-chosen quotation and explain the effect of specific words or phrases, rather than simply retelling what the text says. Examiners reward analysis of method over summary of content, so keep asking yourself: what has the writer done here, and why might they have done it? Practise annotating texts by underlining strong or unusual words and jotting a one-word note on the effect each creates.",
                   "questions": []
                 },
                 {
@@ -330743,7 +330743,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 1: GCSE Reading: Non-Fiction & Fiction"
+              "moduleName": "Module 1: Reading: Non-Fiction & Fiction"
             },
             {
               "levelId": "english-9-level-2",
@@ -330854,7 +330854,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 1: GCSE Reading: Non-Fiction & Fiction"
+              "moduleName": "Module 1: Reading: Non-Fiction & Fiction"
             },
             {
               "levelId": "english-9-level-3",
@@ -330968,7 +330968,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-9-level-4",
@@ -331082,7 +331082,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-9-level-5",
@@ -331093,7 +331093,7 @@
                   "taskId": "english-9-level-5-lesson",
                   "taskName": "Lesson: Poetry Anthology: Love and Relationships",
                   "type": "lesson",
-                  "content": "In GCSE English Literature, one cluster of poems in the anthology explores love and relationships, covering romantic love, love within families, loss, and the passage of time within a relationship. When studying these poems, do not memorise the text word for word; instead, understand each poem's central ideas, its form and structure, and a small bank of key quotations you can adapt for different questions. Explore how poets present love through imagery: nature imagery might suggest that love is powerful and natural, while imagery of light and warmth can suggest comfort and joy, whereas imagery of storms or darkness can suggest conflict or danger within a relationship. Consider form: a sonnet's traditional structure, often associated with romantic love, might be used conventionally or subverted to comment on a relationship's difficulty. Look at structural choices too, such as a regular rhyme scheme suggesting harmony, or a broken, irregular rhythm suggesting a relationship under strain. When comparing two poems from this cluster, always compare both similarities and differences in how love or relationships are presented, and in the methods each poet uses to present them. Useful comparison words include \"similarly\", \"in contrast\", and \"whereas\". Context can matter too: a poem written in a different historical period might present ideas about marriage, gender roles or family very differently from a modern poem. Build a personal response supported by evidence, since examiners value genuine interpretation over a rehearsed, generic answer.",
+                  "content": "In English Literature, one cluster of poems in the anthology explores love and relationships, covering romantic love, love within families, loss, and the passage of time within a relationship. When studying these poems, do not memorise the text word for word; instead, understand each poem's central ideas, its form and structure, and a small bank of key quotations you can adapt for different questions. Explore how poets present love through imagery: nature imagery might suggest that love is powerful and natural, while imagery of light and warmth can suggest comfort and joy, whereas imagery of storms or darkness can suggest conflict or danger within a relationship. Consider form: a sonnet's traditional structure, often associated with romantic love, might be used conventionally or subverted to comment on a relationship's difficulty. Look at structural choices too, such as a regular rhyme scheme suggesting harmony, or a broken, irregular rhythm suggesting a relationship under strain. When comparing two poems from this cluster, always compare both similarities and differences in how love or relationships are presented, and in the methods each poet uses to present them. Useful comparison words include \"similarly\", \"in contrast\", and \"whereas\". Context can matter too: a poem written in a different historical period might present ideas about marriage, gender roles or family very differently from a modern poem. Build a personal response supported by evidence, since examiners value genuine interpretation over a rehearsed, generic answer.",
                   "questions": []
                 },
                 {
@@ -331199,7 +331199,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-9-level-6",
@@ -331210,7 +331210,7 @@
                   "taskId": "english-9-level-6-lesson",
                   "taskName": "Lesson: Studying a Prose Text: Themes & Character",
                   "type": "lesson",
-                  "content": "For your GCSE prose set text, whether a nineteenth-century novel such as \"A Christmas Carol\" or \"Jekyll and Hyde\", or a modern novel, you need a secure understanding of its main themes and how characters are used to explore them. A theme is a central idea the writer explores throughout the text, such as redemption, isolation, ambition, or the tension between good and evil. Characters are not just individuals with a story; they are often built by the writer to represent or embody these themes. When analysing character, avoid simply describing personality traits; instead, explore how the writer presents the character through their actions, speech, appearance and how other characters react to them, and connect this to the text's wider themes and the writer's purpose. Track how a character develops or changes across the novel, since character transformation is often central to a text's meaning, such as a character moving from selfishness towards compassion. Pay close attention to how a writer introduces a key character, since first impressions are carefully constructed and often foreshadow later events. When answering an essay question, always begin with a clear point that directly answers the question, support it with a well-chosen quotation, and then analyse the writer's specific language choices and their effect, before linking your point back to a theme and, where relevant, the writer's intentions or the text's context. Build a revision grid mapping each major character to their key quotations, moments and thematic significance so you can retrieve this information quickly under exam conditions.",
+                  "content": "For your prose set text, whether a nineteenth-century novel such as \"A Christmas Carol\" or \"Jekyll and Hyde\", or a modern novel, you need a secure understanding of its main themes and how characters are used to explore them. A theme is a central idea the writer explores throughout the text, such as redemption, isolation, ambition, or the tension between good and evil. Characters are not just individuals with a story; they are often built by the writer to represent or embody these themes. When analysing character, avoid simply describing personality traits; instead, explore how the writer presents the character through their actions, speech, appearance and how other characters react to them, and connect this to the text's wider themes and the writer's purpose. Track how a character develops or changes across the novel, since character transformation is often central to a text's meaning, such as a character moving from selfishness towards compassion. Pay close attention to how a writer introduces a key character, since first impressions are carefully constructed and often foreshadow later events. When answering an essay question, always begin with a clear point that directly answers the question, support it with a well-chosen quotation, and then analyse the writer's specific language choices and their effect, before linking your point back to a theme and, where relevant, the writer's intentions or the text's context. Build a revision grid mapping each major character to their key quotations, moments and thematic significance so you can retrieve this information quickly under exam conditions.",
                   "questions": []
                 },
                 {
@@ -331438,7 +331438,7 @@
                   "taskId": "english-9-level-8-lesson",
                   "taskName": "Lesson: Spoken Language & Presentation Skills",
                   "type": "lesson",
-                  "content": "Spoken Language forms a separate, non-exam assessment in GCSE English, but the skills it develops, clear presentation, audience awareness and confident speaking, are valuable well beyond the classroom. When preparing a spoken presentation, first consider your purpose: are you informing, persuading, or entertaining your audience? Your purpose shapes your content and tone. Consider your audience carefully too; the vocabulary, formality and examples you choose should suit their age, knowledge and interests. Standard English, using grammatically correct, widely understood language, is expected in formal presentations, while regional dialect or informal register might be used deliberately in casual or storytelling contexts, but should be a conscious choice rather than an accident. Structure your talk clearly: a strong opening that grabs attention, perhaps with a question or a striking fact, a logically organised middle with clear signposting between points, and a memorable conclusion that reinforces your main message. Non-verbal communication matters as much as your words: maintain eye contact to engage your audience, use purposeful gestures rather than fidgeting, and vary your pace, volume and pitch to keep listeners interested and to emphasise key points. Avoid reading directly from a script, since this reduces eye contact and sounds unnatural; instead, use brief cue cards with key words to prompt you. During any discussion or questions afterwards, listen actively, respond directly to what is asked, and adapt your language appropriately to maintain a natural, engaged conversation rather than reciting prepared answers.",
+                  "content": "Spoken language is often assessed separately, and the skills it develops, clear presentation, audience awareness and confident speaking, are valuable well beyond the classroom. When preparing a spoken presentation, first consider your purpose: are you informing, persuading, or entertaining your audience? Your purpose shapes your content and tone. Consider your audience carefully too; the vocabulary, formality and examples you choose should suit their age, knowledge and interests. Standard English, using grammatically correct, widely understood language, is expected in formal presentations, while regional dialect or informal register might be used deliberately in casual or storytelling contexts, but should be a conscious choice rather than an accident. Structure your talk clearly: a strong opening that grabs attention, perhaps with a question or a striking fact, a logically organised middle with clear signposting between points, and a memorable conclusion that reinforces your main message. Non-verbal communication matters as much as your words: maintain eye contact to engage your audience, use purposeful gestures rather than fidgeting, and vary your pace, volume and pitch to keep listeners interested and to emphasise key points. Avoid reading directly from a script, since this reduces eye contact and sounds unnatural; instead, use brief cue cards with key words to prompt you. During any discussion or questions afterwards, listen actively, respond directly to what is asked, and adapt your language appropriately to maintain a natural, engaged conversation rather than reciting prepared answers.",
                   "questions": []
                 },
                 {
@@ -331776,14 +331776,14 @@
             },
             {
               "levelId": "english-9-level-11",
-              "levelName": "GCSE Creative Writing Techniques",
+              "levelName": "Creative Writing Techniques",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-9-level-11-lesson",
-                  "taskName": "Lesson: GCSE Creative Writing Techniques",
+                  "taskName": "Lesson: Creative Writing Techniques",
                   "type": "lesson",
-                  "content": "Strong GCSE creative writing uses varied sentence structures (short sentences for impact, longer ones for description), a clear narrative voice, and carefully placed figurative language rather than overusing it. Planning your structure before writing - deciding on your opening hook, turning point, and ending - helps you control pace and keep the piece focused within the time limit of an exam.",
+                  "content": "Strong creative writing uses varied sentence structures (short sentences for impact, longer ones for description), a clear narrative voice, and carefully placed figurative language rather than overusing it. Planning your structure before writing - deciding on your opening hook, turning point, and ending - helps you control pace and keep the piece focused within the time limit of an exam.",
                   "questions": []
                 },
                 {
@@ -331914,7 +331914,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Creative & Analytical Skills"
+              "moduleName": "Module 5: Creative & Analytical Skills"
             },
             {
               "levelId": "english-9-level-12",
@@ -332052,7 +332052,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Creative & Analytical Skills"
+              "moduleName": "Module 5: Creative & Analytical Skills"
             },
             {
               "levelId": "english-9-level-13",
@@ -332063,7 +332063,7 @@
                   "taskId": "english-9-level-13-lesson",
                   "taskName": "Lesson: Spoken Language Study",
                   "type": "lesson",
-                  "content": "Spoken language differs from written language: it includes features like fillers ('um', 'like'), false starts, repetition, and non-verbal cues like tone and gesture that don't appear on the page. Studying spoken language (for a GCSE spoken language endorsement, for example) involves considering audience, purpose, and context, similar to written analysis, but paying attention to features unique to speech.",
+                  "content": "Spoken language differs from written language: it includes features like fillers ('um', 'like'), false starts, repetition, and non-verbal cues like tone and gesture that don't appear on the page. Studying spoken language (for a speaking assessment, for example) involves considering audience, purpose, and context, similar to written analysis, but paying attention to features unique to speech.",
                   "questions": []
                 },
                 {
@@ -332199,16 +332199,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Creative & Analytical Skills"
+              "moduleName": "Module 5: Creative & Analytical Skills"
             },
             {
               "levelId": "english-9-level-14",
-              "levelName": "GCSE: Analysing Prose Fiction Extracts",
+              "levelName": "Analysing Prose Fiction Extracts",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-9-level-14-lesson",
-                  "taskName": "Lesson: GCSE: Analysing Prose Fiction Extracts",
+                  "taskName": "Lesson: Analysing Prose Fiction Extracts",
                   "type": "lesson",
                   "content": "Analysing an unseen prose extract means examining narrative viewpoint (first or third person), structure (how the extract is paced and organised), and language techniques (imagery, dialogue, sentence structure) to explain how the writer creates meaning and effect. Strong analysis always supports points with brief, embedded quotations from the extract itself.",
                   "questions": []
@@ -332324,7 +332324,7 @@
                     },
                     {
                       "questionId": "english-9-level-14-exam-q6",
-                      "questionText": "Which best describes strong GCSE-level prose analysis?",
+                      "questionText": "Which best describes strong exam-level prose analysis?",
                       "correctAnswer": "Close study of viewpoint, structure and language",
                       "type": "multiple-choice",
                       "options": [
@@ -332337,7 +332337,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Prose, Poetry & Transactional Writing"
+              "moduleName": "Module 6: Prose, Poetry & Transactional Writing"
             },
             {
               "levelId": "english-9-level-15",
@@ -332472,7 +332472,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Prose, Poetry & Transactional Writing"
+              "moduleName": "Module 6: Prose, Poetry & Transactional Writing"
             },
             {
               "levelId": "english-9-level-16",
@@ -332610,7 +332610,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Prose, Poetry & Transactional Writing"
+              "moduleName": "Module 6: Prose, Poetry & Transactional Writing"
             },
             {
               "levelId": "english-9-level-17",
@@ -333020,12 +333020,12 @@
             },
             {
               "levelId": "english-9-level-20",
-              "levelName": "Social and Historical Context in GCSE Texts",
+              "levelName": "Social and Historical Context in Set Texts",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-9-level-20-lesson",
-                  "taskName": "Lesson: Social and Historical Context in GCSE Texts",
+                  "taskName": "Lesson: Social and Historical Context in Set Texts",
                   "type": "lesson",
                   "content": "Understanding the social and historical context of a text - the time period, society, and events surrounding when it was written - helps explain characters' attitudes, behaviours, and the issues a text explores. A novel written during a war, for example, might reflect themes of loss, fear, or resilience shaped by that historical moment.",
                   "questions": []
@@ -333102,7 +333102,7 @@
                     },
                     {
                       "questionId": "english-9-level-20-exam-q2",
-                      "questionText": "Why might a GCSE English exam ask students to discuss a text's historical context, rather than just its plot?",
+                      "questionText": "Why might an English exam ask students to discuss a text's historical context, rather than just its plot?",
                       "correctAnswer": "Context deepens the analysis of themes and characters",
                       "type": "multiple-choice",
                       "options": [
@@ -333138,7 +333138,7 @@
                     },
                     {
                       "questionId": "english-9-level-20-exam-q6",
-                      "questionText": "Why is understanding social and historical context considered an essential skill for GCSE-level literary analysis?",
+                      "questionText": "Why is understanding social and historical context considered an essential skill for exam-level literary analysis?",
                       "correctAnswer": "It allows deeper reading than the plot alone gives",
                       "type": "multiple-choice",
                       "options": [
@@ -333273,7 +333273,7 @@
                     },
                     {
                       "questionId": "english-9-level-21-exam-q6",
-                      "questionText": "Why is learning to write analytical essays considered central to GCSE-level English study?",
+                      "questionText": "Why is learning to write analytical essays considered central to exam-level English study?",
                       "correctAnswer": "It builds close reading and well-supported argument",
                       "type": "multiple-choice",
                       "options": [
@@ -333408,7 +333408,7 @@
                     },
                     {
                       "questionId": "english-9-level-22-exam-q6",
-                      "questionText": "Why is studying 19th and 20th century non-fiction valuable for GCSE English, beyond just studying fiction?",
+                      "questionText": "Why is studying 19th and 20th century non-fiction valuable for English, beyond just studying fiction?",
                       "correctAnswer": "It shows how real voices used language to persuade",
                       "type": "multiple-choice",
                       "options": [
@@ -335963,7 +335963,7 @@
                     },
                     {
                       "questionId": "math-9-level-22-exam-q6",
-                      "questionText": "Why is histograms considered a GCSE-level step up from the simpler bar charts and pictograms learned earlier?",
+                      "questionText": "Why are histograms considered a step up from the simpler bar charts and pictograms learned earlier?",
                       "correctAnswer": "They handle grouped data where area means frequency",
                       "type": "multiple-choice",
                       "options": [
@@ -336335,14 +336335,14 @@
             },
             {
               "levelId": "science-9-level-11",
-              "levelName": "GCSE Biology – Cell Biology & Genetics",
+              "levelName": "Biology – Cell Biology & Genetics",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-11-lesson",
-                  "taskName": "Lesson: GCSE Biology: Cell Biology & Genetics",
+                  "taskName": "Lesson: Biology: Cell Biology & Genetics",
                   "type": "lesson",
-                  "content": "GCSE Biology builds on cell knowledge with more detail: the nucleus contains DNA, which carries genetic information organised into genes and chromosomes. Genes determine inherited characteristics, and during reproduction, offspring receive a mix of genetic material from both parents. Understanding DNA structure (a double helix) and how genes are passed on is central to genetics.",
+                  "content": "Biology builds on cell knowledge with more detail: the nucleus contains DNA, which carries genetic information organised into genes and chromosomes. Genes determine inherited characteristics, and during reproduction, offspring receive a mix of genetic material from both parents. Understanding DNA structure (a double helix) and how genes are passed on is central to genetics.",
                   "questions": []
                 },
                 {
@@ -336435,7 +336435,7 @@
                     },
                     {
                       "questionId": "science-9-level-11-exam-q4",
-                      "questionText": "Why is understanding DNA structure important in GCSE Biology?",
+                      "questionText": "Why is understanding DNA structure important in Biology?",
                       "correctAnswer": "It explains how genetic information is passed on",
                       "type": "multiple-choice",
                       "options": [
@@ -336471,12 +336471,12 @@
             },
             {
               "levelId": "science-9-level-21",
-              "levelName": "GCSE Biology – Aerobic and Anaerobic Respiration",
+              "levelName": "Biology – Aerobic and Anaerobic Respiration",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-21-lesson",
-                  "taskName": "Lesson: GCSE Biology: Aerobic and Anaerobic Respiration",
+                  "taskName": "Lesson: Biology: Aerobic and Anaerobic Respiration",
                   "type": "lesson",
                   "content": "Aerobic respiration uses oxygen to release energy from glucose efficiently, producing carbon dioxide and water. Anaerobic respiration happens without oxygen, releasing less energy and producing lactic acid (in animals) or ethanol and carbon dioxide (in yeast).",
                   "questions": []
@@ -336725,14 +336725,14 @@
             },
             {
               "levelId": "science-9-level-14",
-              "levelName": "GCSE Biology – Organisation & the Digestive System",
+              "levelName": "Biology – Organisation & the Digestive System",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-14-lesson",
-                  "taskName": "Lesson: GCSE Biology: Organisation & the Digestive System",
+                  "taskName": "Lesson: Biology: Organisation & the Digestive System",
                   "type": "lesson",
-                  "content": "At GCSE level, the digestive system is studied as a connected organ system: the stomach churns food and adds acid, in the small intestine enzymes finish digestion and villi absorb the nutrients, and the large intestine absorbs water, with waste finally leaving the body. Enzymes (like amylase, protease and lipase) break down specific types of food - carbohydrates, proteins and fats - into smaller, absorbable molecules.",
+                  "content": "At this level, the digestive system is studied as a connected organ system: the stomach churns food and adds acid, in the small intestine enzymes finish digestion and villi absorb the nutrients, and the large intestine absorbs water, with waste finally leaving the body. Enzymes (like amylase, protease and lipase) break down specific types of food - carbohydrates, proteins and fats - into smaller, absorbable molecules.",
                   "questions": []
                 },
                 {
@@ -336828,7 +336828,7 @@
                     },
                     {
                       "questionId": "science-9-level-14-exam-q4",
-                      "questionText": "Why is the digestive system studied as a 'connected organ system' at GCSE level?",
+                      "questionText": "Why is the digestive system studied as a 'connected organ system' at this level?",
                       "correctAnswer": "Each organ performs a specific role that builds on the previous one in sequence",
                       "type": "multiple-choice",
                       "options": [
@@ -336846,7 +336846,7 @@
                     },
                     {
                       "questionId": "science-9-level-14-exam-q6",
-                      "questionText": "Which best summarises the GCSE-level view of digestion?",
+                      "questionText": "Which best summarises the exam-level view of digestion?",
                       "correctAnswer": "A sequence of specialised organs and enzymes breaking down food into absorbable nutrients",
                       "type": "multiple-choice",
                       "options": [
@@ -337236,14 +337236,14 @@
             },
             {
               "levelId": "science-9-level-12",
-              "levelName": "GCSE Chemistry – Atomic Structure",
+              "levelName": "Chemistry – Atomic Structure",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-12-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Atomic Structure",
+                  "taskName": "Lesson: Chemistry: Atomic Structure",
                   "type": "lesson",
-                  "content": "At GCSE level, atoms are understood as having a nucleus (containing protons and neutrons) surrounded by electrons in shells (energy levels). Protons have a positive charge, electrons have a negative charge, and neutrons have no charge, which is why atoms are usually neutral overall - the number of protons equals the number of electrons.",
+                  "content": "At this level, atoms are understood as having a nucleus (containing protons and neutrons) surrounded by electrons in shells (energy levels). Protons have a positive charge, electrons have a negative charge, and neutrons have no charge, which is why atoms are usually neutral overall - the number of protons equals the number of electrons.",
                   "questions": []
                 },
                 {
@@ -337354,7 +337354,7 @@
                     },
                     {
                       "questionId": "science-9-level-12-exam-q6",
-                      "questionText": "Why is understanding atomic structure fundamental to GCSE Chemistry?",
+                      "questionText": "Why is understanding atomic structure fundamental to Chemistry?",
                       "correctAnswer": "It explains how atoms bond and react with each other",
                       "type": "multiple-choice",
                       "options": [
@@ -337744,12 +337744,12 @@
             },
             {
               "levelId": "science-9-level-15",
-              "levelName": "GCSE Chemistry – Chemical Calculations (Moles)",
+              "levelName": "Chemistry – Chemical Calculations (Moles)",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-15-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Chemical Calculations (Moles)",
+                  "taskName": "Lesson: Chemistry: Chemical Calculations (Moles)",
                   "type": "lesson",
                   "content": "The mole is a unit chemists use to count huge numbers of atoms or molecules, since even a small sample contains billions of billions of particles. One mole of any substance contains the same fixed number of particles (Avogadro's number), and the mass of one mole (molar mass) can be calculated from the relative atomic or molecular mass, letting chemists calculate quantities in reactions precisely.",
                   "questions": []
@@ -337844,7 +337844,7 @@
                     },
                     {
                       "questionId": "science-9-level-15-exam-q4",
-                      "questionText": "Why might calculating molar mass be an essential GCSE chemistry skill?",
+                      "questionText": "Why might calculating molar mass be an essential chemistry skill?",
                       "correctAnswer": "It allows accurate calculation of reactant and product quantities in reactions",
                       "type": "multiple-choice",
                       "options": [
@@ -337862,7 +337862,7 @@
                     },
                     {
                       "questionId": "science-9-level-15-exam-q6",
-                      "questionText": "Which best explains why the mole is a foundational GCSE chemistry concept?",
+                      "questionText": "Which best explains why the mole is a foundational chemistry concept?",
                       "correctAnswer": "It bridges the huge number of particles in a sample with a measurable, usable quantity",
                       "type": "multiple-choice",
                       "options": [
@@ -337880,12 +337880,12 @@
             },
             {
               "levelId": "science-9-level-20",
-              "levelName": "GCSE Chemistry – Rates of Reaction",
+              "levelName": "Chemistry – Rates of Reaction",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-20-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Rates of Reaction",
+                  "taskName": "Lesson: Chemistry: Rates of Reaction",
                   "type": "lesson",
                   "content": "The rate of a chemical reaction describes how fast it happens. Factors that increase the rate include higher temperature, higher concentration, larger surface area (smaller particle size), and using a catalyst, which speeds up a reaction without being used up.",
                   "questions": []
@@ -338376,14 +338376,14 @@
             },
             {
               "levelId": "science-9-level-16",
-              "levelName": "GCSE Physics – Electricity Circuits",
+              "levelName": "Physics – Electricity Circuits",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-16-lesson",
-                  "taskName": "Lesson: GCSE Physics: Electricity Circuits",
+                  "taskName": "Lesson: Physics: Electricity Circuits",
                   "type": "lesson",
-                  "content": "At GCSE level, circuits are studied using Ohm's Law (voltage = current x resistance), and the difference between series circuits (one path, same current throughout, voltage shared) and parallel circuits (multiple paths, same voltage across each branch, current shared) becomes important for calculating circuit values accurately.",
+                  "content": "At this level, circuits are studied using Ohm's Law (voltage = current x resistance), and the difference between series circuits (one path, same current throughout, voltage shared) and parallel circuits (multiple paths, same voltage across each branch, current shared) becomes important for calculating circuit values accurately.",
                   "questions": []
                 },
                 {
@@ -338476,7 +338476,7 @@
                     },
                     {
                       "questionId": "science-9-level-16-exam-q4",
-                      "questionText": "Why is understanding both series and parallel circuits important in GCSE Physics?",
+                      "questionText": "Why is understanding both series and parallel circuits important in Physics?",
                       "correctAnswer": "They behave differently, and calculations depend on knowing which type is used",
                       "type": "multiple-choice",
                       "options": [
@@ -338512,14 +338512,14 @@
             },
             {
               "levelId": "science-9-level-13",
-              "levelName": "GCSE Physics – Forces & Energy",
+              "levelName": "Physics – Forces & Energy",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-13-lesson",
-                  "taskName": "Lesson: GCSE Physics: Forces & Energy",
+                  "taskName": "Lesson: Physics: Forces & Energy",
                   "type": "lesson",
-                  "content": "At GCSE level, forces and energy are studied quantitatively: work done (energy transferred) equals force multiplied by distance moved, and kinetic energy equals half of mass multiplied by velocity squared. Understanding these equations lets you calculate exactly how much energy is involved in everyday situations, like lifting an object or a car braking to a stop.",
+                  "content": "At this level, forces and energy are studied quantitatively: work done (energy transferred) equals force multiplied by distance moved, and kinetic energy equals half of mass multiplied by velocity squared. Understanding these equations lets you calculate exactly how much energy is involved in everyday situations, like lifting an object or a car braking to a stop.",
                   "questions": []
                 },
                 {
@@ -338567,7 +338567,7 @@
                     },
                     {
                       "questionId": "science-9-level-13-quiz-q5",
-                      "questionText": "Why are equations like work done and kinetic energy useful in GCSE Physics?",
+                      "questionText": "Why are equations like work done and kinetic energy useful in Physics?",
                       "correctAnswer": "They let you calculate exactly how much energy is involved in a situation",
                       "type": "multiple-choice",
                       "options": [
@@ -338630,7 +338630,7 @@
                     },
                     {
                       "questionId": "science-9-level-13-exam-q6",
-                      "questionText": "Which best explains why GCSE Physics uses precise equations?",
+                      "questionText": "Which best explains why Physics uses precise equations?",
                       "correctAnswer": "They allow accurate calculation and prediction of physical situations",
                       "type": "multiple-choice",
                       "options": [
@@ -338784,12 +338784,12 @@
             },
             {
               "levelId": "science-9-level-22",
-              "levelName": "GCSE Physics – Wave Properties and Calculations",
+              "levelName": "Physics – Wave Properties and Calculations",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-9-level-22-lesson",
-                  "taskName": "Lesson: GCSE Physics: Wave Properties and Calculations",
+                  "taskName": "Lesson: Physics: Wave Properties and Calculations",
                   "type": "lesson",
                   "content": "Waves have properties including wavelength (distance between repeating points), frequency (waves per second, in hertz), and amplitude (maximum displacement). Wave speed can be calculated using the equation: wave speed = frequency x wavelength.",
                   "questions": []
@@ -338896,7 +338896,7 @@
                     },
                     {
                       "questionId": "science-9-level-22-exam-q5",
-                      "questionText": "Why is it useful in GCSE Physics to be able to rearrange the wave speed equation to solve for frequency or wavelength, not just speed?",
+                      "questionText": "Why is it useful in Physics to be able to rearrange the wave speed equation to solve for frequency or wavelength, not just speed?",
                       "correctAnswer": "exam questions may give you speed and frequency and ask for wavelength, or similar combinations, so rearranging lets you solve for whichever value is missing",
                       "type": "identification"
                     },
@@ -340998,7 +340998,7 @@
                     },
                     {
                       "questionId": "tamil-9-level-22-exam-q6",
-                      "questionText": "Why is persuasive essay writing a valuable skill for GCSE-level English and beyond?",
+                      "questionText": "Why is persuasive essay writing a valuable skill for exam-level English and beyond?",
                       "correctAnswer": "It builds skill in defending an argument clearly",
                       "type": "multiple-choice",
                       "options": [
@@ -342011,7 +342011,7 @@
                   "taskId": "computerscience-9-level-2-lesson",
                   "taskName": "Lesson: Programming Fundamentals: Python Deep Dive",
                   "type": "lesson",
-                  "content": "Python programs store data in variables, which have data types such as int (whole numbers), float (decimal numbers), str (text) and bool (True/False). Selection lets a program choose between actions using if, elif and else, while iteration repeats code using a for loop (a fixed number of times, often with range()) or a while loop (while a condition remains true). Comparison operators (==, !=, <, >, <=, >=) and Boolean operators (and, or, not) are used to build conditions. Consider this program: total = 0, then for i in range(1, 6): total += i, then print(total). range(1, 6) produces 1, 2, 3, 4, 5, so the loop adds each of these to total, giving a final output of 15. Lists store multiple values in one variable, indexed from 0, and support methods such as append() to add an item and len() to find how many items are stored. For example, scores = [12, 45, 3]; scores.append(20) makes scores equal [12, 45, 3, 20], and len(scores) then returns 4. String operations are also common: name = \"GCSE\"; print(name[0:2]) uses slicing to print the characters at index 0 and 1, giving the output \"GC\". The // operator performs integer division, discarding any remainder, so 7 // 2 evaluates to 3, while the % (modulus) operator returns the remainder, so 7 % 2 evaluates to 1. Understanding exactly what each operator and structure does, and being able to trace a program by hand line by line to predict its output, is an essential GCSE skill and a common style of exam question.",
+                  "content": "Python programs store data in variables, which have data types such as int (whole numbers), float (decimal numbers), str (text) and bool (True/False). Selection lets a program choose between actions using if, elif and else, while iteration repeats code using a for loop (a fixed number of times, often with range()) or a while loop (while a condition remains true). Comparison operators (==, !=, <, >, <=, >=) and Boolean operators (and, or, not) are used to build conditions. Consider this program: total = 0, then for i in range(1, 6): total += i, then print(total). range(1, 6) produces 1, 2, 3, 4, 5, so the loop adds each of these to total, giving a final output of 15. Lists store multiple values in one variable, indexed from 0, and support methods such as append() to add an item and len() to find how many items are stored. For example, scores = [12, 45, 3]; scores.append(20) makes scores equal [12, 45, 3, 20], and len(scores) then returns 4. String operations are also common: name = \"CODE\"; print(name[0:2]) uses slicing to print the characters at index 0 and 1, giving the output \"CO\". The // operator performs integer division, discarding any remainder, so 7 // 2 evaluates to 3, while the % (modulus) operator returns the remainder, so 7 % 2 evaluates to 1. Understanding exactly what each operator and structure does, and being able to trace a program by hand line by line to predict its output, is an essential exam skill and a common style of exam question.",
                   "questions": []
                 },
                 {
@@ -342098,8 +342098,8 @@
                     },
                     {
                       "questionId": "computerscience-9-level-2-exam-q4",
-                      "questionText": "What will name[0:2] return if name = \"GCSE\"?",
-                      "correctAnswer": "GC",
+                      "questionText": "What will name[0:2] return if name = \"CODE\"?",
+                      "correctAnswer": "CO",
                       "type": "identification"
                     },
                     {
@@ -343054,14 +343054,14 @@
             },
             {
               "levelId": "computerscience-9-level-11",
-              "levelName": "GCSE CS: Algorithms & Flowcharts",
+              "levelName": "Computer Science: Algorithms & Flowcharts",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-11-lesson",
-                  "taskName": "Lesson: GCSE CS: Algorithms & Flowcharts",
+                  "taskName": "Lesson: Computer Science: Algorithms & Flowcharts",
                   "type": "lesson",
-                  "content": "At GCSE level, algorithms are analysed more formally using flowcharts - diagrams using standard symbols (like ovals for start/end, rectangles for processes, and diamonds for decisions) to visually represent a step-by-step solution. Understanding flowcharts helps you plan a program's logic clearly before writing any actual code, making it easier to spot errors early.",
+                  "content": "At this level, algorithms are analysed more formally using flowcharts - diagrams using standard symbols (like ovals for start/end, rectangles for processes, and diamonds for decisions) to visually represent a step-by-step solution. Understanding flowcharts helps you plan a program's logic clearly before writing any actual code, making it easier to spot errors early.",
                   "questions": []
                 },
                 {
@@ -343172,31 +343172,31 @@
                     },
                     {
                       "questionId": "computerscience-9-level-11-exam-q6",
-                      "questionText": "Why is planning with a flowchart considered good GCSE Computer Science practice?",
+                      "questionText": "Why is planning with a flowchart considered good Computer Science practice?",
                       "correctAnswer": "It clarifies logic and structure before implementation, reducing mistakes",
                       "type": "multiple-choice",
                       "options": [
                         "Planning has no benefit in computer science",
                         "It clarifies logic and structure before implementation, reducing mistakes",
                         "Flowcharts are only used after a program is finished",
-                        "GCSE students should skip planning entirely"
+                        "Students at this level should skip planning entirely"
                       ]
                     }
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Computer Science Foundations"
+              "moduleName": "Module 5: Computer Science Foundations"
             },
             {
               "levelId": "computerscience-9-level-12",
-              "levelName": "GCSE CS: Programming Fundamentals in Python",
+              "levelName": "Computer Science: Programming Fundamentals in Python",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-12-lesson",
-                  "taskName": "Lesson: GCSE CS: Programming Fundamentals in Python",
+                  "taskName": "Lesson: Computer Science: Programming Fundamentals in Python",
                   "type": "lesson",
-                  "content": "GCSE-level Python programming brings together variables, loops, functions and selection (if/else statements) to build more complex programs. An if/else statement lets a program make decisions: 'if a condition is true, do this; else, do something different.' Combining these building blocks lets you solve real, multi-step problems with code.",
+                  "content": "Python programming at this level brings together variables, loops, functions and selection (if/else statements) to build more complex programs. An if/else statement lets a program make decisions: 'if a condition is true, do this; else, do something different.' Combining these building blocks lets you solve real, multi-step problems with code.",
                   "questions": []
                 },
                 {
@@ -343226,7 +343226,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-12-quiz-q3",
-                      "questionText": "What is 'selection' in programming, as covered at GCSE level?",
+                      "questionText": "What is 'selection' in programming, as covered at this level?",
                       "correctAnswer": "Using if/else statements to make decisions",
                       "type": "multiple-choice",
                       "options": [
@@ -343238,7 +343238,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-12-quiz-q4",
-                      "questionText": "Name one programming building block combined with selection at GCSE level, besides loops.",
+                      "questionText": "Name one programming building block combined with selection at this level, besides loops.",
                       "correctAnswer": "variables",
                       "type": "identification",
                       "accept": [
@@ -343286,7 +343286,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-12-exam-q3",
-                      "questionText": "What do we call the four fundamental building blocks combined in GCSE programming?",
+                      "questionText": "What do we call the four fundamental building blocks combined in programming?",
                       "correctAnswer": "variables, loops, functions, and selection",
                       "type": "identification"
                     },
@@ -343304,13 +343304,13 @@
                     },
                     {
                       "questionId": "computerscience-9-level-12-exam-q5",
-                      "questionText": "What GCSE programming skill combines several building blocks to solve real problems?",
+                      "questionText": "What programming skill combines several building blocks to solve real problems?",
                       "correctAnswer": "programming fundamentals (combining variables, loops, functions, selection)",
                       "type": "identification"
                     },
                     {
                       "questionId": "computerscience-9-level-12-exam-q6",
-                      "questionText": "Which best reflects GCSE-level programming compared to introductory programming?",
+                      "questionText": "Which best reflects exam-level programming compared to introductory programming?",
                       "correctAnswer": "It combines multiple building blocks into more complex, realistic programs",
                       "type": "multiple-choice",
                       "options": [
@@ -343323,18 +343323,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Computer Science Foundations"
+              "moduleName": "Module 5: Computer Science Foundations"
             },
             {
               "levelId": "computerscience-9-level-13",
-              "levelName": "GCSE CS: Data Representation",
+              "levelName": "Computer Science: Data Representation",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-13-lesson",
-                  "taskName": "Lesson: GCSE CS: Data Representation",
+                  "taskName": "Lesson: Computer Science: Data Representation",
                   "type": "lesson",
-                  "content": "GCSE Computer Science explores data representation in more depth: converting between binary and denary (decimal) numbers, understanding how negative numbers can be represented in binary (two's complement), and how images and sound are digitised (converted into binary) with a trade-off between file size and quality.",
+                  "content": "Computer Science explores data representation in more depth: converting between binary and denary (decimal) numbers, understanding how negative numbers can be represented in binary (two's complement), and how images and sound are digitised (converted into binary) with a trade-off between file size and quality.",
                   "questions": []
                 },
                 {
@@ -343382,7 +343382,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-13-quiz-q5",
-                      "questionText": "What GCSE skill involves converting numbers between binary and denary?",
+                      "questionText": "What skill involves converting numbers between binary and denary?",
                       "correctAnswer": "Number base conversion",
                       "type": "multiple-choice",
                       "options": [
@@ -343427,7 +343427,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-13-exam-q4",
-                      "questionText": "Why is understanding data representation important at GCSE level?",
+                      "questionText": "Why is understanding data representation important at this level?",
                       "correctAnswer": "It reveals how all digital information is stored",
                       "type": "multiple-choice",
                       "options": [
@@ -343445,7 +343445,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-13-exam-q6",
-                      "questionText": "Which best summarises this GCSE Computer Science topic?",
+                      "questionText": "Which best summarises this Computer Science topic?",
                       "correctAnswer": "How numbers and media are represented in binary",
                       "type": "multiple-choice",
                       "options": [
@@ -343458,16 +343458,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Computer Science Foundations"
+              "moduleName": "Module 5: Computer Science Foundations"
             },
             {
               "levelId": "computerscience-9-level-14",
-              "levelName": "GCSE CS: Boolean Logic & Logic Gates",
+              "levelName": "Computer Science: Boolean Logic & Logic Gates",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-14-lesson",
-                  "taskName": "Lesson: GCSE CS: Boolean Logic & Logic Gates",
+                  "taskName": "Lesson: Computer Science: Boolean Logic & Logic Gates",
                   "type": "lesson",
                   "content": "Logic gates are the building blocks of computer circuits, each performing a simple boolean operation: an AND gate outputs true only if both inputs are true, an OR gate outputs true if at least one input is true, and a NOT gate simply reverses its single input. Combining logic gates lets computers perform complex calculations and decisions using just true/false (1/0) signals.",
                   "questions": []
@@ -343593,18 +343593,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Logic, Databases & Software Development"
+              "moduleName": "Module 6: Logic, Databases & Software Development"
             },
             {
               "levelId": "computerscience-9-level-15",
-              "levelName": "GCSE CS: Databases & Normalisation",
+              "levelName": "Computer Science: Databases & Normalisation",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-15-lesson",
-                  "taskName": "Lesson: GCSE CS: Databases & Normalisation",
+                  "taskName": "Lesson: Computer Science: Databases & Normalisation",
                   "type": "lesson",
-                  "content": "At GCSE level, databases are studied in more depth, including normalisation - organising data to reduce duplication and improve consistency, often by splitting data into separate related tables linked by keys. For example, instead of repeating a customer's address in every order record, a separate 'customers' table stores it once, linked to orders by a customer ID.",
+                  "content": "At this level, databases are studied in more depth, including normalisation - organising data to reduce duplication and improve consistency, often by splitting data into separate related tables linked by keys. For example, instead of repeating a customer's address in every order record, a separate 'customers' table stores it once, linked to orders by a customer ID.",
                   "questions": []
                 },
                 {
@@ -343709,7 +343709,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-15-exam-q5",
-                      "questionText": "Why is normalisation considered an important GCSE Computer Science topic?",
+                      "questionText": "Why is normalisation considered an important Computer Science topic?",
                       "correctAnswer": "it's a fundamental technique for designing efficient, reliable databases",
                       "type": "identification"
                     },
@@ -343728,16 +343728,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Logic, Databases & Software Development"
+              "moduleName": "Module 6: Logic, Databases & Software Development"
             },
             {
               "levelId": "computerscience-9-level-16",
-              "levelName": "GCSE CS: Software Development Lifecycle",
+              "levelName": "Computer Science: Software Development Lifecycle",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-16-lesson",
-                  "taskName": "Lesson: GCSE CS: Software Development Lifecycle",
+                  "taskName": "Lesson: Computer Science: Software Development Lifecycle",
                   "type": "lesson",
                   "content": "The software development lifecycle describes the stages software typically goes through: analysis (understanding what's needed), design (planning the solution), implementation (writing the code), testing (checking it works correctly), and maintenance (fixing issues and making updates after release). Following these stages carefully helps produce reliable, well-planned software.",
                   "questions": []
@@ -343844,7 +343844,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-16-exam-q5",
-                      "questionText": "Why is understanding the full software development lifecycle useful for GCSE Computer Science students?",
+                      "questionText": "Why is understanding the full software development lifecycle useful for Computer Science students?",
                       "correctAnswer": "it shows how real software projects are planned, built and supported systematically",
                       "type": "identification"
                     },
@@ -343863,7 +343863,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Logic, Databases & Software Development"
+              "moduleName": "Module 6: Logic, Databases & Software Development"
             },
             {
               "levelId": "computerscience-9-level-17",
@@ -343985,7 +343985,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-17-exam-q6",
-                      "questionText": "Why is CPU architecture considered an important GCSE computer science topic?",
+                      "questionText": "Why is CPU architecture considered an important computer science topic?",
                       "correctAnswer": "It explains the basic hardware process underlying how all computer programs are actually carried out",
                       "type": "multiple-choice",
                       "options": [
@@ -343998,7 +343998,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Computer Architecture & Security"
+              "moduleName": "Module 7: Computer Architecture & Security"
             },
             {
               "levelId": "computerscience-9-level-18",
@@ -344133,7 +344133,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Computer Architecture & Security"
+              "moduleName": "Module 7: Computer Architecture & Security"
             },
             {
               "levelId": "computerscience-9-level-19",
@@ -344271,16 +344271,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Computer Architecture & Security"
+              "moduleName": "Module 7: Computer Architecture & Security"
             },
             {
               "levelId": "computerscience-9-level-20",
-              "levelName": "GCSE CS: Searching Algorithms",
+              "levelName": "Computer Science: Searching Algorithms",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-20-lesson",
-                  "taskName": "Lesson: GCSE CS: Searching Algorithms",
+                  "taskName": "Lesson: Computer Science: Searching Algorithms",
                   "type": "lesson",
                   "content": "A linear search checks each item one by one until it finds the target, working on any list but being slow for large lists. A binary search is much faster, but only works on a SORTED list, repeatedly checking the middle item and eliminating half the remaining list each time.",
                   "questions": []
@@ -344387,7 +344387,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-20-exam-q5",
-                      "questionText": "Why is understanding the time efficiency of linear versus binary search an important concept for GCSE Computer Science algorithm questions?",
+                      "questionText": "Why is understanding the time efficiency of linear versus binary search an important concept for Computer Science algorithm questions?",
                       "correctAnswer": "exam questions often test understanding of how an algorithm's performance changes as the amount of data grows, which is central to comparing these two searches",
                       "type": "identification"
                     },
@@ -344406,16 +344406,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE Searching, Sorting & OOP Basics"
+              "moduleName": "Module 8: Searching, Sorting & OOP Basics"
             },
             {
               "levelId": "computerscience-9-level-21",
-              "levelName": "GCSE CS: Sorting Algorithms",
+              "levelName": "Computer Science: Sorting Algorithms",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-21-lesson",
-                  "taskName": "Lesson: GCSE CS: Sorting Algorithms",
+                  "taskName": "Lesson: Computer Science: Sorting Algorithms",
                   "type": "lesson",
                   "content": "Bubble sort repeatedly compares and swaps adjacent items until the list is sorted, which is simple but slow for large lists. Merge sort splits the list into smaller parts, sorts each part, and merges them back together, making it much faster for large lists.",
                   "questions": []
@@ -344522,7 +344522,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-21-exam-q5",
-                      "questionText": "Why is understanding the trade-off between an algorithm's simplicity (like bubble sort) and its efficiency (like merge sort) important for GCSE exam questions?",
+                      "questionText": "Why is understanding the trade-off between an algorithm's simplicity (like bubble sort) and its efficiency (like merge sort) important for exam questions?",
                       "correctAnswer": "exam questions often ask students to compare algorithms and justify which is more appropriate for a given situation, which requires understanding both their simplicity and performance trade-offs",
                       "type": "identification"
                     },
@@ -344541,16 +344541,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE Searching, Sorting & OOP Basics"
+              "moduleName": "Module 8: Searching, Sorting & OOP Basics"
             },
             {
               "levelId": "computerscience-9-level-22",
-              "levelName": "GCSE CS: Object-Oriented Programming Basics",
+              "levelName": "Computer Science: Object-Oriented Programming Basics",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-9-level-22-lesson",
-                  "taskName": "Lesson: GCSE CS: Object-Oriented Programming Basics",
+                  "taskName": "Lesson: Computer Science: Object-Oriented Programming Basics",
                   "type": "lesson",
                   "content": "Object-oriented programming (OOP) organises code around 'objects', each based on a 'class' (a blueprint) that defines properties (data) and methods (actions) an object can have. For example, a 'Car' class might have a colour property and a 'drive' method.",
                   "questions": []
@@ -344663,7 +344663,7 @@
                     },
                     {
                       "questionId": "computerscience-9-level-22-exam-q6",
-                      "questionText": "Why is object-oriented programming considered an important paradigm taught at GCSE level, alongside procedural programming?",
+                      "questionText": "Why is object-oriented programming considered an important paradigm taught at this level, alongside procedural programming?",
                       "correctAnswer": "It organises larger programs around objects and behaviour",
                       "type": "multiple-choice",
                       "options": [
@@ -344676,7 +344676,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE Searching, Sorting & OOP Basics"
+              "moduleName": "Module 8: Searching, Sorting & OOP Basics"
             }
           ]
         },
@@ -345984,12 +345984,12 @@
             },
             {
               "levelId": "coding-9-level-11",
-              "levelName": "GCSE-style Programming: Algorithms in Python",
+              "levelName": "Exam-Style Programming: Algorithms in Python",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "coding-9-level-11-lesson",
-                  "taskName": "Lesson: GCSE-style Programming: Algorithms in Python",
+                  "taskName": "Lesson: Exam-Style Programming: Algorithms in Python",
                   "type": "lesson",
                   "content": "At this level, algorithms are implemented directly in Python code to solve real problems, like finding the largest number in a list, or checking if a number is prime. Writing an algorithm involves breaking the problem into clear steps first (often with pseudocode or a flowchart), then translating those steps carefully into working Python code.",
                   "questions": []
@@ -346087,13 +346087,13 @@
                     },
                     {
                       "questionId": "coding-9-level-11-exam-q4",
-                      "questionText": "Why might GCSE-style programming focus on solving 'real problems' with algorithms?",
+                      "questionText": "Why might exam-style programming focus on solving 'real problems' with algorithms?",
                       "correctAnswer": "It builds practical problem-solving skills applicable beyond the classroom",
                       "type": "multiple-choice",
                       "options": [
                         "Real problems have no educational value",
                         "It builds practical problem-solving skills applicable beyond the classroom",
-                        "GCSE programming avoids real problems entirely",
+                        "Programming exams avoid real problems entirely",
                         "Algorithms are unrelated to real problems"
                       ]
                     },
@@ -346118,7 +346118,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE-style Programming Foundations"
+              "moduleName": "Module 5: Exam-Style Programming Foundations"
             },
             {
               "levelId": "coding-9-level-12",
@@ -346256,7 +346256,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE-style Programming Foundations"
+              "moduleName": "Module 5: Exam-Style Programming Foundations"
             },
             {
               "levelId": "coding-9-level-13",
@@ -346391,18 +346391,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE-style Programming Foundations"
+              "moduleName": "Module 5: Exam-Style Programming Foundations"
             },
             {
               "levelId": "coding-9-level-14",
-              "levelName": "GCSE Programming: Procedures & Functions with Parameters",
+              "levelName": "Programming: Procedures & Functions with Parameters",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "coding-9-level-14-lesson",
-                  "taskName": "Lesson: GCSE Programming: Procedures & Functions with Parameters",
+                  "taskName": "Lesson: Programming: Procedures & Functions with Parameters",
                   "type": "lesson",
-                  "content": "At GCSE level, functions are studied with parameters (inputs) and return values (outputs) more formally: def add(a, b): return a + b defines a function taking two parameters and returning their sum. Understanding how data flows into a function (parameters) and back out (return values) is essential for writing modular, reusable GCSE-level programs.",
+                  "content": "At this level, functions are studied with parameters (inputs) and return values (outputs) more formally: def add(a, b): return a + b defines a function taking two parameters and returning their sum. Understanding how data flows into a function (parameters) and back out (return values) is essential for writing modular, reusable programs.",
                   "questions": []
                 },
                 {
@@ -346450,14 +346450,14 @@
                     },
                     {
                       "questionId": "coding-9-level-14-quiz-q5",
-                      "questionText": "Why is understanding parameters and return values essential at GCSE level?",
+                      "questionText": "Why is understanding parameters and return values essential at this level?",
                       "correctAnswer": "It's essential for writing modular, reusable programs",
                       "type": "multiple-choice",
                       "options": [
                         "It's essential for writing modular, reusable programs",
                         "Parameters and return values have no real importance",
                         "Functions never need any inputs or outputs",
-                        "Only simple print statements matter at GCSE level"
+                        "Only simple print statements matter at this level"
                       ]
                     }
                   ]
@@ -346513,20 +346513,20 @@
                     },
                     {
                       "questionId": "coding-9-level-14-exam-q6",
-                      "questionText": "Which best summarises the GCSE-level understanding of functions covered here?",
+                      "questionText": "Which best summarises the exam-level understanding of functions covered here?",
                       "correctAnswer": "Functions use parameters as input and return values as output, enabling reusable code",
                       "type": "multiple-choice",
                       "options": [
                         "Functions use parameters as input and return values as output, enabling reusable code",
                         "Functions never use parameters or return values",
-                        "GCSE-level functions are identical to those in earlier grades with no new depth",
+                        "Functions at this level are identical to those in earlier grades with no new depth",
                         "Reusability has no connection to function design"
                       ]
                     }
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Procedures, Modules & Testing"
+              "moduleName": "Module 6: Procedures, Modules & Testing"
             },
             {
               "levelId": "coding-9-level-15",
@@ -346661,7 +346661,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Procedures, Modules & Testing"
+              "moduleName": "Module 6: Procedures, Modules & Testing"
             },
             {
               "levelId": "coding-9-level-16",
@@ -346796,7 +346796,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Procedures, Modules & Testing"
+              "moduleName": "Module 6: Procedures, Modules & Testing"
             },
             {
               "levelId": "coding-9-level-17",
@@ -346931,7 +346931,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Data Structures & Debugging"
+              "moduleName": "Module 7: Data Structures & Debugging"
             },
             {
               "levelId": "coding-9-level-18",
@@ -347066,7 +347066,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Data Structures & Debugging"
+              "moduleName": "Module 7: Data Structures & Debugging"
             },
             {
               "levelId": "coding-9-level-19",
@@ -347201,7 +347201,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Data Structures & Debugging"
+              "moduleName": "Module 7: Data Structures & Debugging"
             },
             {
               "levelId": "coding-9-level-20",
@@ -347336,7 +347336,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: Linked Lists, Functions & GCSE Project Planning"
+              "moduleName": "Module 8: Linked Lists, Functions & Project Planning"
             },
             {
               "levelId": "coding-9-level-21",
@@ -347471,18 +347471,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: Linked Lists, Functions & GCSE Project Planning"
+              "moduleName": "Module 8: Linked Lists, Functions & Project Planning"
             },
             {
               "levelId": "coding-9-level-22",
-              "levelName": "GCSE Programming Project: Planning and Building",
+              "levelName": "Programming Project: Planning and Building",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "coding-9-level-22-lesson",
-                  "taskName": "Lesson: GCSE Programming Project: Planning and Building",
+                  "taskName": "Lesson: Programming Project: Planning and Building",
                   "type": "lesson",
-                  "content": "A GCSE programming project usually starts with planning: defining the problem, breaking it into smaller parts (decomposition), and designing before coding. Building it step by step, testing each part, helps manage a larger project successfully.",
+                  "content": "A programming project usually starts with planning: defining the problem, breaking it into smaller parts (decomposition), and designing before coding. Building it step by step, testing each part, helps manage a larger project successfully.",
                   "questions": []
                 },
                 {
@@ -347494,7 +347494,7 @@
                   "questions": [
                     {
                       "questionId": "coding-9-level-22-quiz-q1",
-                      "questionText": "What should a GCSE programming project usually start with?",
+                      "questionText": "What should a programming project usually start with?",
                       "correctAnswer": "Planning",
                       "type": "multiple-choice",
                       "options": [
@@ -347575,7 +347575,7 @@
                     },
                     {
                       "questionId": "coding-9-level-22-exam-q4",
-                      "questionText": "Why is a GCSE programming project a good opportunity to apply the computational thinking skills (decomposition, abstraction, algorithms) learned earlier in the course?",
+                      "questionText": "Why is a programming project a good opportunity to apply the computational thinking skills (decomposition, abstraction, algorithms) learned earlier in the course?",
                       "correctAnswer": "A large project needs those skills used together",
                       "type": "multiple-choice",
                       "options": [
@@ -347587,7 +347587,7 @@
                     },
                     {
                       "questionId": "coding-9-level-22-exam-q5",
-                      "questionText": "Why might keeping a simple record of your plan and design decisions be useful when later writing up or explaining your finished GCSE project?",
+                      "questionText": "Why might keeping a simple record of your plan and design decisions be useful when later writing up or explaining your finished project?",
                       "correctAnswer": "having a record of your planning and design choices makes it easier to accurately explain your reasoning and approach afterwards, rather than trying to remember everything from scratch",
                       "type": "identification"
                     },
@@ -347606,7 +347606,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: Linked Lists, Functions & GCSE Project Planning"
+              "moduleName": "Module 8: Linked Lists, Functions & Project Planning"
             }
           ]
         }
@@ -347629,7 +347629,7 @@
                   "taskId": "english-10-level-1-lesson",
                   "taskName": "Lesson: Advanced Non-Fiction Analysis & Synthesis",
                   "type": "lesson",
-                  "content": "At GCSE Year 11 level, non-fiction analysis moves beyond identifying a single writer's viewpoint towards synthesis, drawing together and comparing ideas across two sources, often from different time periods. Paper 2 typically presents a nineteenth-century source alongside a modern one, and you must identify differences in perspective, attitude, or experience across both. Start by clarifying exactly what the question asks you to compare, such as attitudes towards a place, an event, or a group of people, then work through each text methodically, noting relevant points before writing. When synthesising, avoid a \"text one, then text two\" structure with no real connection; instead, integrate comparison throughout, addressing similarities and differences point by point using precise comparative language. Consider how differences in historical or social context shape each writer's perspective: a nineteenth-century writer's assumptions about class, gender or social order will often differ markedly from a contemporary writer's. Analyse methods with precision, considering not just individual words but structural choices, such as how a writer orders their argument, uses paragraphing for emphasis, or builds towards a climactic final point. Where you are asked to evaluate a statement about the texts, form a clear personal judgement and support it with a balanced range of evidence from both sources, acknowledging complexity rather than oversimplifying. High-level answers also consider how confidently a writer's methods succeed in achieving their purpose, offering genuine critical evaluation rather than description. Precision in selecting concise, embedded quotations, woven directly into your own sentences, demonstrates control and sophistication.",
+                  "content": "At this level, non-fiction analysis moves beyond identifying a single writer's viewpoint towards synthesis, drawing together and comparing ideas across two sources, often from different time periods. Paper 2 typically presents a nineteenth-century source alongside a modern one, and you must identify differences in perspective, attitude, or experience across both. Start by clarifying exactly what the question asks you to compare, such as attitudes towards a place, an event, or a group of people, then work through each text methodically, noting relevant points before writing. When synthesising, avoid a \"text one, then text two\" structure with no real connection; instead, integrate comparison throughout, addressing similarities and differences point by point using precise comparative language. Consider how differences in historical or social context shape each writer's perspective: a nineteenth-century writer's assumptions about class, gender or social order will often differ markedly from a contemporary writer's. Analyse methods with precision, considering not just individual words but structural choices, such as how a writer orders their argument, uses paragraphing for emphasis, or builds towards a climactic final point. Where you are asked to evaluate a statement about the texts, form a clear personal judgement and support it with a balanced range of evidence from both sources, acknowledging complexity rather than oversimplifying. High-level answers also consider how confidently a writer's methods succeed in achieving their purpose, offering genuine critical evaluation rather than description. Precision in selecting concise, embedded quotations, woven directly into your own sentences, demonstrates control and sophistication.",
                   "questions": []
                 },
                 {
@@ -347686,7 +347686,7 @@
                   "questions": [
                     {
                       "questionId": "english-10-level-1-exam-q1",
-                      "questionText": "Which approach to answering a comparison question is considered weakest at GCSE?",
+                      "questionText": "Which approach to answering a comparison question is considered weakest in an exam?",
                       "correctAnswer": "Writing entirely about text one, then entirely about text two, with no connecting comparison",
                       "type": "multiple-choice",
                       "options": [
@@ -347729,7 +347729,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 1: GCSE Reading: Non-Fiction & Fiction"
+              "moduleName": "Module 1: Reading: Non-Fiction & Fiction"
             },
             {
               "levelId": "english-10-level-2",
@@ -347840,7 +347840,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 1: GCSE Reading: Non-Fiction & Fiction"
+              "moduleName": "Module 1: Reading: Non-Fiction & Fiction"
             },
             {
               "levelId": "english-10-level-3",
@@ -347951,7 +347951,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-10-level-4",
@@ -348062,7 +348062,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-10-level-5",
@@ -348073,7 +348073,7 @@
                   "taskId": "english-10-level-5-lesson",
                   "taskName": "Lesson: Studying a Prose Text: Context & Critical Interpretation",
                   "type": "lesson",
-                  "content": "At the higher grades, prose text essays must move beyond identifying themes and characters towards engaging with context and critical interpretation, addressing AO3 alongside language and structural analysis. Context means the historical, social, cultural or biographical circumstances surrounding a text's creation, and it should be woven naturally into an argument rather than added as a disconnected final paragraph. For example, understanding rigid Victorian class structures illuminates why a character's poverty or social mobility carries particular weight within a nineteenth-century novel, while understanding an author's personal experiences or the social debates of their time can explain why they chose to explore a particular theme. Critical interpretation means recognising that texts can be read in more than one valid way; rather than presenting a single fixed meaning, strong essays might acknowledge, for instance, that a character can be read both sympathetically and critically depending on which evidence a reader emphasises. Phrases such as \"it could be argued that\" or \"a reader might interpret this as\" allow you to present nuanced, exploratory readings without contradicting yourself. Avoid treating context as a mere fact to insert, such as stating a publication date with no explanation; instead, always explain how a contextual factor shapes meaning or a reader's understanding at that specific point in the text. Similarly, avoid biographical determinism, assuming every detail directly mirrors the author's own life, since this oversimplifies a writer's creative and imaginative choices. The strongest answers integrate a personal, well-evidenced critical voice throughout, rather than relying on a single interpretation borrowed wholesale from taught notes.",
+                  "content": "At the higher grades, prose text essays must move beyond identifying themes and characters towards engaging with context and critical interpretation, alongside language and structural analysis. Context means the historical, social, cultural or biographical circumstances surrounding a text's creation, and it should be woven naturally into an argument rather than added as a disconnected final paragraph. For example, understanding rigid Victorian class structures illuminates why a character's poverty or social mobility carries particular weight within a nineteenth-century novel, while understanding an author's personal experiences or the social debates of their time can explain why they chose to explore a particular theme. Critical interpretation means recognising that texts can be read in more than one valid way; rather than presenting a single fixed meaning, strong essays might acknowledge, for instance, that a character can be read both sympathetically and critically depending on which evidence a reader emphasises. Phrases such as \"it could be argued that\" or \"a reader might interpret this as\" allow you to present nuanced, exploratory readings without contradicting yourself. Avoid treating context as a mere fact to insert, such as stating a publication date with no explanation; instead, always explain how a contextual factor shapes meaning or a reader's understanding at that specific point in the text. Similarly, avoid biographical determinism, assuming every detail directly mirrors the author's own life, since this oversimplifies a writer's creative and imaginative choices. The strongest answers integrate a personal, well-evidenced critical voice throughout, rather than relying on a single interpretation borrowed wholesale from taught notes.",
                   "questions": []
                 },
                 {
@@ -348085,7 +348085,7 @@
                   "questions": [
                     {
                       "questionId": "english-10-level-5-quiz-q1",
-                      "questionText": "What does AO3 assess in a GCSE English Literature essay?",
+                      "questionText": "What does linking a text to its context show in a literature essay?",
                       "correctAnswer": "Understanding of the relationship between texts and their contexts",
                       "type": "multiple-choice",
                       "options": [
@@ -348169,14 +348169,14 @@
                     },
                     {
                       "questionId": "english-10-level-5-exam-q5",
-                      "questionText": "Name the assessment objective, other than AO3, that focuses on analysing a writer's use of language, form and structure.",
-                      "correctAnswer": "AO2",
+                      "questionText": "What one word means the historical, social and cultural circumstances around a text?",
+                      "correctAnswer": "context",
                       "type": "identification"
                     }
                   ]
                 }
               ],
-              "moduleName": "Module 2: GCSE Writing Skills"
+              "moduleName": "Module 2: Writing Skills"
             },
             {
               "levelId": "english-10-level-6",
@@ -348406,14 +348406,14 @@
             },
             {
               "levelId": "english-10-level-8",
-              "levelName": "Grammar & Accuracy for GCSE Writing",
+              "levelName": "Grammar & Accuracy for Exam Writing",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-10-level-8-lesson",
-                  "taskName": "Lesson: Grammar & Accuracy for GCSE Writing",
+                  "taskName": "Lesson: Grammar & Accuracy for Exam Writing",
                   "type": "lesson",
-                  "content": "Assessment objective AO6, accuracy in spelling, punctuation, grammar and vocabulary, contributes real marks across GCSE English Language writing tasks, so precision matters alongside creativity and argument. A wide range of accurate punctuation demonstrates control: use commas correctly to separate items, clauses, and parenthetical information; semicolons to join two closely related independent clauses without a conjunction; and colons to introduce a list, explanation, or a single dramatic idea. Apostrophes have two distinct uses that are frequently confused: showing possession, as in \"the writer's argument\", and forming contractions, as in \"don't\" or \"it's\", meaning \"it is\". Note that \"its\" without an apostrophe is possessive, while \"it's\" with an apostrophe means \"it is\", a distinction examiners specifically check. Varying sentence structures deliberately, rather than accidentally, demonstrates sophistication: a simple sentence has one independent clause, a compound sentence joins two independent clauses with a coordinating conjunction such as \"and\" or \"but\", and a complex sentence combines an independent clause with one or more dependent clauses, often using subordinating conjunctions such as \"although\" or \"because\". Deliberately placing a subordinate clause at the start of a sentence, rather than always at the end, adds variety and can create emphasis. Ambitious, precise vocabulary should always be chosen for accuracy and effect rather than to sound impressive; a slightly less unusual word used correctly outperforms an ambitious word used incorrectly. Proofreading systematically, reading a piece once for meaning and once specifically for technical accuracy, catches errors that are easy to miss when reading only for content.",
+                  "content": "Accuracy in spelling, punctuation, grammar and vocabulary contributes real marks across writing tasks, so precision matters alongside creativity and argument. A wide range of accurate punctuation demonstrates control: use commas correctly to separate items, clauses, and parenthetical information; semicolons to join two closely related independent clauses without a conjunction; and colons to introduce a list, explanation, or a single dramatic idea. Apostrophes have two distinct uses that are frequently confused: showing possession, as in \"the writer's argument\", and forming contractions, as in \"don't\" or \"it's\", meaning \"it is\". Note that \"its\" without an apostrophe is possessive, while \"it's\" with an apostrophe means \"it is\", a distinction examiners specifically check. Varying sentence structures deliberately, rather than accidentally, demonstrates sophistication: a simple sentence has one independent clause, a compound sentence joins two independent clauses with a coordinating conjunction such as \"and\" or \"but\", and a complex sentence combines an independent clause with one or more dependent clauses, often using subordinating conjunctions such as \"although\" or \"because\". Deliberately placing a subordinate clause at the start of a sentence, rather than always at the end, adds variety and can create emphasis. Ambitious, precise vocabulary should always be chosen for accuracy and effect rather than to sound impressive; a slightly less unusual word used correctly outperforms an ambitious word used incorrectly. Proofreading systematically, reading a piece once for meaning and once specifically for technical accuracy, catches errors that are easy to miss when reading only for content.",
                   "questions": []
                 },
                 {
@@ -348455,8 +348455,8 @@
                     },
                     {
                       "questionId": "english-10-level-8-quiz-q4",
-                      "questionText": "Name the GCSE assessment objective that specifically assesses spelling, punctuation, grammar and vocabulary in writing.",
-                      "correctAnswer": "AO6",
+                      "questionText": "Which punctuation mark can join two closely related clauses without a conjunction?",
+                      "correctAnswer": "semicolon",
                       "type": "identification"
                     }
                   ]
@@ -348612,7 +348612,7 @@
                     {
                       "questionId": "english-10-level-9-exam-q4",
                       "questionText": "Identify why checking the writing section specifically for technical accuracy at the end of an exam is a worthwhile use of remaining time.",
-                      "correctAnswer": "Technical errors are easier to spot on a fresh read and directly affect AO6 marks",
+                      "correctAnswer": "Technical errors are easier to spot on a fresh read and directly affect accuracy marks",
                       "type": "identification"
                     },
                     {
@@ -348628,14 +348628,14 @@
             },
             {
               "levelId": "english-10-level-10",
-              "levelName": "Final GCSE English Revision & Exam Strategy",
+              "levelName": "Final English Revision & Exam Strategy",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-10-level-10-lesson",
-                  "taskName": "Lesson: Final GCSE English Revision & Exam Strategy",
+                  "taskName": "Lesson: Final English Revision & Exam Strategy",
                   "type": "lesson",
-                  "content": "In the final stretch before your GCSE English exams, effective revision strategy matters as much as content knowledge. Active revision techniques consistently outperform passive ones: rewriting notes from memory, testing yourself with practice questions, and explaining an idea aloud to someone else all engage deeper thinking than simply re-reading a textbook or your notes. For Literature texts, build compact revision resources, such as one-page character or theme summaries linking each to key quotations, rather than trying to reread entire novels or plays close to the exam. Practise past exam questions under timed conditions regularly, since this builds both stamina and familiarity with command words and mark allocations, and always review your answers against a mark scheme or examiner guidance to understand exactly what separates a strong answer from an average one. Interleave your revision across topics and papers rather than focusing on a single area for too long, since research shows this improves long-term retention compared with lengthy single-topic sessions. In the final days before an exam, prioritise consolidating your strongest, most reliable knowledge over cramming entirely new material, and ensure you know the exact structure of each paper, including timings, number of questions, and mark allocations, so nothing on the day is unfamiliar. On exam day, arrive prepared with the correct equipment, read every question carefully before answering, and manage anxiety by trusting your preparation and focusing on one question at a time rather than the exam as a whole. Remember that consistent, well-organised effort over time reliably outperforms last-minute panic.",
+                  "content": "In the final stretch before your English exams, effective revision strategy matters as much as content knowledge. Active revision techniques consistently outperform passive ones: rewriting notes from memory, testing yourself with practice questions, and explaining an idea aloud to someone else all engage deeper thinking than simply re-reading a textbook or your notes. For Literature texts, build compact revision resources, such as one-page character or theme summaries linking each to key quotations, rather than trying to reread entire novels or plays close to the exam. Practise past exam questions under timed conditions regularly, since this builds both stamina and familiarity with command words and mark allocations, and always review your answers against a mark scheme or examiner guidance to understand exactly what separates a strong answer from an average one. Interleave your revision across topics and papers rather than focusing on a single area for too long, since research shows this improves long-term retention compared with lengthy single-topic sessions. In the final days before an exam, prioritise consolidating your strongest, most reliable knowledge over cramming entirely new material, and ensure you know the exact structure of each paper, including timings, number of questions, and mark allocations, so nothing on the day is unfamiliar. On exam day, arrive prepared with the correct equipment, read every question carefully before answering, and manage anxiety by trusting your preparation and focusing on one question at a time rather than the exam as a whole. Remember that consistent, well-organised effort over time reliably outperforms last-minute panic.",
                   "questions": []
                 },
                 {
@@ -348745,14 +348745,14 @@
             },
             {
               "levelId": "english-10-level-11",
-              "levelName": "GCSE Literature: Themes & Context",
+              "levelName": "Literature: Themes & Context",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-10-level-11-lesson",
-                  "taskName": "Lesson: GCSE Literature: Themes & Context",
+                  "taskName": "Lesson: Literature: Themes & Context",
                   "type": "lesson",
-                  "content": "Analysing GCSE literature texts well means connecting a text's themes (like power, ambition, or social class) to its historical and social context - understanding when and why it was written helps explain the writer's choices. For example, a Victorian novel's view of social class reflects the rigid class system of its time, which affects how characters are treated and how the plot unfolds.",
+                  "content": "Analysing literature texts well means connecting a text's themes (like power, ambition, or social class) to its historical and social context - understanding when and why it was written helps explain the writer's choices. For example, a Victorian novel's view of social class reflects the rigid class system of its time, which affects how characters are treated and how the plot unfolds.",
                   "questions": []
                 },
                 {
@@ -348764,7 +348764,7 @@
                   "questions": [
                     {
                       "questionId": "english-10-level-11-quiz-q1",
-                      "questionText": "Why does historical context matter when analysing a GCSE text?",
+                      "questionText": "Why does historical context matter when analysing a set text?",
                       "correctAnswer": "It helps explain the writer's choices and the text's themes",
                       "type": "multiple-choice",
                       "options": [
@@ -348776,7 +348776,7 @@
                     },
                     {
                       "questionId": "english-10-level-11-quiz-q2",
-                      "questionText": "Name a common literary theme explored in many GCSE texts (e.g. power, ambition, or ___).",
+                      "questionText": "Name a common literary theme explored in many set texts (e.g. power, ambition, or ___).",
                       "correctAnswer": "social class",
                       "type": "identification",
                       "accept": [
@@ -348887,7 +348887,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Exam Mastery"
+              "moduleName": "Module 5: Exam Mastery"
             },
             {
               "levelId": "english-10-level-12",
@@ -348898,7 +348898,7 @@
                   "taskId": "english-10-level-12-lesson",
                   "taskName": "Lesson: Advanced Rhetorical Analysis",
                   "type": "lesson",
-                  "content": "Rhetorical analysis examines how a writer or speaker persuades an audience, using ethos (credibility), pathos (emotional appeal), and logos (logical reasoning) - three classical persuasive appeals. A strong GCSE-level analysis identifies specific rhetorical techniques (like rhetorical questions, tripling, or emotive language) and precisely explains their intended effect on a specific audience, not just what they are.",
+                  "content": "Rhetorical analysis examines how a writer or speaker persuades an audience, using ethos (credibility), pathos (emotional appeal), and logos (logical reasoning) - three classical persuasive appeals. A strong exam-level analysis identifies specific rhetorical techniques (like rhetorical questions, tripling, or emotive language) and precisely explains their intended effect on a specific audience, not just what they are.",
                   "questions": []
                 },
                 {
@@ -348946,7 +348946,7 @@
                     },
                     {
                       "questionId": "english-10-level-12-quiz-q5",
-                      "questionText": "What should strong GCSE analysis do beyond naming a technique?",
+                      "questionText": "What should strong exam analysis do beyond naming a technique?",
                       "correctAnswer": "Explain its precise intended effect on the audience",
                       "type": "multiple-choice",
                       "options": [
@@ -349022,16 +349022,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Exam Mastery"
+              "moduleName": "Module 5: Exam Mastery"
             },
             {
               "levelId": "english-10-level-13",
-              "levelName": "GCSE Exam Technique & Timed Essays",
+              "levelName": "Exam Technique & Timed Essays",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-10-level-13-lesson",
-                  "taskName": "Lesson: GCSE Exam Technique & Timed Essays",
+                  "taskName": "Lesson: Exam Technique & Timed Essays",
                   "type": "lesson",
                   "content": "Strong exam technique means reading the question carefully, planning briefly before writing (even just 2-3 minutes), managing your time across all questions based on their mark value, and leaving time to check your work. For essay questions, keep referring back to the question's exact wording throughout your answer, to ensure every paragraph stays clearly relevant and focused on what's being asked.",
                   "questions": []
@@ -349157,18 +349157,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE Exam Mastery"
+              "moduleName": "Module 5: Exam Mastery"
             },
             {
               "levelId": "english-10-level-14",
-              "levelName": "GCSE: 19th-Century Literature Context",
+              "levelName": "19th-Century Literature Context",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "english-10-level-14-lesson",
-                  "taskName": "Lesson: GCSE: 19th-Century Literature Context",
+                  "taskName": "Lesson: 19th-Century Literature Context",
                   "type": "lesson",
-                  "content": "Much GCSE literature comes from the 19th century, a period shaped by the Industrial Revolution, strict social class divisions, and changing ideas about gender, morality and religion. Understanding this context - like the harsh conditions in Victorian workhouses, or the rigid expectations placed on women - helps explain why characters act and are treated the way they are in these texts.",
+                  "content": "Much literature comes from the 19th century, a period shaped by the Industrial Revolution, strict social class divisions, and changing ideas about gender, morality and religion. Understanding this context - like the harsh conditions in Victorian workhouses, or the rigid expectations placed on women - helps explain why characters act and are treated the way they are in these texts.",
                   "questions": []
                 },
                 {
@@ -349216,7 +349216,7 @@
                     },
                     {
                       "questionId": "english-10-level-14-quiz-q5",
-                      "questionText": "Why is 19th-century historical context useful for GCSE literature analysis?",
+                      "questionText": "Why is 19th-century historical context useful for literature analysis?",
                       "correctAnswer": "It helps explain characters' actions and treatment within the novel's world",
                       "type": "multiple-choice",
                       "options": [
@@ -349279,7 +349279,7 @@
                     },
                     {
                       "questionId": "english-10-level-14-exam-q6",
-                      "questionText": "Which best summarises the value of 19th-century context in GCSE literature study?",
+                      "questionText": "Which best summarises the value of 19th-century context in literature study?",
                       "correctAnswer": "It explains the social and historical forces shaping characters and plot",
                       "type": "multiple-choice",
                       "options": [
@@ -350111,7 +350111,7 @@
                     },
                     {
                       "questionId": "english-10-level-20-exam-q6",
-                      "questionText": "Why is comparing non-fiction texts a valuable skill for GCSE English Language exams specifically?",
+                      "questionText": "Why is comparing non-fiction texts a valuable skill for English Language exams specifically?",
                       "correctAnswer": "It is a commonly assessed skill in these exams",
                       "type": "multiple-choice",
                       "options": [
@@ -352143,7 +352143,7 @@
                   "taskId": "math-10-level-14-lesson",
                   "taskName": "Lesson: Introduction to Differentiation",
                   "type": "lesson",
-                  "content": "Differentiation finds the gradient (rate of change) of a curve at any point, not just a straight line. For a function y = x^n, the derivative (differentiated result) is n x x^(n-1) - so for y = x^2, the derivative is 2x, meaning the gradient at x = 3 would be 2 x 3 = 6. This is a foundational GCSE/A-level tool for understanding how curves change.",
+                  "content": "Differentiation finds the gradient (rate of change) of a curve at any point, not just a straight line. For a function y = x^n, the derivative (differentiated result) is n x x^(n-1) - so for y = x^2, the derivative is 2x, meaning the gradient at x = 3 would be 2 x 3 = 6. This is a foundational exam-level tool for understanding how curves change.",
                   "questions": []
                 },
                 {
@@ -352236,14 +352236,14 @@
                     },
                     {
                       "questionId": "math-10-level-14-exam-q4",
-                      "questionText": "What level of study does this lesson say differentiation is foundational to?",
-                      "correctAnswer": "GCSE/A-level",
+                      "questionText": "What does this lesson say differentiation helps you understand?",
+                      "correctAnswer": "How curves change",
                       "type": "multiple-choice",
                       "options": [
-                        "GCSE/A-level",
-                        "Primary school only",
-                        "It has no educational level",
-                        "University only, never school"
+                        "How curves change",
+                        "Only how to spell",
+                        "Only the length of a straight line",
+                        "Nothing about graphs"
                       ]
                     },
                     {
@@ -353047,7 +353047,7 @@
                   "taskId": "math-10-level-10-lesson",
                   "taskName": "Lesson: Exam Revision: Problem-Solving & Mixed Practice",
                   "type": "lesson",
-                  "content": "GCSE exam questions often combine several topics into a single multi-step problem, so the key skill is identifying which mathematical tools are needed and in what order. A good strategy is to write down what you know, what you need to find, and which formula or method connects them.\n\nWorked example (percentages and reverse percentages): After a 20% increase, the price of a jacket is 60 pounds. Find the original price. A 20% increase means the new price is 120% of the original, so 1.20 x original = 60, giving original = 60/1.20 = 50 pounds.\n\nWorked example (Pythagoras and trigonometry combined): A right-angled triangle has a hypotenuse of 25 cm and one side of 24 cm. Find the third side, then the smallest angle. Using Pythagoras: third side = sqrt(25^2 - 24^2) = sqrt(625 - 576) = sqrt(49) = 7 cm. The smallest angle is opposite the shortest side (7 cm): sin(angle) = 7/25, so angle = sin^-1(7/25) = 16.3 degrees (1 decimal place).\n\nWorked example (simultaneous equations from a word problem): Two numbers have a sum of 11 and a difference of 1 (larger minus smaller). Let the numbers be x and y, with x + y = 11 and x - y = 1. Adding these equations: 2x = 12, so x = 6, and then y = 5.\n\nWorked example (compound interest): 2000 pounds is invested at 5% compound interest per year for 3 years. Find the total value. Value = 2000 x (1.05)^3 = 2000 x 1.157625 = 2315.25 pounds.\n\nWhen revising, practise identifying the topic hidden inside a wordy question, show every step of working clearly, and always check whether your final answer is sensible for the context given.",
+                  "content": "Exam questions often combine several topics into a single multi-step problem, so the key skill is identifying which mathematical tools are needed and in what order. A good strategy is to write down what you know, what you need to find, and which formula or method connects them.\n\nWorked example (percentages and reverse percentages): After a 20% increase, the price of a jacket is 60 pounds. Find the original price. A 20% increase means the new price is 120% of the original, so 1.20 x original = 60, giving original = 60/1.20 = 50 pounds.\n\nWorked example (Pythagoras and trigonometry combined): A right-angled triangle has a hypotenuse of 25 cm and one side of 24 cm. Find the third side, then the smallest angle. Using Pythagoras: third side = sqrt(25^2 - 24^2) = sqrt(625 - 576) = sqrt(49) = 7 cm. The smallest angle is opposite the shortest side (7 cm): sin(angle) = 7/25, so angle = sin^-1(7/25) = 16.3 degrees (1 decimal place).\n\nWorked example (simultaneous equations from a word problem): Two numbers have a sum of 11 and a difference of 1 (larger minus smaller). Let the numbers be x and y, with x + y = 11 and x - y = 1. Adding these equations: 2x = 12, so x = 6, and then y = 5.\n\nWorked example (compound interest): 2000 pounds is invested at 5% compound interest per year for 3 years. Find the total value. Value = 2000 x (1.05)^3 = 2000 x 1.157625 = 2315.25 pounds.\n\nWhen revising, practise identifying the topic hidden inside a wordy question, show every step of working clearly, and always check whether your final answer is sensible for the context given.",
                   "questions": []
                 },
                 {
@@ -353270,14 +353270,14 @@
             },
             {
               "levelId": "science-10-level-11",
-              "levelName": "GCSE Biology – Human Physiology",
+              "levelName": "Biology – Human Physiology",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-11-lesson",
-                  "taskName": "Lesson: GCSE Biology: Human Physiology",
+                  "taskName": "Lesson: Biology: Human Physiology",
                   "type": "lesson",
-                  "content": "Human physiology at GCSE level covers how body systems work in detail: the respiratory system exchanges oxygen and carbon dioxide in the lungs (alveoli provide a huge surface area for this), the digestive system breaks down food using enzymes, and the nervous system sends electrical signals via neurons to coordinate the body's responses to stimuli quickly.",
+                  "content": "Human physiology at this level covers how body systems work in detail: the respiratory system exchanges oxygen and carbon dioxide in the lungs (alveoli provide a huge surface area for this), the digestive system breaks down food using enzymes, and the nervous system sends electrical signals via neurons to coordinate the body's responses to stimuli quickly.",
                   "questions": []
                 },
                 {
@@ -353524,12 +353524,12 @@
             },
             {
               "levelId": "science-10-level-14",
-              "levelName": "GCSE Biology – Homeostasis & the Nervous System",
+              "levelName": "Biology – Homeostasis & the Nervous System",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-14-lesson",
-                  "taskName": "Lesson: GCSE Biology: Homeostasis & the Nervous System",
+                  "taskName": "Lesson: Biology: Homeostasis & the Nervous System",
                   "type": "lesson",
                   "content": "Homeostasis is the body's ability to maintain stable internal conditions, like body temperature and blood glucose levels, despite external changes. The nervous system helps achieve this by sending fast electrical signals: receptors detect a change (stimulus), the central nervous system (brain and spinal cord) processes it, and effectors (muscles or glands) carry out a response.",
                   "questions": []
@@ -353663,12 +353663,12 @@
             },
             {
               "levelId": "science-10-level-21",
-              "levelName": "GCSE Biology – The Immune System",
+              "levelName": "Biology – The Immune System",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-21-lesson",
-                  "taskName": "Lesson: GCSE Biology: The Immune System",
+                  "taskName": "Lesson: Biology: The Immune System",
                   "type": "lesson",
                   "content": "The immune system defends the body against pathogens (disease-causing microorganisms) using white blood cells, which can engulf pathogens, produce antibodies to target them, or produce antitoxins to neutralise toxins they release.",
                   "questions": []
@@ -354292,12 +354292,12 @@
             },
             {
               "levelId": "science-10-level-15",
-              "levelName": "GCSE Chemistry – Rates of Reaction",
+              "levelName": "Chemistry – Rates of Reaction",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-15-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Rates of Reaction",
+                  "taskName": "Lesson: Chemistry: Rates of Reaction",
                   "type": "lesson",
                   "content": "The rate of a chemical reaction can be increased by raising temperature (particles move faster and collide more often), increasing concentration (more particles available to react), increasing surface area (more exposed area for reactions to occur), or adding a catalyst (a substance that speeds up a reaction without being used up itself).",
                   "questions": []
@@ -354428,12 +354428,12 @@
             },
             {
               "levelId": "science-10-level-12",
-              "levelName": "GCSE Chemistry – Chemical Bonding & Reactions",
+              "levelName": "Chemistry – Chemical Bonding & Reactions",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-12-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Chemical Bonding & Reactions",
+                  "taskName": "Lesson: Chemistry: Chemical Bonding & Reactions",
                   "type": "lesson",
                   "content": "Chemical bonding explains how atoms join together: ionic bonding involves atoms transferring electrons to form charged ions that attract each other (like in salt, sodium chloride), while covalent bonding involves atoms sharing electrons (like in water molecules). Understanding bonding helps explain a substance's properties, like why ionic compounds often have high melting points.",
                   "questions": []
@@ -354546,7 +354546,7 @@
                     },
                     {
                       "questionId": "science-10-level-12-exam-q6",
-                      "questionText": "Why is bonding a central topic in GCSE Chemistry?",
+                      "questionText": "Why is bonding a central topic in Chemistry?",
                       "correctAnswer": "It explains how and why substances have their particular properties",
                       "type": "multiple-choice",
                       "options": [
@@ -354564,12 +354564,12 @@
             },
             {
               "levelId": "science-10-level-20",
-              "levelName": "GCSE Chemistry – Electrolysis",
+              "levelName": "Chemistry – Electrolysis",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-20-lesson",
-                  "taskName": "Lesson: GCSE Chemistry: Electrolysis",
+                  "taskName": "Lesson: Chemistry: Electrolysis",
                   "type": "lesson",
                   "content": "Electrolysis uses an electric current to break down an ionic compound (like a molten salt or solution) into simpler substances. Positive ions move to the negative electrode (cathode) and negative ions move to the positive electrode (anode).",
                   "questions": []
@@ -354682,7 +354682,7 @@
                     },
                     {
                       "questionId": "science-10-level-20-exam-q6",
-                      "questionText": "Why is understanding electrolysis important for GCSE Chemistry students beyond just the exam?",
+                      "questionText": "Why is understanding electrolysis important for Chemistry students beyond just the exam?",
                       "correctAnswer": "It explains real industrial processes used to produce metals and chemicals that are essential in many areas of modern life",
                       "type": "multiple-choice",
                       "options": [
@@ -355326,12 +355326,12 @@
             },
             {
               "levelId": "science-10-level-13",
-              "levelName": "GCSE Physics – Waves & Electromagnetism",
+              "levelName": "Physics – Waves & Electromagnetism",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-13-lesson",
-                  "taskName": "Lesson: GCSE Physics: Waves & Electromagnetism",
+                  "taskName": "Lesson: Physics: Waves & Electromagnetism",
                   "type": "lesson",
                   "content": "Waves transfer energy without transferring matter, and come in two types: transverse waves (vibrations perpendicular to the direction of travel, like light) and longitudinal waves (vibrations parallel to the direction of travel, like sound). Electromagnetism links electricity and magnetism - a moving electric charge creates a magnetic field, which is the principle behind electric motors (generators work the other way round: moving a wire in a magnetic field induces a current).",
                   "questions": []
@@ -355447,7 +355447,7 @@
                     },
                     {
                       "questionId": "science-10-level-13-exam-q6",
-                      "questionText": "Why is understanding electromagnetism important in GCSE Physics?",
+                      "questionText": "Why is understanding electromagnetism important in Physics?",
                       "correctAnswer": "It explains devices such as motors and generators",
                       "type": "multiple-choice",
                       "options": [
@@ -355583,12 +355583,12 @@
             },
             {
               "levelId": "science-10-level-16",
-              "levelName": "GCSE Physics – Radioactivity & Nuclear Physics",
+              "levelName": "Physics – Radioactivity & Nuclear Physics",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-16-lesson",
-                  "taskName": "Lesson: GCSE Physics: Radioactivity & Nuclear Physics",
+                  "taskName": "Lesson: Physics: Radioactivity & Nuclear Physics",
                   "type": "lesson",
                   "content": "Radioactive decay happens when an unstable atomic nucleus releases energy and particles to become more stable, emitting one of three types of radiation: alpha (a large, slow-moving particle, blocked by paper), beta (a fast electron, blocked by aluminium), or gamma (an energetic wave, requiring thick lead or concrete to block). Half-life measures how long it takes for half of a radioactive sample to decay.",
                   "questions": []
@@ -355719,12 +355719,12 @@
             },
             {
               "levelId": "science-10-level-22",
-              "levelName": "GCSE Physics – Energy Resources and Efficiency",
+              "levelName": "Physics – Energy Resources and Efficiency",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-22-lesson",
-                  "taskName": "Lesson: GCSE Physics: Energy Resources and Efficiency",
+                  "taskName": "Lesson: Physics: Energy Resources and Efficiency",
                   "type": "lesson",
                   "content": "Energy resources are classified as renewable (like solar, wind, and hydroelectric, which don't run out) or non-renewable (like coal, oil, and gas, which will eventually run out). Efficiency describes how much useful energy a device produces compared to the total energy supplied.",
                   "questions": []
@@ -355865,14 +355865,14 @@
             },
             {
               "levelId": "science-10-level-10",
-              "levelName": "GCSE Revision – Exam Technique Across Biology, Chemistry & Physics",
+              "levelName": "Revision – Exam Technique Across Biology, Chemistry & Physics",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-10-lesson",
-                  "taskName": "Lesson: GCSE Revision: Exam Technique Across Biology, Chemistry & Physics",
+                  "taskName": "Lesson: Revision: Exam Technique Across Biology, Chemistry & Physics",
                   "type": "lesson",
-                  "content": "Doing well in GCSE Combined Science exams depends not only on scientific knowledge but on understanding what each question is actually asking. Exam questions use specific command words that show exactly what kind of answer is expected. Describe asks you to state what happens, in order, without needing to give reasons. Explain asks you to give reasons or mechanisms for why something happens, often using words like because, so, or this causes. State or name usually requires a brief, direct answer with no explanation needed. Suggest is used when a question applies your existing scientific knowledge to an unfamiliar situation, so there may be more than one acceptable answer as long as it is scientifically justified. Compare requires you to identify both similarities and differences between two things, ideally using direct comparative language rather than describing each one separately. Evaluate asks you to weigh up strengths and weaknesses, or advantages and disadvantages, before reaching a supported judgement or conclusion. Calculate questions require you to use a mathematical method; full marks usually require you to show your working clearly, since method marks can often be awarded even if the final numerical answer is wrong, and the correct unit must be included, since a number alone has no physical meaning. In longer, extended-answer questions worth several marks, examiners look for a clear, logically structured answer that uses correct scientific keywords and links ideas together, rather than a disorganised list of facts. It is important to check that answers make sense, for example checking that a calculated speed or mass has a realistic value and the correct number of significant figures. A useful rule of thumb during the exam is to spend roughly one minute per mark available, which helps with managing time across a whole paper and identifying which questions deserve a longer, more detailed answer.",
+                  "content": "Doing well in combined science exams depends not only on scientific knowledge but on understanding what each question is actually asking. Exam questions use specific command words that show exactly what kind of answer is expected. Describe asks you to state what happens, in order, without needing to give reasons. Explain asks you to give reasons or mechanisms for why something happens, often using words like because, so, or this causes. State or name usually requires a brief, direct answer with no explanation needed. Suggest is used when a question applies your existing scientific knowledge to an unfamiliar situation, so there may be more than one acceptable answer as long as it is scientifically justified. Compare requires you to identify both similarities and differences between two things, ideally using direct comparative language rather than describing each one separately. Evaluate asks you to weigh up strengths and weaknesses, or advantages and disadvantages, before reaching a supported judgement or conclusion. Calculate questions require you to use a mathematical method; full marks usually require you to show your working clearly, since method marks can often be awarded even if the final numerical answer is wrong, and the correct unit must be included, since a number alone has no physical meaning. In longer, extended-answer questions worth several marks, examiners look for a clear, logically structured answer that uses correct scientific keywords and links ideas together, rather than a disorganised list of facts. It is important to check that answers make sense, for example checking that a calculated speed or mass has a realistic value and the correct number of significant figures. A useful rule of thumb during the exam is to spend roughly one minute per mark available, which helps with managing time across a whole paper and identifying which questions deserve a longer, more detailed answer.",
                   "questions": []
                 },
                 {
@@ -355929,7 +355929,7 @@
                   "questions": [
                     {
                       "questionId": "science-10-level-10-exam-q1",
-                      "questionText": "A calculation question is worth 3 marks. A student shows fully correct working but makes one small arithmetic slip, giving the wrong final answer. Under typical GCSE mark schemes, what usually happens?",
+                      "questionText": "A calculation question is worth 3 marks. A student shows fully correct working but makes one small arithmetic slip, giving the wrong final answer. Under typical exam mark schemes, what usually happens?",
                       "correctAnswer": "The student can still gain method marks for the correct working shown, even though the final answer is wrong",
                       "type": "multiple-choice",
                       "options": [
@@ -359854,14 +359854,14 @@
             },
             {
               "levelId": "computerscience-10-level-10",
-              "levelName": "GCSE Revision: Exam Technique and Mixed Practice",
+              "levelName": "Revision: Exam Technique and Mixed Practice",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-10-lesson",
-                  "taskName": "Lesson: GCSE Revision: Exam Technique and Mixed Practice",
+                  "taskName": "Lesson: Revision: Exam Technique and Mixed Practice",
                   "type": "lesson",
-                  "content": "Understanding GCSE Computer Science command words is essential for answering exam questions correctly and efficiently. \"Identify\" or \"State\" asks for a short, direct factual answer, with no explanation required. \"Describe\" asks you to give the characteristics or features of something, or to explain what happens, usually needing more than one clear point. \"Explain\" asks you to give reasons or causes, showing understanding of why or how something happens, often signalled by words like \"because\"; a description alone will not gain full marks for an \"explain\" question. \"Compare\" asks you to identify similarities and/or differences between two or more things, rather than just describing them separately. \"Discuss\" or \"Evaluate\" asks for a longer, more analytical answer, exploring different viewpoints, advantages and disadvantages, and is typically used for higher-mark, extended-response questions. A useful rule of thumb is that the number of marks available roughly matches the number of distinct points expected, and about one minute should be spent per mark under exam conditions. When answering, always use precise, correct technical terminology (for example \"primary key\" rather than \"special field\", or \"compiler\" rather than \"translator program\"), and where a question asks for an example, always include one, since a correct example is often required for full marks. For extended-response questions, structure an answer as a clear point, followed by development or explanation of that point, ideally supported by a specific example, and repeat this pattern for each mark available. Reading every question carefully for command words, key terms and any given context (such as a specific scenario or dataset) before starting to write an answer is one of the most effective ways to avoid losing easy marks, since answers that do not directly address what was asked, even if technically correct in general, will not be credited.",
+                  "content": "Understanding Computer Science command words is essential for answering exam questions correctly and efficiently. \"Identify\" or \"State\" asks for a short, direct factual answer, with no explanation required. \"Describe\" asks you to give the characteristics or features of something, or to explain what happens, usually needing more than one clear point. \"Explain\" asks you to give reasons or causes, showing understanding of why or how something happens, often signalled by words like \"because\"; a description alone will not gain full marks for an \"explain\" question. \"Compare\" asks you to identify similarities and/or differences between two or more things, rather than just describing them separately. \"Discuss\" or \"Evaluate\" asks for a longer, more analytical answer, exploring different viewpoints, advantages and disadvantages, and is typically used for higher-mark, extended-response questions. A useful rule of thumb is that the number of marks available roughly matches the number of distinct points expected, and about one minute should be spent per mark under exam conditions. When answering, always use precise, correct technical terminology (for example \"primary key\" rather than \"special field\", or \"compiler\" rather than \"translator program\"), and where a question asks for an example, always include one, since a correct example is often required for full marks. For extended-response questions, structure an answer as a clear point, followed by development or explanation of that point, ideally supported by a specific example, and repeat this pattern for each mark available. Reading every question carefully for command words, key terms and any given context (such as a specific scenario or dataset) before starting to write an answer is one of the most effective ways to avoid losing easy marks, since answers that do not directly address what was asked, even if technically correct in general, will not be credited.",
                   "questions": []
                 },
                 {
@@ -359965,14 +359965,14 @@
             },
             {
               "levelId": "computerscience-10-level-11",
-              "levelName": "GCSE CS: Computer Systems & Architecture",
+              "levelName": "Computer Science: Computer Systems & Architecture",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-11-lesson",
-                  "taskName": "Lesson: GCSE CS: Computer Systems & Architecture",
+                  "taskName": "Lesson: Computer Science: Computer Systems & Architecture",
                   "type": "lesson",
-                  "content": "GCSE Computer Science studies the Von Neumann architecture in more detail: the CPU's fetch-decode-execute cycle (fetching an instruction from memory, decoding what it means, then executing it), and how CPU performance is affected by clock speed (how many cycles per second), number of cores, and cache size (very fast memory close to the CPU).",
+                  "content": "Computer Science studies the Von Neumann architecture in more detail: the CPU's fetch-decode-execute cycle (fetching an instruction from memory, decoding what it means, then executing it), and how CPU performance is affected by clock speed (how many cycles per second), number of cores, and cache size (very fast memory close to the CPU).",
                   "questions": []
                 },
                 {
@@ -360096,18 +360096,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE CS Systems, Security & Exam Skills"
+              "moduleName": "Module 5: Computer Science Systems, Security & Exam Skills"
             },
             {
               "levelId": "computerscience-10-level-12",
-              "levelName": "GCSE CS: Cyber Security & Ethics",
+              "levelName": "Computer Science: Cyber Security & Ethics",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-12-lesson",
-                  "taskName": "Lesson: GCSE CS: Cyber Security & Ethics",
+                  "taskName": "Lesson: Computer Science: Cyber Security & Ethics",
                   "type": "lesson",
-                  "content": "GCSE Computer Science covers common cyber threats in more depth, like malware (malicious software, including viruses and ransomware), social engineering (manipulating people into revealing information, like phishing), and SQL injection (inserting malicious code into a database query). It also considers ethical issues, like privacy, and legal responsibilities under laws protecting personal data.",
+                  "content": "Computer Science covers common cyber threats in more depth, like malware (malicious software, including viruses and ransomware), social engineering (manipulating people into revealing information, like phishing), and SQL injection (inserting malicious code into a database query). It also considers ethical issues, like privacy, and legal responsibilities under laws protecting personal data.",
                   "questions": []
                 },
                 {
@@ -360200,7 +360200,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-12-exam-q4",
-                      "questionText": "Why does GCSE Computer Science cover ethics alongside technical security topics?",
+                      "questionText": "Why does Computer Science cover ethics alongside technical security topics?",
                       "correctAnswer": "Technology use raises real ethical and legal responsibilities, like privacy",
                       "type": "multiple-choice",
                       "options": [
@@ -360218,7 +360218,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-12-exam-q6",
-                      "questionText": "Which best summarises the purpose of studying cyber threats at GCSE level?",
+                      "questionText": "Which best summarises the purpose of studying cyber threats at this level?",
                       "correctAnswer": "Understanding risks and responsibilities when working with technology and data",
                       "type": "multiple-choice",
                       "options": [
@@ -360231,18 +360231,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE CS Systems, Security & Exam Skills"
+              "moduleName": "Module 5: Computer Science Systems, Security & Exam Skills"
             },
             {
               "levelId": "computerscience-10-level-13",
-              "levelName": "GCSE CS: Exam Technique & Programming Project",
+              "levelName": "Computer Science: Exam Technique & Programming Project",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-13-lesson",
-                  "taskName": "Lesson: GCSE CS: Exam Technique & Programming Project",
+                  "taskName": "Lesson: Computer Science: Exam Technique & Programming Project",
                   "type": "lesson",
-                  "content": "Strong GCSE Computer Science exam technique means reading questions carefully (especially command words like 'describe', 'explain' and 'evaluate', which each expect different depths of answer), showing your working for logic/algorithm questions, and practising past exam-style questions. For the programming project, planning your algorithm and testing thoroughly (including edge cases) before submitting matters greatly.",
+                  "content": "Strong Computer Science exam technique means reading questions carefully (especially command words like 'describe', 'explain' and 'evaluate', which each expect different depths of answer), showing your working for logic/algorithm questions, and practising past exam-style questions. For the programming project, planning your algorithm and testing thoroughly (including edge cases) before submitting matters greatly.",
                   "questions": []
                 },
                 {
@@ -360272,7 +360272,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-13-quiz-q3",
-                      "questionText": "What is a good way to prepare for GCSE Computer Science exams?",
+                      "questionText": "What is a good way to prepare for Computer Science exams?",
                       "correctAnswer": "Practising past exam-style questions",
                       "type": "multiple-choice",
                       "options": [
@@ -360335,7 +360335,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-13-exam-q4",
-                      "questionText": "What exam skill helps you get used to the style and difficulty of real GCSE questions?",
+                      "questionText": "What exam skill helps you get used to the style and difficulty of real questions?",
                       "correctAnswer": "Practising past exam-style questions",
                       "type": "multiple-choice",
                       "options": [
@@ -360353,7 +360353,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-13-exam-q6",
-                      "questionText": "Which best summarises strong GCSE Computer Science exam and project technique?",
+                      "questionText": "Which best summarises strong Computer Science exam and project technique?",
                       "correctAnswer": "Careful reading, thorough planning, and rigorous testing",
                       "type": "multiple-choice",
                       "options": [
@@ -360366,18 +360366,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 5: GCSE CS Systems, Security & Exam Skills"
+              "moduleName": "Module 5: Computer Science Systems, Security & Exam Skills"
             },
             {
               "levelId": "computerscience-10-level-14",
-              "levelName": "GCSE CS: Legal, Moral, Ethical & Cultural Issues",
+              "levelName": "Computer Science: Legal, Moral, Ethical & Cultural Issues",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-14-lesson",
-                  "taskName": "Lesson: GCSE CS: Legal, Moral, Ethical & Cultural Issues",
+                  "taskName": "Lesson: Computer Science: Legal, Moral, Ethical & Cultural Issues",
                   "type": "lesson",
-                  "content": "GCSE Computer Science examines how technology raises legal issues (like data protection laws), moral and ethical issues (like whether it's right to use AI to replace jobs, or how to handle biased algorithms), and cultural issues (like unequal access to technology across different communities, sometimes called the 'digital divide'). Considering these issues helps develop responsible, thoughtful technology use.",
+                  "content": "Computer Science examines how technology raises legal issues (like data protection laws), moral and ethical issues (like whether it's right to use AI to replace jobs, or how to handle biased algorithms), and cultural issues (like unequal access to technology across different communities, sometimes called the 'digital divide'). Considering these issues helps develop responsible, thoughtful technology use.",
                   "questions": []
                 },
                 {
@@ -360428,7 +360428,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-14-quiz-q5",
-                      "questionText": "Why does GCSE Computer Science examine these broader issues, not just technical skills?",
+                      "questionText": "Why does Computer Science examine these broader issues, not just technical skills?",
                       "correctAnswer": "It helps develop responsible, thoughtful technology use",
                       "type": "multiple-choice",
                       "options": [
@@ -360491,7 +360491,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-14-exam-q6",
-                      "questionText": "Which best summarises why GCSE Computer Science covers legal, moral, ethical and cultural issues?",
+                      "questionText": "Which best summarises why Computer Science covers legal, moral, ethical and cultural issues?",
                       "correctAnswer": "Technology's impact extends beyond technical function into society, law and ethics",
                       "type": "multiple-choice",
                       "options": [
@@ -360504,18 +360504,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Ethics, Computational Methods & Exam Technique"
+              "moduleName": "Module 6: Ethics, Computational Methods & Exam Technique"
             },
             {
               "levelId": "computerscience-10-level-15",
-              "levelName": "GCSE CS: Computational Methods (Abstraction & Decomposition)",
+              "levelName": "Computer Science: Computational Methods (Abstraction & Decomposition)",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-15-lesson",
-                  "taskName": "Lesson: GCSE CS: Computational Methods (Abstraction & Decomposition)",
+                  "taskName": "Lesson: Computer Science: Computational Methods (Abstraction & Decomposition)",
                   "type": "lesson",
-                  "content": "Building on earlier computational thinking, GCSE level examines abstraction (removing unnecessary detail to focus on what matters for solving a problem) and decomposition (breaking a complex problem into smaller, manageable sub-problems) more formally, as essential methods for designing efficient algorithms and well-structured programs.",
+                  "content": "Building on earlier computational thinking, this level examines abstraction (removing unnecessary detail to focus on what matters for solving a problem) and decomposition (breaking a complex problem into smaller, manageable sub-problems) more formally, as essential methods for designing efficient algorithms and well-structured programs.",
                   "questions": []
                 },
                 {
@@ -360608,7 +360608,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-15-exam-q4",
-                      "questionText": "Why are abstraction and decomposition studied together at GCSE level?",
+                      "questionText": "Why are abstraction and decomposition studied together at this level?",
                       "correctAnswer": "They work together as complementary problem-solving strategies in computer science",
                       "type": "multiple-choice",
                       "options": [
@@ -360626,7 +360626,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-15-exam-q6",
-                      "questionText": "Which best summarises the value of these computational methods at GCSE level?",
+                      "questionText": "Which best summarises the value of these computational methods at this level?",
                       "correctAnswer": "They provide formal strategies for simplifying and organising complex computing problems",
                       "type": "multiple-choice",
                       "options": [
@@ -360639,18 +360639,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Ethics, Computational Methods & Exam Technique"
+              "moduleName": "Module 6: Ethics, Computational Methods & Exam Technique"
             },
             {
               "levelId": "computerscience-10-level-16",
-              "levelName": "GCSE CS: Exam Technique for Written Papers",
+              "levelName": "Computer Science: Exam Technique for Written Papers",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-16-lesson",
-                  "taskName": "Lesson: GCSE CS: Exam Technique for Written Papers",
+                  "taskName": "Lesson: Computer Science: Exam Technique for Written Papers",
                   "type": "lesson",
-                  "content": "Strong exam technique for GCSE Computer Science written papers means reading each question carefully to spot command words (like 'describe', 'explain', 'identify'), using correct technical vocabulary throughout, showing clear working for calculation questions (like binary conversions), and managing time according to the marks available for each question.",
+                  "content": "Strong exam technique for Computer Science written papers means reading each question carefully to spot command words (like 'describe', 'explain', 'identify'), using correct technical vocabulary throughout, showing clear working for calculation questions (like binary conversions), and managing time according to the marks available for each question.",
                   "questions": []
                 },
                 {
@@ -360761,7 +360761,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-16-exam-q6",
-                      "questionText": "Which best summarises the overall goal of strong GCSE Computer Science exam technique?",
+                      "questionText": "Which best summarises the overall goal of strong Computer Science exam technique?",
                       "correctAnswer": "Answering precisely and efficiently in a way that matches what each question actually requires",
                       "type": "multiple-choice",
                       "options": [
@@ -360774,7 +360774,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 6: GCSE Ethics, Computational Methods & Exam Technique"
+              "moduleName": "Module 6: Ethics, Computational Methods & Exam Technique"
             },
             {
               "levelId": "computerscience-10-level-17",
@@ -360909,7 +360909,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Algorithms & Translators"
+              "moduleName": "Module 7: Algorithms & Translators"
             },
             {
               "levelId": "computerscience-10-level-18",
@@ -361044,7 +361044,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Algorithms & Translators"
+              "moduleName": "Module 7: Algorithms & Translators"
             },
             {
               "levelId": "computerscience-10-level-19",
@@ -361179,16 +361179,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 7: GCSE Algorithms & Translators"
+              "moduleName": "Module 7: Algorithms & Translators"
             },
             {
               "levelId": "computerscience-10-level-20",
-              "levelName": "GCSE CS: Software Development Life Cycle Models",
+              "levelName": "Computer Science: Software Development Life Cycle Models",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-20-lesson",
-                  "taskName": "Lesson: GCSE CS: Software Development Life Cycle Models",
+                  "taskName": "Lesson: Computer Science: Software Development Life Cycle Models",
                   "type": "lesson",
                   "content": "Different models structure how software is built. The Waterfall model completes each stage (like design, then coding, then testing) fully before moving to the next, in a fixed order. The Agile model works in short, repeated cycles, allowing requirements and designs to change based on regular feedback.",
                   "questions": []
@@ -361295,13 +361295,13 @@
                     },
                     {
                       "questionId": "computerscience-10-level-20-exam-q5",
-                      "questionText": "Why is understanding different SDLC models like Waterfall and Agile useful for a GCSE student considering a future in software development?",
+                      "questionText": "Why is understanding different SDLC models like Waterfall and Agile useful for a student considering a future in software development?",
                       "correctAnswer": "different projects and teams suit different models, so understanding the strengths and weaknesses of each helps in choosing or working within the most appropriate approach",
                       "type": "identification"
                     },
                     {
                       "questionId": "computerscience-10-level-20-exam-q6",
-                      "questionText": "Why might a GCSE exam question ask you to recommend Waterfall or Agile for a specific described scenario, rather than just asking you to define each model?",
+                      "questionText": "Why might an exam question ask you to recommend Waterfall or Agile for a specific described scenario, rather than just asking you to define each model?",
                       "correctAnswer": "It tests deeper grasp than memorised definitions",
                       "type": "multiple-choice",
                       "options": [
@@ -361314,16 +361314,16 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE SDLC Models, Languages & Mock Exam"
+              "moduleName": "Module 8: SDLC Models, Languages & Mock Exam"
             },
             {
               "levelId": "computerscience-10-level-21",
-              "levelName": "GCSE CS: High-Level vs Low-Level Languages",
+              "levelName": "Computer Science: High-Level vs Low-Level Languages",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-21-lesson",
-                  "taskName": "Lesson: GCSE CS: High-Level vs Low-Level Languages",
+                  "taskName": "Lesson: Computer Science: High-Level vs Low-Level Languages",
                   "type": "lesson",
                   "content": "High-level languages, like Python, are written in a way closer to human language, making them easier to read and write, but they need to be translated before a computer can run them. Low-level languages, like machine code or assembly, are closer to how the computer's hardware actually works, offering more control but being harder for humans to read.",
                   "questions": []
@@ -361439,7 +361439,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-21-exam-q6",
-                      "questionText": "Why is comparing the readability and control trade-offs of high-level versus low-level languages a common topic in GCSE Computer Science exams?",
+                      "questionText": "Why is comparing the readability and control trade-offs of high-level versus low-level languages a common topic in Computer Science exams?",
                       "correctAnswer": "It tests the balance between ease and hardware control",
                       "type": "multiple-choice",
                       "options": [
@@ -361452,18 +361452,18 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE SDLC Models, Languages & Mock Exam"
+              "moduleName": "Module 8: SDLC Models, Languages & Mock Exam"
             },
             {
               "levelId": "computerscience-10-level-22",
-              "levelName": "GCSE CS: Final Mock Exam Practice",
+              "levelName": "Computer Science: Final Mock Exam Practice",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "computerscience-10-level-22-lesson",
-                  "taskName": "Lesson: GCSE CS: Final Mock Exam Practice",
+                  "taskName": "Lesson: Computer Science: Final Mock Exam Practice",
                   "type": "lesson",
-                  "content": "A final mock exam combines questions across all the major GCSE Computer Science topics - algorithms, programming, data representation, computer systems, networks, and cyber security - to give realistic exam practice and highlight any remaining areas to revise.",
+                  "content": "A final mock exam combines questions across all the major Computer Science topics - algorithms, programming, data representation, computer systems, networks, and cyber security - to give realistic exam practice and highlight any remaining areas to revise.",
                   "questions": []
                 },
                 {
@@ -361476,10 +361476,10 @@
                     {
                       "questionId": "computerscience-10-level-22-quiz-q1",
                       "questionText": "What does a final mock exam combine?",
-                      "correctAnswer": "Questions across all the major GCSE Computer Science topics",
+                      "correctAnswer": "Questions across all the major Computer Science topics",
                       "type": "multiple-choice",
                       "options": [
-                        "Questions across all the major GCSE Computer Science topics",
+                        "Questions across all the major Computer Science topics",
                         "Only questions about one single topic",
                         "No questions at all",
                         "Only questions unrelated to the course"
@@ -361493,7 +361493,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-22-quiz-q3",
-                      "questionText": "Name one major topic area that a GCSE Computer Science mock exam might cover.",
+                      "questionText": "Name one major topic area that a Computer Science mock exam might cover.",
                       "correctAnswer": "algorithms, programming, data representation, computer systems, networks, or cyber security",
                       "type": "identification",
                       "accept": [
@@ -361541,7 +361541,7 @@
                     {
                       "questionId": "computerscience-10-level-22-exam-q1",
                       "questionText": "Why is combining multiple topic areas in one mock exam more realistic preparation than practising only one topic at a time?",
-                      "correctAnswer": "the real GCSE exam will likely include questions across many different topics, so practising this mix better reflects what to expect on the actual exam day",
+                      "correctAnswer": "the real exam will likely include questions across many different topics, so practising this mix better reflects what to expect on the actual exam day",
                       "type": "identification"
                     },
                     {
@@ -361582,7 +361582,7 @@
                     },
                     {
                       "questionId": "computerscience-10-level-22-exam-q6",
-                      "questionText": "Why is a final mock exam considered one of the most valuable ways to prepare just before the real GCSE Computer Science exam?",
+                      "questionText": "Why is a final mock exam considered one of the most valuable ways to prepare just before the real Computer Science exam?",
                       "correctAnswer": "It combines timed practice with finding weak areas",
                       "type": "multiple-choice",
                       "options": [
@@ -361595,7 +361595,7 @@
                   ]
                 }
               ],
-              "moduleName": "Module 8: GCSE SDLC Models, Languages & Mock Exam"
+              "moduleName": "Module 8: SDLC Models, Languages & Mock Exam"
             }
           ]
         },
@@ -362766,14 +362766,14 @@
             },
             {
               "levelId": "coding-10-level-10",
-              "levelName": "Coding Review & GCSE Exam Preparation",
+              "levelName": "Coding Review & Exam Preparation",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "coding-10-level-10-lesson",
-                  "taskName": "Lesson: Coding Review & GCSE Exam Preparation",
+                  "taskName": "Lesson: Coding Review & Exam Preparation",
                   "type": "lesson",
-                  "content": "As you prepare for your GCSE-style coding exam, it is worth reviewing how this year's topics build a coherent, connected picture of more advanced programming. You began with list comprehensions and advanced string methods, learning to write compact expressions like [x for x in range(10) if x % 2 == 0] and to manipulate text with split(), join(), and f-strings. You then studied recursion, understanding that every working recursive function needs a base case and a recursive case, before applying that idea directly to merge sort, a divide-and-conquer algorithm with O(n log n) time complexity, far more efficient on large lists than bubble sort's O(n squared).\n\nYou were introduced to binary search trees conceptually, seeing how a branching, ordered structure of nodes allows searching in roughly O(log n) time when balanced, and you studied Big O notation formally, learning to classify algorithms by how their running time grows: O(1), O(log n), O(n), O(n log n), and O(n squared), from fastest to slowest as input size grows large. You then moved into professional practices: testing with assert statements and edge cases, debugging systematically rather than by guesswork, understanding Git concepts like commits, branches, and merge conflicts, and writing readable, well-documented code using PEP 8 conventions, meaningful names, and docstrings, all of which you finally combined in a capstone project.\n\nFor exam success, practise tracing algorithms by hand, one line at a time, exactly as the computer would execute them:\n\ndef mystery(n):\n    if n <= 1:\n        return n\n    return mystery(n - 1) + mystery(n - 2)\nprint(mystery(4))\n\nTracing this carefully, mystery(4) calls mystery(3) + mystery(2); mystery(3) calls mystery(2) + mystery(1); mystery(2) calls mystery(1) + mystery(0); working all the way down and back up gives mystery(4) a final value of 3, and recognising this pattern of calls, this is the recursive Fibonacci sequence, is a common exam task.\n\nIn the exam, identify precisely what a question is asking, whether it wants an output trace, an explanation of a bug, a Big O classification, or a specific technical term, and answer in exactly that form; for code-tracing questions, write out intermediate variable values as you go rather than trying to compute the answer in your head, since partial working often earns credit even if your final answer has a small slip. Revising by writing and testing your own short programs for each topic, not just reading through notes, is the most reliable way to consolidate a full year of increasingly advanced coding skills.",
+                  "content": "As you prepare for your exam-style coding exam, it is worth reviewing how this year's topics build a coherent, connected picture of more advanced programming. You began with list comprehensions and advanced string methods, learning to write compact expressions like [x for x in range(10) if x % 2 == 0] and to manipulate text with split(), join(), and f-strings. You then studied recursion, understanding that every working recursive function needs a base case and a recursive case, before applying that idea directly to merge sort, a divide-and-conquer algorithm with O(n log n) time complexity, far more efficient on large lists than bubble sort's O(n squared).\n\nYou were introduced to binary search trees conceptually, seeing how a branching, ordered structure of nodes allows searching in roughly O(log n) time when balanced, and you studied Big O notation formally, learning to classify algorithms by how their running time grows: O(1), O(log n), O(n), O(n log n), and O(n squared), from fastest to slowest as input size grows large. You then moved into professional practices: testing with assert statements and edge cases, debugging systematically rather than by guesswork, understanding Git concepts like commits, branches, and merge conflicts, and writing readable, well-documented code using PEP 8 conventions, meaningful names, and docstrings, all of which you finally combined in a capstone project.\n\nFor exam success, practise tracing algorithms by hand, one line at a time, exactly as the computer would execute them:\n\ndef mystery(n):\n    if n <= 1:\n        return n\n    return mystery(n - 1) + mystery(n - 2)\nprint(mystery(4))\n\nTracing this carefully, mystery(4) calls mystery(3) + mystery(2); mystery(3) calls mystery(2) + mystery(1); mystery(2) calls mystery(1) + mystery(0); working all the way down and back up gives mystery(4) a final value of 3, and recognising this pattern of calls, this is the recursive Fibonacci sequence, is a common exam task.\n\nIn the exam, identify precisely what a question is asking, whether it wants an output trace, an explanation of a bug, a Big O classification, or a specific technical term, and answer in exactly that form; for code-tracing questions, write out intermediate variable values as you go rather than trying to compute the answer in your head, since partial working often earns credit even if your final answer has a small slip. Revising by writing and testing your own short programs for each topic, not just reading through notes, is the most reliable way to consolidate a full year of increasingly advanced coding skills.",
                   "questions": []
                 },
                 {
