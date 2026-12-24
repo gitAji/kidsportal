@@ -2,7 +2,8 @@ Pictures for lesson cards, from Microsoft's Fluent Emoji (flat style), MIT
 licence, https://github.com/microsoft/fluentui-emoji. Taken from the npm package
 `@iconify-json/fluent-emoji-flat`. Which words get which picture is in
 `src/app/utils/lessonPicture.js`; a new entry there needs its SVG here.
-`leaf.svg` was drawn for this project and is not part of Fluent Emoji.
+`leaf.svg` and `date-palm.svg` were drawn for this project and are not part of
+Fluent Emoji.
 
 MIT License
 

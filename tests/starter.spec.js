@@ -97,6 +97,27 @@ test('a pre-school child finds a stone and sorts things into hard and soft', asy
     await expect(page.getByRole('button', { name: /back to/i })).toBeVisible();
 });
 
+test('the hand points a new child to the thing to find', async ({ page, context }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await signIn(context, 'grade-0');
+    const science = db.grades.find((g) => g.gradeId === 'grade-0').subjects.find((s) => s.subjectId === 'science-0');
+    const stones = science.levels[1];
+    await page.goto(`/learning-zone/subjects/science-0/${stones.levelId}/${stones.tasks[0].taskId}`);
+    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    const ask = page.getByRole('heading', { name: 'Tap the stone.' });
+    while (!(await ask.isVisible())) {
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await page.waitForTimeout(400);
+    }
+
+    const stone = page.locator('button[data-word="the stone"]');
+    await expect(stone).toHaveAttribute('data-guide', 'find-the stone');
+    const hand = page.getByTestId('guide-hand');
+    await expect(hand).toBeVisible({ timeout: 10_000 });
+    const [at, target] = [await hand.boundingBox(), await stone.boundingBox()];
+    expect(Math.abs(at.x + at.width / 2 - (target.x + target.width / 2))).toBeLessThan(target.width / 2);
+});
+
 test('a single line does not count as tracing a letter', async ({ page, context }) => {
     await signIn(context, 'grade-0');
     await page.goto(url);

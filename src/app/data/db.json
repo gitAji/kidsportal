@@ -72,7 +72,7 @@
                         "The alphabet",
                         "A number",
                         "A shape",
-                        "A color"
+                        "A colour"
                       ]
                     }
                   ]
@@ -134,14 +134,14 @@
                     },
                     {
                       "questionId": "earlylearning-0-level-1-exam-q5",
-                      "questionText": "Why do we learn letter sounds?",
-                      "correctAnswer": "They help us read words",
+                      "questionText": "Which word starts with the letter A?",
+                      "correctAnswer": "Apple",
                       "type": "multiple-choice",
                       "options": [
-                        "They help us read words",
-                        "They help us run faster",
-                        "They help us count",
-                        "They help us draw"
+                        "Apple",
+                        "Ball",
+                        "Cat",
+                        "Sun"
                       ]
                     }
                   ]
@@ -275,14 +275,14 @@
                     },
                     {
                       "questionId": "earlylearning-0-level-2-exam-q5",
-                      "questionText": "Why do we count one at a time, in order?",
-                      "correctAnswer": "So we know exactly how many there are",
+                      "questionText": "What number comes right after 1?",
+                      "correctAnswer": "2",
                       "type": "multiple-choice",
                       "options": [
-                        "So we know exactly how many there are",
-                        "So the numbers look nice",
-                        "So we can draw them",
-                        "So they rhyme"
+                        "2",
+                        "5",
+                        "8",
+                        "10"
                       ]
                     }
                   ]
@@ -371,7 +371,7 @@
                   "questions": [
                     {
                       "questionId": "english-0-level-1-exam-q1",
-                      "questionText": "You bump into a friend. What do you say?",
+                      "questionText": "You knock into a friend by mistake. What do you say?",
                       "correctAnswer": "Sorry",
                       "type": "multiple-choice",
                       "options": [

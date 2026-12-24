@@ -9,6 +9,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheck, FaHandPointUp, FaVolumeUp } from 'react-icons/fa';
 import { narrate } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 import { playSfx } from '@/app/utils/sfx';
 import { shuffled } from '@/app/utils/lessonText';
 import { dotsFor } from '@/app/utils/letterDots';
@@ -17,12 +18,12 @@ const WORDS = {
   en: {
     letter: 'Trace the letter', number: 'Trace the number', how: 'Follow the dots with your finger.',
     match: 'Tap a picture, then tap its word.', not: 'That is', good: 'Well done!', stay: 'Try again. Stay on the dots.',
-    next: 'Next', clear: 'Clear', skip: 'Skip',
+    next: 'Next', clear: 'Clear', skip: 'Skip', again: 'Try again.',
   },
   ta: {
     letter: 'எழுத்தை வரையுங்கள்', number: 'எண்ணை வரையுங்கள்', how: 'விரலால் புள்ளிகள் மேல் வரையுங்கள்.',
     match: 'படத்தைத் தொட்டு, அதன் சொல்லைத் தொடுங்கள்.', not: 'அது', good: 'மிகவும் நன்று!', stay: 'மீண்டும் செய்யுங்கள். புள்ளிகள் மேலேயே வரையுங்கள்.',
-    next: 'அடுத்தது', clear: 'அழி', skip: 'தவிர்',
+    next: 'அடுத்தது', clear: 'அழி', skip: 'தவிர்', again: 'மீண்டும் செய்யுங்கள்.',
   },
 };
 
@@ -50,9 +51,10 @@ function Picture({ src, className = 'w-12 h-12 sm:w-16 sm:h-16' }) {
   return <img src={src} alt="" draggable="false" className={`mx-auto object-contain pointer-events-none ${className}`} />;
 }
 
-// Read out on arrival, for children who can't read it yet.
+// Read out on arrival, for children who can't read it yet, unless reading aloud
+// is switched off.
 function useSpoken(text, lang) {
-  useEffect(() => { narrate({ text, lang }); }, [text, lang]);
+  useEffect(() => { if (autoReadNow()) narrate({ text, lang }); }, [text, lang]);
 }
 
 function Done({ say, onNext }) {
@@ -93,6 +95,9 @@ function Find({ ask, answer, things, say, lang, count, onNext, onSkip }) {
             key={thing.word}
             type="button"
             data-word={thing.word}
+            // In a child's first lessons the hand helps, after they have had a look.
+            data-guide={!done && thing.word === answer ? `find-${thing.word}` : undefined}
+            data-guide-delay="3000"
             aria-label={`Picture: ${thing.word}`}
             disabled={done}
             onClick={() => tap(thing)}
@@ -121,7 +126,7 @@ function Sort({ ask, bins, things, say, lang, count, onNext, onSkip }) {
 
   const choose = (bin) => {
     if (!thing) return;
-    narrate({ text: `${thing.word}. ${bins[bin].word}`, lang });
+    narrate({ text: bin === thing.bin ? `${thing.word}. ${bins[bin].word}` : `${say.again} ${thing.word}. ${ask}`, lang });
     if (bin === thing.bin) {
       setWrong(null);
       setPlaced(n => n + 1);
@@ -149,6 +154,8 @@ function Sort({ ask, bins, things, say, lang, count, onNext, onSkip }) {
             key={bin.word}
             type="button"
             data-bin={i}
+            data-guide={placed === 0 && thing?.bin === i ? `sort-bin-${thing.word}` : undefined}
+            data-guide-delay="3000"
             disabled={!thing}
             onClick={() => choose(i)}
             animate={wrong === i ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
@@ -179,6 +186,9 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
   const drawing = useRef(false);
   const last = useRef(null);
   const tally = useRef({ hit: new Set(), on: 0, off: 0 });
+
+  const title = `${/^\d$/.test(letter) ? say.number : say.letter} ${letter}`;
+  useSpoken(`${title}. ${say.how}`, lang);
 
   useEffect(() => {
     let live = true;
@@ -246,7 +256,6 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
   // order of writing isn't known, just points at the letter.
   const waiting = !ink.length && !done && strokes.length > 0;
   const demo = waiting && written && strokes[0];
-  const title = `${/^\d$/.test(letter) ? say.number : say.letter} ${letter}`;
 
   return (
     <div className="flex flex-col items-center">
@@ -324,6 +333,7 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
   const [matched, setMatched] = useState([]);
   const [wrong, setWrong] = useState(null);
   const done = matched.length === pairs.length;
+  useSpoken(say.match, lang);
 
   const tap = (side, pair) => {
     if (matched.includes(pair.word)) return;
