@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { FaShieldAlt, FaHeart, FaChalkboardTeacher } from "react-icons/fa";
 import CountrySelector from "../../ui/CountrySelector";
+import Logo from "@/app/components/ui/Logo";
 
 const LINKS = {
   Product: [
@@ -77,10 +77,7 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1">
-                <Image src="/logo-mark.png" alt="" width={36} height={36} className="h-10 w-10 rounded-xl bg-white p-0.5 object-contain" />
-              </span>
-              <span className="text-white font-black text-xl tracking-tight">WonderPupil</span>
+              <Logo className="text-2xl" onDark />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
               A safe, engaging, and ad-free learning platform built for kids aged 5–16.
