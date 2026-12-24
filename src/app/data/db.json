@@ -353524,12 +353524,12 @@
             },
             {
               "levelId": "science-10-level-14",
-              "levelName": "Biology – Homeostasis & the Nervous System",
+              "levelName": "Biology – Keeping the Body in Balance",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-14-lesson",
-                  "taskName": "Lesson: Biology: Homeostasis & the Nervous System",
+                  "taskName": "Lesson: Biology: Keeping the Body in Balance",
                   "type": "lesson",
                   "content": "Homeostasis is the body's ability to maintain stable internal conditions, like body temperature and blood glucose levels, despite external changes. The nervous system helps achieve this by sending fast electrical signals: receptors detect a change (stimulus), the central nervous system (brain and spinal cord) processes it, and effectors (muscles or glands) carry out a response.",
                   "questions": []
@@ -354292,12 +354292,12 @@
             },
             {
               "levelId": "science-10-level-15",
-              "levelName": "Chemistry – Rates of Reaction",
+              "levelName": "Chemistry – Speeding Up Reactions",
               "isLocked": false,
               "tasks": [
                 {
                   "taskId": "science-10-level-15-lesson",
-                  "taskName": "Lesson: Chemistry: Rates of Reaction",
+                  "taskName": "Lesson: Chemistry: Speeding Up Reactions",
                   "type": "lesson",
                   "content": "The rate of a chemical reaction can be increased by raising temperature (particles move faster and collide more often), increasing concentration (more particles available to react), increasing surface area (more exposed area for reactions to occur), or adding a catalyst (a substance that speeds up a reaction without being used up itself).",
                   "questions": []
