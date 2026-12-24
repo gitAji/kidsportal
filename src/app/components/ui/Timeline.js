@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBook, faCube, faTasks, faGraduationCap, faHome } from "@fortawesome/free-solid-svg-icons";
+import { faBook, faCube, faGraduationCap, faHome } from "@fortawesome/free-solid-svg-icons";
 
 const Timeline = () => {
   const pathname = usePathname();
@@ -21,7 +21,6 @@ const Timeline = () => {
     const grade = segments[1];
     const subject = segments[2];
     const level = segments[3];
-    const task = segments[5];
 
     if (grade) {
       steps.push({
@@ -42,14 +41,6 @@ const Timeline = () => {
         label: `Level ${level}`,
         icon: faCube,
         href: `/grades/${grade}/${subject}/${level}`,
-      });
-    }
-    if (task) {
-      const taskName = task.replace('task', 'Task ').replace(/-/g, ' ');
-      steps.push({
-        label: taskName.charAt(0).toUpperCase() + taskName.slice(1),
-        icon: faTasks,
-        href: pathname, // Link to the current full path
       });
     }
   }

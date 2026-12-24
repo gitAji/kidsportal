@@ -1,8 +1,6 @@
-import Link from "next/link";
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrophy, faLock } from "@fortawesome/free-solid-svg-icons";
-import { slugify } from "../../../utils/slugify";
 
 const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
   // Destructure task safely with a default empty object in case 'task' is undefined
@@ -10,21 +8,21 @@ const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
 
   const getCardColors = () => {
     if (!isUnlocked) {
-      return "bg-gray-400 cursor-not-allowed";
+      return "bg-gray-400";
     }
     // Check if status is explicitly 'completed' before applying green
     if (status === "completed") {
-      return "bg-green-500 hover:bg-green-600";
+      return "bg-green-500";
     }
     switch (type) {
       case "lesson":
-        return "bg-blue-500 hover:bg-blue-600";
+        return "bg-blue-500";
       case "quiz":
-        return "bg-cyan-500 hover:bg-cyan-600";
+        return "bg-cyan-500";
       case "exam":
-        return "bg-red-500 hover:bg-red-600";
+        return "bg-red-500";
       default:
-        return "bg-gray-500 hover:bg-gray-600";
+        return "bg-gray-500";
     }
   };
 
@@ -33,18 +31,10 @@ const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
     rounded-lg
     shadow-lg
     text-center
-    transform
-    transition
-    duration-300
-    hover:scale-110
-    hover:shadow-2xl
     relative
     text-white
     ${getCardColors()}
   `;
-
-  // Ensure taskName is not undefined before slugifying
-  const taskSlug = taskName ? slugify(taskName) : "";
 
   const content = (
     <>
@@ -68,8 +58,6 @@ const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
     </>
   );
 
-  // Ensure taskId and taskSlug are available for the Link href
-  // Also, check if task is defined before rendering Link or div to prevent issues if 'task' itself is missing.
   if (!task || !taskId) {
     // Fallback or error handling if essential task data is missing
     console.error("TaskCard received incomplete or undefined task data:", task);
@@ -80,16 +68,7 @@ const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
     );
   }
 
-  return isUnlocked ? (
-    <Link
-      href={`/grades/${grade}/${subject}/${level}/tasks/${taskSlug}`}
-      className={cardClasses}
-    >
-      {content}
-    </Link>
-  ) : (
-    <div className={cardClasses}>{content}</div>
-  );
+  return <div className={cardClasses}>{content}</div>;
 };
 
 export default TaskCard;
