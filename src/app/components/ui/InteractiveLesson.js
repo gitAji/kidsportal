@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
-import { getConceptEmoji } from '@/app/utils/conceptEmoji';
+import { lessonPicture } from '@/app/utils/lessonPicture';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
 import { splitSentences, quickChecksFor, cleanLabel, isCode } from '@/app/utils/lessonText';
@@ -248,6 +248,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     const last = pos >= plan.length - 1;
     const tutorAllowed = !!childUser?.isAiTutorPackActive;
+    const picture = lessonPicture(step.sentence, content);
 
     return (
         <>
