@@ -18,7 +18,7 @@ const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 // Native prices per currency
 // Monthly / Yearly (in smallest currency unit — cents, øre, etc.)
 const PRICES = [
-    { currency: 'usd', monthly: 549, yearly: 4900 }, // $5.49 / $49
+    { currency: 'usd', monthly: 799, yearly: 4900 }, // $7.99 / $49
     { currency: 'eur', monthly: 499, yearly: 4499 }, // €4.99 / €44.99
     { currency: 'gbp', monthly: 429, yearly: 3899 }, // £4.29 / £38.99
     { currency: 'nok', monthly: 5900, yearly: 53900 }, // kr 59 / kr 539
