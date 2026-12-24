@@ -250,3 +250,19 @@ test('a speaker button shows that its audio is on the way', async ({ page }) => 
     await expect(speaker).toHaveAccessibleName('Stop audio');
     await expect(speaker).not.toHaveAttribute('data-audio-loading');
 });
+
+test('a child downloads only the lessons for their own class', async ({ page }) => {
+    const asked = [];
+    page.on('request', (r) => { if (r.url().includes('/api/curriculum/')) asked.push(new URL(r.url()).pathname); });
+    await page.goto(url);
+    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible({ timeout: 60_000 });
+    expect([...new Set(asked)]).toEqual(['/api/curriculum/grade-3']);
+});
+
+test('lessons that cannot be fetched say so instead of looking empty', async ({ page }) => {
+    await page.route('**/api/curriculum/**', (r) => r.abort());
+    for (const path of [url, `/learning-zone/subjects/${english.subjectId}`, '/learning-zone/subjects']) {
+        await page.goto(path);
+        await expect(page.getByRole('alert').filter({ hasText: 'The lessons did not load.' })).toBeVisible({ timeout: 60_000 });
+    }
+});

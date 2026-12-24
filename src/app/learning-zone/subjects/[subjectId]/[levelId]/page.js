@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import dbData from '../../../../data/db.json';
+import { loadGrade, findSubject } from '../../../../utils/curriculum';
+import LoadFailed from '../../../../components/child/LoadFailed';
 import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLock, FaPlay, FaRedo, FaBrain } from 'react-icons/fa';
 import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
@@ -29,6 +30,7 @@ export default function LevelTasksPage() {
   const [levelData, setLevelData] = useState(null);
   const [childStats, setChildStats] = useState({});
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   const params = useParams();
   const { subjectId, levelId } = params;
@@ -65,13 +67,21 @@ export default function LevelTasksPage() {
       }
 
       setLoading(true);
+      let gradeData;
+      try {
+        gradeData = await loadGrade(childUser.gradeId);
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
       try {
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const docSnap = await getDoc(docRef);
 
         // An AI bonus or old seed level never replaces a built-in one with the same id.
-        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
-          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        const builtIn = findSubject(gradeData, subjectId)?.levels?.some(l => l.levelId === levelId);
         if (docSnap.exists() && !(builtIn && (isBonusLevel(docSnap.data()) || isOldSeedLevel(docSnap.data())))) {
           setLevelData(docSnap.data());
         } else {
@@ -79,7 +89,6 @@ export default function LevelTasksPage() {
           const cleanSubjectId = subjectId?.toLowerCase().replace(/ /g, '-');
           const cleanLevelId = levelId?.toLowerCase().replace(/ /g, '-');
 
-          const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
           const subject = gradeData?.subjects?.find(s =>
             s.subjectId?.toLowerCase() === cleanSubjectId ||
             s.subjectName?.toLowerCase() === cleanSubjectId
@@ -97,7 +106,6 @@ export default function LevelTasksPage() {
         const cleanSubjectId = subjectId?.toLowerCase().replace(/ /g, '-');
         const cleanLevelId = levelId?.toLowerCase().replace(/ /g, '-');
 
-        const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
         const subject = gradeData?.subjects?.find(s =>
           s.subjectId?.toLowerCase() === cleanSubjectId ||
           s.subjectName?.toLowerCase() === cleanSubjectId
@@ -150,6 +158,7 @@ export default function LevelTasksPage() {
   }, [levelData, childStats, isLessonDone]);
 
   if (loading) return <PathSkeleton label="Getting your tasks ready…" />;
+  if (loadFailed) return <LoadFailed />;
   if (!levelData) return <div className="text-center p-10 font-bold text-2xl text-gray-600">Level not found.</div>;
 
   const theme = getSubjectTheme(subjectId);

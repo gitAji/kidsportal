@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import dbData from '../../../data/db.json';
+import { loadGrade } from '@/app/utils/curriculum';
+import LoadFailed from '@/app/components/child/LoadFailed';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
 import { FaArrowLeft } from 'react-icons/fa';
 import InteractiveQuiz from '@/app/components/learning/InteractiveQuiz';
@@ -32,6 +33,7 @@ export default function LevelPage() {
     const [activeTask, setActiveTask] = useState(null);
     const [completedTasks, setCompletedTasks] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [showCompletionModal, setShowCompletionModal] = useState(false);
     const [completionResults, setCompletionResults] = useState(null);
     const params = useParams();
@@ -49,27 +51,18 @@ export default function LevelPage() {
         const completed = user.assignedTasks?.filter(t => t.status === 'completed').map(t => t.taskId) || [];
         setCompletedTasks(completed);
 
-        let foundLevel = null;
-        let foundSubjectId = null;
-        for (const grade of dbData.grades) {
-            for (const subject of grade.subjects) {
-                foundLevel = subject.levels.find(l => l.levelId === levelId);
-                if (foundLevel) {
-                    foundSubjectId = subject.subjectId;
-                    break;
-                }
+        // A level id carries its class: "math-6-level-2" is in grade 6.
+        loadGrade(levelId.match(/-(\d+)-level-/)?.[1]).then((grade) => {
+            const found = grade?.subjects.find(s => s.levels.some(l => l.levelId === levelId));
+            const foundLevel = found?.levels.find(l => l.levelId === levelId);
+            if (foundLevel) {
+                setLevelData(foundLevel);
+                setSubjectId(found.subjectId);
+                // Set the first uncompleted task as active, or the first task overall
+                const firstUncompleted = foundLevel.tasks.find(t => !completed.includes(t.taskId));
+                setActiveTask(firstUncompleted || foundLevel.tasks[0]);
             }
-            if (foundLevel) break;
-        }
-
-        if (foundLevel) {
-            setLevelData(foundLevel);
-            setSubjectId(foundSubjectId); // Set the found subjectId
-            // Set the first uncompleted task as active, or the first task overall
-            const firstUncompleted = foundLevel.tasks.find(t => !completed.includes(t.taskId));
-            setActiveTask(firstUncompleted || foundLevel.tasks[0]);
-        }
-        setLoading(false);
+        }).catch(() => setLoadFailed(true)).finally(() => setLoading(false));
     }, [levelId, router]);
 
     const handleQuizComplete = (results) => {
@@ -103,6 +96,7 @@ export default function LevelPage() {
     };
 
     if (loading) return <SkeletonLoader />;
+    if (loadFailed) return <LoadFailed />;
     if (!levelData) return <div className="text-center p-10">Level not found.</div>;
 
     return (

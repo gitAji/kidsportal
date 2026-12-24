@@ -31,6 +31,8 @@ import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
 import { useAutoRead } from '../../../../../utils/autoRead';
 import { playSfx } from '../../../../../utils/sfx';
 import { assessmentTask, isAssessmentLevel } from '../../../../../utils/assessments';
+import { loadGrade, findSubject } from '../../../../../utils/curriculum';
+import LoadFailed from '../../../../../components/child/LoadFailed';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
 // retaking the same lesson doesn't show an identical, memorizable order.
@@ -55,6 +57,7 @@ export default function TaskContentPage() {
   const { childUser } = useChild();
   const [taskData, setTaskData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   const params = useParams();
   const { subjectId, levelId, taskId } = params;
@@ -127,10 +130,18 @@ export default function TaskContentPage() {
     if (!childUser) { router.push("/child-login"); return; }
     const fetchTask = async () => {
       setLoading(true);
+      let gradeData;
+      try {
+        gradeData = await loadGrade(childUser.gradeId);
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
       // A mid-term or final is put together from the subject's own questions.
       if (isAssessmentLevel(levelId)) {
-        const { default: dbData } = await import('../../../../../data/db.json');
-        const subject = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects?.find(s => s.subjectId === subjectId);
+        const subject = findSubject(gradeData, subjectId);
         const test = assessmentTask(subject, childUser.gradeId, taskId);
         setTaskData(test ? prepareTaskData(test, childUser.uid || childUser.id) : null);
         if (test) setTimeLeft(test.timeLimit);
@@ -142,9 +153,7 @@ export default function TaskContentPage() {
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const snap = await getDoc(docRef);
         // An AI bonus or old seed level never replaces a built-in one with the same id.
-        const { default: dbData } = await import('../../../../../data/db.json');
-        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
-          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        const builtIn = findSubject(gradeData, subjectId)?.levels?.some(l => l.levelId === levelId);
         if (snap.exists() && !(builtIn && (isBonusLevel(snap.data()) || isOldSeedLevel(snap.data())))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
@@ -160,12 +169,10 @@ export default function TaskContentPage() {
         }
       } catch (e) { /* fall through to local */ }
 
-      // Fallback: local db.json
-      const { default: dbData } = await import('../../../../../data/db.json');
+      // Fallback: the built-in lessons
       const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
       const cleanLevelId = decodeURIComponent(levelId)?.toLowerCase().replace(/ /g, '-');
       const cleanTaskId = decodeURIComponent(taskId)?.toLowerCase().replace(/ /g, '-');
-      const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
       const subject = gradeData?.subjects?.find(s =>
         s.subjectId?.toLowerCase() === cleanSubjectId ||
         s.subjectName?.toLowerCase() === cleanSubjectId
@@ -627,6 +634,7 @@ export default function TaskContentPage() {
     </div>
   );
   if (!childUser) return null;
+  if (loadFailed) return <LoadFailed />;
   if (!taskData) return <><MinimalBackButton /><div className="text-center p-10 pt-24 font-bold">Task not found.</div></>;
 
   const theme = getSubjectTheme(subjectId, taskData.taskId);

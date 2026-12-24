@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import dbData from '../../../data/db.json';
+import { loadGrade, findSubject } from '../../../utils/curriculum';
+import LoadFailed from '../../../components/child/LoadFailed';
 import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { mergeLevels } from '../../../utils/levels';
@@ -76,6 +77,8 @@ export default function SubjectLevelsPage() {
   const { t, language, toggleLanguage, languageLoaded } = useLanguage();
   const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [grade, setGrade] = useState(null); // the built-in lessons for this child's class
+  const [loadFailed, setLoadFailed] = useState(false);
   const [alertMessage, setAlertMessage] = useState(null);
   const [lockedLevel, setLockedLevel] = useState(null); // one a grown-up's PIN can open
   const [unlocking, setUnlocking] = useState(null);
@@ -148,7 +151,16 @@ export default function SubjectLevelsPage() {
       setLoading(true);
       setLevels([]);
       const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
-      const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
+      let gradeData;
+      try {
+        gradeData = await loadGrade(childUser.gradeId);
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        if (!cancelled) { setLoadFailed(true); setLoading(false); }
+        return;
+      }
+      if (cancelled) return;
+      setGrade(gradeData);
       const builtIn = gradeData?.subjects?.find(s =>
         s.subjectId?.toLowerCase() === cleanSubjectId ||
         s.subjectName?.toLowerCase() === cleanSubjectId
@@ -243,7 +255,7 @@ export default function SubjectLevelsPage() {
     const free = childUser?.sequentialProgression === false;
     // Built-in levels only, the same ones the paper is made from: a bonus level
     // added later must not lock a final that was already open.
-    const builtIn = dbData.grades.find(g => g.gradeId === childUser?.gradeId)?.subjects?.find(s => s.subjectId === subjectId);
+    const builtIn = findSubject(grade, subjectId);
     return assessmentsFor(builtIn).map((test) => {
       const covered = new Set(test.levels.map(l => l.levelId));
       const mine = processedLevels.filter(l => covered.has(l.levelId));
@@ -257,7 +269,7 @@ export default function SubjectLevelsPage() {
         after: test.levels[test.levels.length - 1]?.moduleName || 'Standard Lessons',
       };
     });
-  }, [processedLevels, childStats, subjectId, childUser]);
+  }, [processedLevels, childStats, subjectId, childUser, grade]);
 
   const testCard = (test) => (
     <button
@@ -359,6 +371,7 @@ export default function SubjectLevelsPage() {
   }, [isSubjectFullyCompleted, childUser, subjectId]);
 
   if (loading) return <PathSkeleton label="Getting your levels ready…" />;
+  if (loadFailed) return <LoadFailed />;
 
   const handleLevelClick = (level) => {
     if (level.isLocked) {

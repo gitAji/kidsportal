@@ -56,3 +56,15 @@ test('a phone sees no sideways scrolling', async ({ page }) => {
     await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('lessons are served one class at a time, and public pages stay light', async ({ request }) => {
+    const grade = await (await request.get('/api/curriculum/grade-3')).json();
+    expect(grade.gradeId).toBe('grade-3');
+    expect(grade.subjects.length).toBeGreaterThan(0);
+    expect((await request.get('/api/curriculum/grade-99')).status()).toBe(404);
+    for (const path of ['/', '/learning']) {
+        const html = await (await request.get(path)).text();
+        expect(html.length, path).toBeLessThan(600_000);
+        expect(html, path).not.toContain('correctAnswer');
+    }
+});

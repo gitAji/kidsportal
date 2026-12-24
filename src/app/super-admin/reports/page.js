@@ -100,10 +100,17 @@ export default function ReportsPage() {
         ).slice(0, 20);
     }, [query, students]);
 
-    const subjects = useMemo(() => {
-        if (!report) return [];
-        const gradeId = deriveGradeId(report.child);
-        return gradeId ? getSubjectsByGrade(gradeId, report.learningSubjects || DEFAULT_LEARNING_SUBJECTS) : [];
+    const [subjects, setSubjects] = useState([]);
+    useEffect(() => {
+        let cancelled = false;
+        setSubjects([]);
+        const gradeId = report && deriveGradeId(report.child);
+        if (gradeId) {
+            getSubjectsByGrade(gradeId, report.learningSubjects || DEFAULT_LEARNING_SUBJECTS)
+                .then((list) => { if (!cancelled) setSubjects(list); })
+                .catch(() => { if (!cancelled) setError("The lessons did not load. Check your internet and try again."); });
+        }
+        return () => { cancelled = true; };
     }, [report]);
 
     const errorBox = error && (

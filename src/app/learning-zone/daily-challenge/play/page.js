@@ -7,6 +7,9 @@ import { FaRedo, FaHome, FaStar } from 'react-icons/fa';
 import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import { getDailyChallengeQuestions, recordDailyChallengeCompletion } from '../../../utils/dailyChallenge';
+import { useGrade } from '../../../utils/useGrade';
+import LoadFailed from '../../../components/child/LoadFailed';
+import SkeletonLoader from '../../../components/ui/SkeletonLoader';
 import { LearnShell, PlayButton, Chip, Feedback, ResultScreen, getProfessor, starsFor } from '../../../components/learn/ui';
 import { QuestionPrompt, Options, TypedAnswer } from '../../../components/learn/AnswerArea';
 import { getSubjectTheme } from '../../../components/learn/theme';
@@ -24,9 +27,10 @@ export default function DailyChallengePlayPage() {
   const childId = childUser?.uid || childUser?.id;
   const read = useAutoRead(childUser);
 
+  const { grade, failed } = useGrade(childUser?.gradeId);
   const questions = useMemo(
-    () => (childUser?.gradeId ? getDailyChallengeQuestions(childUser.gradeId) : []),
-    [childUser?.gradeId]
+    () => (grade ? getDailyChallengeQuestions(grade) : []),
+    [grade]
   );
 
   const [index, setIndex] = useState(0);
@@ -37,6 +41,8 @@ export default function DailyChallengePlayPage() {
   const [run, setRun] = useState(0);
 
   if (!childUser) return null;
+  if (failed) return <LoadFailed />;
+  if (childUser.gradeId && grade === undefined) return <SkeletonLoader />;
 
   const leave = () => router.push('/learning-zone/daily-challenge');
   const question = questions[index];
