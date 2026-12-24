@@ -6,6 +6,9 @@ import { FaRocket } from "react-icons/fa";
 import { signUpWithEmail, signInWithGoogle } from "@/firebase/auth";
 import { auth } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
+import { safeRedirect } from "@/app/utils/safeRedirect";
+import { planSteps } from "@/app/utils/planSignUp";
+import SignUpSteps from "@/app/components/auth/SignUpSteps";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
 import { useT } from '@/app/i18n';
 
@@ -18,12 +21,17 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Set when someone came here to buy a plan; they go back to it afterwards.
+  const [next, setNext] = useState("");
+  const steps = planSteps(next);
 
   // Someone already signed in doesn't need a second account.
   useEffect(() => {
     let cancelled = false;
+    const wanted = safeRedirect(new URLSearchParams(window.location.search).get("next"), "");
+    setNext(wanted);
     auth.authStateReady().then(() => {
-      if (!cancelled && auth.currentUser) router.replace("/dashboard");
+      if (!cancelled && auth.currentUser) router.replace(wanted || "/dashboard");
     });
     return () => { cancelled = true; };
   }, [router]);
@@ -35,7 +43,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await signUp();
-      router.push("/account-status?next=/onboarding");
+      router.push("/account-status?next=" + encodeURIComponent(steps ? next : "/onboarding"));
     } catch (err) {
       setError(err.message === "TEACHER_PROHIBITED" ? err.message : getFriendlyAuthError(err));
       setLoading(false);
@@ -52,14 +60,16 @@ export default function RegisterPage() {
       accent="blue"
       icon={<FaRocket />}
       title={tr("Create your free account")}
-      subtitle={tr("Set up your child in about a minute.")}
-      footer={<p>{tr("Already have an account?")}{' '}<Link href="/login" className={accentLink("blue")}>{tr("Parent log in")}</Link></p>}
+      subtitle={steps ? tr("First your account, then your plan.") : tr("Set up your child in about a minute.")}
+      footer={<p>{tr("Already have an account?")}{' '}<Link href={steps ? `/login?redirect=${encodeURIComponent(next)}` : "/login"} className={accentLink("blue")}>{tr("Parent log in")}</Link></p>}
     >
       {error === "TEACHER_PROHIBITED" ? (
         <AuthNotice tone="warning" title={tr("This is a teacher account")}>
           <Link href="/teacher-admin/login" className="underline">{tr("Go to the teacher login")}</Link>
         </AuthNotice>
       ) : error && <AuthNotice>{tr(error)}</AuthNotice>}
+
+      {steps && <SignUpSteps labels={steps} current={0} />}
 
       <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading} />
       <AuthDivider>{tr("or use email")}</AuthDivider>

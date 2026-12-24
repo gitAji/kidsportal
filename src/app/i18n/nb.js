@@ -385,7 +385,6 @@ const nb = {
     "Showing prices in": "Viser priser i",
     "(indicative · charged in USD)": "(veiledende · belastes i USD)",
     "Billing period": "Faktureringsperiode",
-    "Save ~26%": "Spar ca. 26 %",
     "Yearly plan — best value! Pay once, learn all year.": "Årsplan — mest for pengene! Betal én gang, lær hele året.",
     "Most Popular": "Mest populær",
     "Start Free Trial": "Start gratis prøveperiode",
@@ -1121,6 +1120,13 @@ const nb = {
     "Premium (gift card)": "Premium (gavekort)",
     "Gift card": "Gavekort",
     "View billing": "Se betaling",
+    "Save ~{percent}%": "Spar ca. {percent} %",
+    "Add AI Tutor": "Legg til AI-lærer",
+    "Start Premium": "Start Premium",
+    "First your account, then your plan.": "Først kontoen din, så abonnementet.",
+    "Your account is ready. One tap adds the AI Tutor.": "Kontoen din er klar. Ett trykk legger til AI-læreren.",
+    "Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.": "Kontoen din er klar. Ett trykk fullfører Premium, og du betaler ingenting før gratismåneden er over.",
+    "Your account is ready. One tap finishes Premium.": "Kontoen din er klar. Ett trykk fullfører Premium.",
 };
 
 export default nb;

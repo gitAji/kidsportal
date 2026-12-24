@@ -43,6 +43,7 @@ export function useRegion() {
     const value = useSyncExternalStore(subscribe, snapshot, () => 'GLOBAL:USD');
     return useMemo(() => {
         const [country, currency] = value.split(':');
-        return { country, currency, setCurrency: (next) => save(country, next) };
+        // Read the country when it is called: the first render only has the server's guess.
+        return { country, currency, setCurrency: (next) => save(snapshot().split(':')[0], next) };
     }, [value]);
 }

@@ -400,7 +400,6 @@ const nl = {
     "Showing prices in": "Prijzen in",
     "(indicative · charged in USD)": "(indicatie · afgeschreven in USD)",
     "Billing period": "Factureringsperiode",
-    "Save ~26%": "Bespaar ca. 26%",
     "Yearly plan — best value! Pay once, learn all year.": "Jaarabonnement — het voordeligst! Eén keer betalen, het hele jaar leren.",
     "Most Popular": "Meest gekozen",
     "Start Free Trial": "Start gratis proefperiode",
@@ -1147,6 +1146,13 @@ const nl = {
     "Premium (gift card)": "Premium (cadeaubon)",
     "Gift card": "Cadeaubon",
     "View billing": "Betaling bekijken",
+    "Save ~{percent}%": "Bespaar ca. {percent}%",
+    "Add AI Tutor": "AI-tutor toevoegen",
+    "Start Premium": "Start Premium",
+    "First your account, then your plan.": "Eerst je account, dan je abonnement.",
+    "Your account is ready. One tap adds the AI Tutor.": "Je account is klaar. Met één tik voeg je de AI-tutor toe.",
+    "Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.": "Je account is klaar. Met één tik rond je Premium af, en je betaalt pas als je gratis maand voorbij is.",
+    "Your account is ready. One tap finishes Premium.": "Je account is klaar. Met één tik rond je Premium af.",
 };
 
 export default nl;

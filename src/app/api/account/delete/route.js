@@ -9,6 +9,7 @@ import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { getStripe } from '@/lib/stripe';
 import { safeErrorResponse } from '@/lib/apiError';
+import { sendMail } from '@/lib/mailer';
 
 async function deleteQueryResults(query) {
     const snap = await query.get();
@@ -64,8 +65,19 @@ export async function POST(request) {
         await adminDb.doc(`loginChecks/${verifiedUid}`).delete();
         await adminDb.doc(`parentPins/${verifiedUid}`).delete();
         await adminDb.recursiveDelete(adminDb.collection(`users/${verifiedUid}/childSecrets`));
+        // Read before the account goes: afterwards there is no address to write to.
+        const email = await adminAuth.getUser(verifiedUid).then((u) => u.email).catch(() => userData.email);
         await userRef.delete();
         await adminAuth.deleteUser(verifiedUid);
+
+        // Proof for the parent, and a warning if it was not them. A mail failure
+        // must not report the finished deletion as failed.
+        await sendMail({
+            to: email,
+            subject: 'Your WonderPupil account was deleted',
+            text: 'Your account and every learner profile in it have been deleted, and any subscription has been cancelled.\n\nIf you did not do this, write to support@wonderpupil.com straight away.',
+            action: null,
+        }).catch((err) => console.error('Deletion email failed:', err.message));
 
         return NextResponse.json({ success: true });
     } catch (error) {

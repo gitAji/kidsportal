@@ -57,6 +57,16 @@ test('a phone sees no sideways scrolling', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test('choosing a paid plan without an account leads to sign-up, not log-in', async ({ page }) => {
+    await page.goto('/pricing');
+    await page.getByRole('button', { name: 'Get Premium' }).click();
+    await expect(page).toHaveURL(/\/register\?next=/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Create your free account');
+    await expect(page.getByRole('list', { name: 'Sign-up progress' })).toContainText('Start Premium');
+    // Someone who already has an account can still log in and come back to the plan.
+    await expect(page.getByRole('link', { name: 'Parent log in' })).toHaveAttribute('href', /^\/login\?redirect=%2Fpricing%3Ffinish%3Dpremium%26billing%3Dmonthly%26currency%3DUSD$/);
+});
+
 test('lessons are served one class at a time, and public pages stay light', async ({ request }) => {
     const grade = await (await request.get('/api/curriculum/grade-3')).json();
     expect(grade.gradeId).toBe('grade-3');

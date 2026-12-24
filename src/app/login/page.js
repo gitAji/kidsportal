@@ -8,6 +8,7 @@ import { signInWithEmail, signInWithGoogle } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import { safeRedirect } from "@/app/utils/safeRedirect";
+import { planSteps } from "@/app/utils/planSignUp";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -70,7 +71,9 @@ function ParentLogin() {
       const result = await signIn();
       const { creationTime, lastSignInTime } = result.user.metadata;
       // First time through Google: go straight to setting up a child.
-      router.push(creationTime === lastSignInTime ? "/account-status?next=/onboarding" : redirect);
+      // Someone buying a plan goes back to it, even with a brand-new account.
+      const next = planSteps(redirect) ? redirect : "/onboarding";
+      router.push(creationTime === lastSignInTime ? "/account-status?next=" + encodeURIComponent(next) : redirect);
     } catch (err) {
       setError(err.message === "TEACHER_PROHIBITED" ? err.message : getFriendlyAuthError(err));
       setLoading(false);
@@ -92,7 +95,7 @@ function ParentLogin() {
       subtitle={tr("See your family dashboard.")}
       footer={
         <>
-          <p>{tr("New to WonderPupil?")}{' '}<Link href="/register" className={accentLink("blue")}>{tr("Create a free account")}</Link></p>
+          <p>{tr("New to WonderPupil?")}{' '}<Link href={planSteps(redirect) ? `/register?next=${encodeURIComponent(redirect)}` : "/register"} className={accentLink("blue")}>{tr("Create a free account")}</Link></p>
           <p>{tr("Is your child logging in?")}{' '}<Link href="/child-login" className={accentLink("teal")}>{tr("Student login")}</Link></p>
         </>
       }

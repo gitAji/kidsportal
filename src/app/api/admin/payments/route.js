@@ -115,7 +115,8 @@ export const POST = async (req) => {
             const sent = await sendMail({
                 to,
                 subject: `Your WonderPupil invoice ${number}`,
-                text: `Hello,\n\nYour invoice ${number} is attached.${inv.hosted_invoice_url ? `\nYou can also view it online: ${inv.hosted_invoice_url}` : ''}\n\n— WonderPupil`,
+                text: `Hello,\n\nYour invoice ${number} is attached.\n\n— WonderPupil`,
+                action: inv.hosted_invoice_url ? { label: 'View invoice', url: inv.hosted_invoice_url } : undefined,
                 attachments: [{ filename: `invoice-${number}.pdf`, path: inv.invoice_pdf }],
             });
             if (!sent) return bad('Email is not set up yet. Add GMAIL_USER and GMAIL_APP_PASSWORD in the hosting settings.', 503);
