@@ -7,6 +7,7 @@ import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { debounce } from 'lodash';
+import { GENDER_OPTIONS } from '@/app/utils/kidProfile';
 import { motion } from 'framer-motion';
 import { cleanUsername, renameChild } from '@/app/utils/childUsername';
 
@@ -24,6 +25,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
   const [name, setName] = useState(childToEdit?.name || '');
   const [age, setAge] = useState(childToEdit?.age || '');
   const [weight, setWeight] = useState(childToEdit?.weight || '');
+  const [gender, setGender] = useState(childToEdit?.gender || '');
   const [grade, setGrade] = useState(childToEdit?.grade || '');
   const [username, setUsername] = useState(childToEdit?.username || '');
   const [password, setPassword] = useState('');
@@ -114,7 +116,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       if (childToEdit) {
         // Update existing
         childRef = doc(db, "users", parentUid, "children", childToEdit.id);
-        const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, grade, username, avatar: selectedAvatar, sequentialProgression };
+        const updates = { name, age: parseInt(age), weight: weight ? parseFloat(weight) : null, gender, grade, username, avatar: selectedAvatar, sequentialProgression };
         if (password.trim()) updates.password = password.trim();
 
         if (username !== childToEdit.username) {
@@ -127,7 +129,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
       } else {
         // Create new (on the server, which picks the profile's id)
         const { child } = await postJson('/api/children', {
-          name, age, weight, grade, username, password, avatar: selectedAvatar, sequentialProgression,
+          name, age, weight, gender, grade, username, password, avatar: selectedAvatar, sequentialProgression,
         });
         if (onSaveSuccess) onSaveSuccess(child);
         setSaved(true);
@@ -193,6 +195,13 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
               </div>
             </div>
             <p id="childGrade-hint" className="text-xs font-medium text-slate-500">The grade is suggested from the age. Change it if your child is ahead or behind.</p>
+            <div>
+              <label htmlFor="childGender" className={label}>Gender <span className="font-medium text-slate-500">(optional)</span></label>
+              <select id="childGender" className={input('childGender')} value={gender} onChange={(e) => setGender(e.target.value)} aria-describedby="childGender-hint">
+                {GENDER_OPTIONS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
+              </select>
+              <p id="childGender-hint" className="mt-1.5 text-xs font-medium text-slate-500">Only picks your child’s starting buddy and colour. Lessons are the same for everyone.</p>
+            </div>
             <div>
               <label htmlFor="childWeight" className={label}>Weight in kg <span className="font-medium text-slate-500">(optional)</span></label>
               <input type="number" inputMode="decimal" min="0" step="0.1" id="childWeight" className={input('childWeight')} value={weight}

@@ -68,6 +68,10 @@ export default function PrivacyPolicyPage() {
                   <span>Anonymous usernames and avatars only. No real names required.</span>
                 </li>
                 <li className="flex gap-3 text-slate-600 text-sm">
+                  <strong className="text-slate-800 shrink-0">Gender:</strong>
+                  <span>Optional, set by a parent, and used only to choose the starting buddy and colour.</span>
+                </li>
+                <li className="flex gap-3 text-slate-600 text-sm">
                   <strong className="text-slate-800 shrink-0">Progress:</strong>
                   <span>Lessons, rewards, and learning metrics for parent reporting.</span>
                 </li>
