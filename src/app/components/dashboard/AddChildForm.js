@@ -115,13 +115,13 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
         // Update existing
         childRef = doc(db, "users", parentUid, "children", childToEdit.id);
         const updates = { name, age: parseInt(age), gender, grade, username, avatar: selectedAvatar };
-        if (password.trim()) updates.password = password.trim();
 
         if (username !== childToEdit.username) {
           await renameChild(db, { parentUid, childId: childToEdit.id, childRef, from: childToEdit.username, to: username, updates });
         } else {
           await updateDoc(childRef, updates);
         }
+        if (password.trim()) await postJson('/api/child-password', { action: 'set', childId: childToEdit.id, password });
         if (onSaveSuccess) onSaveSuccess({ id: childToEdit.id, ...childToEdit, ...updates });
         setSaved(true);
       } else {
