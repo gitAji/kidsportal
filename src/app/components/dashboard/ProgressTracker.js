@@ -1,10 +1,75 @@
 import React from 'react';
-import Link from 'next/link';
-import { FaChartBar, FaCheckCircle } from 'react-icons/fa';
+import { FaCheckCircle, FaChevronDown, FaChartBar } from 'react-icons/fa';
 import Certificate from './Certificate';
+import { computeLevelProgress, accuracyFor } from '@/app/utils/childProgress';
+import { SUBJECT_STYLE_MAP, SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
 
-// What a parent wants at a glance; the full report has the detail.
-const ProgressTracker = ({ child }) => {
+const Bar = ({ pct, label, fill, size = 'h-3' }) => (
+  <div role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className={`${size} overflow-hidden rounded-full bg-slate-100`}>
+    <div className={`h-full rounded-full transition-[width] duration-700 ${fill}`} style={{ width: `${pct}%` }} />
+  </div>
+);
+
+const Tile = ({ label, value }) => (
+  <div className="rounded-xl bg-slate-50 p-3">
+    <dt className="text-xs font-bold text-slate-500">{label}</dt>
+    <dd className="text-xl font-black text-slate-800 tabular-nums">{value}</dd>
+  </div>
+);
+
+function SubjectRow({ subject, accuracy }) {
+  const style = SUBJECT_STYLE_MAP[subject.subjectName] || SUBJECT_STYLE_MAP.default;
+  const Icon = SUBJECT_ICON_MAP[subject.subjectName] || SUBJECT_ICON_MAP.default;
+  const modules = [...new Set(subject.levels.map((l) => l.moduleName))];
+
+  return (
+    <details className="group rounded-xl border border-slate-200">
+      <summary className="cursor-pointer list-none rounded-xl p-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 [&::-webkit-details-marker]:hidden">
+        <div className="mb-2 flex items-center gap-3">
+          <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${style.bg}`}><Icon /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-black text-slate-800">{subject.subjectName}</span>
+            <span className="block text-xs font-medium text-slate-500">
+              {subject.completedTasks} of {subject.totalTasks} activities · {subject.completedLevels} of {subject.totalLevels} levels
+              {accuracy !== null && ` · ${accuracy}% correct`}
+            </span>
+          </span>
+          <span className="text-lg font-black text-slate-800 tabular-nums">{subject.pct}%</span>
+          <FaChevronDown aria-hidden className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+        </div>
+        <Bar pct={subject.pct} label={`${subject.subjectName} progress`} fill={style.bg} />
+      </summary>
+      <div className="space-y-4 border-t border-slate-100 p-4">
+        {modules.map((name) => (
+          <div key={name}>
+            <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-slate-500">{name.replace(/^Module \d+:\s*/, '')}</h4>
+            <ul className="space-y-2">
+              {subject.levels.filter((l) => l.moduleName === name).map((level) => (
+                <li key={level.levelId} className="flex items-center gap-3">
+                  <span className="min-w-0 flex-1 text-sm font-medium text-slate-700">{level.levelName}</span>
+                  <span className="w-16 shrink-0 sm:w-28">
+                    <Bar pct={level.totalTasks ? Math.round((level.completedCount / level.totalTasks) * 100) : 0} label={level.levelName} fill={style.bg} size="h-2" />
+                  </span>
+                  <span className="flex w-10 shrink-0 justify-end text-xs font-bold text-slate-500 tabular-nums">
+                    {level.isCompleted
+                      ? <FaCheckCircle role="img" aria-label="Completed" className="text-base text-emerald-500" />
+                      : `${level.completedCount}/${level.totalTasks}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+const ProgressTracker = ({ child, data, onOpenReport }) => {
+  const { stats, history, subjects } = data;
+  const progress = computeLevelProgress(subjects, new Set(stats.completedTasks_list || []));
+  const accuracy = accuracyFor(history.filter((h) => h.type === 'quiz' || h.type === 'exam'));
+
   // Every attempt is recorded, so a repeated activity counts once, at its latest.
   const latest = new Map();
   for (const task of child.assignedTasks || []) {
@@ -12,35 +77,72 @@ const ProgressTracker = ({ child }) => {
     latest.delete(task.taskId);
     latest.set(task.taskId, task);
   }
-  const finished = [...latest.values()];
+  const recent = [...latest.values()].slice(-5).reverse();
 
   return (
-    <div className="space-y-4">
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-        <h3 className="text-lg font-black text-slate-800 mb-4">
-          {finished.length
-            ? `${child.name} has finished ${finished.length} ${finished.length === 1 ? 'activity' : 'activities'}`
-            : `${child.name} has not finished an activity yet`}
-        </h3>
-        {finished.length > 0 && (
-          <ul className="space-y-2 mb-4">
-            {finished.slice(-5).reverse().map((task) => (
-              <li key={task.taskId} className="flex items-center gap-3 bg-slate-50 p-3 rounded-xl">
-                <FaCheckCircle aria-hidden className="flex-shrink-0 text-emerald-500" />
-                <span className="flex-1 font-bold text-slate-700 text-sm">{task.taskName}</span>
-                {(task.type === 'quiz' || task.type === 'exam') && task.score !== undefined && (
-                  <span className="font-black text-slate-600 text-sm">{task.score}%</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        <Link href={`/analytics/${child.id}`} className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700">
-          <FaChartBar aria-hidden /> See full report
-        </Link>
-      </div>
+    <div className="space-y-6">
+      <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm sm:p-6">
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-black text-slate-800">{child.name}&apos;s progress</h3>
+            <p className="text-sm font-medium text-slate-500">{progress.completedTasks} of {progress.totalTasks} {child.grade} activities finished</p>
+          </div>
+          <p className="text-4xl font-black text-blue-600 tabular-nums">{progress.pct}%</p>
+        </div>
+        <Bar pct={progress.pct} label="Overall progress" fill="bg-blue-600" size="h-4" />
+        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Tile label="Levels complete" value={`${progress.completedLevels} / ${progress.totalLevels}`} />
+          <Tile label="Correct answers" value={accuracy === null ? '—' : `${accuracy}%`} />
+          <Tile label="Learning minutes" value={Math.round((stats.totalTimeTaken || 0) / 60)} />
+          <Tile label="Days learning" value={stats.uniqueDays || 0} />
+        </dl>
+      </section>
 
-      {finished.length > 0 && <Certificate childData={child} completedCount={finished.length} />}
+      <div className="grid items-start gap-6 lg:grid-cols-3">
+        <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-2">
+          <h3 className="text-base font-black text-slate-800">By subject</h3>
+          <p className="mb-4 text-xs font-medium text-slate-500">Open a subject to see each level.</p>
+          {progress.subjectReports.length ? (
+            <div className="space-y-3">
+              {progress.subjectReports.map((subject) => (
+                <SubjectRow
+                  key={subject.subjectId}
+                  subject={subject}
+                  accuracy={accuracyFor(history.filter((h) => h.subjectId === subject.subjectId && (h.type === 'quiz' || h.type === 'exam')))}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm font-medium text-slate-500">No subjects are set up for this grade yet.</p>
+          )}
+        </section>
+
+        <div className="space-y-6">
+          <Certificate childData={child} subjectReports={progress.subjectReports} />
+
+          <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <h3 className="mb-3 text-base font-black text-slate-800">Recent activity</h3>
+            {recent.length ? (
+              <ul className="space-y-2">
+                {recent.map((task) => (
+                  <li key={task.taskId} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                    <FaCheckCircle aria-hidden className="shrink-0 text-emerald-500" />
+                    <span className="flex-1 text-sm font-bold text-slate-700">{task.taskName}</span>
+                    {(task.type === 'quiz' || task.type === 'exam') && task.score !== undefined && (
+                      <span className="text-sm font-black text-slate-600">{task.score}%</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm font-medium text-slate-500">{child.name} has not finished an activity yet.</p>
+            )}
+            <button type="button" onClick={onOpenReport} className="mt-3 flex w-full min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
+              <FaChartBar aria-hidden /> Open full report
+            </button>
+          </section>
+        </div>
+      </div>
     </div>
   );
 };

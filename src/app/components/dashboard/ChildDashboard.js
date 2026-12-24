@@ -10,11 +10,15 @@ import {
   FaKey, FaEye, FaEyeSlash, FaUserLock,
   FaExclamationTriangle, FaArrowLeft,
   FaCheck,
-  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown
+  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown,
+  FaFileAlt, FaPrint
 } from 'react-icons/fa';
 import Image from 'next/image';
 import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
+import LearnerReport from '../reports/LearnerReport';
+import Link from 'next/link';
+import { useLearnerData } from '@/app/utils/useLearnerData';
 import CustomAvatar from '../ui/CustomAvatar';
 import SaveMessage from '../ui/SaveMessage';
 import { debounce } from 'lodash';
@@ -24,6 +28,7 @@ import { autoReadByDefault } from '@/app/utils/autoRead';
 
 const tabs = [
   { id: 'progress', label: 'Progress', icon: <FaChartLine /> },
+  { id: 'report', label: 'Report', icon: <FaFileAlt /> },
   { id: 'messages', label: 'Messages', icon: <FaEnvelope /> },
   { id: 'settings', label: 'Settings', icon: <FaCog /> },
 ];
@@ -68,6 +73,7 @@ const ChildDashboard = ({ child, onClose }) => {
   const [autoRead, setAutoRead] = useState(child?.autoRead);
 
   const router = useRouter();
+  const learner = useLearnerData(child?.parentUid, child?.id);
 
   const debouncedCheckUsernameAvailabilityRef = useRef(
     debounce(async (name, currentChild) => {
@@ -329,12 +335,13 @@ const ChildDashboard = ({ child, onClose }) => {
           </motion.div>
 
           {/* ── Tab Navigation ── */}
-          <div className="flex gap-1.5 mb-6 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
+          <div className="grid grid-cols-4 gap-1.5 mb-6 sm:flex">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all border-2 ${activeTab === tab.id
+                aria-current={activeTab === tab.id ? "page" : undefined}
+                className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-h-12 px-1 sm:px-5 py-2 sm:py-3 rounded-xl text-[11px] sm:text-xs font-black sm:uppercase sm:tracking-widest whitespace-nowrap transition-all border-2 ${activeTab === tab.id
                   ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-200/40"
                   : "bg-white text-slate-400 border-slate-100 hover:border-blue-100 hover:text-blue-500"
                   }`}
@@ -353,7 +360,27 @@ const ChildDashboard = ({ child, onClose }) => {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
             >
-              {activeTab === 'progress' && <ProgressTracker child={childData} />}
+              {(activeTab === 'progress' || activeTab === 'report') && (
+                learner.loading ? (
+                  <div role="status" aria-label="Loading" className="flex justify-center p-12"><FaSpinner className="animate-spin text-2xl text-blue-500" /></div>
+                ) : learner.error ? (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+                    <p className="mb-3 text-sm font-bold text-slate-700">{learner.error}</p>
+                    <button type="button" onClick={learner.reload} className="min-h-11 rounded-xl bg-blue-600 px-5 text-sm font-bold text-white">Try again</button>
+                  </div>
+                ) : activeTab === 'progress' ? (
+                  <ProgressTracker child={childData} data={learner} onOpenReport={() => setActiveTab('report')} />
+                ) : (
+                  <div className="space-y-4">
+                    <div className="flex justify-end">
+                      <Link href={`/analytics/${childData.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
+                        <FaPrint aria-hidden /> Print or save as PDF
+                      </Link>
+                    </div>
+                    <LearnerReport parentUid={childData.parentUid} data={learner} />
+                  </div>
+                )
+              )}
 
               {activeTab === 'messages' && (
                 <MessageThread parentUid={childData.parentUid} childId={childData.id} as="parent" otherName={childData.name} />
