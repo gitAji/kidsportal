@@ -39,16 +39,15 @@ export default function LevelPage() {
     const { levelId } = params;
 
     useEffect(() => {
-        const storedChildUser = sessionStorage.getItem("childUser");
-        if (storedChildUser) {
-            const user = JSON.parse(storedChildUser);
-            setChildUser(user);
-            const completed = user.assignedTasks?.filter(t => t.status === 'completed').map(t => t.taskId) || [];
-            setCompletedTasks(completed);
-        } else {
+        const storedChildUser = localStorage.getItem("childUser") || sessionStorage.getItem("childUser");
+        if (!storedChildUser) {
             router.push("/child-login");
             return;
         }
+        const user = JSON.parse(storedChildUser);
+        setChildUser(user);
+        const completed = user.assignedTasks?.filter(t => t.status === 'completed').map(t => t.taskId) || [];
+        setCompletedTasks(completed);
 
         let foundLevel = null;
         let foundSubjectId = null;
@@ -82,14 +81,15 @@ export default function LevelPage() {
         const updatedUser = {
             ...childUser,
             points: (childUser.points || 0) + results.pointsEarned,
-            assignedTasks: childUser.assignedTasks.map(t => 
+            assignedTasks: (childUser.assignedTasks || []).map(t => 
                 t.taskId === results.taskId ? { ...t, status: 'completed' } : t
             ),
             ...(results.stickerAwarded && {
                 stickers: [...(childUser.stickers || []), results.stickerAwarded]
             })
         };
-        sessionStorage.setItem('childUser', JSON.stringify(updatedUser));
+        const store = localStorage.getItem('childUser') ? localStorage : sessionStorage;
+        store.setItem('childUser', JSON.stringify(updatedUser));
         setChildUser(updatedUser);
     };
 

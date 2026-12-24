@@ -3,6 +3,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { getToken, passedLoginCheck } from '@/lib/session';
 import { sendMail } from '@/lib/mailer';
 import { safeErrorResponse } from '@/lib/apiError';
+import { notConfigured } from '@/lib/notConfigured';
 
 // The optional emailed code at every sign-in. Turning it on goes through the
 // same send-and-confirm steps, so it cannot be enabled unless mail arrives.
@@ -13,16 +14,18 @@ const hash = (uid, code) => crypto.createHash('sha256').update(`${uid}:${code}`)
 const fail = (error, status = 400) => Response.json({ error }, { status });
 
 export async function GET(request) {
+    if (!adminDb) return notConfigured('account/login-check');
     const token = await getToken(request);
-    if (!token || !adminDb) return fail('Unauthorized.', 401);
+    if (!token) return fail('Unauthorized.', 401);
     const check = (await adminDb.doc(`loginChecks/${token.uid}`).get()).data();
     return Response.json({ enabled: !!check?.enabled });
 }
 
 export async function POST(request) {
     try {
+        if (!adminDb) return notConfigured('account/login-check');
         const token = await getToken(request);
-        if (!token || !adminDb) return fail('Unauthorized.', 401);
+        if (!token) return fail('Unauthorized.', 401);
         const { action, code } = await request.json();
         const ref = adminDb.doc(`loginChecks/${token.uid}`);
 

@@ -24,6 +24,7 @@ import CustomAvatar from '../ui/CustomAvatar';
 import SaveMessage from '../ui/SaveMessage';
 import { debounce } from 'lodash';
 import { motion, AnimatePresence } from 'framer-motion';
+import { cleanUsername, renameChild } from '@/app/utils/childUsername';
 
 const tabs = [
   { id: 'about', label: 'Overview', icon: <FaUser /> },
@@ -74,7 +75,7 @@ const ChildDashboard = ({ child, onClose }) => {
       const usernameDocRef = doc(db, 'child_usernames', name);
       const usernameDoc = await getDoc(usernameDocRef);
       setUsernameStatus(
-        usernameDoc.exists()
+        usernameDoc.exists() && usernameDoc.data().childId !== currentChild?.id
           ? { status: 'taken', message: 'Username is already taken.' }
           : { status: 'available', message: 'Username is available!' }
       );
@@ -207,16 +208,11 @@ const ChildDashboard = ({ child, onClose }) => {
         },
         learningSchedule: { enabled: scheduleEnabled, days: scheduleDays, startTime, endTime },
       };
-      if (newPassword) updates.password = newPassword;
+      if (newPassword.trim()) updates.password = newPassword.trim();
       if (username !== childData.username) {
-        const oldUsernameDocRef = doc(db, 'child_usernames', childData.username);
-        const newUsernameDocRef = doc(db, 'child_usernames', username);
-        await runTransaction(db, async (t) => {
-          const newUsernameDoc = await t.get(newUsernameDocRef);
-          if (newUsernameDoc.exists()) throw new Error("This username is already taken.");
-          t.delete(oldUsernameDocRef);
-          t.set(newUsernameDocRef, { parentUid: childData.parentUid, childId: childData.id });
-          t.update(childDocRef, updates);
+        await renameChild(db, {
+          parentUid: childData.parentUid, childId: childData.id, childRef: childDocRef,
+          from: childData.username, to: username, updates,
         });
       } else {
         await updateDoc(childDocRef, updates);
@@ -691,7 +687,9 @@ const ChildDashboard = ({ child, onClose }) => {
                         <input
                           type="text"
                           value={username}
-                          onChange={(e) => setUsername(e.target.value)}
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          onChange={(e) => setUsername(cleanUsername(e.target.value))}
                           className={inputCls}
                           required
                         />
