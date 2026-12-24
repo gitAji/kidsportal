@@ -132,3 +132,22 @@ test('the Listen button of every lesson card is above the bottom bar of a small 
         await page.locator('footer button').last().click();
     }
 });
+
+// Flip cards, ordering and sorting can come long after a child's first lessons.
+test('the hand shows the first move of a new game to an experienced young child', async ({ page, context }) => {
+    await signIn(context, 'grade-1', { lessonsCompleted: 9 });
+    const coding = db.grades.find((g) => g.gradeId === 'grade-1').subjects.find((s) => s.subjectId.startsWith('coding'));
+    const ordering = coding.levels[0];
+    const first = ordering.tasks.find((t) => t.type === 'lesson');
+    await page.goto(`/learning-zone/subjects/${coding.subjectId}/${ordering.levelId}/${first.taskId}`);
+    await page.getByRole('button', { name: 'Start lesson' }).click({ timeout: 60_000 });
+    const step = page.locator('[data-guide-start="order-first"]');
+    while (!(await step.count())) {
+        await page.locator('footer button').last().click();
+        await page.waitForTimeout(400);
+    }
+    const hand = page.getByTestId('guide-hand');
+    await expect(hand).toBeVisible();
+    await step.click();
+    await expect(hand).toBeHidden();
+});

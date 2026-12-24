@@ -68,6 +68,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
             <motion.button
               key={i}
               onClick={() => tapOption(i)}
+              data-guide-start={index === 0 && chosen === null && i === round.correctIndex ? 'choose-first' : undefined}
               whileTap={{ scale: 0.97 }}
               animate={isWrong ? { x: [0, -6, 6, -6, 0] } : { x: 0 }}
               disabled={status === 'correct'}
@@ -99,6 +100,7 @@ export default function ScenarioPicker({ rounds, lang, onComplete }) {
         {status === 'correct' && (
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
+            data-guide={`chosen-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
             <FaCheckCircle /> {isLast ? 'Done!' : 'Next Round'} <FaArrowRight className="text-xs" />
           </motion.button>

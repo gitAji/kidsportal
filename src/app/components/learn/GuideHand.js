@@ -1,7 +1,9 @@
 "use client";
-// A pointing hand that shows a new young learner what to tap next. Anything that
-// is "the next thing" carries data-guide="<unique name>"; data-guide-delay holds
-// the hand back while the child looks at the screen first.
+// A pointing hand that shows young learners what to tap. Anything that is "the
+// next thing" carries data-guide="<unique name>" and is pointed at during a
+// child's first lessons. data-guide-start="<unique name>" marks the first move of
+// a kind of game, which is shown however far they are, as a game can turn up
+// late. data-guide-delay holds the hand back while the child looks first.
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaHandPointDown, FaHandPointUp } from 'react-icons/fa';
@@ -22,9 +24,10 @@ export default function GuideHand({ childUser }) {
     if (!young || !childId) return;
     const look = () => {
       const learning = (loadStats(childId).lessonsCompleted || 0) < LESSONS_WITH_HELP;
-      const target = learning ? document.querySelector('[data-guide]:not(:disabled)') : null;
+      const first = '[data-guide-start]:not(:disabled)';
+      const target = document.querySelector(learning ? `${first}, [data-guide]:not(:disabled)` : first);
       if (!target) return setSpot(null);
-      const name = target.getAttribute('data-guide');
+      const name = target.getAttribute('data-guide-start') || target.getAttribute('data-guide');
       if (seen.current.name !== name) seen.current = { name, since: Date.now(), scrolled: false };
       if (Date.now() - seen.current.since < Number(target.getAttribute('data-guide-delay') || 600)) return setSpot(null);
 

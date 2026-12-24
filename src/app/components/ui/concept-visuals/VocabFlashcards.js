@@ -67,6 +67,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                     key="front"
                     onClick={() => flip(i)}
                     data-guide={i === CARDS.findIndex((_, n) => !flipped.has(n)) ? `flip-${i}` : undefined}
+                    data-guide-start={i === 0 && !flipped.size ? 'flip-first' : undefined}
                     aria-label="Tap to reveal this word"
                     exit={{ scale: 0.3, opacity: 0 }}
                     transition={{ duration: 0.2, ease: 'easeIn' }}

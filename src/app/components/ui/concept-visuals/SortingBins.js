@@ -107,6 +107,7 @@ export default function SortingBins({ rounds, onComplete }) {
           <motion.button
             key={i}
             onClick={() => tapItem(i)}
+            data-guide-start={index === 0 && i === 0 && picked === null && !Object.keys(placed).length ? 'sort-item' : undefined}
             animate={{ scale: picked === i ? 1.15 : 1 }}
             className={`flex flex-col items-center gap-1 px-3 py-2 rounded-2xl border-2 transition-colors ${picked === i ? 'bg-indigo-50 border-indigo-400' : 'bg-white border-slate-200 hover:border-indigo-300'}`}
           >
@@ -124,6 +125,7 @@ export default function SortingBins({ rounds, onComplete }) {
           <motion.button
             key={bi}
             onClick={() => tapBin(bi)}
+            data-guide-start={index === 0 && picked === 0 && !Object.keys(placed).length && bi === round.items[0].binIndex ? 'sort-bin' : undefined}
             animate={wrongBin === bi ? { x: [0, -6, 6, -6, 0] } : glowBin === bi ? { scale: [1, 1.05, 1] } : { x: 0 }}
             transition={glowBin === bi ? { repeat: Infinity, duration: 1 } : undefined}
             className={`flex flex-col items-center gap-2 w-28 sm:w-32 p-4 rounded-2xl border-2 transition-colors ${glowBin === bi ? 'border-amber-400 bg-amber-50' : 'border-dashed border-slate-300 bg-slate-50 hover:border-indigo-300'}`}
@@ -149,6 +151,7 @@ export default function SortingBins({ rounds, onComplete }) {
         {complete && (
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
+            data-guide={`sorted-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
             <FaCheckCircle /> {isLast ? 'Done!' : 'Next Round'} <FaArrowRight className="text-xs" />
           </motion.button>
