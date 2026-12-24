@@ -217,6 +217,9 @@ test('a speaker button shows that its audio is on the way', async ({ page }) => 
     wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(32_000, 40);
     let release;
     const held = new Promise((resolve) => { release = resolve; });
+    // Nothing reads itself out: some questions have no answer speakers, so the
+    // one tapped may be the question's own.
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Grade 3', autoRead: false } } }));
     await page.route(/\/api\/tts/, async (r) => {
         if (!r.request().url().includes('t=')) return r.fulfill({ json: { available: true } });
         await held;
@@ -225,7 +228,6 @@ test('a speaker button shows that its audio is on the way', async ({ page }) => 
 
     await page.goto(url);
     await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
-    // The last speaker belongs to an answer, which doesn't read itself out.
     const speaker = page.locator('main button[aria-busy]').last();
     await speaker.click();
     await expect(speaker).toHaveAccessibleName('Loading audio');

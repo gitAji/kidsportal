@@ -285,10 +285,13 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                         className="touch-pan-y rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden"
                     >
                         {/* Listen sits with the picture, so it is never below the fold on a small phone. */}
-                        <div className={`bg-gradient-to-br ${theme.hero} py-3 sm:py-8 px-3 flex sm:flex-col items-center justify-center gap-4`}>
-                            <motion.span aria-hidden="true" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }} className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center text-5xl sm:text-7xl">
-                                {getConceptEmoji(step.sentence, taskData?.taskId)}
-                            </motion.span>
+                        <div className={`bg-gradient-to-br ${theme.hero} py-3 ${picture ? 'sm:py-8' : 'sm:py-4'} px-3 flex sm:flex-col items-center justify-center gap-4`}>
+                            {picture && (
+                                <motion.span aria-hidden="true" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }} className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center">
+                                    {/* eslint-disable-next-line @next/next/no-img-element -- small local SVG, nothing to optimise */}
+                                    <img src={`/images/lesson/${picture}.svg`} alt="" className="w-14 h-14 sm:w-24 sm:h-24" />
+                                </motion.span>
+                            )}
                             <AudioPlayer
                                 text={step.sentence}
                                 lang={lang}
