@@ -23,7 +23,7 @@ import MinimalBackButton from '../../../../../components/child/MinimalBackButton
 import { trackEvent } from '../../../../../utils/trackEvent';
 import { getNarrationLang } from '../../../../../utils/narrationLang';
 import { cleanLabel, isOpenAnswer, isRightAnswer } from '../../../../../utils/lessonText';
-import { isBonusLevel, isPlaceholderLevel } from '../../../../../utils/levels';
+import { isBonusLevel, isOldSeedLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
 import { useAutoRead } from '../../../../../utils/autoRead';
@@ -102,11 +102,11 @@ export default function TaskContentPage() {
         // Try Firestore first
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const snap = await getDoc(docRef);
-        // An AI bonus level never replaces a built-in one with the same id.
+        // An AI bonus or old seed level never replaces a built-in one with the same id.
         const { default: dbData } = await import('../../../../../data/db.json');
         const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
           ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
-        if (snap.exists() && !isPlaceholderLevel(snap.data()) && !(builtIn && isBonusLevel(snap.data()))) {
+        if (snap.exists() && !(builtIn && (isBonusLevel(snap.data()) || isOldSeedLevel(snap.data())))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
           if (found) {
