@@ -24,8 +24,6 @@ const LINKS = {
 const TRUST_BADGES = [
   { icon: "🔒", label: msg("Safe & Secure") },
   { icon: "🚫", label: msg("Zero Ads") },
-  { icon: "🏅", label: msg("10K+ Families") },
-  { icon: "⭐", label: msg("4.9 / 5 Stars") },
 ];
 
 export default function Footer() {
@@ -83,7 +81,7 @@ export default function Footer() {
               <Logo className="text-2xl" onDark />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
-              {tr("A safe, engaging, and ad-free learning platform built for kids aged 5–16. Trusted by 10,000+ families worldwide to make education fun.")}
+              {tr("A safe, engaging, and ad-free learning platform built for kids aged 5–16.")}
             </p>
           </div>
 
