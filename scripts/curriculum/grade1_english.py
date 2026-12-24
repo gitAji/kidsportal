@@ -6,7 +6,7 @@ UNITS = {}
 UNITS[1] = {
     'lesson': [
         'Letters make sounds, and we join the sounds to read a word.',
-        'c-a-t makes the word cat.',
+        'The letters c-a-t make the word cat.',
         'Sometimes two letters make one sound, like sh in ship.',
         'The letters ch say the first sound in chin, and th says the first sound in thin.',
         'Add s to show more than one, like cats.',

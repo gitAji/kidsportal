@@ -693,7 +693,7 @@ UNITS[19] = {
         'Use print to show text on the screen.',
         'Text goes inside quotes.',
         'A variable is set with =.',
-        'input reads what you type.',
+        'The input function reads what you type.',
         'Indentation shows blocks.',
         'Comments begin with #.',
         'Spelling and case matter.',
