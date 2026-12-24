@@ -82,7 +82,7 @@ export default function ChildLearningZoneHeader() {
       );
     }
 
-    const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg border-2 border-white/50`;
+    const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center child-accent text-white shadow-lg border-2 border-white/50`;
 
     switch (childUser?.avatar) {
       case 'paw': return <div className={iconClass}><FaPaw /></div>;
@@ -160,7 +160,7 @@ export default function ChildLearningZoneHeader() {
               className="absolute right-0 top-full mt-4 w-72 max-w-[85vw] bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden z-[500] ring-4 ring-slate-100/50"
             >
               {/* Dropdown Header */}
-              <div className="bg-gradient-to-br from-blue-500 to-cyan-500 px-6 py-6 text-white relative overflow-hidden">
+              <div className="child-accent px-6 py-6 text-white relative overflow-hidden">
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
                 <div className="flex items-center gap-4 relative z-10">
                   {renderAvatar(true)}

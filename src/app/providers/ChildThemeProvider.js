@@ -8,8 +8,10 @@ export const useChildTheme = () => useContext(ChildThemeContext);
 const themes = [
   { id: 'default', name: 'Default', colors: { primary: '#3B82F6', background: '#DBEAFE' } },
   { id: 'green', name: 'Forest Green', colors: { primary: '#10B981', background: '#D1FAE5' } },
-  { id: 'cyan', name: 'Royal Purple', colors: { primary: '#8B5CF6', background: '#EDE9FE' } },
+  { id: 'cyan', name: 'Galaxy', colors: { primary: '#8B5CF6', background: '#EDE9FE' } },
   { id: 'orange', name: 'Sunset Orange', colors: { primary: '#F97316', background: '#FFEDD5' } },
+  { id: 'pink', name: 'Cotton Candy', colors: { primary: '#EC4899', background: '#FCE7F3' } },
+  { id: 'teal', name: 'Ocean', colors: { primary: '#14B8A6', background: '#CCFBF1' } },
 ];
 
 // Apply CSS variables to the document root

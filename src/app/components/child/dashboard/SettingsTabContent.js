@@ -16,7 +16,7 @@ import { motion } from 'framer-motion';
 const themes = [
   { id: 'default', name: 'Sky Blue', primary: '#3B82F6', bg: '#DBEAFE', gradient: 'from-blue-400 to-blue-600' },
   { id: 'green', name: 'Forest', primary: '#10B981', bg: '#D1FAE5', gradient: 'from-emerald-400 to-green-600' },
-  { id: 'cyan', name: 'Galaxy', primary: '#8B5CF6', bg: '#EDE9FE', gradient: 'from-blue-400 to-cyan-600' },
+  { id: 'cyan', name: 'Galaxy', primary: '#8B5CF6', bg: '#EDE9FE', gradient: 'from-violet-400 to-purple-600' },
   { id: 'orange', name: 'Sunset', primary: '#F97316', bg: '#FFEDD5', gradient: 'from-orange-400 to-red-500' },
   { id: 'pink', name: 'Cotton Candy', primary: '#EC4899', bg: '#FCE7F3', gradient: 'from-pink-400 to-rose-500' },
   { id: 'teal', name: 'Ocean', primary: '#14B8A6', bg: '#CCFBF1', gradient: 'from-teal-400 to-cyan-600' },
@@ -126,9 +126,9 @@ export default function SettingsTabContent() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {themes.map(theme => (
             <button key={theme.id} onClick={() => setSelectedTheme(theme.id)}
-              className={`relative p-4 rounded-2xl text-left transition-all border-2 ${selectedTheme === theme.id ? `border-[${theme.primary}] shadow-lg scale-105` : 'border-transparent shadow-sm hover:shadow-md'
+              className={`relative p-4 rounded-2xl text-left transition-all border-2 ${selectedTheme === theme.id ? 'shadow-lg scale-105' : 'border-transparent shadow-sm hover:shadow-md'
                 }`}
-              style={{ backgroundColor: theme.bg }}>
+              style={{ backgroundColor: theme.bg, borderColor: selectedTheme === theme.id ? theme.primary : undefined }}>
               {selectedTheme === theme.id && (
                 <FaCheckCircle className="absolute top-2 right-2 text-lg" style={{ color: theme.primary }} />
               )}
