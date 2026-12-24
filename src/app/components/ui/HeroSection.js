@@ -10,18 +10,26 @@ import {
 } from "react-icons/fa";
 import ActivityWindow from "./ActivityWindow";
 
-// A bright, friendly solar system filling the whole right column behind the
-// activity card — a smiling sun, bold saturated planets (one with a
-// Saturn-style ring, instantly recognizable to kids), dashed "pathway"
-// orbits, and a few twinkling stars. Sized to the column itself (percentage,
-// not fixed px) so it scales with the viewport and reaches the column's
-// edges instead of sitting as a small corner decoration.
+// A bright, friendly solar system behind the activity card — a smiling sun,
+// bold saturated planets (one with a Saturn-style ring, instantly recognizable
+// to kids), dotted orbits and a few twinkling stars. The orbits are sized in
+// percentages, so they stretch with the column, and stop short of its edges so
+// no planet is ever cut off.
 const PLANETS = [
-  { radiusPct: 20, size: 16, color: "bg-sky-500", dur: 9, startDeg: 15 },
-  { radiusPct: 31, size: 22, color: "bg-emerald-500", dur: 15, startDeg: 150 },
-  { radiusPct: 42, size: 18, color: "bg-violet-500", dur: 21, startDeg: 255 },
-  { radiusPct: 50, size: 25, color: "bg-amber-500", dur: 28, startDeg: 75, ring: true },
+  { radiusPct: 18, size: 16, color: "bg-sky-500", dur: 9, startDeg: 15 },
+  { radiusPct: 27, size: 22, color: "bg-emerald-500", dur: 15, startDeg: 150 },
+  { radiusPct: 36, size: 18, color: "bg-violet-500", dur: 21, startDeg: 255 },
+  { radiusPct: 45, size: 25, color: "bg-amber-500", dur: 28, startDeg: 75, ring: true },
 ];
+
+// Points along a planet's own orbit, so it stays on the line at any shape.
+const orbitPath = (radiusPct, startDeg) => {
+  const angles = Array.from({ length: 37 }, (_, i) => ((startDeg + i * 10) * Math.PI) / 180);
+  return {
+    left: angles.map((a) => `${(50 + radiusPct * Math.cos(a)).toFixed(2)}%`),
+    top: angles.map((a) => `${(50 + radiusPct * Math.sin(a)).toFixed(2)}%`),
+  };
+};
 
 const SPARKLES = [
   { top: "9%", left: "10%", size: 13, delay: 0, dur: 2.4 },
@@ -55,18 +63,18 @@ function SolarSystemDecoration() {
         </motion.span>
       ))}
 
-      {/* Dashed orbit paths */}
-      {PLANETS.map(({ radiusPct }, i) => (
-        <svg
-          key={`orbit-${i}`}
-          className="absolute top-1/2 left-1/2"
-          style={{ width: `${radiusPct * 2}%`, height: `${radiusPct * 2}%`, transform: "translate(-50%, -50%)" }}
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-        >
-          <circle cx="50" cy="50" r="48" fill="none" stroke="#a5b4fc" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="4 7" />
-        </svg>
-      ))}
+      {/* Orbit paths, fainter the further out, so they melt into the background */}
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {PLANETS.map(({ radiusPct }, i) => (
+          <ellipse
+            key={radiusPct}
+            cx="50" cy="50" rx={radiusPct} ry={radiusPct}
+            fill="none" stroke="#818cf8" strokeOpacity={0.45 - i * 0.07}
+            strokeWidth="2" strokeLinecap="round" strokeDasharray="0.1 9"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
 
       {/* Sun, with a friendly face and a gentle "breathing" pulse */}
       <motion.div
@@ -91,39 +99,33 @@ function SolarSystemDecoration() {
       </motion.div>
 
       {/* Planets */}
-      {PLANETS.map(({ radiusPct, size, color, dur, startDeg, ring }, i) => (
-        <div
-          key={`planet-${i}`}
-          className="absolute top-1/2 left-1/2"
-          style={{ width: `${radiusPct * 2}%`, height: `${radiusPct * 2}%`, transform: "translate(-50%, -50%)" }}
-        >
+      {PLANETS.map(({ radiusPct, size, color, dur, startDeg, ring }) => {
+        const path = orbitPath(radiusPct, startDeg);
+        return (
           <motion.div
-            className="absolute inset-0"
-            initial={{ rotate: startDeg }}
-            animate={{ rotate: startDeg + 360 }}
+            key={radiusPct}
+            className="absolute"
+            style={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }}
+            initial={{ left: path.left[0], top: path.top[0] }}
+            animate={path}
             transition={{ duration: dur, repeat: Infinity, ease: "linear" }}
           >
-            <div
-              className="absolute"
-              style={{ top: `calc(50% - ${size / 2}px)`, left: `calc(100% - ${size / 2}px)`, width: size, height: size }}
-            >
-              {ring && (
-                <div
-                  className="absolute rounded-full border-2 border-amber-300/90"
-                  style={{
-                    width: size * 2.1,
-                    height: size * 0.85,
-                    top: (size - size * 0.85) / 2,
-                    left: (size - size * 2.1) / 2,
-                    transform: "rotate(-18deg)",
-                  }}
-                />
-              )}
-              <div className={`absolute inset-0 rounded-full ${color} shadow-md ring-2 ring-white/70`} />
-            </div>
+            {ring && (
+              <div
+                className="absolute rounded-full border-2 border-amber-300/90"
+                style={{
+                  width: size * 2.1,
+                  height: size * 0.85,
+                  top: (size - size * 0.85) / 2,
+                  left: (size - size * 2.1) / 2,
+                  transform: "rotate(-18deg)",
+                }}
+              />
+            )}
+            <div className={`absolute inset-0 rounded-full ${color} shadow-md ring-2 ring-white/70`} />
           </motion.div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -299,8 +301,8 @@ export default function HeroSection() {
 
               {/* Right: solar system animation filling the column, with the
                   activity preview floating on top of it */}
-              <div className="relative min-w-0 self-stretch flex items-center justify-center min-h-[420px] py-8">
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+              <div className="relative min-w-0 self-stretch flex items-center justify-center min-h-[420px] py-12 lg:py-8">
+                <div className="absolute inset-0 lg:-inset-6 pointer-events-none">
                   <SolarSystemDecoration />
                 </div>
                 <ActivityWindow />

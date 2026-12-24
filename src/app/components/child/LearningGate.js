@@ -60,7 +60,7 @@ export default function LearningGate({ children }) {
   }, [blocked]);
 
   if (!exempt && !current) return <SkeletonLoader variant="page" />;
-  if (blocked) return <TimeLimitBlockedScreen status={current.block} />;
+  if (blocked) return <TimeLimitBlockedScreen status={current.block} onUnlocked={() => setRecheck((n) => n + 1)} />;
 
   return (
     <>
