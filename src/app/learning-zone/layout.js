@@ -4,6 +4,7 @@ import { ChildProvider, useChild } from "../providers/ChildProvider";
 import ChildLearningZoneHeader from "../components/child/ChildLearningZoneHeader";
 import BottomNav from "../components/child/BottomNav";
 import { ChildThemeProvider } from "../providers/ChildThemeProvider";
+import { themeIdFor } from "../utils/kidProfile";
 import { LanguageProvider } from "../providers/LanguageProvider";
 import LearningGate from "../components/child/LearningGate";
 
@@ -15,7 +16,7 @@ function LearningZoneCore({ children }) {
     }
 
     return (
-        <ChildThemeProvider childThemeId={childUser.theme}>
+        <ChildThemeProvider childThemeId={themeIdFor(childUser)}>
             <div className="flex flex-col min-h-screen bg-[var(--child-background)] relative overflow-hidden font-sans">
                 {/* Playful Background Elements for all Learning Zone pages */}
                 <div className="absolute inset-0 pointer-events-none opacity-[0.15] z-0 fixed">

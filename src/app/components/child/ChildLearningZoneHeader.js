@@ -7,7 +7,8 @@ import { useChild } from '@/app/providers/ChildProvider';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
+import { FaUserCircle, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
+import { AVATAR_ICONS } from '@/app/utils/avatarIcons';
 import { loadStats } from '@/app/utils/achievements';
 
 export default function ChildLearningZoneHeader() {
@@ -82,16 +83,10 @@ export default function ChildLearningZoneHeader() {
       );
     }
 
-    const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg border-2 border-white/50`;
+    const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center child-accent text-white shadow-lg border-2 border-white/50`;
 
-    switch (childUser?.avatar) {
-      case 'paw': return <div className={iconClass}><FaPaw /></div>;
-      case 'rocket': return <div className={iconClass}><FaRocket /></div>;
-      case 'car': return <div className={iconClass}><FaCar /></div>;
-      case 'tree': return <div className={iconClass}><FaTree /></div>;
-      case 'smile': return <div className={iconClass}><FaSmile /></div>;
-      default: return <div className={iconClass}><FaUserCircle /></div>;
-    }
+    const AvatarIcon = AVATAR_ICONS[childUser?.avatar] || FaUserCircle;
+    return <div className={iconClass}><AvatarIcon /></div>;
   };
 
   return (
@@ -160,7 +155,7 @@ export default function ChildLearningZoneHeader() {
               className="absolute right-0 top-full mt-4 w-72 max-w-[85vw] bg-white rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden z-[500] ring-4 ring-slate-100/50"
             >
               {/* Dropdown Header */}
-              <div className="bg-gradient-to-br from-blue-500 to-cyan-500 px-6 py-6 text-white relative overflow-hidden">
+              <div className="child-accent px-6 py-6 text-white relative overflow-hidden">
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
                 <div className="flex items-center gap-4 relative z-10">
                   {renderAvatar(true)}

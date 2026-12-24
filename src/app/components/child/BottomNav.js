@@ -55,7 +55,7 @@ export default function BottomNav() {
                 animate={{ scale: isActive ? 1.1 : 1, y: isActive ? -2 : 0 }}
                 className={`relative w-11 h-11 rounded-2xl flex items-center justify-center text-lg transition-colors ${
                   isActive
-                    ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-500/30'
+                    ? 'child-accent text-white shadow-lg'
                     : 'text-slate-400 group-hover:text-slate-500'
                 }`}
               >
@@ -64,7 +64,7 @@ export default function BottomNav() {
                   <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">{unread}</span>
                 )}
               </motion.div>
-              <span className={`text-[10px] font-black uppercase tracking-wider ${isActive ? 'text-blue-600' : 'text-slate-400'}`}>
+              <span className={`text-[10px] font-black uppercase tracking-wider ${isActive ? 'child-accent-text' : 'text-slate-400'}`}>
                 {tab.label}
               </span>
             </Link>
