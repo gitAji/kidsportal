@@ -1,6 +1,8 @@
 "use client";
 import Link from 'next/link';
 import { FaFileContract, FaUserCheck, FaCreditCard, FaCopyright, FaBan, FaEnvelope, FaGavel, FaShieldAlt, FaExternalLinkAlt } from 'react-icons/fa';
+import { useLocale } from '@/app/i18n';
+import TermsPageContentNb from './TermsPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight, BUTTONS } from '../../components/pages/PageKit';
 
@@ -16,6 +18,8 @@ const CONTENTS = [
 ];
 
 export default function TermsOfServicePage() {
+  const locale = useLocale();
+  if (locale === 'nb') return <TermsPageContentNb />;
   return (
     <PageShell
       current="/terms"

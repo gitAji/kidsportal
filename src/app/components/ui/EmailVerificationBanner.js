@@ -2,11 +2,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { FaEnvelope, FaSync, FaTimes } from "react-icons/fa";
 import { resendVerificationEmail } from "@/firebase/auth";
+import { useT } from '@/app/i18n';
 
 // Shown across the dashboard (parent or teacher) until the signed-in
 // account's email address has been verified. Google sign-ins already come
 // back with emailVerified: true, so this never shows for them.
 export default function EmailVerificationBanner({ user }) {
+  const tr = useT();
   const [verified, setVerified] = useState(user?.emailVerified || false);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [cooldown, setCooldown] = useState(0);
@@ -62,15 +64,15 @@ export default function EmailVerificationBanner({ user }) {
       <div className="flex items-center gap-3 min-w-0">
         <FaEnvelope className="text-amber-500 flex-shrink-0" />
         <p className="text-sm font-bold text-amber-800 truncate">
-          Please verify your email ({user.email}) to secure your account.
-          {status === "sent" && <span className="text-emerald-600 font-black ml-2">Verification email sent!</span>}
-          {status === "error" && <span className="text-rose-600 font-black ml-2">Couldn&apos;t send email — try again.</span>}
+          {tr("Please verify your email ({email}) to secure your account.", { email: user.email })}
+          {status === "sent" && <span className="text-emerald-600 font-black ml-2">{tr("Verification email sent!")}</span>}
+          {status === "error" && <span className="text-rose-600 font-black ml-2">{tr("Couldn't send email — try again.")}</span>}
         </p>
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
         <button
           onClick={checkVerified}
-          title="I've already verified — refresh status"
+          title={tr("I've already verified — refresh status")}
           className="text-amber-500 hover:text-amber-700 transition-colors p-2"
         >
           <FaSync size={12} />
@@ -80,11 +82,11 @@ export default function EmailVerificationBanner({ user }) {
           disabled={status === "sending" || cooldown > 0}
           className="text-xs font-black uppercase text-amber-700 bg-white border border-amber-300 px-4 py-2 rounded-lg hover:bg-amber-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
         >
-          {status === "sending" ? "Sending..." : cooldown > 0 ? `Resend (${cooldown}s)` : "Resend Email"}
+          {status === "sending" ? tr("Sending...") : cooldown > 0 ? tr("Resend ({seconds}s)", { seconds: cooldown }) : tr("Resend Email")}
         </button>
         <button
           onClick={() => setDismissed(true)}
-          title="Dismiss for now"
+          title={tr("Dismiss for now")}
           className="text-amber-400 hover:text-amber-600 transition-colors p-2"
         >
           <FaTimes size={12} />

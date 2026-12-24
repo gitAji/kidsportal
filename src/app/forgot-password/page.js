@@ -7,6 +7,8 @@ import Link from "next/link";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import { FaKey } from "react-icons/fa";
 import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 export default function ForgotPasswordPage() {
   return (
@@ -17,6 +19,7 @@ export default function ForgotPasswordPage() {
 }
 
 function ForgotPassword() {
+  const tr = useT();
   // Parents and teachers share this page; "back" returns to where they came from.
   const teacher = useSearchParams().get("from") === "teacher";
   const accent = teacher ? "indigo" : "blue";
@@ -33,7 +36,7 @@ function ForgotPassword() {
 
     try {
       await sendPasswordResetEmail(auth, email);
-      setMessage("Password reset email sent! Check your inbox.");
+      setMessage(msg("Password reset email sent! Check your inbox."));
     } catch (err) {
       console.error("Error sending password reset email:", err);
       // Firebase's own enumeration protection means this normally never
@@ -48,15 +51,15 @@ function ForgotPassword() {
     <AuthShell
       accent={accent}
       icon={<FaKey />}
-      title="Forgot password?"
-      subtitle="We'll email you a link to set a new one."
-      footer={<p>Remember it? <Link href={teacher ? "/teacher-admin/login" : "/login"} className={accentLink(accent)}>Back to log in</Link></p>}
+      title={tr("Forgot password?")}
+      subtitle={tr("We'll email you a link to set a new one.")}
+      footer={<p>{tr("Remember it?")}{' '}<Link href={teacher ? "/teacher-admin/login" : "/login"} className={accentLink(accent)}>{tr("Back to log in")}</Link></p>}
     >
-      {message && <AuthNotice tone="success">{message}</AuthNotice>}
-      {error && <AuthNotice>{error}</AuthNotice>}
+      {message && <AuthNotice tone="success">{tr(message)}</AuthNotice>}
+      {error && <AuthNotice>{tr(error)}</AuthNotice>}
       <form onSubmit={handlePasswordReset} className="space-y-4">
-        <AuthField accent={accent} label="Email" id="email" type="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <AuthButton accent={accent} busy={sending}>Send reset link</AuthButton>
+        <AuthField accent={accent} label={tr("Email")} id="email" type="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <AuthButton accent={accent} busy={sending}>{tr("Send reset link")}</AuthButton>
       </form>
     </AuthShell>
   );

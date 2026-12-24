@@ -4,8 +4,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FaUserGraduate } from "react-icons/fa";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthField, AuthNotice } from "@/app/components/auth/AuthShell";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
-const VERIFY_MESSAGE = "Ask your parent to verify their email before you can start learning! Check the inbox for the account they signed up with.";
+const VERIFY_MESSAGE = msg("Ask your parent to verify their email before you can start learning! Check the inbox for the account they signed up with.");
 
 export default function StudentLoginPage() {
   return (
@@ -18,6 +20,7 @@ export default function StudentLoginPage() {
 // A child's own way in: username and password, nothing that leads into the
 // parent account.
 function StudentLogin() {
+  const tr = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
   const reason = searchParams.get("reason");
@@ -44,7 +47,7 @@ function StudentLogin() {
         body: JSON.stringify({ username: username.trim(), password: password.trim() }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login failed.");
+      if (!res.ok) throw new Error(data.error || msg("Login failed."));
 
       // A sibling's session left in sessionStorage would otherwise win.
       sessionStorage.removeItem("childUser");
@@ -62,24 +65,24 @@ function StudentLogin() {
     <AuthShell
       accent="teal"
       icon={<FaUserGraduate />}
-      title="Student login"
-      subtitle="Type your username and password to start."
-      footer={<p>Forgot your password? Ask your parent. They can see it on their dashboard.</p>}
+      title={tr("Student login")}
+      subtitle={tr("Type your username and password to start.")}
+      footer={<p>{tr("Forgot your password? Ask your parent. They can see it on their dashboard.")}</p>}
     >
       {error
-        ? <AuthNotice>{error}</AuthNotice>
-        : reason === "email_not_verified" && <AuthNotice tone="warning">{VERIFY_MESSAGE}</AuthNotice>}
+        ? <AuthNotice>{tr(error)}</AuthNotice>
+        : reason === "email_not_verified" && <AuthNotice tone="warning">{tr(VERIFY_MESSAGE)}</AuthNotice>}
       <form onSubmit={handleSubmit} className="space-y-4">
         <AuthField
-          accent="teal" label="Username" id="username" autoComplete="username" required
+          accent="teal" label={tr("Username")} id="username" autoComplete="username" required
           autoCapitalize="none" autoCorrect="off" spellCheck={false}
-          placeholder="e.g. leo123" value={username} onChange={(e) => setUsername(e.target.value)}
+          placeholder={tr("e.g. leo123")} value={username} onChange={(e) => setUsername(e.target.value)}
         />
         <AuthField
-          accent="teal" label="Password" id="password" type="password" autoComplete="current-password" required
-          placeholder="Your secret password" value={password} onChange={(e) => setPassword(e.target.value)}
+          accent="teal" label={tr("Password")} id="password" type="password" autoComplete="current-password" required
+          placeholder={tr("Your secret password")} value={password} onChange={(e) => setPassword(e.target.value)}
         />
-        <AuthButton accent="teal" busy={loading}>Start learning</AuthButton>
+        <AuthButton accent="teal" busy={loading}>{tr("Start learning")}</AuthButton>
       </form>
     </AuthShell>
   );

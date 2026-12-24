@@ -11,32 +11,34 @@ import {
   FaArrowRight,
   FaCheckCircle
 } from "react-icons/fa";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 const steps = [
   {
-    title: "Parents Register",
-    description: "Create your parent account in seconds. Access your secure dashboard to manage everything from one place.",
+    title: msg("Parents Register"),
+    description: msg("Create your parent account in seconds. Access your secure dashboard to manage everything from one place."),
     icon: <FaUserPlus />,
     color: "bg-blue-500",
     shadow: "shadow-blue-200"
   },
   {
-    title: "Add Children",
-    description: "Create custom profiles for each child. Each profile gets its own unique learning path and fun avatar!",
+    title: msg("Add Children"),
+    description: msg("Create custom profiles for each child. Each profile gets its own unique learning path and fun avatar!"),
     icon: <FaChild />,
     color: "bg-purple-500",
     shadow: "shadow-purple-200"
   },
   {
-    title: "Start Learning",
-    description: "Children log in to their fun Learning Zone. They explore subjects through interactive lessons and games.",
+    title: msg("Start Learning"),
+    description: msg("Children log in to their fun Learning Zone. They explore subjects through interactive lessons and games."),
     icon: <FaRocket />,
     color: "bg-cyan-500",
     shadow: "shadow-cyan-200"
   },
   {
-    title: "Level Up!",
-    description: "As they complete tasks, they earn XP, collect badges, and unlock new exciting levels automatically.",
+    title: msg("Level Up!"),
+    description: msg("As they complete tasks, they earn XP, collect badges, and unlock new exciting levels automatically."),
     icon: <FaTrophy />,
     color: "bg-yellow-500",
     shadow: "shadow-yellow-200"
@@ -44,6 +46,7 @@ const steps = [
 ];
 
 export default function HowItWorksContent({ onClose }) {
+  const tr = useT();
   const [activeStep, setActiveStep] = useState(0);
   const router = useRouter();
 
@@ -58,8 +61,8 @@ export default function HowItWorksContent({ onClose }) {
       {/* Header */}
       <div className="p-8 border-b border-slate-100 bg-slate-50/50 sticky top-0 z-10 flex items-center justify-between backdrop-blur-md">
         <div>
-          <h2 className="text-3xl font-black text-slate-800 tracking-tight">How it Works</h2>
-          <p className="text-slate-500 font-medium text-sm md:text-base">Your child&apos;s journey to mastery in 4 easy steps</p>
+          <h2 className="text-3xl font-black text-slate-800 tracking-tight">{tr("How it Works")}</h2>
+          <p className="text-slate-500 font-medium text-sm md:text-base">{tr("Your child's journey to mastery in 4 easy steps")}</p>
         </div>
       </div>
 
@@ -90,14 +93,14 @@ export default function HowItWorksContent({ onClose }) {
               {/* Content */}
               <div className="pt-2">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Step 0{index + 1}</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">{tr("Step 0")}{index + 1}</span>
                   <div className="h-px w-8 bg-slate-200" />
                 </div>
                 <h3 className="text-2xl font-black text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">
-                  {step.title}
+                  {tr(step.title)}
                 </h3>
                 <p className="text-slate-600 leading-relaxed font-medium">
-                  {step.description}
+                  {tr(step.description)}
                 </p>
               </div>
             </motion.div>
@@ -114,15 +117,15 @@ export default function HowItWorksContent({ onClose }) {
           <div className="bg-white w-16 h-16 rounded-3xl flex items-center justify-center text-blue-500 text-2xl mx-auto mb-6 shadow-sm">
             <FaCheckCircle className="text-green-500" />
           </div>
-          <h4 className="text-xl font-black text-slate-800 mb-3">Ready to transform learning?</h4>
+          <h4 className="text-xl font-black text-slate-800 mb-3">{tr("Ready to transform learning?")}</h4>
           <p className="text-slate-600 font-medium mb-8 max-w-sm mx-auto">
-            Be one of our first 100 families and make learning an adventure.
+            {tr("Be one of our first 100 families and make learning an adventure.")}
           </p>
           <button
             onClick={getStarted}
             className="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black shadow-xl shadow-blue-200 hover:bg-blue-700 hover:scale-[1.02] transition-all flex items-center gap-2 mx-auto"
           >
-            Let&apos;s Get Started <FaArrowRight />
+            {tr("Let's Get Started")}{' '}<FaArrowRight />
           </button>
         </motion.div>
       </div>

@@ -9,6 +9,8 @@ import {
   FaCalculator, FaMicroscope, FaBookOpen, FaCode, FaLanguage,
 } from "react-icons/fa";
 import ActivityWindow from "./ActivityWindow";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 // A bright, friendly solar system behind the activity card — a smiling sun,
 // bold saturated planets (one with a Saturn-style ring, instantly recognizable
@@ -134,14 +136,15 @@ function SolarSystemDecoration() {
 // color-coding matches what kids actually see once they're in the Learning
 // Zone, instead of inventing a second palette just for this page.
 const SUBJECT_TABS = [
-  { label: "Math", icon: FaCalculator, bg: "bg-[#72C6FF]", color: "text-[#1C7DC9]" },
-  { label: "Science", icon: FaMicroscope, bg: "bg-[#FFC972]", color: "text-[#B9811F]" },
-  { label: "English", icon: FaBookOpen, bg: "bg-[#FF9B9B]", color: "text-[#D94F4F]" },
-  { label: "Coding", icon: FaCode, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
-  { label: "Tamil", icon: FaLanguage, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
+  { label: msg("Math"), icon: FaCalculator, bg: "bg-[#72C6FF]", color: "text-[#1C7DC9]" },
+  { label: msg("Science"), icon: FaMicroscope, bg: "bg-[#FFC972]", color: "text-[#B9811F]" },
+  { label: msg("English"), icon: FaBookOpen, bg: "bg-[#FF9B9B]", color: "text-[#D94F4F]" },
+  { label: msg("Coding"), icon: FaCode, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
+  { label: msg("Tamil"), icon: FaLanguage, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
 ];
 
 export default function HeroSection() {
+  const tr = useT();
   const [user, setUser]       = useState(null);
   const [activeSubject, setActiveSubject] = useState("Math");
 
@@ -176,22 +179,22 @@ export default function HeroSection() {
               className="max-w-2xl mx-auto text-center"
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-white border border-sky-100 shadow-sm text-sky-600 text-xs font-bold uppercase tracking-widest">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse inline-block" /> Welcome Back
+                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse inline-block" />{' '}{tr("Welcome Back")}
               </div>
               <h1 className="text-4xl sm:text-5xl font-black text-slate-800 mb-5 leading-tight">
-                Hey{" "}
+                {tr("Hey")}{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500">
-                  {user.displayName || "Explorer"}
+                  {user.displayName || tr("Explorer")}
                 </span>
-                , ready to learn? 🎉
+                {tr(", ready to learn? 🎉")}
               </h1>
               <p className="text-slate-500 text-base sm:text-lg mb-8 font-medium max-w-lg mx-auto leading-relaxed">
-                Your children are making great progress! Jump into the dashboard to see achievements and manage their profiles.
+                {tr("Your children are making great progress! Jump into the dashboard to see achievements and manage their profiles.")}
               </p>
               <Link href="/dashboard"
                 className="inline-flex items-center gap-3 bg-gradient-to-r from-sky-500 to-indigo-500 text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-lg shadow-sky-200/60 hover:-translate-y-0.5 hover:shadow-sky-300/70 transition-all"
               >
-                <FaRocket /> Go to Dashboard
+                <FaRocket />{' '}{tr("Go to Dashboard")}
               </Link>
             </motion.div>
 
@@ -206,9 +209,9 @@ export default function HeroSection() {
                 <motion.h1 initial={false}
                   className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-800 leading-[1.08] tracking-tight mb-5 text-balance"
                 >
-                  Where Kids Fall in Love with{" "}
+                  {tr("Where Kids Fall in Love with")}{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500">
-                    Learning
+                    {tr("Learning")}
                   </span>
                 </motion.h1>
 
@@ -216,14 +219,14 @@ export default function HeroSection() {
                 <motion.p initial={false}
                   className="text-slate-500 text-base sm:text-lg font-medium max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed"
                 >
-                  Interactive lessons, quizzes and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.
+                  {tr("Interactive lessons, quizzes and gamified rewards — all inside a safe, ad-free platform your child will look forward to every single day.")}
                 </motion.p>
 
                 {/* Subject tabs */}
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26 }}
                   className="mb-9"
                 >
-                  <p className="text-slate-400 text-[11px] font-black uppercase tracking-widest mb-3">Explore Core Subjects:</p>
+                  <p className="text-slate-400 text-[11px] font-black uppercase tracking-widest mb-3">{tr("Explore Core Subjects:")}</p>
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                     {SUBJECT_TABS.map(({ label, icon: Icon, bg, color }) => (
                       <motion.button
@@ -241,7 +244,7 @@ export default function HeroSection() {
                         <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] ${bg} ${color}`}>
                           <Icon />
                         </span>
-                        {label}
+                        {tr(label)}
                       </motion.button>
                     ))}
                   </div>
@@ -262,7 +265,7 @@ export default function HeroSection() {
                       className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-xl shadow-sky-200/60 hover:shadow-sky-300/70 hover:-translate-y-1 transition-all duration-300"
                     >
                       <FaPlayCircle className="text-xl" />
-                      Start Free Trial
+                      {tr("Start Free Trial")}
                     </Link>
                   </div>
 
@@ -270,16 +273,16 @@ export default function HeroSection() {
                     className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-slate-700 bg-white border-2 border-slate-200 shadow-sm hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300"
                   >
                     <FaCompass className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                    Explore Curriculum
+                    {tr("Explore Curriculum")}
                   </Link>
                 </motion.div>
 
-                <p className="mb-8 text-sm font-semibold text-slate-500">No credit card required</p>
+                <p className="mb-8 text-sm font-semibold text-slate-500">{tr("No credit card required")}</p>
 
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
                   className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
                 >
-                  <span aria-hidden="true">🌱</span> Be one of our first 100 families
+                  <span aria-hidden="true">🌱</span> {tr("Be one of our first 100 families")}
                 </motion.p>
               </div>
 

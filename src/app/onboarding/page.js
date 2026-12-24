@@ -11,6 +11,8 @@ import { postJson } from "@/app/utils/apiClient";
 import { fetchAccountState } from "@/app/utils/accountStatus";
 import { GRADE_OPTIONS, gradeForAge, generatePassword, suggestUsername, randomSuffix } from "@/app/utils/childDefaults";
 import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
+import { useT } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 const AGES = Array.from({ length: 13 }, (_, i) => i + 3);
 const selectClass = "w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none focus:border-blue-500";
@@ -18,6 +20,7 @@ const selectClass = "w-full rounded-xl border-2 border-slate-200 bg-white px-4 p
 // The whole set-up is one short screen: your child's name and age (and your
 // name, if we don't have it). A login for the child is filled in.
 export default function OnboardingPage() {
+  const tr = useT();
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [needsParentName, setNeedsParentName] = useState(true);
@@ -101,7 +104,7 @@ export default function OnboardingPage() {
       }
     } catch (err) {
       console.error("Set-up failed:", err);
-      setError(err.message || "Could not save. Please try again.");
+      setError(err.message || msg("Could not save. Please try again."));
     } finally {
       setSaving(false);
     }
@@ -113,62 +116,63 @@ export default function OnboardingPage() {
   return (
     <AuthShell
       icon={<FaChild />}
-      title="Add your child"
-      subtitle="One short step, then you're ready."
-      footer={<p><Link href="/dashboard" className={accentLink("blue")}>Skip for now</Link></p>}
+      title={tr("Add your child")}
+      subtitle={tr("One short step, then you're ready.")}
+      footer={<p><Link href="/dashboard" className={accentLink("blue")}>{tr("Skip for now")}</Link></p>}
     >
-      {error && <AuthNotice>{error}</AuthNotice>}
+      {error && <AuthNotice>{tr(error)}</AuthNotice>}
       <form onSubmit={handleSubmit} className="space-y-4">
         {needsParentName && (
           <AuthField
-            label="Your name" id="parentName" autoComplete="name" required
+            label={tr("Your name")} id="parentName" autoComplete="name" required
             value={parentName} onChange={(e) => setParentName(e.target.value)}
           />
         )}
         <AuthField
-          label="Child's name" id="childName" autoComplete="off" required maxLength={60}
+          label={tr("Child's name")} id="childName" autoComplete="off" required maxLength={60}
           value={childName} onChange={(e) => setChildName(e.target.value)}
         />
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="age" className="mb-1.5 block text-sm font-bold text-slate-700">Age</label>
+            <label htmlFor="age" className="mb-1.5 block text-sm font-bold text-slate-700">{tr("Age")}</label>
             <select id="age" required className={selectClass} value={age} onChange={(e) => { setAge(e.target.value); setGradeChoice(""); }}>
-              <option value="">Choose</option>
+              <option value="">{tr("Choose")}</option>
               {AGES.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="grade" className="mb-1.5 block text-sm font-bold text-slate-700">Grade</label>
+            <label htmlFor="grade" className="mb-1.5 block text-sm font-bold text-slate-700">{tr("Grade")}</label>
             <select id="grade" required className={selectClass} value={grade} onChange={(e) => setGradeChoice(e.target.value)}>
-              <option value="">Choose</option>
+              <option value="">{tr("Choose")}</option>
               {GRADE_OPTIONS.map((g) => <option key={g} value={g}>{g}</option>)}
             </select>
           </div>
         </div>
 
         <fieldset className="space-y-3 rounded-2xl bg-slate-50 p-4">
-          <legend className="sr-only">Your child&apos;s login</legend>
+          <legend className="sr-only">{tr("Your child's login")}</legend>
           <p className="text-sm font-bold text-slate-700">
-            Your child&apos;s login <span className="font-normal text-slate-500">(filled in for you, change it if you like)</span>
+            {tr("Your child's login")}{' '}<span className="font-normal text-slate-500">{tr("(filled in for you, change it if you like)")}</span>
           </p>
           <AuthField
-            label="Username" id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} required
-            placeholder="Type the name above" value={username}
+            label={tr("Username")} id="childUsername" autoComplete="off" autoCapitalize="none" spellCheck={false} required
+            placeholder={tr("Type the name above")} value={username}
             onChange={(e) => setUsernameChoice(e.target.value.toLowerCase().replace(/[\s/]+/g, ""))}
           />
           <AuthField
-            label="Password" id="childPassword" autoComplete="off" autoCapitalize="none" spellCheck={false} required
+            label={tr("Password")} id="childPassword" autoComplete="off" autoCapitalize="none" spellCheck={false} required
             value={password} onChange={(e) => setPasswordChoice(e.target.value)}
           />
         </fieldset>
 
-        <AuthButton busy={saving}>Create profile</AuthButton>
+        <AuthButton busy={saving}>{tr("Create profile")}</AuthButton>
       </form>
     </AuthShell>
   );
 }
 
 function AllSet({ child, password }) {
+  const tr = useT();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   // Children can't start until the parent's email is confirmed. Google
@@ -180,15 +184,15 @@ function AllSet({ child, password }) {
     setNote("");
     await auth.currentUser.reload();
     if (auth.currentUser.emailVerified) setVerified(true);
-    else setNote("Not verified yet. Tap the link in the email, then try again.");
+    else setNote(msg("Not verified yet. Tap the link in the email, then try again."));
   };
 
   const resend = async () => {
     try {
       await resendVerificationEmail();
-      setNote("Email sent. Check your inbox and spam folder.");
+      setNote(msg("Email sent. Check your inbox and spam folder."));
     } catch {
-      setNote("Couldn't send the email just now. Please try again in a minute.");
+      setNote(msg("Couldn't send the email just now. Please try again in a minute."));
     }
   };
 
@@ -202,43 +206,43 @@ function AllSet({ child, password }) {
     <AuthShell
       accent="teal"
       icon={<FaCheck />}
-      title={`${child.name} is all set!`}
-      subtitle="Keep these two safe. Your child uses them in Student login."
+      title={tr("{name} is all set!", { name: child.name })}
+      subtitle={tr("Keep these two safe. Your child uses them in Student login.")}
     >
       <dl className="mb-5 space-y-2 rounded-2xl bg-slate-50 p-4">
         <div className="flex justify-between gap-3">
-          <dt className="text-slate-500">Username</dt>
+          <dt className="text-slate-500">{tr("Username")}</dt>
           <dd className="break-all font-black text-slate-900">{child.username}</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-slate-500">Password</dt>
+          <dt className="text-slate-500">{tr("Password")}</dt>
           <dd className="flex items-center gap-3 text-right">
             <span className="break-all font-black text-slate-900">{showPassword ? password : "######"}</span>
             <button type="button" onClick={() => setShowPassword(!showPassword)} className="font-bold text-blue-700 underline">
-              {showPassword ? "Hide" : "Show"}
+              {showPassword ? tr("Hide") : tr("Show")}
             </button>
           </dd>
         </div>
       </dl>
       <p className="-mt-2 mb-5 text-sm text-slate-500">
-        To see the password later, <Link href="/profile#parent-pin" className={accentLink("blue")}>set a parent PIN</Link> in Settings.
+        {tr("To see the password later,")}{' '}<Link href="/profile#parent-pin" className={accentLink("blue")}>{tr("set a parent PIN")}</Link>{' '}{tr("in Settings.")}
       </p>
 
       {!verified && (
-        <AuthNotice tone="warning" title="One last step: check your email">
-          <p>We sent a link to {auth.currentUser?.email}. Tap it, then come back here.</p>
+        <AuthNotice tone="warning" title={tr("One last step: check your email")}>
+          <p>{tr("We sent a link to")}{' '}{auth.currentUser?.email}{tr(". Tap it, then come back here.")}</p>
           <div className="mt-3 flex flex-wrap gap-4">
-            <button type="button" onClick={checkVerified} className="font-black underline">I&apos;ve tapped the link</button>
-            <button type="button" onClick={resend} className="underline">Send it again</button>
+            <button type="button" onClick={checkVerified} className="font-black underline">{tr("I've tapped the link")}</button>
+            <button type="button" onClick={resend} className="underline">{tr("Send it again")}</button>
           </div>
-          {note && <p className="mt-2">{note}</p>}
+          {note && <p className="mt-2">{tr(note)}</p>}
         </AuthNotice>
       )}
 
       <div className="space-y-3">
-        {verified && <AuthButton accent="teal" type="button" onClick={start}>Start learning with {child.name}</AuthButton>}
+        {verified && <AuthButton accent="teal" type="button" onClick={start}>{tr("Start learning with")}{' '}{child.name}</AuthButton>}
         <Link href="/dashboard" className="block w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-center font-bold text-slate-700 hover:bg-slate-50">
-          Go to my dashboard
+          {tr("Go to my dashboard")}
         </Link>
       </div>
     </AuthShell>

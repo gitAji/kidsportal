@@ -2,10 +2,12 @@
 // their gender. Only the look and wording change: every child gets the same
 // lessons, and a colour the child picks in Settings always wins.
 
+import { msg } from '@/app/i18n/msg';
+
 export const GENDER_OPTIONS = [
-  { value: '', label: 'Prefer not to say' },
-  { value: 'girl', label: 'Girl' },
-  { value: 'boy', label: 'Boy' },
+  { value: '', label: msg('Prefer not to say') },
+  { value: 'girl', label: msg('Girl') },
+  { value: 'boy', label: msg('Boy') },
 ];
 
 /** 'little' (6 and under), 'explorer' (7 to 10) or 'champion' (11 and over). */

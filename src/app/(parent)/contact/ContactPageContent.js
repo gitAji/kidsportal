@@ -2,15 +2,17 @@ import Link from 'next/link';
 import ContactForm from '../../components/support/ContactForm';
 import { FaEnvelope, FaTicketAlt, FaClock, FaArrowRight } from 'react-icons/fa';
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from '../../components/pages/PageKit';
+import { msg } from '@/app/i18n/msg';
+import T from '@/app/i18n/T';
 
 export default function ContactPage() {
   return (
     <PageShell
       current="/contact"
-      label="Contact Us"
+      label={msg("Contact Us")}
       icon={FaEnvelope}
-      title={<>Get in <Highlight>Touch</Highlight></>}
-      intro="Have a question about a lesson or your subscription? We're here to help you and your little learner every step of the way."
+      title={<><T>{"Get in"}</T>{' '}<Highlight><T>{"Touch"}</T></Highlight></>}
+      intro={msg("Have a question about a lesson or your subscription? We're here to help you and your little learner every step of the way.")}
     >
       <Section>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
@@ -22,21 +24,21 @@ export default function ContactPage() {
             <a href="mailto:support@wonderpupil.com" className={`${CARD} flex gap-6 p-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
               <IconNode icon={FaEnvelope} tone="blue" />
               <span className="min-w-0">
-                <span className="block font-learn text-xl font-extrabold text-wp-ink">Email Us</span>
+                <span className="block font-learn text-xl font-extrabold text-wp-ink"><T>{"Email Us"}</T></span>
                 <span className="block break-words font-extrabold text-wp-blue">support@wonderpupil.com</span>
-                <span className="mt-1 block font-semibold text-slate-600">Drop us a line anytime — we typically reply within one business day.</span>
+                <span className="mt-1 block font-semibold text-slate-600"><T>{"Drop us a line anytime — we typically reply within one business day."}</T></span>
               </span>
             </a>
 
             <div className={`${CARD} flex gap-6 p-7`}>
               <IconNode icon={FaTicketAlt} tone="red" />
               <div className="min-w-0">
-                <h2 className="font-learn text-xl font-extrabold text-wp-ink">Open a Support Ticket</h2>
+                <h2 className="font-learn text-xl font-extrabold text-wp-ink"><T>{"Open a Support Ticket"}</T></h2>
                 <p className="mt-1 font-semibold text-slate-600">
-                  For registered users: sign in for account-specific help with your child&apos;s progress, billing, or profile.
+                  <T>{"For registered users: sign in for account-specific help with your child's progress, billing, or profile."}</T>
                 </p>
                 <Link href="/support" className={`${BUTTONS.secondary} mt-4`}>
-                  Open a Ticket <FaArrowRight className="text-xs" />
+                  <T>{"Open a Ticket"}</T>{' '}<FaArrowRight className="text-xs" />
                 </Link>
               </div>
             </div>
@@ -44,16 +46,16 @@ export default function ContactPage() {
             <div className={`${CARD} flex items-center gap-6 p-7`}>
               <IconNode icon={FaClock} tone="yellow" />
               <div>
-                <h2 className="font-learn text-xl font-extrabold text-wp-ink">Support Hours</h2>
-                <p className="font-bold text-slate-600">Mon–Fri, 9am–6pm EST</p>
+                <h2 className="font-learn text-xl font-extrabold text-wp-ink"><T>{"Support Hours"}</T></h2>
+                <p className="font-bold text-slate-600"><T>{"Mon–Fri, 9am–6pm EST"}</T></p>
               </div>
             </div>
           </div>
         </div>
       </Section>
 
-      <ClosingPanel title="Looking for immediate answers?" text="Check our Help Center.">
-        <Link href="/help" className={BUTTONS.sun}>Visit the Help Center</Link>
+      <ClosingPanel title={msg("Looking for immediate answers?")} text={msg("Check our Help Center.")}>
+        <Link href="/help" className={BUTTONS.sun}><T>{"Visit the Help Center"}</T></Link>
       </ClosingPanel>
     </PageShell>
   );
