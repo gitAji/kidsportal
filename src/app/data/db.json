@@ -127598,62 +127598,162 @@
                   "taskId": "lifeskills-3-level-1-lesson",
                   "taskName": "Lesson: Budgeting with Pocket Money",
                   "type": "lesson",
-                  "content": "A budget is a simple plan for how you will spend and save your money, so you don't run out before you get more. One way to budget is to split your pocket money into three jars: spending, saving, and sharing. Keeping track of how much you have left helps you make smarter choices about what to buy.",
-                  "questions": []
+                  "content": "A budget is a plan for money. First, know how much you have. Needs are things you must have. Wants are nice to have. Save a little each time. Set a goal, like a new book. Write down what you spend. Think before you buy.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "A budget is a plan for money.",
+                      "answer": "budget",
+                      "options": [
+                        "bucket",
+                        "basket",
+                        "budget"
+                      ]
+                    },
+                    {
+                      "sentence": "Needs are things you must have.",
+                      "answer": "Needs",
+                      "options": [
+                        "Games",
+                        "Needs",
+                        "Toys"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-1-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-1-quiz-q1",
-                      "questionText": "What is a budget?",
-                      "correctAnswer": "A plan for spending and saving money",
+                      "questionId": "lifeskills-3-level-1-quiz-v2q1",
+                      "questionText": "A budget is",
+                      "correctAnswer": "a plan for money",
                       "type": "multiple-choice",
                       "options": [
-                        "A plan for spending and saving money",
-                        "A list of the toys that you like best",
-                        "A box where you keep old receipts",
-                        "A shop where you can borrow things"
+                        "a game",
+                        "a plan for money",
+                        "a bag",
+                        "a kind of food"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-quiz-q2",
-                      "questionText": "What three jars can you split pocket money into?",
-                      "correctAnswer": "Spending, saving, and sharing",
+                      "questionId": "lifeskills-3-level-1-quiz-v2q2",
+                      "questionText": "Which is a need?",
+                      "correctAnswer": "school books",
                       "type": "multiple-choice",
                       "options": [
-                        "Spending, saving, and sharing",
-                        "Red, blue, and green",
-                        "Morning, noon, and night",
-                        "Big, medium, and small"
+                        "stickers",
+                        "a new toy",
+                        "sweets",
+                        "school books"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-quiz-q3",
-                      "questionText": "What does keeping track of your money help you do?",
-                      "correctAnswer": "Make smarter choices",
+                      "questionId": "lifeskills-3-level-1-quiz-v2q3",
+                      "questionText": "Which is a want?",
+                      "correctAnswer": "a video game",
                       "type": "multiple-choice",
                       "options": [
-                        "Make smarter choices",
-                        "Forget everything",
-                        "Lose your money",
-                        "Spend it all instantly"
+                        "medicine",
+                        "a video game",
+                        "food",
+                        "clean water"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-quiz-q4",
-                      "questionText": "Why might you make a budget?",
-                      "correctAnswer": "So you don't run out of money",
+                      "questionId": "lifeskills-3-level-1-quiz-v2q4",
+                      "questionText": "You get Rs. 100 and save Rs. 30. Left to spend?",
+                      "correctAnswer": "70",
                       "type": "multiple-choice",
                       "options": [
-                        "So you don't run out of money",
-                        "To waste money faster",
-                        "For no reason",
-                        "To lose track of money"
+                        "71",
+                        "69",
+                        "68",
+                        "70"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q5",
+                      "questionText": "Save Rs. 20 each week. After 5 weeks?",
+                      "correctAnswer": "100",
+                      "type": "multiple-choice",
+                      "options": [
+                        "100",
+                        "98",
+                        "99",
+                        "110"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q6",
+                      "questionText": "A good saving place is",
+                      "correctAnswer": "a money box or bank",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the bin",
+                        "your shoe on the road",
+                        "under a stranger’s bag",
+                        "a money box or bank"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q7",
+                      "questionText": "Make a budget.",
+                      "type": "order",
+                      "words": [
+                        "count money",
+                        "list needs",
+                        "set savings",
+                        "spend the rest"
+                      ],
+                      "correctAnswer": "count money list needs set savings spend the rest"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q8",
+                      "questionText": "Sort these.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "rice",
+                          "right": "need"
+                        },
+                        {
+                          "left": "candy",
+                          "right": "want"
+                        },
+                        {
+                          "left": "saving",
+                          "right": "plan ahead"
+                        }
+                      ],
+                      "correctAnswer": "rice → need, candy → want, saving → plan ahead"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q9",
+                      "questionText": "Before buying, ask",
+                      "correctAnswer": "Do I really need it?",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Is it expensive?",
+                        "Is it shiny?",
+                        "Do I really need it?",
+                        "Is it new?"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-quiz-v2q10",
+                      "questionText": "Borrowing money should be",
+                      "correctAnswer": "returned",
+                      "type": "multiple-choice",
+                      "options": [
+                        "hidden",
+                        "forgotten",
+                        "returned",
+                        "spent again"
                       ]
                     }
                   ]
@@ -127662,67 +127762,127 @@
                   "taskId": "lifeskills-3-level-1-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-1-exam-q1",
-                      "questionText": "Name the three parts of the jar budgeting method.",
-                      "correctAnswer": "Spending, saving, sharing",
+                      "questionId": "lifeskills-3-level-1-exam-v2q1",
+                      "questionText": "Rs. 50 pocket money for 4 weeks. Total?",
+                      "correctAnswer": "200",
                       "type": "multiple-choice",
                       "options": [
-                        "Spending, saving, sharing",
-                        "Eating, sleeping, playing",
-                        "Running, jumping, swimming",
-                        "Reading, writing, drawing"
+                        "201",
+                        "200",
+                        "199",
+                        "210"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-exam-q2",
-                      "questionText": "What is the purpose of a budget?",
-                      "correctAnswer": "To plan how you spend and save",
+                      "questionId": "lifeskills-3-level-1-exam-v2q2",
+                      "questionText": "Goal Rs. 300, you save Rs. 50 a week. Weeks?",
+                      "correctAnswer": "6",
                       "type": "multiple-choice",
                       "options": [
-                        "To plan how you spend and save",
-                        "To spend all your money at once",
-                        "To lose your money",
-                        "To ignore your money"
+                        "8",
+                        "5",
+                        "4",
+                        "6"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-exam-q3",
-                      "questionText": "What could happen if you don't budget your money?",
-                      "correctAnswer": "You might run out before you get more",
+                      "questionId": "lifeskills-3-level-1-exam-v2q3",
+                      "questionText": "You have Rs. 80 and buy a pen at Rs. 25. Left?",
+                      "correctAnswer": "55",
                       "type": "multiple-choice",
                       "options": [
-                        "You might run out before you get more",
-                        "You will always have extra",
-                        "Nothing would change",
-                        "You would get more money automatically"
+                        "54",
+                        "56",
+                        "65",
+                        "55"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-exam-q4",
-                      "questionText": "Why is tracking your money a smart habit?",
-                      "correctAnswer": "It helps you make better choices",
+                      "questionId": "lifeskills-3-level-1-exam-v2q4",
+                      "questionText": "Which saves money?",
+                      "correctAnswer": "bringing your own water bottle",
                       "type": "multiple-choice",
                       "options": [
-                        "It helps you make better choices",
-                        "It makes spending harder to understand",
-                        "It has no benefit",
-                        "It wastes time"
+                        "spending at once",
+                        "bringing your own water bottle",
+                        "buying a new one daily",
+                        "losing coins"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-1-exam-q5",
-                      "questionText": "What might you do with the 'sharing' jar?",
-                      "correctAnswer": "Give to others",
+                      "questionId": "lifeskills-3-level-1-exam-v2q5",
+                      "questionText": "An advert makes you want something. You should",
+                      "correctAnswer": "pause and think",
                       "type": "multiple-choice",
                       "options": [
-                        "Give to others",
-                        "Hide it forever",
-                        "Throw it away",
-                        "Lose it on purpose"
+                        "pause and think",
+                        "buy at once",
+                        "borrow and buy",
+                        "cry until bought"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-exam-v2q6",
+                      "questionText": "Which spending fits a budget?",
+                      "correctAnswer": "within what you have",
+                      "type": "multiple-choice",
+                      "options": [
+                        "from a friend’s bag",
+                        "within what you have",
+                        "without counting",
+                        "more than you have"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-exam-v2q7",
+                      "questionText": "Sharing some money with those in need is",
+                      "correctAnswer": "kind",
+                      "type": "multiple-choice",
+                      "options": [
+                        "silly",
+                        "wrong",
+                        "a mistake",
+                        "kind"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-exam-v2q8",
+                      "questionText": "Reach a goal.",
+                      "type": "order",
+                      "words": [
+                        "choose goal",
+                        "find price",
+                        "save weekly",
+                        "buy it"
+                      ],
+                      "correctAnswer": "choose goal find price save weekly buy it"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-exam-v2q9",
+                      "questionText": "Rs. 40 saved + Rs. 60 gift. Total?",
+                      "correctAnswer": "100",
+                      "type": "multiple-choice",
+                      "options": [
+                        "100",
+                        "99",
+                        "102",
+                        "98"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-1-exam-v2q10",
+                      "questionText": "A receipt shows",
+                      "correctAnswer": "what you paid",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a recipe",
+                        "what you paid",
+                        "your name only",
+                        "the weather"
                       ]
                     }
                   ]
@@ -127739,62 +127899,162 @@
                   "taskId": "lifeskills-3-level-2-lesson",
                   "taskName": "Lesson: Planning My Day (Time Management)",
                   "type": "lesson",
-                  "content": "Making a simple to-do list of what you need to do helps you remember tasks and feel less overwhelmed. Doing the most important or hardest task first, while you have the most energy, is a smart way to manage your time. Leaving time for breaks and fun activities is just as important as getting your work done.",
-                  "questions": []
+                  "content": "Time is precious. A daily plan helps us. Do important jobs first. Set a time for homework. Include play and rest. Sleep about 9 to 11 hours. Avoid too much screen time. Check your plan in the evening.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Do important jobs first.",
+                      "answer": "first",
+                      "options": [
+                        "never",
+                        "first",
+                        "last"
+                      ]
+                    },
+                    {
+                      "sentence": "Sleep about 9 to 11 hours.",
+                      "answer": "9",
+                      "options": [
+                        "20",
+                        "2",
+                        "9"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-2-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-2-quiz-q1",
-                      "questionText": "What helps you remember tasks you need to do?",
-                      "correctAnswer": "A to-do list",
+                      "questionId": "lifeskills-3-level-2-quiz-v2q1",
+                      "questionText": "A timetable helps you",
+                      "correctAnswer": "use time well",
                       "type": "multiple-choice",
                       "options": [
-                        "A to-do list",
-                        "A toy",
-                        "A snack",
-                        "A nap"
+                        "forget jobs",
+                        "waste time",
+                        "use time well",
+                        "sleep all day"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-quiz-q2",
-                      "questionText": "Which task should you do first?",
-                      "correctAnswer": "The most important or hardest one",
+                      "questionId": "lifeskills-3-level-2-quiz-v2q2",
+                      "questionText": "Which should come first?",
+                      "correctAnswer": "homework due tomorrow",
                       "type": "multiple-choice",
                       "options": [
-                        "The most important or hardest one",
-                        "The easiest one only",
-                        "A random one",
-                        "None of them"
+                        "more games",
+                        "nothing",
+                        "homework due tomorrow",
+                        "extra cartoons"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-quiz-q3",
-                      "questionText": "Why should you do hard tasks first?",
-                      "correctAnswer": "You have the most energy then",
+                      "questionId": "lifeskills-3-level-2-quiz-v2q3",
+                      "questionText": "Homework 30 min and reading 20 min. Total?",
+                      "correctAnswer": "50 minutes",
                       "type": "multiple-choice",
                       "options": [
-                        "You have the most energy then",
-                        "You have no energy then",
-                        "It is more fun",
-                        "It takes longer that way"
+                        "50 minutes",
+                        "60 minutes",
+                        "48 minutes",
+                        "51 minutes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-quiz-q4",
-                      "questionText": "What else is important besides getting work done?",
-                      "correctAnswer": "Breaks and fun activities",
+                      "questionId": "lifeskills-3-level-2-quiz-v2q4",
+                      "questionText": "A good bedtime for a child is",
+                      "correctAnswer": "early in the evening",
                       "type": "multiple-choice",
                       "options": [
-                        "Breaks and fun activities",
-                        "Working non-stop",
-                        "Ignoring rest",
-                        "Nothing else matters"
+                        "no bedtime",
+                        "early in the evening",
+                        "after midnight",
+                        "at sunrise"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q5",
+                      "questionText": "A school morning.",
+                      "type": "order",
+                      "words": [
+                        "wake up",
+                        "brush teeth",
+                        "eat breakfast",
+                        "go to school"
+                      ],
+                      "correctAnswer": "wake up brush teeth eat breakfast go to school"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q6",
+                      "questionText": "Match.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "morning",
+                          "right": "get ready"
+                        },
+                        {
+                          "left": "afternoon",
+                          "right": "study and play"
+                        },
+                        {
+                          "left": "night",
+                          "right": "rest"
+                        }
+                      ],
+                      "correctAnswer": "morning → get ready, afternoon → study and play, night → rest"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q7",
+                      "questionText": "Too much screen time can",
+                      "correctAnswer": "tire your eyes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "make food",
+                        "grow your height",
+                        "improve sleep",
+                        "tire your eyes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q8",
+                      "questionText": "If you plan to study 4:00 to 4:30, you study for",
+                      "correctAnswer": "30 minutes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "40 minutes",
+                        "30 minutes",
+                        "3 minutes",
+                        "4 hours"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q9",
+                      "questionText": "Being on time shows",
+                      "correctAnswer": "respect",
+                      "type": "multiple-choice",
+                      "options": [
+                        "laziness",
+                        "anger",
+                        "fear",
+                        "respect"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-quiz-v2q10",
+                      "questionText": "Breaks during study help",
+                      "correctAnswer": "you focus",
+                      "type": "multiple-choice",
+                      "options": [
+                        "you focus",
+                        "lose work",
+                        "nothing",
+                        "break books"
                       ]
                     }
                   ]
@@ -127803,67 +128063,127 @@
                   "taskId": "lifeskills-3-level-2-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-2-exam-q1",
-                      "questionText": "What is a simple way to plan your day?",
-                      "correctAnswer": "Make a to-do list",
+                      "questionId": "lifeskills-3-level-2-exam-v2q1",
+                      "questionText": "Play 1 hour, study 45 min. Minutes in total?",
+                      "correctAnswer": "105 minutes",
                       "type": "multiple-choice",
                       "options": [
-                        "Make a to-do list",
-                        "Guess randomly",
-                        "Do nothing",
-                        "Forget everything"
+                        "103 minutes",
+                        "106 minutes",
+                        "104 minutes",
+                        "105 minutes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-exam-q2",
-                      "questionText": "Why do a hard task first?",
-                      "correctAnswer": "While you have the most energy",
+                      "questionId": "lifeskills-3-level-2-exam-v2q2",
+                      "questionText": "A to-do list helps",
+                      "correctAnswer": "remember tasks",
                       "type": "multiple-choice",
                       "options": [
-                        "While you have the most energy",
-                        "When you are most tired",
-                        "It does not matter when",
-                        "At the very end of the day"
+                        "stop plans",
+                        "add noise",
+                        "lose tasks",
+                        "remember tasks"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-exam-q3",
-                      "questionText": "What should a good daily plan include?",
-                      "correctAnswer": "Time for breaks too",
+                      "questionId": "lifeskills-3-level-2-exam-v2q3",
+                      "questionText": "Which is a time waster?",
+                      "correctAnswer": "endless scrolling",
                       "type": "multiple-choice",
                       "options": [
-                        "Time for breaks too",
-                        "Only work, no breaks",
-                        "Nothing but sleep",
-                        "Only fun, no tasks"
+                        "endless scrolling",
+                        "reading",
+                        "tidying",
+                        "packing your bag"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-exam-q4",
-                      "questionText": "What does a to-do list help reduce?",
-                      "correctAnswer": "Feeling overwhelmed",
+                      "questionId": "lifeskills-3-level-2-exam-v2q4",
+                      "questionText": "Doing a big task, best to",
+                      "correctAnswer": "split into small parts",
                       "type": "multiple-choice",
                       "options": [
-                        "Feeling overwhelmed",
-                        "Feeling organised",
-                        "Having fun",
-                        "Energy"
+                        "split into small parts",
+                        "ask someone to do it all",
+                        "skip it",
+                        "wait until night"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-2-exam-q5",
-                      "questionText": "Name a benefit of planning your day.",
-                      "correctAnswer": "You remember important tasks",
+                      "questionId": "lifeskills-3-level-2-exam-v2q5",
+                      "questionText": "Evening routine.",
+                      "type": "order",
+                      "words": [
+                        "homework",
+                        "dinner",
+                        "brush",
+                        "sleep"
+                      ],
+                      "correctAnswer": "homework dinner brush sleep"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-exam-v2q6",
+                      "questionText": "If you miss a plan, you should",
+                      "correctAnswer": "adjust it and try again",
                       "type": "multiple-choice",
                       "options": [
-                        "You remember important tasks",
-                        "You forget everything",
-                        "Your day becomes harder",
-                        "Nothing changes"
+                        "adjust it and try again",
+                        "hide it",
+                        "give up",
+                        "blame others"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-exam-v2q7",
+                      "questionText": "Wake 6:00, school bus 7:00. Minutes to get ready?",
+                      "correctAnswer": "60 minutes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "59 minutes",
+                        "58 minutes",
+                        "60 minutes",
+                        "62 minutes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-exam-v2q8",
+                      "questionText": "Pack your school bag",
+                      "correctAnswer": "the night before",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the night before",
+                        "after school starts",
+                        "on the bus floor",
+                        "never"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-exam-v2q9",
+                      "questionText": "Weekend plans can include",
+                      "correctAnswer": "family time and hobbies",
+                      "type": "multiple-choice",
+                      "options": [
+                        "no sleep",
+                        "no meals",
+                        "only screens",
+                        "family time and hobbies"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-2-exam-v2q10",
+                      "questionText": "A clock or timer helps you",
+                      "correctAnswer": "keep to time",
+                      "type": "multiple-choice",
+                      "options": [
+                        "jump",
+                        "sing",
+                        "keep to time",
+                        "cook only"
                       ]
                     }
                   ]
@@ -127880,62 +128200,162 @@
                   "taskId": "lifeskills-3-level-3-lesson",
                   "taskName": "Lesson: First Aid Basics",
                   "type": "lesson",
-                  "content": "If you get a small cut, the first step is to wash it gently with clean water to remove any dirt. Pressing a clean cloth on the cut helps stop the bleeding, and then a plaster can protect it while it heals. For anything more serious, like a big cut, a burn, or someone not breathing properly, you should get a grown-up to help immediately or call for emergency help. Cool a burn under cool running water for 20 minutes.",
-                  "questions": []
+                  "content": "First aid is the first help given. Stay calm and tell an adult. Clean small cuts with water. Cover with a clean plaster. For a burn, use cool running water. Do not put toothpaste on burns. For a nosebleed, lean forward. In an emergency, call for help.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "For a burn, use cool running water.",
+                      "answer": "cool",
+                      "options": [
+                        "icy salt",
+                        "boiling",
+                        "cool"
+                      ]
+                    },
+                    {
+                      "sentence": "For a nosebleed, lean forward.",
+                      "answer": "forward",
+                      "options": [
+                        "forward",
+                        "down flat",
+                        "backward"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-3-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-3-quiz-q1",
-                      "questionText": "What should you do first with a small cut?",
-                      "correctAnswer": "Wash it gently with clean water",
+                      "questionId": "lifeskills-3-level-3-quiz-v2q1",
+                      "questionText": "First thing in an accident?",
+                      "correctAnswer": "stay calm and get an adult",
                       "type": "multiple-choice",
                       "options": [
-                        "Wash it gently with clean water",
-                        "Leave soil on it so that it dries",
-                        "Rub it hard with your dirty hands",
-                        "Keep it secret and carry on playing"
+                        "stay calm and get an adult",
+                        "laugh",
+                        "take a photo",
+                        "run away"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-quiz-q2",
-                      "questionText": "What helps stop the bleeding from a small cut?",
-                      "correctAnswer": "Pressing a clean cloth on it",
+                      "questionId": "lifeskills-3-level-3-quiz-v2q2",
+                      "questionText": "For a small cut",
+                      "correctAnswer": "wash and cover it",
                       "type": "multiple-choice",
                       "options": [
-                        "Pressing a clean cloth on it",
-                        "Blowing on it",
-                        "Shaking your hand",
-                        "Ignoring it"
+                        "paint it",
+                        "ignore bleeding",
+                        "wash and cover it",
+                        "rub dirt on it"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-quiz-q3",
-                      "questionText": "What protects a cut while it heals?",
-                      "correctAnswer": "A plaster",
+                      "questionId": "lifeskills-3-level-3-quiz-v2q3",
+                      "questionText": "For a minor burn use",
+                      "correctAnswer": "cool running water",
                       "type": "multiple-choice",
                       "options": [
-                        "A plaster",
-                        "Mud",
-                        "Nothing",
-                        "A sticker"
+                        "ice directly for long",
+                        "toothpaste",
+                        "cool running water",
+                        "butter"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-quiz-q4",
-                      "questionText": "What should you do for a serious injury?",
-                      "correctAnswer": "Get a grown-up or call for emergency help",
+                      "questionId": "lifeskills-3-level-3-quiz-v2q4",
+                      "questionText": "For a nosebleed",
+                      "correctAnswer": "lean forward and pinch",
                       "type": "multiple-choice",
                       "options": [
-                        "Get a grown-up or call for emergency help",
-                        "Handle it alone",
-                        "Ignore it",
-                        "Wait quietly and say nothing"
+                        "blow hard",
+                        "tilt head back",
+                        "lean forward and pinch",
+                        "lie flat"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q5",
+                      "questionText": "A first aid box holds",
+                      "correctAnswer": "plasters and antiseptic",
+                      "type": "multiple-choice",
+                      "options": [
+                        "pencils",
+                        "shoes",
+                        "toys and sweets",
+                        "plasters and antiseptic"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q6",
+                      "questionText": "Clean a cut.",
+                      "type": "order",
+                      "words": [
+                        "wash hands",
+                        "clean wound",
+                        "cover",
+                        "tell adult"
+                      ],
+                      "correctAnswer": "wash hands clean wound cover tell adult"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q7",
+                      "questionText": "If someone faints, you",
+                      "correctAnswer": "call an adult at once",
+                      "type": "multiple-choice",
+                      "options": [
+                        "walk away",
+                        "splash mud",
+                        "call an adult at once",
+                        "shake them hard"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q8",
+                      "questionText": "Match.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "cut",
+                          "right": "clean and cover"
+                        },
+                        {
+                          "left": "burn",
+                          "right": "cool water"
+                        },
+                        {
+                          "left": "sprain",
+                          "right": "rest and ice"
+                        }
+                      ],
+                      "correctAnswer": "cut → clean and cover, burn → cool water, sprain → rest and ice"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q9",
+                      "questionText": "A bee sting that causes swelling and trouble breathing is",
+                      "correctAnswer": "an emergency",
+                      "type": "multiple-choice",
+                      "options": [
+                        "an emergency",
+                        "a game",
+                        "funny",
+                        "nothing"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-quiz-v2q10",
+                      "questionText": "Keep sharp things",
+                      "correctAnswer": "out of reach",
+                      "type": "multiple-choice",
+                      "options": [
+                        "on the floor",
+                        "in the bed",
+                        "in your pocket",
+                        "out of reach"
                       ]
                     }
                   ]
@@ -127944,67 +128364,127 @@
                   "taskId": "lifeskills-3-level-3-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-3-exam-q1",
-                      "questionText": "Why do you wash a cut with clean water first?",
-                      "correctAnswer": "To remove dirt",
+                      "questionId": "lifeskills-3-level-3-exam-v2q1",
+                      "questionText": "The number for an ambulance in Sri Lanka is",
+                      "correctAnswer": "1990",
                       "type": "multiple-choice",
                       "options": [
-                        "To remove dirt",
-                        "To make it hurt more",
-                        "For no reason",
-                        "To add germs"
+                        "100",
+                        "12345",
+                        "0000",
+                        "1990"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-exam-q2",
-                      "questionText": "What do you use to stop bleeding from a small cut?",
-                      "correctAnswer": "A clean cloth",
+                      "questionId": "lifeskills-3-level-3-exam-v2q2",
+                      "questionText": "If there is heavy bleeding",
+                      "correctAnswer": "press with a clean cloth",
                       "type": "multiple-choice",
                       "options": [
-                        "A clean cloth",
-                        "A dirty towel",
-                        "Your sleeve only",
-                        "Nothing at all"
+                        "wash for an hour",
+                        "ignore it",
+                        "press with a clean cloth",
+                        "put sand on it"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-exam-q3",
-                      "questionText": "What covers a cut after it stops bleeding?",
-                      "correctAnswer": "A plaster",
+                      "questionId": "lifeskills-3-level-3-exam-v2q3",
+                      "questionText": "A sprained ankle should",
+                      "correctAnswer": "rest",
                       "type": "multiple-choice",
                       "options": [
-                        "A plaster",
-                        "A rock",
-                        "Tape only",
-                        "Nothing"
+                        "rest",
+                        "be twisted",
+                        "run on it",
+                        "be stamped on"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-exam-q4",
-                      "questionText": "Should you treat a serious injury by yourself?",
-                      "correctAnswer": "No, get help immediately",
+                      "questionId": "lifeskills-3-level-3-exam-v2q4",
+                      "questionText": "If something is stuck in the nose",
+                      "correctAnswer": "ask an adult or doctor",
                       "type": "multiple-choice",
                       "options": [
-                        "No, get help immediately",
-                        "Yes, always by yourself",
-                        "Only sometimes",
-                        "Wait a few days"
+                        "ask an adult or doctor",
+                        "poke with a stick",
+                        "push it in",
+                        "sniff hard"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-3-exam-q5",
-                      "questionText": "Name something that counts as a serious injury.",
-                      "correctAnswer": "A big cut or burn",
+                      "questionId": "lifeskills-3-level-3-exam-v2q5",
+                      "questionText": "Before helping someone, make sure",
+                      "correctAnswer": "the area is safe",
                       "type": "multiple-choice",
                       "options": [
-                        "A big cut or burn",
-                        "A small scratch",
-                        "A sneeze",
-                        "A yawn"
+                        "you take a photo",
+                        "you are alone",
+                        "you have snacks",
+                        "the area is safe"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-exam-v2q6",
+                      "questionText": "A poisonous thing swallowed needs",
+                      "correctAnswer": "urgent medical help",
+                      "type": "multiple-choice",
+                      "options": [
+                        "exercise",
+                        "a glass of juice",
+                        "urgent medical help",
+                        "sleep"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-exam-v2q7",
+                      "questionText": "A choking friend who cannot speak needs",
+                      "correctAnswer": "an adult immediately",
+                      "type": "multiple-choice",
+                      "options": [
+                        "an adult immediately",
+                        "a joke",
+                        "a nap",
+                        "more food"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-exam-v2q8",
+                      "questionText": "Call for help.",
+                      "type": "order",
+                      "words": [
+                        "stay calm",
+                        "dial",
+                        "say where",
+                        "follow advice"
+                      ],
+                      "correctAnswer": "stay calm dial say where follow advice"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-exam-v2q9",
+                      "questionText": "Wearing gloves when helping with blood",
+                      "correctAnswer": "protects you both",
+                      "type": "multiple-choice",
+                      "options": [
+                        "is silly",
+                        "spreads germs",
+                        "protects you both",
+                        "hurts"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-3-exam-v2q10",
+                      "questionText": "Never give medicine",
+                      "correctAnswer": "without an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "to a parent",
+                        "from a pharmacy box",
+                        "without an adult",
+                        "with water"
                       ]
                     }
                   ]
@@ -128021,62 +128501,161 @@
                   "taskId": "lifeskills-3-level-4-lesson",
                   "taskName": "Lesson: Stranger Danger & Personal Safety",
                   "type": "lesson",
-                  "content": "A stranger is someone you don't know, and it's never safe to go anywhere with one or accept gifts from them, even if they seem nice. If a stranger approaches you, it's okay to say 'no' loudly and walk or run to a trusted adult. Having a family password that only your family knows can help you check if someone claiming to be sent by your parents is telling the truth.",
-                  "questions": []
+                  "content": "Most people are kind, but be careful. Do not go with someone you do not know. Do not accept gifts in secret. No adult should ask you to keep secrets. Your body belongs to you. Say no, get away, and tell. Know a trusted adult. Learn your home number.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Do not go with someone you do not know.",
+                      "answer": "know",
+                      "options": [
+                        "like",
+                        "see",
+                        "know"
+                      ]
+                    },
+                    {
+                      "sentence": "Say no, get away, and tell.",
+                      "answer": "tell",
+                      "options": [
+                        "tell",
+                        "stay",
+                        "hide"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-4-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-4-quiz-q1",
-                      "questionText": "What is a stranger?",
-                      "correctAnswer": "Someone you don't know",
+                      "questionId": "lifeskills-3-level-4-quiz-v2q1",
+                      "questionText": "A stranger offers a ride. You",
+                      "correctAnswer": "say no and move away",
                       "type": "multiple-choice",
                       "options": [
-                        "Someone you don't know",
-                        "A close friend",
-                        "A family member",
-                        "A teacher you know well"
+                        "get in",
+                        "say no and move away",
+                        "wait quietly",
+                        "give your address"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-quiz-q2",
-                      "questionText": "Is it safe to accept gifts from strangers?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-3-level-4-quiz-v2q2",
+                      "questionText": "A trusted adult is",
+                      "correctAnswer": "a parent or teacher",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes",
-                        "Only small gifts",
-                        "Only on birthdays"
+                        "a parent or teacher",
+                        "anyone with candy",
+                        "a passer-by",
+                        "a stranger online"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-quiz-q3",
-                      "questionText": "What should you do if a stranger approaches you?",
-                      "correctAnswer": "Say \"no\" loudly and go to a trusted adult",
+                      "questionId": "lifeskills-3-level-4-quiz-v2q3",
+                      "questionText": "If an adult asks you to keep a secret from parents",
+                      "correctAnswer": "tell your parents",
                       "type": "multiple-choice",
                       "options": [
-                        "Say \"no\" loudly and go to a trusted adult",
-                        "Follow them quietly to where they are going",
-                        "Take the present they are offering to you",
-                        "Tell them your name and where you live"
+                        "keep it forever",
+                        "tell your parents",
+                        "agree",
+                        "hide"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-quiz-q4",
-                      "questionText": "What is a family password used for?",
-                      "correctAnswer": "To check someone was sent by your family",
+                      "questionId": "lifeskills-3-level-4-quiz-v2q4",
+                      "questionText": "Your body",
+                      "correctAnswer": "belongs to you",
                       "type": "multiple-choice",
                       "options": [
-                        "To check someone was sent by your family",
-                        "To open the front door when it is locked",
-                        "To win extra points in a playground game",
-                        "To unlock the screen of a family phone"
+                        "can be touched by anyone",
+                        "has no rules",
+                        "belongs to you",
+                        "belongs to strangers"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q5",
+                      "questionText": "If you feel unsafe.",
+                      "type": "order",
+                      "words": [
+                        "say no",
+                        "get away",
+                        "tell an adult"
+                      ],
+                      "correctAnswer": "say no get away tell an adult"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q6",
+                      "questionText": "A family password is used to",
+                      "correctAnswer": "check who may pick you up",
+                      "type": "multiple-choice",
+                      "options": [
+                        "do homework",
+                        "check who may pick you up",
+                        "unlock the fridge",
+                        "open games"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q7",
+                      "questionText": "Lost in a shop, you go to",
+                      "correctAnswer": "a staff member or security",
+                      "type": "multiple-choice",
+                      "options": [
+                        "behind shelves",
+                        "the car park alone",
+                        "a staff member or security",
+                        "a stranger’s car"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q8",
+                      "questionText": "If someone online asks for your address",
+                      "correctAnswer": "do not give it, tell an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "do not give it, tell an adult",
+                        "send it",
+                        "post it",
+                        "ask theirs first"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q9",
+                      "questionText": "Match.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "safe",
+                          "right": "with family"
+                        },
+                        {
+                          "left": "unsafe",
+                          "right": "secret gifts"
+                        },
+                        {
+                          "left": "help",
+                          "right": "tell a trusted adult"
+                        }
+                      ],
+                      "correctAnswer": "safe → with family, unsafe → secret gifts, help → tell a trusted adult"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-quiz-v2q10",
+                      "questionText": "Walking home, you should",
+                      "correctAnswer": "stay with friends on known roads",
+                      "type": "multiple-choice",
+                      "options": [
+                        "follow strangers",
+                        "take dark shortcuts alone",
+                        "stay with friends on known roads",
+                        "hide from parents"
                       ]
                     }
                   ]
@@ -128085,67 +128664,127 @@
                   "taskId": "lifeskills-3-level-4-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-4-exam-q1",
-                      "questionText": "Why shouldn't you go anywhere with a stranger?",
-                      "correctAnswer": "It is not safe",
+                      "questionId": "lifeskills-3-level-4-exam-v2q1",
+                      "questionText": "A person says your mum is hurt and to come. You",
+                      "correctAnswer": "check with a trusted adult first",
                       "type": "multiple-choice",
                       "options": [
-                        "It is not safe",
-                        "It is always safe",
-                        "It is required",
-                        "It is fun"
+                        "run with them",
+                        "give your house key",
+                        "cry and follow",
+                        "check with a trusted adult first"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-exam-q2",
-                      "questionText": "What can you say loudly if a stranger bothers you?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-3-level-4-exam-v2q2",
+                      "questionText": "Saying \"No\" loudly is",
+                      "correctAnswer": "okay when unsafe",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes",
-                        "Maybe",
-                        "Okay"
+                        "forbidden",
+                        "useless",
+                        "okay when unsafe",
+                        "rude always"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-exam-q3",
-                      "questionText": "Who should you run to if you feel unsafe?",
-                      "correctAnswer": "A trusted adult",
+                      "questionId": "lifeskills-3-level-4-exam-v2q3",
+                      "questionText": "Which number should you memorise?",
+                      "correctAnswer": "a parent’s phone",
                       "type": "multiple-choice",
                       "options": [
-                        "A trusted adult",
-                        "Any stranger",
-                        "No one",
-                        "The nearest car"
+                        "a page number",
+                        "a lottery number",
+                        "a parent’s phone",
+                        "a shop price"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-exam-q4",
-                      "questionText": "What can help you check if someone is telling the truth about your parents?",
-                      "correctAnswer": "A family password",
+                      "questionId": "lifeskills-3-level-4-exam-v2q4",
+                      "questionText": "A safe adult helps",
+                      "correctAnswer": "without secrets",
                       "type": "multiple-choice",
                       "options": [
-                        "A family password",
-                        "A guess",
-                        "A coin flip",
-                        "Nothing"
+                        "by scaring you",
+                        "without secrets",
+                        "if you hide",
+                        "only for money"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-4-exam-q5",
-                      "questionText": "Is it safe to trust a stranger just because they seem nice?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-3-level-4-exam-v2q5",
+                      "questionText": "If something makes you uncomfortable",
+                      "correctAnswer": "tell until someone helps",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes",
-                        "Always",
-                        "Usually"
+                        "blame yourself",
+                        "tell until someone helps",
+                        "keep quiet",
+                        "forget it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-exam-v2q6",
+                      "questionText": "Ask for help.",
+                      "type": "order",
+                      "words": [
+                        "find safe adult",
+                        "say what happened",
+                        "listen",
+                        "follow"
+                      ],
+                      "correctAnswer": "find safe adult say what happened listen follow"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-exam-v2q7",
+                      "questionText": "Photos of you should not be",
+                      "correctAnswer": "sent to strangers",
+                      "type": "multiple-choice",
+                      "options": [
+                        "seen by parents",
+                        "sent to strangers",
+                        "kept at home",
+                        "in an album"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-exam-v2q8",
+                      "questionText": "Which is a safe place?",
+                      "correctAnswer": "a police station",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a police station",
+                        "a dark alley",
+                        "an empty building",
+                        "an unknown car"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-exam-v2q9",
+                      "questionText": "It is not your fault if",
+                      "correctAnswer": "an adult behaves badly",
+                      "type": "multiple-choice",
+                      "options": [
+                        "you skip homework",
+                        "you break a cup",
+                        "you shout at a friend",
+                        "an adult behaves badly"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-4-exam-v2q10",
+                      "questionText": "Rules like “ask before going” are for",
+                      "correctAnswer": "your safety",
+                      "type": "multiple-choice",
+                      "options": [
+                        "your safety",
+                        "punishment",
+                        "no reason",
+                        "fun only"
                       ]
                     }
                   ]
@@ -128162,62 +128801,162 @@
                   "taskId": "lifeskills-3-level-5-lesson",
                   "taskName": "Lesson: Being a Good Digital Citizen",
                   "type": "lesson",
-                  "content": "A good digital citizen is kind online, just like they would be in person — never writing mean comments or messages to hurt someone. Before sharing a photo or message, it's important to think about whether it could embarrass or hurt someone else. If you see someone being bullied online, telling a trusted adult is an important and brave thing to do.",
-                  "questions": []
+                  "content": "Being online needs good manners. Think before you type. Be kind to others. Do not share private information. Report bullying. Ask before posting photos. Limit screen time. Keep passwords secret.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Be kind to others.",
+                      "answer": "kind",
+                      "options": [
+                        "loud",
+                        "kind",
+                        "quick"
+                      ]
+                    },
+                    {
+                      "sentence": "Report bullying.",
+                      "answer": "bullying",
+                      "options": [
+                        "bullying",
+                        "sports",
+                        "cooking"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-5-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-5-quiz-q1",
-                      "questionText": "What does a good digital citizen do online?",
-                      "correctAnswer": "Is kind, like in person",
+                      "questionId": "lifeskills-3-level-5-quiz-v2q1",
+                      "questionText": "A good digital citizen",
+                      "correctAnswer": "is kind online",
                       "type": "multiple-choice",
                       "options": [
-                        "Is kind, like in person",
-                        "Writes mean comments",
-                        "Ignores everyone",
-                        "Bullies others"
+                        "insults others",
+                        "is kind online",
+                        "steals work",
+                        "shares secrets"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-quiz-q2",
-                      "questionText": "What should you think about before sharing a photo or message?",
-                      "correctAnswer": "If it could hurt or embarrass someone",
+                      "questionId": "lifeskills-3-level-5-quiz-v2q2",
+                      "questionText": "Which is private?",
+                      "correctAnswer": "your home address",
                       "type": "multiple-choice",
                       "options": [
-                        "If it could hurt or embarrass someone",
-                        "Nothing at all",
-                        "How many likes it gets",
-                        "What colour it is"
+                        "your home address",
+                        "a joke",
+                        "your favourite book",
+                        "your favourite colour"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-quiz-q3",
-                      "questionText": "What should you do if you see online bullying?",
-                      "correctAnswer": "Tell a trusted adult",
+                      "questionId": "lifeskills-3-level-5-quiz-v2q3",
+                      "questionText": "A mean message arrives. You",
+                      "correctAnswer": "do not reply, tell an adult",
                       "type": "multiple-choice",
                       "options": [
-                        "Tell a trusted adult",
-                        "Join in",
-                        "Ignore it completely",
-                        "Keep it a secret"
+                        "share it",
+                        "do not reply, tell an adult",
+                        "delete your school",
+                        "reply meanly"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-quiz-q4",
-                      "questionText": "Is writing mean comments okay if it's just online?",
-                      "correctAnswer": "No, never",
+                      "questionId": "lifeskills-3-level-5-quiz-v2q4",
+                      "questionText": "Before posting a friend’s photo",
+                      "correctAnswer": "ask them",
                       "type": "multiple-choice",
                       "options": [
-                        "No, never",
-                        "Yes, always",
-                        "Only sometimes",
-                        "Only to strangers"
+                        "change their name",
+                        "ask them",
+                        "add a joke",
+                        "post it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q5",
+                      "questionText": "A password should be",
+                      "correctAnswer": "kept secret",
+                      "type": "multiple-choice",
+                      "options": [
+                        "shared in class",
+                        "the same as your name",
+                        "kept secret",
+                        "written on your bag"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q6",
+                      "questionText": "Think before posting.",
+                      "type": "order",
+                      "words": [
+                        "is it true?",
+                        "is it kind?",
+                        "is it needed?",
+                        "then post"
+                      ],
+                      "correctAnswer": "is it true? is it kind? is it needed? then post"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q7",
+                      "questionText": "Sort these.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "say thank you",
+                          "right": "polite"
+                        },
+                        {
+                          "left": "name calling",
+                          "right": "bullying"
+                        },
+                        {
+                          "left": "password",
+                          "right": "private"
+                        }
+                      ],
+                      "correctAnswer": "say thank you → polite, name calling → bullying, password → private"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q8",
+                      "questionText": "Screen breaks",
+                      "correctAnswer": "rest eyes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "harm sleep",
+                        "add bugs",
+                        "rest eyes",
+                        "do nothing"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q9",
+                      "questionText": "Using someone else’s account is",
+                      "correctAnswer": "not allowed",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fine",
+                        "required",
+                        "fun",
+                        "not allowed"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-quiz-v2q10",
+                      "questionText": "If a game asks to buy things",
+                      "correctAnswer": "ask a parent first",
+                      "type": "multiple-choice",
+                      "options": [
+                        "share card numbers",
+                        "type their card",
+                        "press buy",
+                        "ask a parent first"
                       ]
                     }
                   ]
@@ -128226,67 +128965,127 @@
                   "taskId": "lifeskills-3-level-5-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-5-exam-q1",
-                      "questionText": "How should you treat people online?",
-                      "correctAnswer": "Kindly, like in person",
+                      "questionId": "lifeskills-3-level-5-exam-v2q1",
+                      "questionText": "Cyberbullying is",
+                      "correctAnswer": "repeated hurt online",
                       "type": "multiple-choice",
                       "options": [
-                        "Kindly, like in person",
-                        "Meanly",
-                        "Differently from in person",
-                        "With no manners"
+                        "a password",
+                        "a video game",
+                        "a type of cable",
+                        "repeated hurt online"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-exam-q2",
-                      "questionText": "What should you consider before posting something?",
-                      "correctAnswer": "Whether it could hurt someone",
+                      "questionId": "lifeskills-3-level-5-exam-v2q2",
+                      "questionText": "A rumour online should be",
+                      "correctAnswer": "checked, not shared",
                       "type": "multiple-choice",
                       "options": [
-                        "Whether it could hurt someone",
-                        "How fast you can post it",
-                        "Nothing",
-                        "Only your own opinion"
+                        "forwarded",
+                        "believed",
+                        "checked, not shared",
+                        "added to"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-exam-q3",
-                      "questionText": "What is a brave thing to do if you see bullying online?",
-                      "correctAnswer": "Tell a trusted adult",
+                      "questionId": "lifeskills-3-level-5-exam-v2q3",
+                      "questionText": "Your school work copied from a website needs",
+                      "correctAnswer": "credit to the source",
                       "type": "multiple-choice",
                       "options": [
-                        "Tell a trusted adult",
-                        "Stay silent",
-                        "Join in",
-                        "Laugh along"
+                        "no mention",
+                        "credit to the source",
+                        "a new font",
+                        "your name only"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-exam-q4",
-                      "questionText": "Should you send mean messages to hurt someone?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-3-level-5-exam-v2q4",
+                      "questionText": "Which protects you?",
+                      "correctAnswer": "privacy settings",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes",
-                        "Only if they deserve it",
-                        "Only once"
+                        "accepting strangers",
+                        "privacy settings",
+                        "sharing location",
+                        "clicking pop-ups"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-5-exam-q5",
-                      "questionText": "What makes someone a 'good digital citizen'?",
-                      "correctAnswer": "Being kind and thoughtful online",
+                      "questionId": "lifeskills-3-level-5-exam-v2q5",
+                      "questionText": "Sleep and screens: before bed",
+                      "correctAnswer": "put screens away",
                       "type": "multiple-choice",
                       "options": [
-                        "Being kind and thoughtful online",
-                        "Posting as much as possible",
-                        "Ignoring other people",
-                        "Being mean anonymously"
+                        "play longer",
+                        "sleep with the phone on your face",
+                        "put screens away",
+                        "turn brightness up"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-exam-v2q6",
+                      "questionText": "A kind comment is",
+                      "correctAnswer": "\"Great drawing!\"",
+                      "type": "multiple-choice",
+                      "options": [
+                        "\"Stop posting\"",
+                        "\"You are bad at it\"",
+                        "\"Great drawing!\"",
+                        "\"Nobody likes you\""
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-exam-v2q7",
+                      "questionText": "If you see someone being bullied",
+                      "correctAnswer": "support them and tell",
+                      "type": "multiple-choice",
+                      "options": [
+                        "laugh",
+                        "support them and tell",
+                        "record and share",
+                        "join in"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-exam-v2q8",
+                      "questionText": "Report a problem.",
+                      "type": "order",
+                      "words": [
+                        "save evidence",
+                        "tell adult",
+                        "report on the site",
+                        "block"
+                      ],
+                      "correctAnswer": "save evidence tell adult report on the site block"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-exam-v2q9",
+                      "questionText": "Clicking an unknown link may",
+                      "correctAnswer": "harm your device",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fix things",
+                        "give a gift",
+                        "harm your device",
+                        "improve grades"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-5-exam-v2q10",
+                      "questionText": "Being honest online means",
+                      "correctAnswer": "not pretending to be someone else",
+                      "type": "multiple-choice",
+                      "options": [
+                        "copying work",
+                        "using fake names to trick",
+                        "lying about age",
+                        "not pretending to be someone else"
                       ]
                     }
                   ]
@@ -128303,62 +129102,162 @@
                   "taskId": "lifeskills-3-level-6-lesson",
                   "taskName": "Lesson: Recycling & Reducing Waste",
                   "type": "lesson",
-                  "content": "Reducing means using less of something in the first place, like bringing a reusable water bottle instead of buying a new plastic one. Reusing means finding a new use for something instead of throwing it away, like turning a jar into a pencil holder. Recycling turns materials like paper and plastic into new products instead of letting them sit in a landfill forever.",
-                  "questions": []
+                  "content": "We make a lot of waste. Reduce means use less. Reuse means use again. Recycle makes new things. Sort paper, plastic and glass. Compost food scraps. Carry a cloth bag. Never litter.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Reduce means use less.",
+                      "answer": "Reduce",
+                      "options": [
+                        "Reduce",
+                        "Recycle",
+                        "Reuse"
+                      ]
+                    },
+                    {
+                      "sentence": "Compost food scraps.",
+                      "answer": "Compost",
+                      "options": [
+                        "Burn",
+                        "Bury",
+                        "Compost"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-6-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-6-quiz-q1",
-                      "questionText": "What does 'reducing' mean?",
-                      "correctAnswer": "Using less of something",
+                      "questionId": "lifeskills-3-level-6-quiz-v2q1",
+                      "questionText": "Using less is",
+                      "correctAnswer": "reduce",
                       "type": "multiple-choice",
                       "options": [
-                        "Using less of something",
-                        "Using more of something",
-                        "Throwing everything away",
-                        "Buying more plastic"
+                        "recycle",
+                        "reuse",
+                        "reduce",
+                        "rot"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-quiz-q2",
-                      "questionText": "Give an example of reusing.",
-                      "correctAnswer": "Turning a jar into a pencil holder",
+                      "questionId": "lifeskills-3-level-6-quiz-v2q2",
+                      "questionText": "Using a bottle again is",
+                      "correctAnswer": "reuse",
                       "type": "multiple-choice",
                       "options": [
-                        "Turning a jar into a pencil holder",
-                        "Throwing a jar away",
-                        "Buying a new jar every day",
-                        "Breaking a jar"
+                        "recycle",
+                        "waste",
+                        "reuse",
+                        "reduce"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-quiz-q3",
-                      "questionText": "What does recycling do with materials?",
-                      "correctAnswer": "Turns them into new products",
+                      "questionId": "lifeskills-3-level-6-quiz-v2q3",
+                      "questionText": "Making new paper from old is",
+                      "correctAnswer": "recycle",
                       "type": "multiple-choice",
                       "options": [
-                        "Turns them into new products",
-                        "Destroys them forever",
-                        "Buries them deeper",
-                        "Burns them instantly"
+                        "reuse",
+                        "litter",
+                        "reduce",
+                        "recycle"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-quiz-q4",
-                      "questionText": "Where do materials end up if not recycled?",
-                      "correctAnswer": "A landfill",
+                      "questionId": "lifeskills-3-level-6-quiz-v2q4",
+                      "questionText": "Which can be composted?",
+                      "correctAnswer": "fruit peels",
                       "type": "multiple-choice",
                       "options": [
-                        "A landfill",
-                        "The ocean floor only",
-                        "Outer space",
-                        "A recycling plant"
+                        "fruit peels",
+                        "metal can",
+                        "glass jar",
+                        "plastic bag"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q5",
+                      "questionText": "Instead of plastic bags use",
+                      "correctAnswer": "a cloth bag",
+                      "type": "multiple-choice",
+                      "options": [
+                        "two plastic bags",
+                        "a cloth bag",
+                        "paper only once then burn",
+                        "no hands"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q6",
+                      "questionText": "Sort waste.",
+                      "type": "order",
+                      "words": [
+                        "collect",
+                        "separate",
+                        "clean",
+                        "send to recycle"
+                      ],
+                      "correctAnswer": "collect separate clean send to recycle"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q7",
+                      "questionText": "Sort these.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "banana skin",
+                          "right": "compost"
+                        },
+                        {
+                          "left": "newspaper",
+                          "right": "paper bin"
+                        },
+                        {
+                          "left": "bottle",
+                          "right": "plastic or glass bin"
+                        }
+                      ],
+                      "correctAnswer": "banana skin → compost, newspaper → paper bin, bottle → plastic or glass bin"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q8",
+                      "questionText": "Burning plastic",
+                      "correctAnswer": "harms the air",
+                      "type": "multiple-choice",
+                      "options": [
+                        "harms the air",
+                        "feeds plants",
+                        "cleans air",
+                        "is good"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q9",
+                      "questionText": "Turning off the tap saves",
+                      "correctAnswer": "water",
+                      "type": "multiple-choice",
+                      "options": [
+                        "water",
+                        "money only in shops",
+                        "sand",
+                        "air only"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-quiz-v2q10",
+                      "questionText": "Litter in drains causes",
+                      "correctAnswer": "floods",
+                      "type": "multiple-choice",
+                      "options": [
+                        "floods",
+                        "more trees",
+                        "cleaner streets",
+                        "faster water"
                       ]
                     }
                   ]
@@ -128367,67 +129266,127 @@
                   "taskId": "lifeskills-3-level-6-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-6-exam-q1",
-                      "questionText": "What are the three R's mentioned in the lesson?",
-                      "correctAnswer": "Reduce, reuse, recycle",
+                      "questionId": "lifeskills-3-level-6-exam-v2q1",
+                      "questionText": "Old clothes can be",
+                      "correctAnswer": "given away or reused",
                       "type": "multiple-choice",
                       "options": [
-                        "Reduce, reuse, recycle",
-                        "Run, rest, read",
-                        "Red, round, rare",
-                        "Rain, river, rock"
+                        "given away or reused",
+                        "burnt",
+                        "left on roads",
+                        "thrown in the sea"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-exam-q2",
-                      "questionText": "Give an example of reducing waste.",
-                      "correctAnswer": "Using a reusable water bottle",
+                      "questionId": "lifeskills-3-level-6-exam-v2q2",
+                      "questionText": "Which takes the longest to break down?",
+                      "correctAnswer": "plastic",
                       "type": "multiple-choice",
                       "options": [
-                        "Using a reusable water bottle",
-                        "Buying a new plastic bottle every day",
-                        "Throwing away bottles after one use",
-                        "Ignoring waste"
+                        "plastic",
+                        "leaf",
+                        "fruit peel",
+                        "paper"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-exam-q3",
-                      "questionText": "What happens to materials in a landfill?",
-                      "correctAnswer": "They sit there, unused",
+                      "questionId": "lifeskills-3-level-6-exam-v2q3",
+                      "questionText": "A glass bottle can be",
+                      "correctAnswer": "recycled many times",
                       "type": "multiple-choice",
                       "options": [
-                        "They sit there, unused",
-                        "They turn into gold",
-                        "They disappear instantly",
-                        "They become new toys automatically"
+                        "eaten",
+                        "never recycled",
+                        "recycled many times",
+                        "composted"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-exam-q4",
-                      "questionText": "Why is reusing items a good habit?",
-                      "correctAnswer": "It finds new use instead of throwing away",
+                      "questionId": "lifeskills-3-level-6-exam-v2q4",
+                      "questionText": "Switching off unused lights",
+                      "correctAnswer": "saves energy",
                       "type": "multiple-choice",
                       "options": [
-                        "It finds new use instead of throwing away",
-                        "It wastes more materials",
-                        "It has no benefit",
-                        "It creates more landfill waste"
+                        "wastes energy",
+                        "saves energy",
+                        "breaks bulbs",
+                        "adds waste"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-6-exam-q5",
-                      "questionText": "Name something you could recycle.",
-                      "correctAnswer": "Paper",
+                      "questionId": "lifeskills-3-level-6-exam-v2q5",
+                      "questionText": "A school waste audit helps to",
+                      "correctAnswer": "see what we throw away",
                       "type": "multiple-choice",
                       "options": [
-                        "Paper",
-                        "Sunlight",
-                        "Rainwater",
-                        "Air"
+                        "measure sound",
+                        "see what we throw away",
+                        "paint walls",
+                        "count pupils"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-exam-v2q6",
+                      "questionText": "Make compost.",
+                      "type": "order",
+                      "words": [
+                        "gather scraps",
+                        "add dry leaves",
+                        "keep moist",
+                        "use in garden"
+                      ],
+                      "correctAnswer": "gather scraps add dry leaves keep moist use in garden"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-exam-v2q7",
+                      "questionText": "Repairing a toy is",
+                      "correctAnswer": "reducing waste",
+                      "type": "multiple-choice",
+                      "options": [
+                        "burning",
+                        "adding waste",
+                        "reducing waste",
+                        "littering"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-exam-v2q8",
+                      "questionText": "A class uses 30 sheets a day. In 5 days?",
+                      "correctAnswer": "150",
+                      "type": "multiple-choice",
+                      "options": [
+                        "148",
+                        "150",
+                        "151",
+                        "149"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-exam-v2q9",
+                      "questionText": "E-waste includes",
+                      "correctAnswer": "old phones and batteries",
+                      "type": "multiple-choice",
+                      "options": [
+                        "banana skins",
+                        "food",
+                        "old phones and batteries",
+                        "grass cuttings"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-6-exam-v2q10",
+                      "questionText": "The best order of the 3Rs is",
+                      "correctAnswer": "reduce, reuse, recycle",
+                      "type": "multiple-choice",
+                      "options": [
+                        "recycle, reduce, burn",
+                        "buy, waste, repeat",
+                        "burn, bury, throw",
+                        "reduce, reuse, recycle"
                       ]
                     }
                   ]
@@ -128444,62 +129403,162 @@
                   "taskId": "lifeskills-3-level-7-lesson",
                   "taskName": "Lesson: Healthy Habits & Exercise",
                   "type": "lesson",
-                  "content": "Being active for at least an hour a day, through things like playing sport, dancing, or riding a bike, keeps your body strong and healthy. Getting enough sleep every night helps your brain and body rest and recover so you can learn and grow well. Balancing screen time with active play and time outside is an important part of a healthy lifestyle.",
-                  "questions": []
+                  "content": "Healthy habits keep us strong. Exercise about an hour daily. Drink water often. Eat fruit and vegetables. Wash hands with soap. Brush teeth twice a day. Sleep well each night. Play outdoors when you can.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Wash hands with soap.",
+                      "answer": "soap",
+                      "options": [
+                        "sand",
+                        "syrup",
+                        "soap"
+                      ]
+                    },
+                    {
+                      "sentence": "Brush teeth twice a day.",
+                      "answer": "twice",
+                      "options": [
+                        "twice",
+                        "never",
+                        "once a month"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-7-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-7-quiz-q1",
-                      "questionText": "How much activity should you get each day?",
-                      "correctAnswer": "At least an hour",
+                      "questionId": "lifeskills-3-level-7-quiz-v2q1",
+                      "questionText": "How much exercise a day for children?",
+                      "correctAnswer": "about an hour",
                       "type": "multiple-choice",
                       "options": [
-                        "At least an hour",
-                        "Five minutes",
-                        "Zero minutes",
-                        "One minute"
+                        "10 hours",
+                        "none",
+                        "about an hour",
+                        "2 minutes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-quiz-q2",
-                      "questionText": "Name an example of being active.",
-                      "correctAnswer": "Riding a bike",
+                      "questionId": "lifeskills-3-level-7-quiz-v2q2",
+                      "questionText": "Wash hands",
+                      "correctAnswer": "before eating",
                       "type": "multiple-choice",
                       "options": [
-                        "Riding a bike",
-                        "Watching TV all day",
-                        "Sitting still",
-                        "Sleeping all day"
+                        "once a week",
+                        "never",
+                        "before eating",
+                        "only at night"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-quiz-q3",
-                      "questionText": "What does getting enough sleep help with?",
-                      "correctAnswer": "Resting and recovering",
+                      "questionId": "lifeskills-3-level-7-quiz-v2q3",
+                      "questionText": "A healthy drink is",
+                      "correctAnswer": "water",
                       "type": "multiple-choice",
                       "options": [
-                        "Resting and recovering",
-                        "Making you more tired",
-                        "Nothing",
-                        "Making you sick"
+                        "fizzy cola",
+                        "water",
+                        "strong coffee",
+                        "sweet syrup"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-quiz-q4",
-                      "questionText": "What should screen time be balanced with?",
-                      "correctAnswer": "Active play and time outside",
+                      "questionId": "lifeskills-3-level-7-quiz-v2q4",
+                      "questionText": "Which is exercise?",
+                      "correctAnswer": "swimming",
                       "type": "multiple-choice",
                       "options": [
-                        "Active play and time outside",
-                        "More screen time",
-                        "Nothing else",
-                        "Only sleeping"
+                        "sleeping",
+                        "reading in bed",
+                        "swimming",
+                        "watching TV"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q5",
+                      "questionText": "Sneeze into",
+                      "correctAnswer": "your elbow or tissue",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the air",
+                        "your food",
+                        "your elbow or tissue",
+                        "a friend"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q6",
+                      "questionText": "Wash hands.",
+                      "type": "order",
+                      "words": [
+                        "wet",
+                        "soap",
+                        "scrub",
+                        "rinse"
+                      ],
+                      "correctAnswer": "wet soap scrub rinse"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q7",
+                      "questionText": "Match habit to benefit.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "sleep",
+                          "right": "rest"
+                        },
+                        {
+                          "left": "fruit",
+                          "right": "vitamins"
+                        },
+                        {
+                          "left": "exercise",
+                          "right": "strong heart"
+                        }
+                      ],
+                      "correctAnswer": "sleep → rest, fruit → vitamins, exercise → strong heart"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q8",
+                      "questionText": "Sunlight and outdoor play",
+                      "correctAnswer": "help the body",
+                      "type": "multiple-choice",
+                      "options": [
+                        "stop growth",
+                        "do nothing",
+                        "help the body",
+                        "harm always"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q9",
+                      "questionText": "Too many sweets can cause",
+                      "correctAnswer": "tooth decay",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sharp eyes",
+                        "better teeth",
+                        "more energy for ever",
+                        "tooth decay"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-quiz-v2q10",
+                      "questionText": "Sitting all day is",
+                      "correctAnswer": "unhealthy",
+                      "type": "multiple-choice",
+                      "options": [
+                        "unhealthy",
+                        "best",
+                        "a sport",
+                        "exercise"
                       ]
                     }
                   ]
@@ -128508,67 +129567,127 @@
                   "taskId": "lifeskills-3-level-7-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-7-exam-q1",
-                      "questionText": "Why is daily activity important?",
-                      "correctAnswer": "It keeps your body strong and healthy",
+                      "questionId": "lifeskills-3-level-7-exam-v2q1",
+                      "questionText": "Warming up before sport",
+                      "correctAnswer": "helps prevent injury",
                       "type": "multiple-choice",
                       "options": [
-                        "It keeps your body strong and healthy",
-                        "It makes you weaker",
-                        "It has no benefit",
-                        "It is only for adults"
+                        "helps prevent injury",
+                        "causes injury",
+                        "is for sleep",
+                        "wastes time only"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-exam-q2",
-                      "questionText": "What helps your brain and body recover?",
-                      "correctAnswer": "Enough sleep",
+                      "questionId": "lifeskills-3-level-7-exam-v2q2",
+                      "questionText": "A balanced plate has",
+                      "correctAnswer": "grains, protein, vegetables",
                       "type": "multiple-choice",
                       "options": [
-                        "Enough sleep",
-                        "Staying up all night",
-                        "Skipping meals",
-                        "Too much screen time"
+                        "only sweets",
+                        "grains, protein, vegetables",
+                        "only rice",
+                        "no vegetables"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-exam-q3",
-                      "questionText": "Give an example of active play.",
-                      "correctAnswer": "Riding a bike",
+                      "questionId": "lifeskills-3-level-7-exam-v2q3",
+                      "questionText": "Drinking water during sport",
+                      "correctAnswer": "keeps you hydrated",
                       "type": "multiple-choice",
                       "options": [
-                        "Riding a bike",
-                        "Watching a movie",
-                        "Sitting on the sofa",
-                        "Playing a video game all day"
+                        "is bad",
+                        "makes you sleep",
+                        "slows the heart",
+                        "keeps you hydrated"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-exam-q4",
-                      "questionText": "What should you balance screen time with?",
-                      "correctAnswer": "Active play and time outside",
+                      "questionId": "lifeskills-3-level-7-exam-v2q4",
+                      "questionText": "Good posture",
+                      "correctAnswer": "protects the back",
                       "type": "multiple-choice",
                       "options": [
-                        "Active play and time outside",
-                        "Even more screens",
-                        "Staying indoors all day",
-                        "Nothing"
+                        "protects the back",
+                        "changes hair",
+                        "hurts",
+                        "stops growth"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-7-exam-q5",
-                      "questionText": "How long should you be active for each day?",
-                      "correctAnswer": "At least an hour",
+                      "questionId": "lifeskills-3-level-7-exam-v2q5",
+                      "questionText": "20 minutes cycling + 40 minutes play. Total?",
+                      "correctAnswer": "60 minutes",
                       "type": "multiple-choice",
                       "options": [
-                        "At least an hour",
-                        "Never",
-                        "Only on weekends",
-                        "Ten seconds"
+                        "58 minutes",
+                        "60 minutes",
+                        "70 minutes",
+                        "59 minutes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-exam-v2q6",
+                      "questionText": "Sharing water bottles can spread",
+                      "correctAnswer": "germs",
+                      "type": "multiple-choice",
+                      "options": [
+                        "skill",
+                        "germs",
+                        "strength",
+                        "money"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-exam-v2q7",
+                      "questionText": "Screen time before bed may",
+                      "correctAnswer": "disturb sleep",
+                      "type": "multiple-choice",
+                      "options": [
+                        "clean teeth",
+                        "deepen sleep",
+                        "disturb sleep",
+                        "feed you"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-exam-v2q8",
+                      "questionText": "Night care.",
+                      "type": "order",
+                      "words": [
+                        "bath",
+                        "brush teeth",
+                        "read a little",
+                        "sleep"
+                      ],
+                      "correctAnswer": "bath brush teeth read a little sleep"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-exam-v2q9",
+                      "questionText": "Which helps your mind?",
+                      "correctAnswer": "talking about feelings",
+                      "type": "multiple-choice",
+                      "options": [
+                        "staying up",
+                        "skipping meals",
+                        "talking about feelings",
+                        "keeping worries secret"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-7-exam-v2q10",
+                      "questionText": "A healthy snack after play",
+                      "correctAnswer": "banana",
+                      "type": "multiple-choice",
+                      "options": [
+                        "banana",
+                        "chips",
+                        "soda",
+                        "candy"
                       ]
                     }
                   ]
@@ -128585,62 +129704,162 @@
                   "taskId": "lifeskills-3-level-8-lesson",
                   "taskName": "Lesson: Kindness & Community Helpers",
                   "type": "lesson",
-                  "content": "Community helpers, like doctors, firefighters, and teachers, work hard every day to keep people safe, healthy, and learning. Showing kindness, like helping a neighbour carry their bags or including someone new at school, makes your community a better place. Saying thank you to community helpers, like a bus driver or a nurse, shows you appreciate the work they do.",
-                  "questions": []
+                  "content": "Kindness makes places happier. Say please and thank you. Help when you can. Include others in games. Community helpers serve us. Teachers, nurses and police help. Cleaners and farmers matter too. Respect every job.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Say please and thank you.",
+                      "answer": "thank",
+                      "options": [
+                        "thank",
+                        "think",
+                        "tank"
+                      ]
+                    },
+                    {
+                      "sentence": "Respect every job.",
+                      "answer": "Respect",
+                      "options": [
+                        "Mock",
+                        "Respect",
+                        "Ignore"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-3-level-8-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-8-quiz-q1",
-                      "questionText": "Name a community helper.",
-                      "correctAnswer": "Doctor",
+                      "questionId": "lifeskills-3-level-8-quiz-v2q1",
+                      "questionText": "Which is kind?",
+                      "correctAnswer": "helping a friend pick up books",
                       "type": "multiple-choice",
                       "options": [
-                        "Doctor",
-                        "A rock",
-                        "A cloud",
-                        "A toy"
+                        "helping a friend pick up books",
+                        "taking their lunch",
+                        "ignoring them",
+                        "laughing at a fall"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-quiz-q2",
-                      "questionText": "What does showing kindness do for your community?",
-                      "correctAnswer": "Makes it a better place",
+                      "questionId": "lifeskills-3-level-8-quiz-v2q2",
+                      "questionText": "A new classmate is alone. You",
+                      "correctAnswer": "invite them to play",
                       "type": "multiple-choice",
                       "options": [
-                        "Makes it a better place",
-                        "Makes it worse",
-                        "Has no effect",
-                        "Causes problems"
+                        "invite them to play",
+                        "hide their bag",
+                        "walk past",
+                        "whisper about them"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-quiz-q3",
-                      "questionText": "Give an example of a kind act.",
-                      "correctAnswer": "Helping a neighbour",
+                      "questionId": "lifeskills-3-level-8-quiz-v2q3",
+                      "questionText": "Who helps when you are sick?",
+                      "correctAnswer": "doctor",
                       "type": "multiple-choice",
                       "options": [
-                        "Helping a neighbour",
-                        "Ignoring everyone",
-                        "Being rude",
-                        "Pushing others"
+                        "painter",
+                        "baker",
+                        "pilot",
+                        "doctor"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-quiz-q4",
-                      "questionText": "Why should you thank community helpers?",
-                      "correctAnswer": "To show you appreciate their work",
+                      "questionId": "lifeskills-3-level-8-quiz-v2q4",
+                      "questionText": "Who puts out fires?",
+                      "correctAnswer": "firefighter",
                       "type": "multiple-choice",
                       "options": [
-                        "To show you appreciate their work",
-                        "It is not necessary",
-                        "To confuse them",
-                        "For no reason"
+                        "librarian",
+                        "firefighter",
+                        "farmer",
+                        "tailor"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q5",
+                      "questionText": "Who grows our food?",
+                      "correctAnswer": "farmer",
+                      "type": "multiple-choice",
+                      "options": [
+                        "dentist",
+                        "driver",
+                        "mechanic",
+                        "farmer"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q6",
+                      "questionText": "Match helper to job.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "nurse",
+                          "right": "cares for the sick"
+                        },
+                        {
+                          "left": "police",
+                          "right": "keeps order"
+                        },
+                        {
+                          "left": "librarian",
+                          "right": "helps with books"
+                        }
+                      ],
+                      "correctAnswer": "nurse → cares for the sick, police → keeps order, librarian → helps with books"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q7",
+                      "questionText": "Saying sorry after a mistake",
+                      "correctAnswer": "repairs trust",
+                      "type": "multiple-choice",
+                      "options": [
+                        "repairs trust",
+                        "is rude",
+                        "makes it worse",
+                        "is weak"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q8",
+                      "questionText": "Sharing means",
+                      "correctAnswer": "letting others use",
+                      "type": "multiple-choice",
+                      "options": [
+                        "breaking",
+                        "hiding",
+                        "letting others use",
+                        "keeping all"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q9",
+                      "questionText": "Be a good neighbour.",
+                      "type": "order",
+                      "words": [
+                        "greet",
+                        "ask if they need help",
+                        "help",
+                        "say goodbye"
+                      ],
+                      "correctAnswer": "greet ask if they need help help say goodbye"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-quiz-v2q10",
+                      "questionText": "Keeping a park clean helps",
+                      "correctAnswer": "everyone",
+                      "type": "multiple-choice",
+                      "options": [
+                        "only you",
+                        "no one",
+                        "only dogs",
+                        "everyone"
                       ]
                     }
                   ]
@@ -128649,67 +129868,127 @@
                   "taskId": "lifeskills-3-level-8-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-3-level-8-exam-q1",
-                      "questionText": "What do community helpers do?",
-                      "correctAnswer": "Keep people safe, healthy and learning",
+                      "questionId": "lifeskills-3-level-8-exam-v2q1",
+                      "questionText": "Empathy means",
+                      "correctAnswer": "understanding how others feel",
                       "type": "multiple-choice",
                       "options": [
-                        "Keep people safe, healthy and learning",
-                        "Make it harder for people to get about",
-                        "Stay away from anyone who needs help",
-                        "Sell toys and games to every child"
+                        "arguing",
+                        "ignoring feelings",
+                        "winning",
+                        "understanding how others feel"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-exam-q2",
-                      "questionText": "Name two examples of community helpers.",
-                      "correctAnswer": "Doctor and firefighter",
+                      "questionId": "lifeskills-3-level-8-exam-v2q2",
+                      "questionText": "A friend is sad. You can",
+                      "correctAnswer": "listen to them",
                       "type": "multiple-choice",
                       "options": [
-                        "Doctor and firefighter",
-                        "Rock and cloud",
-                        "Table and chair",
-                        "Shoe and sock"
+                        "listen to them",
+                        "laugh",
+                        "walk away fast",
+                        "tell them to stop"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-exam-q3",
-                      "questionText": "What is a kind thing you could do for a neighbour?",
-                      "correctAnswer": "Help carry their bags",
+                      "questionId": "lifeskills-3-level-8-exam-v2q3",
+                      "questionText": "A fair way to decide a turn is",
+                      "correctAnswer": "taking turns",
                       "type": "multiple-choice",
                       "options": [
-                        "Help carry their bags",
-                        "Ignore them",
-                        "Be rude to them",
-                        "Hide from them"
+                        "taking turns",
+                        "grabbing",
+                        "pushing",
+                        "shouting loudest"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-exam-q4",
-                      "questionText": "Why is including someone new at school kind?",
-                      "correctAnswer": "It makes them feel welcome",
+                      "questionId": "lifeskills-3-level-8-exam-v2q4",
+                      "questionText": "Who delivers letters?",
+                      "correctAnswer": "postal worker",
                       "type": "multiple-choice",
                       "options": [
-                        "It makes them feel welcome",
-                        "It makes them feel left out",
-                        "It has no effect",
-                        "It is unkind"
+                        "postal worker",
+                        "chef",
+                        "mason",
+                        "vet"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-3-level-8-exam-q5",
-                      "questionText": "How can you show appreciation to a bus driver?",
-                      "correctAnswer": "Say thank you",
+                      "questionId": "lifeskills-3-level-8-exam-v2q5",
+                      "questionText": "A vet looks after",
+                      "correctAnswer": "animals",
                       "type": "multiple-choice",
                       "options": [
-                        "Say thank you",
-                        "Ignore them",
-                        "Say nothing",
-                        "Be rude"
+                        "computers",
+                        "roads",
+                        "cars",
+                        "animals"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-exam-v2q6",
+                      "questionText": "Thanking a cleaner shows",
+                      "correctAnswer": "respect",
+                      "type": "multiple-choice",
+                      "options": [
+                        "rudeness",
+                        "pity",
+                        "respect",
+                        "nothing"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-exam-v2q7",
+                      "questionText": "Volunteering means",
+                      "correctAnswer": "helping without pay",
+                      "type": "multiple-choice",
+                      "options": [
+                        "skipping school",
+                        "helping without pay",
+                        "selling things",
+                        "working for money only"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-exam-v2q8",
+                      "questionText": "Solve a quarrel.",
+                      "type": "order",
+                      "words": [
+                        "calm down",
+                        "listen",
+                        "share view",
+                        "agree"
+                      ],
+                      "correctAnswer": "calm down listen share view agree"
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-exam-v2q9",
+                      "questionText": "Which is bullying?",
+                      "correctAnswer": "repeatedly leaving someone out on purpose",
+                      "type": "multiple-choice",
+                      "options": [
+                        "saying hello to a new classmate",
+                        "repeatedly leaving someone out on purpose",
+                        "playing a game fairly with everyone",
+                        "asking politely if you can join in"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-3-level-8-exam-v2q10",
+                      "questionText": "A kind act may",
+                      "correctAnswer": "encourage others to be kind",
+                      "type": "multiple-choice",
+                      "options": [
+                        "stop all games",
+                        "encourage others to be kind",
+                        "do harm",
+                        "cause rain"
                       ]
                     }
                   ]
