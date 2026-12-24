@@ -124,7 +124,7 @@ export default function ChildReportPage() {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-8 text-center">
         <p className="text-lg font-black text-slate-700 mb-4">{error || "Learner not found."}</p>
-        <Link href="/analytics" className="text-blue-600 font-bold hover:underline">← Back to Analytics</Link>
+        <Link href="/dashboard" className="text-blue-600 font-bold hover:underline">← Back to Dashboard</Link>
       </div>
     );
   }
@@ -151,10 +151,10 @@ export default function ChildReportPage() {
               <FaPrint className="text-xs" /> Print
             </button>
             <Link
-              href="/analytics"
+              href="/dashboard"
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:border-blue-400 hover:text-blue-600 transition-all bg-white"
             >
-              <FaArrowLeft className="text-xs" /> Analytics
+              <FaArrowLeft className="text-xs" /> Dashboard
             </Link>
           </div>
         </div>

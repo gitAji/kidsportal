@@ -67,7 +67,9 @@ const ParentDashboard = () => {
   if (loading) return <DashboardSkeleton />;
 
   const displayName = auth.currentUser?.displayName || auth.currentUser?.email?.split('@')[0] || 'Parent';
-  const childLimit = childLimitForPlan(resolveSubscription(parentData)?.plan);
+  const subscription = resolveSubscription(parentData);
+  const childLimit = childLimitForPlan(subscription?.plan);
+  const paidUp = ['premium_monthly', 'premium_yearly'].includes(subscription?.plan) && subscription?.status === 'active';
   const atChildLimit = childCount >= childLimit;
 
   return (
@@ -75,79 +77,53 @@ const ParentDashboard = () => {
 
       {/* ── Page Header ── */}
       <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-5">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             <div className="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white overflow-hidden flex-shrink-0">
               {auth.currentUser?.photoURL
                 ? <img src={auth.currentUser.photoURL} alt="Profile" className="w-full h-full object-cover" />
                 : <FaUserCircle className="text-lg" />}
             </div>
-            <div className="min-w-0">
-              <h1 className="text-lg font-semibold text-slate-800 leading-tight">
-                Welcome back, <span className="text-blue-600">{displayName}</span>
-              </h1>
-              <p className="text-sm text-slate-500">Manage your family's learning journey</p>
-            </div>
+            <h1 className="min-w-0 text-lg font-semibold text-slate-800 leading-tight">
+              Welcome back, <span className="text-blue-600">{displayName}</span>
+            </h1>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <button
-              onClick={() => atChildLimit ? setShowLimitModal(true) : setShowAddChildModal(true)}
-              className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 font-medium rounded-lg transition-colors text-sm order-1 sm:order-2 ${atChildLimit
-                ? 'bg-slate-100 text-slate-400'
-                : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}
-            >
-              {atChildLimit
-                ? <><FaLock className="text-xs" /> Add Learner</>
-                : <><FaPlus className="text-xs" /> Add Learner</>}
-            </button>
-            <p className="text-[11px] text-slate-400 text-center sm:text-right order-3">
-              {childCount} / {childLimit} learners used
-            </p>
-          </div>
+          <button
+            onClick={() => atChildLimit ? setShowLimitModal(true) : setShowAddChildModal(true)}
+            className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 font-medium rounded-lg transition-colors text-sm ${atChildLimit
+              ? 'bg-slate-100 text-slate-400'
+              : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
+          >
+            {atChildLimit
+              ? <><FaLock className="text-xs" /> Add Learner</>
+              : <><FaPlus className="text-xs" /> Add Learner</>}
+          </button>
         </div>
       </div>
 
-      {/* ── Content ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+      {/* ── Content: the learners, and anything that needs the parent ── */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+        <LiveNotifications
+          onlyUnread
+          frame={(list) => (
+            <SectionCard icon={<FaBell className="text-blue-400" />} title="New notifications">{list}</SectionCard>
+          )}
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <SectionCard icon={<FaUserFriends className="text-blue-500" />} title="Your Learners">
+          <Suspense fallback={<DashboardSkeleton />}>
+            <ChildrenList refreshKey={childrenRefreshKey} />
+          </Suspense>
+        </SectionCard>
 
-          {/* Left: Children List */}
-          <div className="lg:col-span-2 space-y-6">
-            <SectionCard
-              icon={<FaUserFriends className="text-blue-500" />}
-              title="Your Learners"
-            >
-              <Suspense fallback={<DashboardSkeleton />}>
-                <ChildrenList refreshKey={childrenRefreshKey} />
-              </Suspense>
-            </SectionCard>
-          </div>
-
-          {/* Right: Subscription + Notifications */}
-          <div className="flex flex-col gap-6">
-            <SectionCard
-              icon={<FaCrown className="text-amber-500" />}
-              title="Subscription"
-            >
-              <Suspense fallback={<div className="animate-pulse h-32 bg-slate-50 rounded-xl" />}>
-                <Subscription />
-              </Suspense>
-            </SectionCard>
-
-            <SectionCard
-              icon={<FaBell className="text-blue-400" />}
-              title="Notifications"
-              flex
-            >
-              <Suspense fallback={<div className="animate-pulse h-24 bg-slate-50 rounded-xl" />}>
-                <LiveNotifications />
-              </Suspense>
-            </SectionCard>
-          </div>
-        </div>
+        {/* A paid plan in good standing needs no card; Billing is in the menu. */}
+        {!paidUp && (
+          <SectionCard icon={<FaCrown className="text-amber-500" />} title="Subscription">
+            <Subscription />
+          </SectionCard>
+        )}
       </div>
 
       {/* Add Child Modal */}
@@ -188,9 +164,9 @@ const ParentDashboard = () => {
 };
 
 // ── Shared Section Card ────────────────────────────────────────────
-function SectionCard({ icon, title, children, flex = false }) {
+function SectionCard({ icon, title, children }) {
   return (
-    <div className={`bg-white rounded-xl border border-slate-200 overflow-hidden ${flex ? 'flex flex-col flex-grow' : 'flex flex-col'}`}>
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
       {/* Card header */}
       <div className="flex items-center gap-3 px-5 sm:px-6 py-4 border-b border-slate-100">
         <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-base">
@@ -199,7 +175,7 @@ function SectionCard({ icon, title, children, flex = false }) {
         <h2 className="text-sm font-semibold text-slate-700">{title}</h2>
       </div>
       {/* Card body */}
-      <div className={`p-5 sm:p-6 ${flex ? 'flex-grow flex flex-col' : ''}`}>
+      <div className="p-5 sm:p-6">
         {children}
       </div>
     </div>

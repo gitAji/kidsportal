@@ -102,26 +102,12 @@ const Subscription = () => {
         </span>
       </div>
 
-      {/* Trial warning */}
-      {isTrial && isActive && days !== null && (
-        <div className={`p-4 rounded-xl border flex flex-col gap-2.5 ${days <= 7 ? 'bg-red-50 border-red-100' : 'bg-amber-50 border-amber-100'}`}>
-          <div className="flex items-center gap-2.5">
-            <FaExclamationTriangle className={`flex-shrink-0 text-sm ${days <= 7 ? 'text-red-500' : 'text-amber-600'}`} />
-            <p className={`text-sm font-black ${days <= 7 ? 'text-red-600' : 'text-amber-700'}`}>
-              Trial Expiry Looming!
-            </p>
-          </div>
-          <p className="text-xs font-medium text-slate-500 leading-relaxed">
-            Your free trial has <span className="font-black text-slate-700">{days} day{days !== 1 ? 's' : ''}</span> left.
-            Upgrade now to ensure your children don&apos;t lose their progress!
-          </p>
-          <div className="w-full h-1 bg-slate-200 rounded-full mt-1 overflow-hidden">
-            <div
-              className={`h-full transition-all duration-500 ${days <= 7 ? 'bg-red-500' : 'bg-amber-500'}`}
-              style={{ width: `${Math.min(100, (days / 30) * 100)}%` }}
-            />
-          </div>
-        </div>
+      {/* Said only in the last week, when there is something to do about it. */}
+      {isTrial && isActive && days !== null && days <= 7 && (
+        <p className="flex items-center gap-2.5 p-3 rounded-xl border bg-amber-50 border-amber-100 text-sm font-semibold text-amber-800">
+          <FaExclamationTriangle className="flex-shrink-0" />
+          Your free trial ends in {days} day{days !== 1 ? 's' : ''}.
+        </p>
       )}
 
       {isExpired && (

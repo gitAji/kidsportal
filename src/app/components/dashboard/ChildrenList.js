@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import CustomAvatar from '../ui/CustomAvatar';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaChartBar, FaStar, FaCheckCircle, FaGraduationCap, FaClock, FaTimes, FaPlay, FaUserCircle, FaKey } from 'react-icons/fa';
+import { FaChartBar, FaCheckCircle, FaGraduationCap, FaClock, FaTimes, FaPlay, FaUserCircle, FaKey } from 'react-icons/fa';
 import { getChildStats, grantBonusTime } from '@/app/utils/firestoreService';
 import { loadStats } from '@/app/utils/achievements';
 import { computeLevelProgress } from '@/app/utils/childProgress';
@@ -56,7 +56,6 @@ function ChildQuickStats({ child, learningSubjects }) {
   }
 
   const tasks = stats.totalTasksCompleted || 0;
-  const xp = stats.totalScore || 0;
   const completedTaskIds = new Set(stats.completedTasks_list || []);
   const { totalLevels, completedLevels } = computeLevelProgress(child, learningSubjects, completedTaskIds);
 
@@ -70,9 +69,6 @@ function ChildQuickStats({ child, learningSubjects }) {
           <FaGraduationCap className="text-[10px]" /> {completedLevels}/{totalLevels} levels
         </span>
       )}
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 rounded-md px-2.5 py-1">
-        <FaStar className="text-[10px]" /> {xp.toLocaleString()} XP
-      </span>
     </div>
   );
 }
