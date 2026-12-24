@@ -135,7 +135,14 @@ def main(path):
                 for q in written:
                     if q['type'] == 'match':
                         q.setdefault('en', {'questionText': 'Match the pairs.'})
-            task['questions'] = kept + written[:PER_PAPER - len(kept)]
+            if not units.SUBJECT.startswith('tamil'):
+                # Written answers, graded on meaning, stay in the paper too.
+                kept += [q for q in task['questions'] if q['type'] == 'identification'
+                         and not q.get('strict') and len(str(q['correctAnswer']).split()) >= 4][:2]
+            # Make room by dropping tapped choices, so matching and ordering stay.
+            while len(written) > PER_PAPER - len(kept):
+                written.pop(max(i for i, q in enumerate(written) if q['type'] == 'multiple-choice'))
+            task['questions'] = kept + written
             assert len(task['questions']) == PER_PAPER, f"{level_id} {task['type']}: {len(task['questions'])} questions"
             task['timeLimit'] = 600
             for q in task['questions']:
