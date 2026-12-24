@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { FaVolumeUp, FaStop } from 'react-icons/fa';
-import { narrate, canNarrate, resolveLang, UNAVAILABLE_EVENT } from '@/app/utils/narrator';
+import { FaVolumeUp, FaStop, FaSpinner } from 'react-icons/fa';
+import { narrate, stopNarration, canNarrate, resolveLang, UNAVAILABLE_EVENT } from '@/app/utils/narrator';
 
 export default function AudioPlayer({ text, lang = 'en-GB', label, customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | loading | playing
+  const isLoading = status === 'loading';
+  const isPlaying = status === 'playing';
   const voiceLang = resolveLang(text, lang);
   const isEnglish = voiceLang.startsWith('en');
   const [checked, setChecked] = useState({ lang: null, ok: false });
@@ -33,11 +35,14 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
   const speak = useCallback(() => {
     if (!voiceAvailable) return;
     onPlay?.();
+    // Ends whatever was playing first, so that its ending can't undo "loading".
+    stopNarration();
+    setStatus('loading');
     handle.current = narrate({
       text,
       lang: voiceLang,
-      onStart: () => setIsPlaying(true),
-      onEnd: () => setIsPlaying(false),
+      onStart: () => setStatus('playing'),
+      onEnd: () => setStatus('idle'),
       onWord: onWordBoundary,
     });
   }, [voiceAvailable, text, voiceLang, onPlay, onWordBoundary]);
@@ -46,7 +51,8 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
     e.stopPropagation();
     e.preventDefault();
     if (isPlaying) handle.current?.stop();
-    else speak();
+    // An impatient second tap must not cancel audio that is on its way.
+    else if (!isLoading) speak();
   };
 
   // Lesson cards narrate themselves; a short delay lets the card animate in.
@@ -62,12 +68,14 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
       type="button"
       onClick={handleClick}
       disabled={!voiceAvailable}
+      aria-busy={isLoading}
       title={voiceAvailable ? undefined : "Audio isn't available in this language on this device yet"}
       className={`${customClassName || `p-3 rounded-full ${isPlaying ? 'bg-rose-100 text-rose-600' : 'bg-blue-100 text-blue-600 hover:bg-blue-200'} transition-all shadow-md active:scale-90`}${voiceAvailable ? '' : ' opacity-30 grayscale cursor-not-allowed pointer-events-none'}`}
-      aria-label={!voiceAvailable ? "Audio unavailable" : isPlaying ? "Stop audio" : "Play sound"}
+      aria-label={!voiceAvailable ? "Audio unavailable" : isLoading ? "Loading audio" : isPlaying ? "Stop audio" : "Play sound"}
     >
-      {isPlaying ? <FaStop className="text-xl" /> : (icon || <FaVolumeUp className="text-xl" />)}
-      {label && <span>{isPlaying ? 'Stop' : label}</span>}
+      {isLoading ? <FaSpinner className="text-xl animate-spin" />
+        : isPlaying ? <FaStop className="text-xl" /> : (icon || <FaVolumeUp className="text-xl" />)}
+      {label && <span>{isLoading ? 'Loading…' : isPlaying ? 'Stop' : label}</span>}
     </button>
   );
 }

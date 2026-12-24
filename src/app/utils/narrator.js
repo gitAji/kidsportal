@@ -134,6 +134,15 @@ export function stopNarration() {
   session?.finish();
 }
 
+// A voice can take a few seconds to start, so the button that was tapped pulses
+// until it does (see [data-audio-loading] in globals.css). Nothing is marked
+// when the narration starts by itself.
+function markTapped() {
+  const button = window.event?.type === 'click' ? window.event.target?.closest?.('button') : null;
+  button?.setAttribute('data-audio-loading', '');
+  return () => button?.removeAttribute('data-audio-loading');
+}
+
 /**
  * Narrate `text`. Returns { stop() }, which only stops this narration (not a
  * newer one started by somebody else).
@@ -149,8 +158,11 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     setSpoken(index < 0 ? null : { text: clean, index });
     onWord?.(index, length);
   };
+  const settle = markTapped();
+  let started = false;
+  const begin = () => { started = true; settle(); onStart?.(); };
   const session = {
-    finish() { follow(-1, 0); onEnd?.(); },
+    finish() { settle(); follow(-1, 0); onEnd?.(); },
   };
   current = session;
   const done = () => {
@@ -183,7 +195,7 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
       utterance.lang = run.lang;
       if (run.voice) utterance.voice = run.voice;
       utterance.rate = 0.92;
-      if (i === 0) utterance.onstart = () => onStart?.();
+      if (i === 0) utterance.onstart = begin;
       if (i === runs.length - 1) utterance.onend = done;
       utterance.onerror = done;
       utterance.onboundary = (e) => {
@@ -192,6 +204,10 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
       return utterance;
     });
     session.utterances.forEach((utterance) => window.speechSynthesis.speak(utterance));
+    // Some devices drop speech without saying so: don't leave the button waiting.
+    setTimeout(() => {
+      if (!started && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) done();
+    }, 5000);
   };
 
   if (neuralState === false || clean.length > MAX_NEURAL_CHARS) {
@@ -200,7 +216,7 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     const audio = getPlayer();
     // Browsers and the CDN keep audio for a year: raise v when the sound changes.
     audio.src = `/api/tts?v=${TAMIL_SCRIPT.test(clean) ? 3 : 2}&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
-    audio.onplaying = () => onStart?.();
+    audio.onplaying = begin;
     audio.onended = done;
     audio.onerror = useDevice;
     // Audio files carry no word timings, so follow along proportionally.
