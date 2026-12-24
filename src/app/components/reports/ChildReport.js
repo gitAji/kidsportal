@@ -9,6 +9,7 @@ import {
   FaHistory, FaRedo, FaGraduationCap, FaChartPie, FaLayerGroup, FaFire,
   FaUndo, FaBullseye,
 } from "react-icons/fa";
+import { accuracyFor, percent } from "@/app/utils/childProgress";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 // Same friendly names used in the Learning Zone, kept in sync here so a
@@ -26,20 +27,6 @@ export function deriveGradeId(child) {
   if (!child?.grade) return child?.gradeId || null;
   const gradeNum = parseInt(String(child.grade).replace("Grade ", ""), 10);
   return !isNaN(gradeNum) ? `grade-${gradeNum}` : String(child.grade).toLowerCase().replace(" ", "-");
-}
-
-// Accuracy across a set of task-history entries, computed from each entry's
-// own per-question breakdown (entry.history[].isCorrect) — independent of
-// the XP `score` field, so it reflects "% answered correctly" cleanly.
-function accuracyFor(entries) {
-  let correct = 0, total = 0;
-  entries.forEach((e) => {
-    if (Array.isArray(e.history) && e.history.length > 0) {
-      correct += e.history.filter((h) => h.isCorrect).length;
-      total += e.history.length;
-    }
-  });
-  return total > 0 ? Math.round((correct / total) * 100) : null;
 }
 
 function formatDate(ts) {
@@ -129,7 +116,10 @@ export default function ChildReport({ child, stats, achievements, history, subje
 
       const totalLevels = levels.length;
       const completedLevels = levels.filter((l) => l.isCompleted).length;
-      const pct = totalLevels > 0 ? Math.round((completedLevels / totalLevels) * 100) : 0;
+      // By activities, so the bar moves before a whole level is finished.
+      const totalTasks = levels.reduce((n, l) => n + l.totalTasks, 0);
+      const completedTasks = levels.reduce((n, l) => n + l.completedCount, 0);
+      const pct = percent(completedTasks, totalTasks);
 
       const moduleMap = {};
       levels.forEach((l) => {
@@ -153,7 +143,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
       return {
         subjectId: subject.subjectId,
         subjectName: subject.subjectName || subjectDisplayName(subject.subjectId),
-        totalLevels, completedLevels, pct, levels, modules, accuracy, subjectXP,
+        totalLevels, completedLevels, totalTasks, completedTasks, pct, levels, modules, accuracy, subjectXP,
       };
     });
   }, [subjects, completedTaskIds, history]);
@@ -210,7 +200,10 @@ export default function ChildReport({ child, stats, achievements, history, subje
 
   const totalLevelsAll = subjectReports.reduce((n, s) => n + s.totalLevels, 0);
   const completedLevelsAll = subjectReports.reduce((n, s) => n + s.completedLevels, 0);
-  const overallPct = totalLevelsAll > 0 ? Math.round((completedLevelsAll / totalLevelsAll) * 100) : 0;
+  const overallPct = percent(
+    subjectReports.reduce((n, s) => n + s.completedTasks, 0),
+    subjectReports.reduce((n, s) => n + s.totalTasks, 0),
+  );
 
   return (
     <div>
