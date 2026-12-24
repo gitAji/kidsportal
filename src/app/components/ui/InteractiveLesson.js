@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
-import { getConceptEmoji } from '@/app/utils/conceptEmoji';
+import { lessonPicture } from '@/app/utils/lessonPicture';
 import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
 import { splitSentences, quickChecksFor, cleanLabel, isCode } from '@/app/utils/lessonText';
@@ -248,6 +248,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     const last = pos >= plan.length - 1;
     const tutorAllowed = !!childUser?.isAiTutorPackActive;
+    const picture = lessonPicture(step.sentence, content);
 
     return (
         <>
@@ -283,11 +284,17 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                         }}
                         className="touch-pan-y rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden"
                     >
-                        <div className={`bg-gradient-to-br ${theme.hero} py-6 sm:py-8 flex justify-center`}>
-                            <motion.span aria-hidden="true" animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }} className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center text-6xl sm:text-7xl">
-                                {getConceptEmoji(step.sentence, taskData?.taskId)}
-                            </motion.span>
-                        </div>
+                        {picture ? (
+                            <div className={`bg-gradient-to-br ${theme.hero} py-6 sm:py-8 flex justify-center`}>
+                                <span className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-xl flex items-center justify-center">
+                                    {/* eslint-disable-next-line @next/next/no-img-element -- small local SVG, nothing to optimise */}
+                                    <img src={`/images/lesson/${picture}.svg`} alt="" className="w-20 h-20 sm:w-24 sm:h-24" />
+                                </span>
+                            </div>
+                        ) : (
+                            // Nothing on this card to picture, so the words get the room.
+                            <div className={`bg-gradient-to-br ${theme.hero} h-3`} />
+                        )}
                         <div className="p-5 sm:p-8 text-center">
                             <p className={isCode(step.sentence)
                                 ? 'whitespace-pre-wrap break-words rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50'
