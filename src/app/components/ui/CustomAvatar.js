@@ -12,13 +12,13 @@ const avatarIcons = {
   default: <FaUserCircle />,
 };
 
-const CustomAvatar = ({ child, size }) => {
+const CustomAvatar = ({ child, size, className = 'bg-gray-200' }) => {
   if (child.photoURL) {
     return <Image src={child.photoURL} alt={child.name} width={64} height={64} className="rounded-full object-cover" />;
   }
 
   const Icon = avatarIcons[child.avatar] || avatarIcons.default;
-  return <div className={`w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center ${size}`}>{Icon}</div>;
+  return <div className={`w-16 h-16 rounded-full flex items-center justify-center ${className} ${size}`}>{Icon}</div>;
 };
 
 export default CustomAvatar;

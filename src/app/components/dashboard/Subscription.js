@@ -3,8 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '../../../firebase/config';
 import Link from 'next/link';
-import { FaCrown, FaCalendarAlt, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { FaCrown, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
+import { SHELL } from './LearnerCard';
 
 function formatDate(ts) {
   if (!ts) return "—";
@@ -44,21 +45,7 @@ const Subscription = () => {
     return () => unsubAuth();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="animate-pulse space-y-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-slate-100 rounded-xl" />
-          <div className="space-y-1.5 flex-grow">
-            <div className="h-3 bg-slate-100 rounded w-1/2" />
-            <div className="h-2 bg-slate-50 rounded w-1/3" />
-          </div>
-        </div>
-        <div className="h-8 bg-slate-50 rounded-xl" />
-        <div className="h-8 bg-slate-100 rounded-xl" />
-      </div>
-    );
-  }
+  if (loading) return <div className={`h-24 animate-pulse ${SHELL}`} />;
 
   const isPaid = ['premium_monthly', 'premium_yearly'].includes(sub?.plan);
   const isStripeSubscription = !!sub?.stripeSubscriptionId;
@@ -67,69 +54,29 @@ const Subscription = () => {
   const isExpired = sub?.status === 'expired';
   const days = daysLeft(sub?.currentPeriodEnd);
 
-  // Label logic
-  let statusLabel = sub?.status || '—';
-  if (isExpired) statusLabel = 'Expired';
-  else if (isActive) statusLabel = 'Active';
-
+  const endsSoon = isTrial && isActive && days !== null && days <= 7;
   return (
-    <div className="space-y-3">
-      {/* Plan row */}
-      <div className="flex items-center gap-3">
-        <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm flex-shrink-0 ${isPaid && isActive ? 'bg-blue-600 text-white shadow shadow-blue-200' : 'bg-slate-100 text-slate-400'
-          }`}>
-          <FaCrown />
-        </div>
-        <div className="flex-grow min-w-0">
-          <p className="text-base font-semibold text-slate-800 leading-tight">
-            {isPaid ? getPlanLabel(sub?.plan) : (isStripeSubscription ? 'Premium Trial' : 'Free Trial')}
-          </p>
-          <p className="text-xs text-slate-400 font-medium mt-1 flex items-center gap-1">
-            <FaCalendarAlt className="text-[10px]" />
-            {isActive
-              ? `${isPaid ? 'Renews' : 'Expires'} ${formatDate(sub?.currentPeriodEnd)}`
-              : `Expired ${formatDate(sub?.currentPeriodEnd)}`}
-          </p>
-        </div>
-
-        {/* Status pill */}
-        <span className={`text-[10px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full flex-shrink-0 ${isPaid && isActive ? 'bg-green-100 text-green-600' :
-          isActive ? 'bg-blue-100 text-blue-600' :
-            isExpired ? 'bg-red-100 text-red-500' :
-              'bg-slate-100 text-slate-400'
-          }`}>
-          {statusLabel}
-        </span>
-      </div>
-
-      {/* Said only in the last week, when there is something to do about it. */}
-      {isTrial && isActive && days !== null && days <= 7 && (
-        <p className="flex items-center gap-2.5 p-3 rounded-xl border bg-amber-50 border-amber-100 text-sm font-semibold text-amber-800">
-          <FaExclamationTriangle className="flex-shrink-0" />
-          Your free trial ends in {days} day{days !== 1 ? 's' : ''}.
+    <section aria-label="Subscription" className={`flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6 ${SHELL}`}>
+      <span aria-hidden className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-wp-sun/25 text-xl text-wp-amber">
+        {isExpired || endsSoon ? <FaExclamationTriangle /> : <FaCrown />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-learn text-lg font-extrabold leading-tight text-wp-ink">
+          {isPaid ? getPlanLabel(sub?.plan) : (isStripeSubscription ? 'Premium Trial' : 'Free Trial')}
         </p>
-      )}
-
-      {isExpired && (
-        <div className="flex items-center gap-2 p-2.5 bg-red-50 border border-red-100 rounded-xl text-[10px] font-bold text-red-500">
-          <FaExclamationTriangle className="flex-shrink-0 text-[9px]" />
-          Plan expired
-        </div>
-      )}
-
-      {/* CTA → Billing page */}
-      <Link
-        href="/billing"
-        className={
-          isPaid
-            ? "w-full py-2.5 flex items-center justify-center gap-2 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-colors"
-            : "w-full py-3 flex items-center justify-center gap-2 text-sm font-semibold rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-        }
-      >
-        {isExpired ? 'Renew Now' : isPaid ? 'Manage Billing' : 'Upgrade to Premium'}
-        <FaArrowRight className="text-[10px]" />
+        <p className={`text-sm font-semibold ${isExpired || endsSoon ? 'text-wp-red' : 'text-slate-600'}`}>
+          {endsSoon
+            ? `Your free trial ends in ${days} day${days !== 1 ? 's' : ''}.`
+            : isActive
+              ? `${isPaid ? 'Renews' : 'Ends'} ${formatDate(sub?.currentPeriodEnd)}`
+              : `Expired ${formatDate(sub?.currentPeriodEnd)}`}
+        </p>
+      </div>
+      <Link href="/billing" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-wp-ink/15 px-6 text-sm font-extrabold !text-wp-ink transition-colors hover:border-wp-blue">
+        {isExpired ? 'Renew now' : isPaid ? 'Manage billing' : 'Upgrade to Premium'}
+        <FaArrowRight aria-hidden className="text-xs" />
       </Link>
-    </div>
+    </section>
   );
 };
 
