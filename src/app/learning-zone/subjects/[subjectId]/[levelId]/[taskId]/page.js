@@ -67,6 +67,7 @@ export default function TaskContentPage() {
   const [score, setScore] = useState(0);
   const [correctAnswersCount, setCorrectAnswersCount] = useState(0);
   const [wrongAnswersCount, setWrongAnswersCount] = useState(0);
+  const [run, setRun] = useState(0);
   const [showReviewOption, setShowReviewOption] = useState(false);
   const [attemptCount, setAttemptCount] = useState(0);
   const [attemptNumber, setAttemptNumber] = useState(1);
@@ -348,12 +349,14 @@ export default function TaskContentPage() {
       const pointsToAdd = currentQuestion.points || 10;
       setScore(s => s + pointsToAdd);
       setCorrectAnswersCount(c => c + 1);
+      setRun(n => n + 1);
       setShowReviewOption(false);
       playSfx('correct');
       confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
     } else {
       setFeedbackMessage({ type: 'wrong', message });
       setWrongAnswersCount(c => c + 1);
+      setRun(0);
       setShowReviewOption(canRetry);
       playSfx('incorrect');
     }
@@ -484,7 +487,7 @@ export default function TaskContentPage() {
     }
   };
 
-  const handleSkip = () => { setWrongAnswersCount(c => c + 1); handleNextQuestion(); };
+  const handleSkip = () => { setWrongAnswersCount(c => c + 1); setRun(0); handleNextQuestion(); };
   const handleReview = () => { setTryRound(n => n + 1); setUserAnswer(''); setFeedbackMessage(null); setShowReviewOption(false); setRetriedThisTask(true); setTimerActive(!!taskData.timeLimit); setClickedCountingItems([]); };
   const formatTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
@@ -499,6 +502,7 @@ export default function TaskContentPage() {
     setScore(0);
     setCorrectAnswersCount(0);
     setWrongAnswersCount(0);
+    setRun(0);
     setShowReviewOption(false);
     setAttemptCount(0);
     setQuizCompleted(false);
@@ -779,6 +783,7 @@ export default function TaskContentPage() {
         type={feedbackMessage.type}
         title={correct ? t('correctText') : t('incorrectText')}
         message={feedbackMessage.message}
+        run={run}
         answerLabel={t('correctAnswer')}
         answer={!correct && !showReviewOption ? answerLabelFor(currentQuestion.correctAnswer) : null}
       >

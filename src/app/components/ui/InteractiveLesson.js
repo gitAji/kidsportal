@@ -29,6 +29,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const { t } = useLanguage();
     const [pos, setPos] = useState(-1); // -1 is the start screen
     const [stars, setStars] = useState(0);
+    const [run, setRun] = useState(0); // right answers in a row
     const read = useAutoRead(childUser);
     const [tried, setTried] = useState([]);
     const [solved, setSolved] = useState(false);
@@ -128,10 +129,12 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const choose = (option) => {
         if (solved) return;
         if (option === step.check.answer) {
+            setRun(n => n + 1);
             setSolved(true);
             if (tried.length === 0) setStars(s => s + 1);
             playSfx('correct');
         } else {
+            setRun(0);
             setTried(list => [...list, option]);
             playSfx('incorrect');
         }
@@ -202,13 +205,13 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 {...shell}
                 footerTone={solved ? 'bg-emerald-50' : 'bg-white'}
                 footer={solved ? (
-                    <Feedback type="correct" title={t('correctText')} message={tried.length ? 'You got there!' : 'First try — brilliant!'}>
+                    <Feedback type="correct" run={run} title={t('correctText')} message={tried.length ? 'You got there!' : 'First try — brilliant!'}>
                         <PlayButton data-guide={`check-${pos}`} onClick={next}>{last ? t('finish') : t('next')}</PlayButton>
                     </Feedback>
                 ) : (
                     <div className="flex justify-between">
                         <PlayButton tone="plain" onClick={back}><FaArrowLeft /> Back</PlayButton>
-                        <PlayButton tone="plain" onClick={next}>{t('skip')}</PlayButton>
+                        <PlayButton tone="plain" onClick={() => { setRun(0); next(); }}>{t('skip')}</PlayButton>
                     </div>
                 )}
             >
