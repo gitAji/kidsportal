@@ -11,6 +11,7 @@ import SkeletonLoader from "../components/ui/SkeletonLoader";
 import HomePageClient from "../components/HomePageClient";
 const CurriculumShowcase = lazy(() => import("../components/ui/CurriculumShowcase"));
 import db from '../data/db.json'; // Import from src/app/data/db.json
+import { catalogue } from '../utils/catalogue';
 import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
@@ -115,7 +116,8 @@ function FeatureTile({ feature }) {
 }
 
 export default async function HomePage() {
-  const grades = db.grades;
+  // Names and counts only: the lessons would make this page several megabytes.
+  const grades = catalogue(db.grades);
 
   // Derive headline stats from the real curriculum data instead of hand-maintained
   // numbers, so they can't silently go stale as grades/subjects are added.

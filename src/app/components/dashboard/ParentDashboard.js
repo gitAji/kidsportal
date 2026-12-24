@@ -133,7 +133,7 @@ const ParentDashboard = () => {
             </div>
             <h3 className="text-lg font-black text-slate-800 mb-2">{tr("Learner limit reached")}</h3>
             <p className="text-sm text-slate-500 font-medium mb-6 leading-relaxed">
-              {tr("Your current plan allows up to")}{' '}{childLimit}{' '}{tr("child profile")}{childLimit !== 1 ? 's' : ''}{tr(", and you've used all")}{' '}{childCount}{tr(". Upgrade to add more learners to your family.")}
+              {tr(childLimit === 1 ? "Your current plan allows up to {limit} child profile, and you've used all {count}. Upgrade to add more learners to your family." : "Your current plan allows up to {limit} child profiles, and you've used all {count}. Upgrade to add more learners to your family.", { limit: childLimit, count: childCount })}
             </p>
             <Link
               href="/pricing"

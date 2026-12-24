@@ -49,7 +49,7 @@ export function useLearnerData(parentUid, childId) {
           ? achievements
           : loadUnlockedAchievements(childId).map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter(Boolean),
         history,
-        subjects: gradeId ? getSubjectsByGrade(gradeId, learningSubjects) : [],
+        subjects: gradeId ? await getSubjectsByGrade(gradeId, learningSubjects) : [],
       });
     } catch (e) {
       console.error('Failed to load learner data:', e);

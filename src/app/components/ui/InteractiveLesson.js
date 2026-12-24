@@ -5,7 +5,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
-import { useLanguage } from '@/app/providers/LanguageProvider';
+import { useSubjectWords } from '@/app/utils/subjectWords';
 import AudioPlayer from './AudioPlayer';
 import { lessonPicture } from '@/app/utils/lessonPicture';
 import { trackEvent } from '@/app/utils/trackEvent';
@@ -26,7 +26,6 @@ const SWIPE_THRESHOLD = 80;
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
 
 export default function InteractiveLesson({ taskData, childUser, onComplete, onClose }) {
-    const { t } = useLanguage();
     const [pos, setPos] = useState(-1); // -1 is the start screen
     const [stars, setStars] = useState(0);
     const [run, setRun] = useState(0); // right answers in a row
@@ -46,10 +45,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const childId = childUser?.uid || childUser?.id;
     const gradeNum = parseInt(String(childUser?.gradeId || taskData?.gradeId || '').replace(/\D/g, ''), 10);
     const isYoung = gradeNum <= 3;
+    const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childId);
+    const { t, say } = useSubjectWords(isTamil, wantsEnglish);
     const professor = getProfessor(childUser, t);
     const conceptVisual = getConceptVisual(taskData?.taskId);
 
-    const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childId);
     // A lesson that carries its own English shows it as written; others are translated.
     const ownEnglish = taskData?.en?.content;
     const translation = useTranslation(isTamil && wantsEnglish && !ownEnglish && taskData?.content ? { text: taskData.content } : null);
@@ -156,20 +156,20 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     if (pos < 0) {
         const journey = [
-            { icon: FaHeadphones, label: 'Listen & learn' },
-            ...(conceptVisual ? [{ icon: FaGamepad, label: 'Play' }] : []),
-            ...(checks.length ? [{ icon: FaCheckDouble, label: 'Quick check' }] : []),
+            { icon: FaHeadphones, label: say('Listen & learn') },
+            ...(conceptVisual ? [{ icon: FaGamepad, label: say('Play') }] : []),
+            ...(checks.length ? [{ icon: FaCheckDouble, label: say('Quick check') }] : []),
         ];
         return (
             <LearnShell {...shell} footer={
                 <PlayButton data-guide="lesson-start" tone={theme.solid} className="w-full" onClick={() => { if (!plan.length) return finish(); unlockAudio(); setPos(0); }}>
                     {/* A video-only lesson has no cards, so this button completes it. */}
-                    <FaPlay /> {plan.length ? 'Start lesson' : 'I have finished'}
+                    <FaPlay /> {say(plan.length ? 'Start lesson' : 'I have finished')}
                 </PlayButton>
             }>
                 <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-10 shadow-xl`}>
                     <theme.icon className="mx-auto text-5xl mb-3 opacity-90" />
-                    <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · Lesson</p>
+                    <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · {say('Lesson')}</p>
                     <h1 className="text-3xl sm:text-4xl font-black mt-1 leading-tight">{title}</h1>
                 </motion.div>
                 <ol className="grid gap-3 mt-4" style={{ gridTemplateColumns: `repeat(${journey.length}, minmax(0, 1fr))` }}>
@@ -181,15 +181,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     ))}
                 </ol>
                 {taskData.videoUrl && <iframe src={taskData.videoUrl} title="Lesson video" className="mt-4 w-full aspect-video rounded-2xl" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
-                <div className="mt-5"><Mascot professor={professor}>Hi! I&apos;m {professor.name}. Let&apos;s learn together!</Mascot></div>
+                <div className="mt-5"><Mascot professor={professor}>{say("Hi! I'm {name}. Let's learn together!", { name: professor.name })}</Mascot></div>
             </LearnShell>
         );
     }
 
     if (step?.kind === 'visual') {
         return (
-            <LearnShell {...shell} footer={<PlayButton tone="plain" onClick={back}><FaArrowLeft /> Back</PlayButton>}>
-                {!conceptVisual.compact && <p className={`font-black uppercase tracking-widest text-xs mb-3 text-center ${theme.text}`}>Play and explore</p>}
+            <LearnShell {...shell} footer={<PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>}>
+                {!conceptVisual.compact && <p className={`font-black uppercase tracking-widest text-xs mb-3 text-center ${theme.text}`}>{say('Play and explore')}</p>}
                 <div className="rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden">
                     <conceptVisual.Component {...conceptVisual.props} english={isTamil && wantsEnglish} onComplete={next} />
                 </div>
@@ -205,18 +205,18 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 {...shell}
                 footerTone={solved ? 'bg-emerald-50' : 'bg-white'}
                 footer={solved ? (
-                    <Feedback type="correct" run={run} title={t('correctText')} message={tried.length ? 'You got there!' : 'First try — brilliant!'}>
+                    <Feedback type="correct" run={run} title={t('correctText')} message={say(tried.length ? 'You got there!' : 'First try — brilliant!')} inARow={t('in_a_row')}>
                         <PlayButton data-guide={`check-${pos}`} onClick={next}>{last ? t('finish') : t('next')}</PlayButton>
                     </Feedback>
                 ) : (
                     <div className="flex justify-between">
-                        <PlayButton tone="plain" onClick={back}><FaArrowLeft /> Back</PlayButton>
+                        <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
                         <PlayButton tone="plain" onClick={() => { setRun(0); next(); }}>{t('skip')}</PlayButton>
                     </div>
                 )}
             >
                 <motion.div key={pos} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
-                    <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>Quick check · fill the gap</p>
+                    <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>{say('Quick check · fill the gap')}</p>
                     <div className="flex items-start gap-3 mb-5">
                         <AudioPlayer
                             text={solved ? check.sentence : check.prompt.replace('_____', lang === 'ta-IN' ? '…' : 'blank')}
@@ -241,7 +241,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             </ChoiceTile>
                         ))}
                     </div>
-                    {tried.length > 0 && !solved && <p role="status" className="mt-4 text-center font-black text-rose-600">Not that one — try again!</p>}
+                    {tried.length > 0 && !solved && <p role="status" className="mt-4 text-center font-black text-rose-600">{say('Not that one — try again!')}</p>}
                 </motion.div>
             </LearnShell>
         );
@@ -259,7 +259,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 {...shell}
                 footer={
                     <div className="flex gap-3">
-                        <PlayButton tone="plain" onClick={back} aria-label="Back"><FaArrowLeft /> <span className="hidden sm:inline">Back</span></PlayButton>
+                        <PlayButton tone="plain" onClick={back} aria-label="Back"><FaArrowLeft /> <span className="hidden sm:inline">{say('Back')}</span></PlayButton>
                         <PlayButton data-guide={`card-${pos}`} data-guide-delay="2500" tone={last ? 'success' : theme.solid} onClick={next} className="flex-1">
                             {last ? t('finish') : t('next')} <FaArrowRight />
                         </PlayButton>
@@ -298,7 +298,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             <AudioPlayer
                                 text={step.sentence}
                                 lang={lang}
-                                label="Listen"
+                                label={say('Listen')}
+                                loadingLabel={say('Loading…')}
+                                stopLabel={say('Stop')}
                                 autoPlay={read.auto}
                                 onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: step.i + 1 })}
                                 customClassName={`inline-flex items-center gap-2 min-h-12 px-6 rounded-full bg-white ${theme.text} border-2 ${theme.border} border-b-[5px] font-black text-lg active:translate-y-[3px] active:border-b-2`}
@@ -318,10 +320,10 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     <Mascot professor={professor} size="w-12 h-12" />
                     {childUser && (tutorAllowed ? (
                         <button type="button" onClick={() => setShowTutor(true)} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-violet-600 text-white font-black text-sm border-b-4 border-violet-800 active:translate-y-0.5 active:border-b-2">
-                            <FaRobot /> Ask the tutor
+                            <FaRobot /> {say('Ask the tutor')}
                         </button>
                     ) : (
-                        <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-slate-400"><FaLock /> AI Teacher: Off</span>
+                        <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-slate-400"><FaLock /> {say('AI Teacher: Off')}</span>
                     ))}
                 </div>
             </LearnShell>

@@ -132,7 +132,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                           <div className="min-w-0">
                             <p className="font-bold text-slate-700 text-sm truncate">{level.levelName}</p>
                             <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tight">
-                              {level.tasks?.length || 0}{' '}{tr("Tasks")}{!isLocked ? tr(" · Free Preview") : ""}
+                              {level.taskCount || 0}{' '}{tr("Tasks")}{!isLocked ? tr(" · Free Preview") : ""}
                             </p>
                           </div>
                         </div>

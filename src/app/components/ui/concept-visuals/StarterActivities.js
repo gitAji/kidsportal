@@ -1,11 +1,15 @@
 "use client";
 // First activities for pre-school and Grade 1: trace dotted letters and numbers,
-// then match pictures to words. Steps are { trace: ['A', 'B'] } or
-// { match: [{ picture: '🐱', word: 'cat' }] }.
+// match pictures to words, find a named thing, or sort things into baskets.
+// Steps are { trace: ['A', 'B'] }, { match: [{ picture: '🐱', word: 'cat' }] },
+// { find: [{ ask, answer, things: [{ picture, word }] }] } or
+// { sort: { ask, bins: [{ picture, word }], things: [{ picture, word, bin }] } }.
+// A picture is an emoji or the path of an image.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheck, FaHandPointUp, FaVolumeUp } from 'react-icons/fa';
 import { narrate } from '@/app/utils/narrator';
+import { autoReadNow } from '@/app/utils/autoRead';
 import { playSfx } from '@/app/utils/sfx';
 import { shuffled } from '@/app/utils/lessonText';
 import { dotsFor } from '@/app/utils/letterDots';
@@ -13,13 +17,13 @@ import { dotsFor } from '@/app/utils/letterDots';
 const WORDS = {
   en: {
     letter: 'Trace the letter', number: 'Trace the number', how: 'Follow the dots with your finger.',
-    match: 'Tap a picture, then tap its word.', good: 'Well done!', stay: 'Try again. Stay on the dots.',
-    next: 'Next', clear: 'Clear', skip: 'Skip',
+    match: 'Tap a picture, then tap its word.', not: 'That is', good: 'Well done!', stay: 'Try again. Stay on the dots.',
+    next: 'Next', clear: 'Clear', skip: 'Skip', again: 'Try again.',
   },
   ta: {
     letter: 'எழுத்தை வரையுங்கள்', number: 'எண்ணை வரையுங்கள்', how: 'விரலால் புள்ளிகள் மேல் வரையுங்கள்.',
-    match: 'படத்தைத் தொட்டு, அதன் சொல்லைத் தொடுங்கள்.', good: 'மிகவும் நன்று!', stay: 'மீண்டும் செய்யுங்கள். புள்ளிகள் மேலேயே வரையுங்கள்.',
-    next: 'அடுத்தது', clear: 'அழி', skip: 'தவிர்',
+    match: 'படத்தைத் தொட்டு, அதன் சொல்லைத் தொடுங்கள்.', not: 'அது', good: 'மிகவும் நன்று!', stay: 'மீண்டும் செய்யுங்கள். புள்ளிகள் மேலேயே வரையுங்கள்.',
+    next: 'அடுத்தது', clear: 'அழி', skip: 'தவிர்', again: 'மீண்டும் செய்யுங்கள்.',
   },
 };
 
@@ -41,6 +45,137 @@ function Heading({ text, how, lang, count }) {
   );
 }
 
+function Picture({ src, className = 'w-12 h-12 sm:w-16 sm:h-16' }) {
+  if (!src.startsWith('/')) return <span aria-hidden="true">{src}</span>;
+  // eslint-disable-next-line @next/next/no-img-element -- small local SVG, nothing to optimise
+  return <img src={src} alt="" draggable="false" className={`mx-auto object-contain pointer-events-none ${className}`} />;
+}
+
+// Read out on arrival, for children who can't read it yet, unless reading aloud
+// is switched off.
+function useSpoken(text, lang) {
+  useEffect(() => { if (autoReadNow()) narrate({ text, lang }); }, [text, lang]);
+}
+
+function Done({ say, onNext }) {
+  return (
+    <>
+      <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><FaCheck /> {say.good}</span>
+      <button type="button" data-guide="matched" onClick={onNext} className={BIG}>{say.next}</button>
+    </>
+  );
+}
+
+function Find({ ask, answer, things, say, lang, count, onNext, onSkip }) {
+  const order = useMemo(() => shuffled(things), [things]);
+  const [wrong, setWrong] = useState(null);
+  const [done, setDone] = useState(false);
+  useSpoken(ask, lang);
+
+  const tap = (thing) => {
+    if (done) return;
+    if (thing.word === answer) {
+      setDone(true);
+      setWrong(null);
+      playSfx('correct');
+      narrate({ text: thing.word, lang });
+    } else {
+      setWrong(thing.word);
+      playSfx('incorrect');
+      narrate({ text: `${say.not} ${thing.word}. ${ask}`, lang });
+    }
+  };
+
+  return (
+    <div>
+      <Heading text={ask} lang={lang} count={count} />
+      <div className="grid grid-cols-2 gap-3">
+        {order.map(thing => (
+          <motion.button
+            key={thing.word}
+            type="button"
+            data-word={thing.word}
+            // In a child's first lessons the hand helps, after they have had a look.
+            data-guide={!done && thing.word === answer ? `find-${thing.word}` : undefined}
+            data-guide-delay="3000"
+            aria-label={`Picture: ${thing.word}`}
+            disabled={done}
+            onClick={() => tap(thing)}
+            animate={wrong === thing.word ? { x: [0, -8, 8, -5, 5, 0] } : done && thing.word === answer ? { scale: [1, 1.08, 1] } : { x: 0 }}
+            className={`h-28 sm:h-36 rounded-3xl border-2 border-b-[6px] text-5xl sm:text-6xl ${done && thing.word === answer ? 'bg-emerald-50 border-emerald-500' : wrong === thing.word ? 'bg-rose-50 border-rose-400' : done ? 'bg-white border-slate-200 opacity-50' : 'bg-white border-slate-200'}`}
+          >
+            <Picture src={thing.picture} className="w-16 h-16 sm:w-24 sm:h-24" />
+          </motion.button>
+        ))}
+      </div>
+      {wrong && <p className="mt-3 text-center font-black text-rose-700">{say.not} {wrong}.</p>}
+      <div className="mt-3 flex items-center justify-center gap-3 min-h-[3.25rem]" role="status">
+        {done ? <Done say={say} onNext={onNext} /> : <button type="button" onClick={onSkip} className={SMALL}>{say.skip}</button>}
+      </div>
+    </div>
+  );
+}
+
+// One thing at a time, so a small child has a single decision to make.
+function Sort({ ask, bins, things, say, lang, count, onNext, onSkip }) {
+  const order = useMemo(() => shuffled(things), [things]);
+  const [placed, setPlaced] = useState(0);
+  const [wrong, setWrong] = useState(null);
+  const thing = order[placed];
+  useSpoken(ask, lang);
+
+  const choose = (bin) => {
+    if (!thing) return;
+    narrate({ text: bin === thing.bin ? `${thing.word}. ${bins[bin].word}` : `${say.again} ${thing.word}. ${ask}`, lang });
+    if (bin === thing.bin) {
+      setWrong(null);
+      setPlaced(n => n + 1);
+      playSfx('correct');
+    } else {
+      setWrong(bin);
+      playSfx('incorrect');
+    }
+  };
+
+  return (
+    <div>
+      <Heading text={ask} lang={lang} count={count} />
+      <div className="flex justify-center min-h-28">
+        {thing && (
+          <motion.div key={thing.word} data-testid="sort-thing" data-bin={thing.bin} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-36 rounded-3xl border-2 border-dashed border-sky-400 bg-sky-50 p-2 text-center text-5xl">
+            <Picture src={thing.picture} className="w-16 h-16" />
+            <p className="text-lg font-black text-slate-800 leading-tight">{thing.word}</p>
+          </motion.div>
+        )}
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {bins.map((bin, i) => (
+          <motion.button
+            key={bin.word}
+            type="button"
+            data-bin={i}
+            data-guide={placed === 0 && thing?.bin === i ? `sort-bin-${thing.word}` : undefined}
+            data-guide-delay="3000"
+            disabled={!thing}
+            onClick={() => choose(i)}
+            animate={wrong === i ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
+            className={`min-h-28 rounded-3xl border-2 border-b-[6px] p-2 text-4xl ${wrong === i ? 'bg-rose-50 border-rose-400' : 'bg-white border-slate-200'}`}
+          >
+            <Picture src={bin.picture} className="w-12 h-12" />
+            <span className="block text-base font-black text-slate-800 leading-tight">{bin.word}</span>
+            <span className="mt-1 flex flex-wrap justify-center gap-1 text-lg">
+              {order.slice(0, placed).filter(t => t.bin === i).map(t => <Picture key={t.word} src={t.picture} className="w-6 h-6" />)}
+            </span>
+          </motion.button>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center justify-center gap-3 min-h-[3.25rem]" role="status">
+        {!thing ? <Done say={say} onNext={onNext} /> : <button type="button" onClick={onSkip} className={SMALL}>{say.skip}</button>}
+      </div>
+    </div>
+  );
+}
+
 function Trace({ letter, say, lang, count, onNext, onSkip }) {
   const [{ strokes, written }, setDots] = useState({ strokes: [], written: false });
   const [ink, setInk] = useState([]);
@@ -51,6 +186,9 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
   const drawing = useRef(false);
   const last = useRef(null);
   const tally = useRef({ hit: new Set(), on: 0, off: 0 });
+
+  const title = `${/^\d$/.test(letter) ? say.number : say.letter} ${letter}`;
+  useSpoken(`${title}. ${say.how}`, lang);
 
   useEffect(() => {
     let live = true;
@@ -118,7 +256,6 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
   // order of writing isn't known, just points at the letter.
   const waiting = !ink.length && !done && strokes.length > 0;
   const demo = waiting && written && strokes[0];
-  const title = `${/^\d$/.test(letter) ? say.number : say.letter} ${letter}`;
 
   return (
     <div className="flex flex-col items-center">
@@ -196,6 +333,7 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
   const [matched, setMatched] = useState([]);
   const [wrong, setWrong] = useState(null);
   const done = matched.length === pairs.length;
+  useSpoken(say.match, lang);
 
   const tap = (side, pair) => {
     if (matched.includes(pair.word)) return;
@@ -237,7 +375,7 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
         animate={isWrong ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
         className={`relative h-[4.75rem] rounded-2xl border-2 border-b-[5px] px-2 font-black break-words leading-tight ${side === 'word' ? 'text-xl sm:text-2xl' : [...pair.picture].length > 2 ? 'text-2xl sm:text-4xl' : 'text-4xl sm:text-5xl'} ${isDone ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : isPicked ? 'bg-sky-100 border-sky-600 text-sky-900' : isWrong ? 'bg-rose-50 border-rose-500 text-rose-800' : 'bg-white border-slate-200 text-slate-800'}`}
       >
-        {side === 'picture' ? pair.picture : pair.word}
+        {side === 'picture' ? <Picture src={pair.picture} className="w-12 h-12" /> : pair.word}
         {isDone && <FaCheck aria-hidden="true" className="absolute top-1.5 right-1.5 text-sm text-emerald-600" />}
       </motion.button>
     );
@@ -265,10 +403,12 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
 }
 
 export default function StarterActivities({ steps, lang = 'en-GB', english = false, onComplete }) {
-  // One screen per letter, then one per set of pictures.
-  const screens = useMemo(() => steps.flatMap(step => (
-    step.trace ? step.trace.map(letter => ({ letter })) : [{ pairs: step.match }]
-  )), [steps]);
+  // One screen per letter and per thing to find, one per set of pairs or baskets.
+  const screens = useMemo(() => steps.flatMap(step => {
+    if (step.trace) return step.trace.map(letter => ({ letter }));
+    if (step.find) return step.find.map(find => ({ find }));
+    return [step.sort ? { sort: step.sort } : { pairs: step.match }];
+  }), [steps]);
   const [at, setAt] = useState(0);
   const screen = screens[at];
   const tamil = lang.startsWith('ta');
@@ -279,9 +419,10 @@ export default function StarterActivities({ steps, lang = 'en-GB', english = fal
 
   return (
     <div className="p-3 sm:p-6">
-      {screen.letter
-        ? <Trace key={at} count={count} letter={screen.letter} say={say} lang={screen.letter.charCodeAt(0) > 127 ? 'ta-IN' : voice} onNext={next} onSkip={next} />
-        : <Match key={at} count={count} pairs={screen.pairs} say={say} lang={voice === 'ta-IN' || tamil ? 'ta-IN' : 'en-GB'} onNext={next} onSkip={next} />}
+      {screen.letter && <Trace key={at} count={count} letter={screen.letter} say={say} lang={screen.letter.charCodeAt(0) > 127 ? 'ta-IN' : voice} onNext={next} onSkip={next} />}
+      {screen.find && <Find key={at} count={count} {...screen.find} say={say} lang={tamil ? 'ta-IN' : 'en-GB'} onNext={next} onSkip={next} />}
+      {screen.sort && <Sort key={at} count={count} {...screen.sort} say={say} lang={tamil ? 'ta-IN' : 'en-GB'} onNext={next} onSkip={next} />}
+      {screen.pairs && <Match key={at} count={count} pairs={screen.pairs} say={say} lang={tamil ? 'ta-IN' : 'en-GB'} onNext={next} onSkip={next} />}
     </div>
   );
 }

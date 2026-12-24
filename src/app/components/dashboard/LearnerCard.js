@@ -4,7 +4,7 @@ import { FaChartBar, FaCog, FaPlay, FaUserCircle } from 'react-icons/fa';
 import CustomAvatar from '../ui/CustomAvatar';
 import ChildPassword from './ChildPassword';
 import { activities, weekActivity } from '@/app/utils/weekActivity';
-import { useT, translate, dateLocale, gradeLabel, useLocale } from '@/app/i18n';
+import { useT, translate, dateLocale, gradeLabel, useLocale, weekdayLetters } from '@/app/i18n';
 
 // One colour per child, so siblings are told apart at a glance.
 const TONES = [
@@ -58,7 +58,7 @@ const LearnerCard = ({ child, index = 0, onStart, onManage, notice }) => {
             <p className="text-sm text-slate-500">{week.count ? activities(week.count) : tr("Nothing yet")}</p>
           </div>
           <div role="img" aria-label={tr('Active on {count} of 7 days this week', { count: week.days.filter(Boolean).length })} className="grid grid-cols-7 gap-1.5">
-            {(locale === 'nb' ? 'MTOTFLS' : 'MTWTFSS').split('').map((letter, day) => (
+            {weekdayLetters(locale).map((letter, day) => (
               <span key={day} className="flex flex-col items-center gap-1.5">
                 <span className={`h-1.5 w-full rounded-full ${week.days[day] ? tone.day : 'bg-slate-100'}`} />
                 <span className={`text-xs ${day === week.today ? 'font-bold text-slate-900' : 'text-slate-400'}`}>{letter}</span>

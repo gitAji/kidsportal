@@ -355,7 +355,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
         <SectionCard
           icon={<FaMedal className="text-amber-500" />}
           title={tr("Exam Results")}
-          right={<span className="text-xs font-bold text-slate-400">{examEntries.length}{' '}{tr("attempt")}{examEntries.length === 1 ? "" : "s"}{' '}{tr("across")}{' '}{examsByLevel.length}{' '}{tr("exam")}{examsByLevel.length === 1 ? "" : "s"}</span>}
+          right={<span className="text-xs font-bold text-slate-400">{tr("{attempts} across {exams}", { attempts: tr(examEntries.length === 1 ? "{count} attempt" : "{count} attempts", { count: examEntries.length }), exams: tr(examsByLevel.length === 1 ? "{count} exam" : "{count} exams", { count: examsByLevel.length }) })}</span>}
         >
           {examsByLevel.length === 0 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">{tr("No exams taken yet.")}</p>
@@ -372,7 +372,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
                           {lookup.levelName || group.levelId} <span className="text-slate-400 font-medium">· {tr(lookup.subjectName || subjectDisplayName(group.subjectId))}</span>
                         </p>
                         <p className="text-xs font-bold text-slate-400 mt-0.5">
-                          {group.attemptCount}{' '}{tr("attempt")}{group.attemptCount === 1 ? "" : "s"}{' '}{tr("• Best score:")}{' '}{group.bestPct}%
+                          {tr(group.attemptCount === 1 ? "{count} attempt" : "{count} attempts", { count: group.attemptCount })}{' '}{tr("• Best score:")}{' '}{group.bestPct}%
                         </p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
@@ -430,7 +430,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
         </SectionCard>
 
         {/* ── Full Detailed Activity Log ── */}
-        <SectionCard icon={<FaHistory className="text-blue-500" />} title={tr("Full Detailed Activity Log")} right={<span className="text-xs font-bold text-slate-400">{history.length}{' '}{tr("attempt")}{history.length === 1 ? "" : "s"}</span>}>
+        <SectionCard icon={<FaHistory className="text-blue-500" />} title={tr("Full Detailed Activity Log")} right={<span className="text-xs font-bold text-slate-400">{tr(history.length === 1 ? "{count} attempt" : "{count} attempts", { count: history.length })}</span>}>
           {history.length === 0 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">{tr("No activity recorded yet.")}</p>
           ) : (

@@ -246,7 +246,7 @@ export default function BillingPage() {
                         {!granted && isTrial && isActive && days !== null && days <= 10 && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-amber-50 border border-amber-100 rounded-xl text-xs font-bold text-amber-600">
                                 <FaExclamationTriangle className="flex-shrink-0" />
-                                {tr("Your free trial expires in")}{' '}{days}{' '}{tr("day")}{days !== 1 ? "s" : ""}.
+                                {tr(days === 1 ? "Your free trial expires in {days} day." : "Your free trial expires in {days} days.", { days })}
                             </div>
                         )}
 

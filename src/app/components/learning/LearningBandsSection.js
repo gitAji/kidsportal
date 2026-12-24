@@ -37,7 +37,7 @@ const bands = [
     title: msg("Pathfinders"),
     meta: msg("Ages 14-17 · 20-30 min lessons"),
     icon: FaGraduationCap,
-    text: msg("Analysis and exam readiness (IGCSE / O-Level standard)"),
+    text: msg("Analysis and exam readiness (senior exam standard)"),
     quote: msg("“I can write a well-argued essay under time limits.”"),
   },
 ];
