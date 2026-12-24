@@ -10,6 +10,7 @@ import { motion } from 'framer-motion';
 import { FaClock, FaTimes, FaPlus, FaLock } from 'react-icons/fa';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
+import { postJson } from '@/app/utils/apiClient';
 
 // Shown on a child's card when they've hit their screen-time limit and
 // asked for more. A quick preset grant (or dismiss) is one click away —
@@ -64,6 +65,13 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
   );
 }
 
+// Profiles made before passwords moved to the server may still carry one. It is
+// never kept in the browser's state or storage.
+function profile(snap, parentUid) {
+  const { password: _password, ...data } = snap.data();
+  return { id: snap.id, ...data, parentUid };
+}
+
 const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
   const [children, setChildren] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -85,11 +93,13 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
 
         const querySnapshot = await getDocs(q);
 
-        const childrenData = querySnapshot.docs.map(childDoc => ({
-          id: childDoc.id,
-          ...childDoc.data(),
-          parentUid: parentUid,
-        }));
+        const childrenData = querySnapshot.docs.map(childDoc => profile(childDoc, parentUid));
+
+        // Have the server move any such password out of the profile.
+        if (querySnapshot.docs.some(childDoc => childDoc.data().password !== undefined)) {
+          postJson('/api/child-password', { action: 'secure' })
+            .catch((err) => console.error('Could not secure the passwords:', err));
+        }
 
         setChildren(childrenData);
 
@@ -136,7 +146,7 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
       onSnapshot(doc(db, 'users', parentUid, 'children', child.id), (snap) => {
         if (!snap.exists()) return;
         setChildren((prev) => prev.map((c) => (
-          c.id === child.id ? { id: child.id, ...snap.data(), parentUid } : c
+          c.id === child.id ? profile(snap, parentUid) : c
         )));
       })
     );

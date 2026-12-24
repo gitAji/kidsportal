@@ -4,6 +4,7 @@ import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
 import { getAccountStatus } from '@/lib/accountStatus';
 import { notConfigured } from '@/lib/notConfigured';
+import { passwordRecord, secretRef } from '@/lib/childPassword';
 
 // Child profiles are created here, never by the browser. Firestore rules treat
 // "this id is in your children list" as proof of ownership, which only holds if
@@ -35,7 +36,6 @@ export async function POST(request) {
             gender: ['girl', 'boy'].includes(body.gender) ? body.gender : '',
             username,
             avatar: text(body.avatar) || 'default',
-            password,
             loginEnabled: true, photoURL: '', assignedTasks: [], points: 0,
             stickers: [], progress: { overall: 0, subjects: {} }, parentUid,
             professorCharacter: 'owl', timeAlertsEnabled: true,
@@ -50,6 +50,7 @@ export async function POST(request) {
         const taken = await adminDb.runTransaction(async (t) => {
             if ((await t.get(usernameRef)).exists) return true;
             t.set(childRef, { ...child, createdAt: FieldValue.serverTimestamp() });
+            t.set(secretRef(parentUid, childRef.id), passwordRecord(parentUid, childRef.id, password));
             t.set(usernameRef, { parentUid, childId: childRef.id });
             return false;
         });

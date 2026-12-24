@@ -108,7 +108,7 @@ export default function OnboardingPage() {
   };
 
   if (!ready) return <div className="min-h-screen bg-slate-50" />;
-  if (child) return <AllSet child={child} />;
+  if (child) return <AllSet child={child} password={password.trim()} />;
 
   return (
     <AuthShell
@@ -168,8 +168,9 @@ export default function OnboardingPage() {
   );
 }
 
-function AllSet({ child }) {
+function AllSet({ child, password }) {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
   // Children can't start until the parent's email is confirmed. Google
   // accounts already are.
   const [verified, setVerified] = useState(() => !!auth.currentUser?.emailVerified);
@@ -211,9 +212,17 @@ function AllSet({ child }) {
         </div>
         <div className="flex justify-between gap-3">
           <dt className="text-slate-500">Password</dt>
-          <dd className="break-all font-black text-slate-900">{child.password}</dd>
+          <dd className="flex items-center gap-3 text-right">
+            <span className="break-all font-black text-slate-900">{showPassword ? password : "######"}</span>
+            <button type="button" onClick={() => setShowPassword(!showPassword)} className="font-bold text-blue-700 underline">
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </dd>
         </div>
       </dl>
+      <p className="-mt-2 mb-5 text-sm text-slate-500">
+        To see the password later, <Link href="/profile#parent-pin" className={accentLink("blue")}>set a parent PIN</Link> in Settings.
+      </p>
 
       {!verified && (
         <AuthNotice tone="warning" title="One last step: check your email">

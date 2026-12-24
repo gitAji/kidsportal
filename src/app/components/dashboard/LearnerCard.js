@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import { FaChartBar, FaCog, FaKey, FaPlay, FaUserCircle } from 'react-icons/fa';
+import { FaChartBar, FaCog, FaPlay, FaUserCircle } from 'react-icons/fa';
 import CustomAvatar from '../ui/CustomAvatar';
+import ChildPassword from './ChildPassword';
 import { activities, weekActivity } from '@/app/utils/weekActivity';
 
 // One colour per child, so siblings are told apart at a glance.
@@ -84,18 +85,14 @@ const LearnerCard = ({ child, index = 0, onStart, onManage, notice }) => {
 
         <details className="-mb-2">
           <summary className="cursor-pointer py-1.5 text-sm font-bold text-slate-500 hover:text-wp-blue">Login details</summary>
-          <dl className="mt-1 flex flex-wrap gap-2 text-sm font-semibold text-slate-600">
-            <div className="flex max-w-full items-center gap-2 rounded-xl bg-slate-100 px-3 py-1.5">
-              <dt><FaUserCircle aria-label="Username" className="text-slate-400" /></dt>
-              <dd className="truncate">{child.username}</dd>
-            </div>
-            {child.password && (
-              <div className="flex max-w-full items-center gap-2 rounded-xl bg-slate-100 px-3 py-1.5">
-                <dt><FaKey aria-label="Password" className="text-slate-400" /></dt>
-                <dd className="truncate">{child.password}</dd>
-              </div>
-            )}
-          </dl>
+          <div className="mt-1 space-y-2">
+            <p className="flex w-fit max-w-full items-center gap-2 rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-600">
+              <FaUserCircle aria-hidden className="flex-shrink-0 text-slate-400" />
+              <span className="sr-only">Username: </span>
+              <span className="truncate">{child.username}</span>
+            </p>
+            <ChildPassword childId={child.id} name={child.name} />
+          </div>
         </details>
       </div>
     </article>

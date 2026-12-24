@@ -2,6 +2,7 @@ import { adminDb, adminAuth } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { createChildToken } from '@/lib/childSession';
 import { notConfigured } from '@/lib/notConfigured';
+import { matchesSecret, securePassword } from '@/lib/childPassword';
 
 export const POST = async (req) => {
     try {
@@ -48,8 +49,8 @@ export const POST = async (req) => {
         const childData = childDoc.data();
 
         // Verify Password
-        // Trimmed on both sides: a password saved with a stray space still works.
-        if (String(childData.password ?? '').trim() !== password) {
+        // Passwords are trimmed when saved too, so a stray space still works.
+        if (!matchesSecret(password, await securePassword(childDoc.ref, childData))) {
             console.warn(`Child login: wrong password for "${usernameKey}".`);
             return new Response(JSON.stringify({ error: "Invalid username or password." }), { status: 401 });
         }
