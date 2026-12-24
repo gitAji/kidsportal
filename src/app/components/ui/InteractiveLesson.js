@@ -4,7 +4,7 @@
 //   interactive visual) → Quick check → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaVolumeMute, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaLanguage, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaVolumeMute, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
@@ -12,7 +12,7 @@ import { trackEvent } from '@/app/utils/trackEvent';
 import { getConceptVisual } from '@/app/utils/conceptVisuals';
 import { splitSentences, quickChecksFor, cleanLabel, isCode } from '@/app/utils/lessonText';
 import { unlockAudio } from '@/app/utils/narrator';
-import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
+import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor, LanguageToggle } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
 import { aiHeaders } from '../../utils/apiClient';
 
@@ -49,9 +49,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const isYoung = gradeNum <= 3;
     const professor = getProfessor(childUser, t);
     const conceptVisual = getConceptVisual(taskData?.taskId);
-    const title = cleanLabel(taskData?.taskName) || 'Lesson';
+    const title = cleanLabel((showEnglish && taskData?.en?.taskName) || taskData?.taskName) || 'Lesson';
 
-    const content = showEnglish && translated ? translated : taskData?.content || '';
+    // Built-in Tamil lessons carry their English; others are translated on request.
+    const english = taskData?.en?.content || translated;
+    const content = showEnglish && english ? english : taskData?.content || '';
     const sentences = useMemo(() => splitSentences(content), [content]);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
     const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
@@ -113,7 +115,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     };
 
     const toggleLanguage = async () => {
-        if (showEnglish || translated) return setShowEnglish(v => !v);
+        // The two versions needn't have the same number of cards or checks.
+        setTried([]);
+        setSolved(false);
+        setWordRange(null);
+        if (showEnglish || english) return setShowEnglish(v => !v);
         setTranslating(true);
         setTranslateError(false);
         try {
@@ -186,6 +192,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         total: plan.length,
         chips: (
             <>
+                {isTamil && <LanguageToggle english={showEnglish} busy={translating} onClick={toggleLanguage} />}
                 <button type="button" onClick={toggleAutoRead} aria-pressed={autoRead} aria-label={autoRead ? 'Turn auto-read off' : 'Turn auto-read on'} className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400">
                     {autoRead ? <FaVolumeUp size={20} /> : <FaVolumeMute size={20} />}
                 </button>
@@ -307,12 +314,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
             >
                 <div className="flex items-center justify-between gap-2 mb-3">
                     <p className={`font-black uppercase tracking-widest text-xs ${theme.text}`}>{title} · {step.i + 1} / {sentences.length}</p>
-                    {isTamil && (
-                        <button type="button" onClick={toggleLanguage} disabled={translating} className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border-2 border-orange-200 text-orange-700 font-black text-sm disabled:opacity-60">
-                            {translating ? <FaSpinner className="animate-spin" /> : <FaLanguage />}
-                            {translating ? 'Translating…' : showEnglish ? 'தமிழ்' : 'English'}
-                        </button>
-                    )}
                 </div>
                 {translateError && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
 

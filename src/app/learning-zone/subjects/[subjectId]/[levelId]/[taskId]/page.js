@@ -8,7 +8,7 @@ import { useChild } from '../../../../../providers/ChildProvider';
 import DrawingCanvas from '../../../../../components/ui/DrawingCanvas';
 import VirtualKeyboard from '../../../../../components/ui/VirtualKeyboard';
 import InteractiveLesson from '../../../../../components/ui/InteractiveLesson';
-import { LearnShell, PlayButton, Chip, Mascot, Feedback, ResultScreen, getProfessor, starsFor } from '../../../../../components/learn/ui';
+import { LearnShell, LanguageToggle, PlayButton, Chip, Mascot, Feedback, ResultScreen, getProfessor, starsFor } from '../../../../../components/learn/ui';
 import { QuestionPrompt, Options, CountingObjects, TypedAnswer, Passage } from '../../../../../components/learn/AnswerArea';
 import { MatchPairs, WordOrder } from '../../../../../components/learn/ActivityAnswers';
 import { getSubjectTheme } from '../../../../../components/learn/theme';
@@ -83,11 +83,11 @@ export default function TaskContentPage() {
   const [tryRound, setTryRound] = useState(0);
   // The clock starts when the child presses Start, not while the page loads.
   const [started, setStarted] = useState(false);
-  // Content always shows in its own subject's natural language (Tamil for
-  // the Tamil course, English everywhere else) — no translation toggle, so
-  // there's no risk of text in one script being read aloud by an English
-  // voice (unintelligible) or vice versa.
-  const contentLanguage = isTamilSubject ? 'ta' : 'en';
+  // Tamil opens in Tamil, voice included. A child who asks for English gets the
+  // question's built-in English, read by an English voice.
+  const [showEnglish, setShowEnglish] = useState(false);
+  useEffect(() => { setShowEnglish(false); }, [taskId]);
+  const contentLanguage = isTamilSubject && !showEnglish ? 'ta' : 'en';
 
   const correctSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/correct.mp3') : null, []);
   const incorrectSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/incorrect.mp3') : null, []);
@@ -588,7 +588,10 @@ export default function TaskContentPage() {
 
   const theme = getSubjectTheme(subjectId, taskData.taskId);
   const leave = () => router.back();
-  const title = cleanLabel(taskData.taskName) || taskData.taskName;
+  const title = cleanLabel((showEnglish && taskData.en?.taskName) || taskData.taskName) || taskData.taskName;
+  const languageToggle = isTamilSubject && taskData.questions.some(q => q.en)
+    ? <LanguageToggle english={showEnglish} onClick={() => { stopNarration(); setShowEnglish(v => !v); }} />
+    : null;
   const isExam = taskData.type === 'exam';
 
   const backButtons = (again, againLabel) => (
@@ -687,6 +690,7 @@ export default function TaskContentPage() {
         onClose={leave}
         step={currentQuestionIndex}
         total={totalQuestions}
+        chips={languageToggle}
         footer={
           <PlayButton tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
             <FaPlay /> {currentQuestionIndex > 0 ? 'Continue' : 'Start'}
@@ -715,8 +719,10 @@ export default function TaskContentPage() {
   }
 
   const answered = ['correct', 'wrong', 'self'].includes(feedbackMessage?.type);
-  const lang = getNarrationLang(subjectId);
-  const questionText = cleanLabel(currentQuestion.questionText);
+  const english = showEnglish ? currentQuestion.en : null;
+  const lang = showEnglish ? 'en-GB' : getNarrationLang(subjectId);
+  const questionText = cleanLabel(english?.questionText || currentQuestion.questionText);
+  const inChosenLanguage = (answer) => english?.options?.[answer] || answer;
   const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
   // Typed and tracing questions have no tiles, even if empty choices were saved with them.
@@ -730,7 +736,7 @@ export default function TaskContentPage() {
       <div role="status" className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex-1 min-w-0 max-h-40 overflow-y-auto">
           <p className="font-black text-lg leading-tight text-slate-800">{t('selfCheckTitle')}</p>
-          <p className="font-bold text-sm text-slate-700">{t('modelAnswer')}: <span className="font-black text-emerald-700">{cleanLabel(currentQuestion.correctAnswer)}</span></p>
+          <p className="font-bold text-sm text-slate-700">{t('modelAnswer')}: <span className="font-black text-emerald-700">{cleanLabel(inChosenLanguage(currentQuestion.correctAnswer))}</span></p>
           <p className="font-bold text-sm text-slate-500">{t('selfCheckAsk')}</p>
         </div>
         <div className="flex gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
@@ -747,7 +753,7 @@ export default function TaskContentPage() {
         title={correct ? t('correctText') : t('incorrectText')}
         message={feedbackMessage.message}
         answerLabel={t('correctAnswer')}
-        answer={!correct && !showReviewOption ? cleanLabel(currentQuestion.correctAnswer) : null}
+        answer={!correct && !showReviewOption ? cleanLabel(inChosenLanguage(currentQuestion.correctAnswer)) : null}
       >
         {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><FaRedo /> {t('tryAgain')}</PlayButton>}
         <PlayButton id="next-btn" tone={correct ? 'success' : 'danger'} onClick={handleNextQuestion}>
@@ -782,6 +788,7 @@ export default function TaskContentPage() {
         footerTone={feedbackMessage?.type === 'correct' ? 'bg-emerald-50' : feedbackMessage?.type === 'wrong' ? 'bg-rose-50' : 'bg-white'}
         chips={
           <>
+            {languageToggle}
             {taskData.timeLimit ? (
               <div className="relative">
                 <Chip className={timeLeft <= 10 ? 'bg-rose-600 text-white border-rose-700 animate-pulse' : 'bg-white text-slate-600 border-slate-200'} aria-label={t('time_left')}>
@@ -835,6 +842,7 @@ export default function TaskContentPage() {
           {choices && (
             <Options
               options={choices}
+              labels={english?.options}
               correctAnswer={currentQuestion.correctAnswer}
               selected={userAnswer}
               answered={answered}

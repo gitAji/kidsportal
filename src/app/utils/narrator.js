@@ -14,7 +14,7 @@ const DEVICE_PRIORITY = {
   ta: ['Google தமிழ்', 'Google Tamil', 'Pallavi', 'Vani', 'Natural', 'Premium'],
 };
 const MALE_VOICE = /\b(male|daniel|arthur|oliver|ryan|thomas|george|david|mark|guy|alex|fred|aaron|gordon|rishi|valluvar)\b/i;
-const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
+const TAMIL_LETTERS = /[\u0B80-\u0BFF]/g;
 // Must match MAX_CHARS in api/tts/route.js.
 const MAX_NEURAL_CHARS = 900;
 
@@ -30,7 +30,13 @@ export function speechText(text) {
     .trim();
 }
 
-export const resolveLang = (text, lang = 'en-GB') => (TAMIL_SCRIPT.test(text || '') ? 'ta-IN' : lang);
+// Mostly Tamil is read by a Tamil voice. An English sentence that merely quotes a
+// Tamil word stays with the English one.
+export const resolveLang = (text, lang = 'en-GB') => {
+  const tamil = (String(text || '').match(TAMIL_LETTERS) || []).length;
+  const latin = (String(text || '').match(/[A-Za-z]/g) || []).length;
+  return tamil > latin ? 'ta-IN' : lang;
+};
 
 export function pickVoice(voices, lang) {
   const code = langCodeOf(lang);
