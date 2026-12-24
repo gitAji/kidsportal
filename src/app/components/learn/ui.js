@@ -155,7 +155,7 @@ export function getProfessor(childUser, t) {
 
 // Right/wrong banner that takes over the action area. The child's own professor
 // cheers or shakes their head; `run` counts right answers in a row.
-export function Feedback({ type, title, message, answer, answerLabel, run = 0, children }) {
+export function Feedback({ type, title, message, answer, answerLabel, inARow, run = 0, children }) {
   const ok = type === 'correct';
   const childUser = useChild()?.childUser;
   const { t } = useLanguage();
@@ -188,7 +188,7 @@ export function Feedback({ type, title, message, answer, answerLabel, run = 0, c
           {message && <p className={`font-bold text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>{message}</p>}
           {ok && run >= 2 && (
             <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-0.5 text-sm font-black text-orange-800">
-              <FaFire aria-hidden className="text-orange-500" /> {t('in_a_row').replace('{n}', run)}
+              <FaFire aria-hidden className="text-orange-500" /> {(inARow || t('in_a_row')).replace('{n}', run)}
             </motion.p>
           )}
           {answer && <p className="font-bold text-sm text-rose-900">{answerLabel}: <span className="font-black">{answer}</span></p>}
@@ -205,7 +205,7 @@ export const starsFor = (correct, total) => {
 };
 
 // The finish screen shared by lessons, quizzes, exams and challenges.
-export function ResultScreen({ theme, stars, title, subtitle, stats = [], actions, achievements = [], children, professor }) {
+export function ResultScreen({ theme, stars, title, subtitle, stats = [], actions, achievements = [], children, professor, cheer, achievementsTitle = 'New achievements' }) {
   return (
     <div className="fixed inset-0 z-[600] overflow-y-auto font-learn bg-gradient-to-b from-white to-slate-100">
       <div className="max-w-xl mx-auto w-full px-4 py-8 flex flex-col items-center gap-5">
@@ -234,13 +234,13 @@ export function ResultScreen({ theme, stars, title, subtitle, stats = [], action
           </dl>
         )}
 
-        {professor && <Mascot professor={professor}>{stars >= 2 ? 'Brilliant work! 🎉' : 'Good try — practice makes it easier! 💪'}</Mascot>}
+        {professor && <Mascot professor={professor}>{cheer || (stars >= 2 ? 'Brilliant work! 🎉' : 'Good try — practice makes it easier! 💪')}</Mascot>}
 
         <div className="w-full flex flex-col gap-3">{actions}</div>
 
         {achievements.length > 0 && (
           <section className="w-full">
-            <h2 className="text-xl font-black text-slate-800 mb-3">🎉 New achievements</h2>
+            <h2 className="text-xl font-black text-slate-800 mb-3">🎉 {achievementsTitle}</h2>
             <div className="grid grid-cols-2 gap-3">
               {achievements.map(a => (
                 <motion.div key={a.id} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className={`bg-gradient-to-br ${a.color} rounded-2xl p-4 text-center border-2 ${a.border} shadow-md`}>

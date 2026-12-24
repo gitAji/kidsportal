@@ -1,6 +1,7 @@
 import LearningPage from "./LearningPageContent";
 import { pageMetadata } from "@/lib/seo";
 import db from "../../data/db.json";
+import { catalogue } from "../../utils/catalogue";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -55,7 +56,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildCourseListJsonLd()) }}
       />
-      <LearningPage />
+      <LearningPage grades={catalogue(db.grades)} syllabusDocuments={db.syllabusDocuments} />
     </>
   );
 }

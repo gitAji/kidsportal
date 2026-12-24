@@ -3,6 +3,7 @@ import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { gameWords } from '@/app/utils/tamilGameWords';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -20,7 +21,8 @@ function speak(text, lang) {
 // spoken in the lesson's own language — actually hearing and matching
 // a new word to a picture, instead of reading a paragraph that lists
 // several words in a row.
-export default function VocabFlashcards({ cards, lang, onComplete }) {
+export default function VocabFlashcards({ cards, lang, english, onComplete }) {
+  const { tamil, say, show } = gameWords(lang, english);
   const CARDS = cards && cards.length > 0 ? cards : [
     { emoji: '👋', word: 'Hello', meaning: 'A friendly greeting' },
   ];
@@ -34,7 +36,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
       next.add(i);
       return next;
     });
-    speak(CARDS[i].word, lang);
+    speak(show(CARDS[i].word), lang);
   }, [CARDS, lang]);
 
   // A guess-before-you-flip nudge: speaks (and shows) a clue for a
@@ -43,14 +45,14 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
   const hint = useCallback((e, i) => {
     e.stopPropagation();
     setHinted((prev) => new Set(prev).add(i));
-    speak(CARDS[i].hint || `What could this be? Think, then tap to find out!`, lang);
+    speak(show(CARDS[i].hint) || say('What could this be? Think, then tap to find out!'), lang);
   }, [CARDS, lang]);
 
   const allFlipped = flipped.size === CARDS.length;
 
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 flex flex-col items-center">
-      <p className="text-sm font-bold text-slate-400 mb-5 text-center">Tap each card to hear the word</p>
+      <p className="text-sm font-bold text-slate-400 mb-5 text-center">{say('Tap each card to hear the word')}</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 w-full max-w-xl" style={{ perspective: 1000 }}>
         {CARDS.map((card, i) => {
@@ -77,7 +79,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                     {card.emoji}
                     {hinted.has(i) && (
                       <span className="text-[9px] font-bold text-indigo-100 text-center leading-tight normal-case">
-                        {card.hint || 'Tap to find out!'}
+                        {show(card.hint) || say('Tap to find out!')}
                       </span>
                     )}
                     <span
@@ -99,8 +101,8 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
                     transition={{ type: 'spring', stiffness: 340, damping: 18 }}
                     className="absolute inset-0 w-full h-full rounded-2xl bg-white border-2 border-emerald-200 flex flex-col items-center justify-center gap-0.5 px-2 text-center shadow-sm"
                   >
-                    <span className="text-lg sm:text-xl font-black text-slate-800 leading-tight">{card.word}</span>
-                    {card.meaning && <span className="text-[10px] font-semibold text-slate-400 leading-tight">{card.meaning}</span>}
+                    <span className="text-lg sm:text-xl font-black text-slate-800 leading-tight">{show(card.word)}</span>
+                    {card.meaning && !tamil && <span className="text-[10px] font-semibold text-slate-400 leading-tight">{card.meaning}</span>}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -112,7 +114,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
       {allFlipped && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center mt-6">
           <button
-            onClick={() => speak(CARDS.map((c) => c.word).join(', '), lang)}
+            onClick={() => speak(CARDS.map((c) => show(c.word)).join(', '), lang)}
             aria-label="Listen to all words"
             className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors mb-4"
           >
@@ -123,7 +125,7 @@ export default function VocabFlashcards({ cards, lang, onComplete }) {
             data-guide="flipped-all"
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg"
           >
-            <FaCheckCircle /> Done!
+            <FaCheckCircle /> {say('Done!')}
           </button>
         </motion.div>
       )}

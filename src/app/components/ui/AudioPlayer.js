@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { FaVolumeUp, FaStop, FaSpinner } from 'react-icons/fa';
 import { narrate, stopNarration, canNarrate, resolveLang, UNAVAILABLE_EVENT } from '@/app/utils/narrator';
 
-export default function AudioPlayer({ text, lang = 'en-GB', label, customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
+export default function AudioPlayer({ text, lang = 'en-GB', label, loadingLabel = 'Loading…', stopLabel = 'Stop', customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
   const [status, setStatus] = useState('idle'); // idle | loading | playing
   const isLoading = status === 'loading';
   const isPlaying = status === 'playing';
@@ -75,7 +75,7 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, customClassNa
     >
       {isLoading ? <FaSpinner className="text-xl animate-spin" />
         : isPlaying ? <FaStop className="text-xl" /> : (icon || <FaVolumeUp className="text-xl" />)}
-      {label && <span>{isLoading ? 'Loading…' : isPlaying ? 'Stop' : label}</span>}
+      {label && <span>{isLoading ? loadingLabel : isPlaying ? stopLabel : label}</span>}
     </button>
   );
 }

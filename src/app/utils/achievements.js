@@ -1,3 +1,4 @@
+import { isAssessmentLevel } from './assessments';
 // Achievement definitions — each has a unique id, name, description, emoji sticker,
 // colour, and a condition function that receives the player's stats object.
 export const ACHIEVEMENTS = [
@@ -340,8 +341,9 @@ export function recordTaskCompletion(childId, taskResult) {
 
     // Unique levels
     const levelsSet = new Set(stats.levelsCompleted || []);
-    const levelNewlyAdded = !levelsSet.has(taskResult.levelId);
-    levelsSet.add(taskResult.levelId);
+    // A mid-term or final is not a level of its own.
+    const levelNewlyAdded = !isAssessmentLevel(taskResult.levelId) && !levelsSet.has(taskResult.levelId);
+    if (levelNewlyAdded) levelsSet.add(taskResult.levelId);
     stats.levelsCompleted = [...levelsSet];
     stats.uniqueLevelsCompleted = levelsSet.size;
 

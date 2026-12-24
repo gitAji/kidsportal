@@ -9,7 +9,6 @@ import Link from "next/link";
 import { FaBook, FaFilePdf, FaDownload } from "react-icons/fa";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "../../components/pages/PageKit";
 import { gradeRangeLabel } from "../../utils/gradeHelpers";
-import db from '../../data/db.json';
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
 
@@ -20,9 +19,8 @@ const gradeColors = [
   "#9C27B0", "#FFC107", "#00BCD4", "#8BC34A",
 ];
 
-export default function LearningPage() {
+export default function LearningPage({ grades, syllabusDocuments }) {
   const tr = useT();
-  const grades = db.grades;
   const gradeRange = gradeRangeLabel(grades);
   const totalLevels = grades.reduce((sum, g) => {
     const seenNames = new Set();
@@ -75,13 +73,13 @@ export default function LearningPage() {
       </Section>
 
       {/* Downloadable syllabus guides: a snapshot of the topics in each grade. */}
-      {db.syllabusDocuments?.length > 0 && (
+      {syllabusDocuments?.length > 0 && (
         <Section
           title={msg("Download the Syllabus")}
           intro={msg("Prefer a document you can save, print or share? Here's a snapshot overview of each subject — the interactive browser above always reflects the live, up-to-date curriculum.")}
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {db.syllabusDocuments.map((doc) => (
+            {syllabusDocuments.map((doc) => (
               <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${CARD} group flex flex-col items-start gap-6 p-7 sm:flex-row sm:gap-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
                 <IconNode icon={FaFilePdf} tone="red" />
                 <span className="min-w-0 max-w-full flex-1 break-words">

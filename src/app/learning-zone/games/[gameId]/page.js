@@ -3,7 +3,9 @@
 import { useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useChild } from '../../../providers/ChildProvider';
-import dbData from '../../../data/db.json';
+import { useGrade } from '../../../utils/useGrade';
+import LoadFailed from '../../../components/child/LoadFailed';
+import SkeletonLoader from '../../../components/ui/SkeletonLoader';
 import { loadStats } from '../../../utils/achievements';
 import { hasCompletedLessonInSubject, recordGamePlay } from '../../../utils/gameStats';
 import { getGameById } from '../../../components/games/gamesContent';
@@ -31,12 +33,14 @@ export default function GamePlayerPage() {
 
   const game = useMemo(() => getGameById(childUser?.gradeId, gameId), [childUser?.gradeId, gameId]);
 
+  const { grade, failed } = useGrade(childUser?.gradeId);
+
   const childId = childUser?.uid || childUser?.id;
   const unlocked = useMemo(() => {
-    if (!game || !childId) return false;
+    if (!game || !childId || !grade) return false;
     const completedTasksList = loadStats(childId).completedTasks_list || [];
-    return hasCompletedLessonInSubject(completedTasksList, dbData, childUser.gradeId, game.subjectId);
-  }, [game, childId, childUser?.gradeId]);
+    return hasCompletedLessonInSubject(completedTasksList, { grades: [grade] }, childUser.gradeId, game.subjectId);
+  }, [game, childId, childUser?.gradeId, grade]);
 
   const handleFinish = useCallback((stars) => {
     if (childId && game) recordGamePlay(childId, game.id, stars);
@@ -44,6 +48,8 @@ export default function GamePlayerPage() {
   }, [childId, game, router]);
 
   if (!childUser) return null;
+  if (failed) return <LoadFailed />;
+  if (childUser.gradeId && grade === undefined) return <SkeletonLoader />;
 
   if (!game) {
     return (

@@ -13,7 +13,7 @@ import { QuestionPrompt, Options, CountingObjects, TypedAnswer, Passage } from '
 import { MatchPairs, WordOrder } from '../../../../../components/learn/ActivityAnswers';
 import { getSubjectTheme } from '../../../../../components/learn/theme';
 import { motion } from "framer-motion";
-import { useLanguage } from '@/app/providers/LanguageProvider';
+import { useSubjectWords } from '../../../../../utils/subjectWords';
 import confetti from 'canvas-confetti';
 import { recordTaskCompletion, checkAchievements } from '../../../../../utils/achievements';
 import { shuffleQuestions, applySavedQuestionOrder } from '../../../../../utils/shuffle';
@@ -30,6 +30,9 @@ import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
 import { useAutoRead } from '../../../../../utils/autoRead';
 import { playSfx } from '../../../../../utils/sfx';
+import { assessmentTask, isAssessmentLevel } from '../../../../../utils/assessments';
+import { loadGrade, findSubject } from '../../../../../utils/curriculum';
+import LoadFailed from '../../../../../components/child/LoadFailed';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
 // retaking the same lesson doesn't show an identical, memorizable order.
@@ -54,11 +57,14 @@ export default function TaskContentPage() {
   const { childUser } = useChild();
   const [taskData, setTaskData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   const params = useParams();
   const { subjectId, levelId, taskId } = params;
-  const { t } = useLanguage();
   const isTamilSubject = subjectId?.toLowerCase().includes('tamil') || taskId?.toLowerCase().includes('tamil');
+  const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
+  const words = useSubjectWords(isTamilSubject, wantsEnglish);
+  const { t, say } = words;
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
@@ -98,7 +104,6 @@ export default function TaskContentPage() {
   // Questions that carry their own English show it as written. The rest are
   // translated in one go, sorted by id so that reshuffling them doesn't ask for
   // the same translation again.
-  const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
   const source = isTamilSubject && wantsEnglish && taskData?.questions?.length
     ? taskData.questions.filter(q => !q.en).sort((a, b) => String(a.questionId).localeCompare(String(b.questionId)))
     : null;
@@ -126,14 +131,30 @@ export default function TaskContentPage() {
     if (!childUser) { router.push("/child-login"); return; }
     const fetchTask = async () => {
       setLoading(true);
+      let gradeData;
+      try {
+        gradeData = await loadGrade(childUser.gradeId);
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+        setLoading(false);
+        return;
+      }
+      // A mid-term or final is put together from the subject's own questions.
+      if (isAssessmentLevel(levelId)) {
+        const subject = findSubject(gradeData, subjectId);
+        const test = assessmentTask(subject, childUser.gradeId, taskId);
+        setTaskData(test ? prepareTaskData(test, childUser.uid || childUser.id) : null);
+        if (test) setTimeLeft(test.timeLimit);
+        setLoading(false);
+        return;
+      }
       try {
         // Try Firestore first
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);
         const snap = await getDoc(docRef);
         // An AI bonus or old seed level never replaces a built-in one with the same id.
-        const { default: dbData } = await import('../../../../../data/db.json');
-        const builtIn = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects
-          ?.find(s => s.subjectId === subjectId)?.levels?.some(l => l.levelId === levelId);
+        const builtIn = findSubject(gradeData, subjectId)?.levels?.some(l => l.levelId === levelId);
         if (snap.exists() && !(builtIn && (isBonusLevel(snap.data()) || isOldSeedLevel(snap.data())))) {
           const levelData = snap.data();
           const found = levelData.tasks?.find(t => t.taskId === taskId);
@@ -149,12 +170,10 @@ export default function TaskContentPage() {
         }
       } catch (e) { /* fall through to local */ }
 
-      // Fallback: local db.json
-      const { default: dbData } = await import('../../../../../data/db.json');
+      // Fallback: the built-in lessons
       const cleanSubjectId = decodeURIComponent(subjectId)?.toLowerCase().replace(/ /g, '-');
       const cleanLevelId = decodeURIComponent(levelId)?.toLowerCase().replace(/ /g, '-');
       const cleanTaskId = decodeURIComponent(taskId)?.toLowerCase().replace(/ /g, '-');
-      const gradeData = dbData.grades.find(g => g.gradeId?.toLowerCase().replace(/-/g, '') === childUser.gradeId?.toLowerCase().replace(/-/g, ''));
       const subject = gradeData?.subjects?.find(s =>
         s.subjectId?.toLowerCase() === cleanSubjectId ||
         s.subjectName?.toLowerCase() === cleanSubjectId
@@ -616,11 +635,12 @@ export default function TaskContentPage() {
     </div>
   );
   if (!childUser) return null;
+  if (loadFailed) return <LoadFailed />;
   if (!taskData) return <><MinimalBackButton /><div className="text-center p-10 pt-24 font-bold">Task not found.</div></>;
 
   const theme = getSubjectTheme(subjectId, taskData.taskId);
   const leave = () => router.back();
-  const title = cleanLabel((wantsEnglish && taskData.en?.taskName) || taskData.taskName) || taskData.taskName;
+  const title = cleanLabel(words.taskName(taskData)) || taskData.taskName;
   const isExam = taskData.type === 'exam';
 
   const backButtons = (again, againLabel) => (
@@ -640,10 +660,12 @@ export default function TaskContentPage() {
           theme={theme}
           stars={3}
           title={t('lessonComplete')}
+          cheer={say('Brilliant work! 🎉')}
+          achievementsTitle={say('New achievements')}
           subtitle={title}
           professor={professor}
           stats={[{ label: t('scoreLabel'), value: score, suffix: ' XP', className: 'text-emerald-600' }]}
-          achievements={newAchievements}
+          achievements={newAchievements.map((a) => ({ ...a, name: say(a.name) }))}
           actions={backButtons()}
         />
       );
@@ -662,22 +684,24 @@ export default function TaskContentPage() {
         theme={theme}
         stars={starsFor(correctAnswersCount, totalQuestions)}
         title={medal}
+        cheer={say(starsFor(correctAnswersCount, totalQuestions) >= 2 ? 'Brilliant work! 🎉' : 'Good try — practice makes it easier! 💪')}
+        achievementsTitle={say('New achievements')}
         subtitle={[
           attemptNumber > 1 ? `${t('attemptLabel')} #${attemptNumber}` : title,
-          wrongAnswersCount > 0 ? `${wrongAnswersCount} ${wrongAnswersCount === 1 ? 'retry' : 'retries'}` : null,
+          wrongAnswersCount > 0 ? `${wrongAnswersCount} ${say(wrongAnswersCount === 1 ? 'retry' : 'retries')}` : null,
         ].filter(Boolean).join(' · ')}
         professor={professor}
         stats={[
           { label: t('correctText'), value: `${Math.min(correctAnswersCount, totalQuestions)}/${totalQuestions}`, className: 'text-emerald-600' },
           { label: t('scoreLabel'), value: score, className: 'text-amber-600' },
-          { label: 'Time', value: formatTime(timeTaken) },
+          { label: say('Time'), value: formatTime(timeTaken) },
         ]}
-        achievements={newAchievements}
+        achievements={newAchievements.map((a) => ({ ...a, name: say(a.name) }))}
         actions={backButtons(handleRetake, isExam ? t('retakeExam') : t('practiceAgain'))}
       >
         {taskData.yourTurn && (
           <section className="w-full rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-4">
-            <h2 className="text-lg font-black text-amber-900">✏️ Your turn</h2>
+            <h2 className="text-lg font-black text-amber-900">✏️ {say('Your turn')}</h2>
             <p className="font-bold text-amber-900">{taskData.yourTurn}</p>
           </section>
         )}
@@ -713,9 +737,9 @@ export default function TaskContentPage() {
 
   if (!started) {
     const facts = [
-      { icon: FaQuestionCircle, value: totalQuestions, label: 'questions' },
+      { icon: FaQuestionCircle, value: totalQuestions, label: say('questions') },
       taskData.timeLimit ? { icon: FaClock, value: formatTime(timeLeft || taskData.timeLimit), label: t('time_left') } : null,
-      { icon: FaRedo, value: 2, label: 'tries each' },
+      { icon: FaRedo, value: 2, label: say('tries each') },
     ].filter(Boolean);
     return (
       <LearnShell
@@ -725,13 +749,13 @@ export default function TaskContentPage() {
         total={totalQuestions}
         footer={
           <PlayButton data-guide="quiz-start" tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
-            <FaPlay /> {currentQuestionIndex > 0 ? 'Continue' : 'Start'}
+            <FaPlay /> {say(currentQuestionIndex > 0 ? 'Continue' : 'Start')}
           </PlayButton>
         }
       >
         <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-10 shadow-xl`}>
           <theme.icon className="mx-auto text-5xl mb-3 opacity-90" />
-          <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · {isExam ? 'Exam' : 'Practice quiz'}</p>
+          <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · {say(isExam ? 'Exam' : 'Practice quiz')}</p>
           <h1 className="text-3xl sm:text-4xl font-black mt-1 leading-tight">{title}</h1>
         </motion.div>
         <ul className="grid gap-3 mt-4" style={{ gridTemplateColumns: `repeat(${facts.length}, minmax(0, 1fr))` }}>
@@ -785,6 +809,7 @@ export default function TaskContentPage() {
         message={feedbackMessage.message}
         run={run}
         answerLabel={t('correctAnswer')}
+        inARow={t('in_a_row')}
         answer={!correct && !showReviewOption ? answerLabelFor(currentQuestion.correctAnswer) : null}
       >
         {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><FaRedo /> {t('tryAgain')}</PlayButton>}
@@ -838,7 +863,7 @@ export default function TaskContentPage() {
         <motion.div key={currentQuestion.questionId || currentQuestionIndex} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
           <div className="flex items-center justify-between gap-2 mb-3">
             <p className={`font-black uppercase tracking-widest text-xs ${theme.text}`}>
-              {isExam ? 'Exam' : 'Practice quiz'} · {t('question')} {currentQuestionIndex + 1} / {totalQuestions}
+              {say(isExam ? 'Exam' : 'Practice quiz')} · {t('question')} {currentQuestionIndex + 1} / {totalQuestions}
             </p>
             {isTamilSubject && <TamilEnglishToggle english={wantsEnglish} onChange={setWantsEnglish} translation={translation} />}
           </div>
@@ -896,6 +921,7 @@ export default function TaskContentPage() {
 
           {currentQuestion.type === 'match' && (
             <MatchPairs
+              hint={say('Tap one on the left, then its partner on the right.')}
               key={`${currentQuestion.questionId}-${tryRound}`}
               pairs={currentQuestion.pairs || []}
               onChange={setUserAnswer}
@@ -906,6 +932,7 @@ export default function TaskContentPage() {
 
           {currentQuestion.type === 'order' && (
             <WordOrder
+              hint={say('Tap the words in order. Tap a word again to take it back.')}
               key={`${currentQuestion.questionId}-${tryRound}`}
               words={currentQuestion.words || []}
               onChange={setUserAnswer}
@@ -918,6 +945,7 @@ export default function TaskContentPage() {
           {currentQuestion.type === 'identification' && (
             <div className="max-w-md w-full mx-auto">
               <TypedAnswer
+                placeholder={say('Type your answer…')}
                 value={isRecognizingHandwriting ? '' : userAnswer}
                 onChange={setUserAnswer}
                 onSubmit={() => handleSubmitAnswer()}
@@ -937,14 +965,14 @@ export default function TaskContentPage() {
           {currentQuestion.type === 'writing' && (
             <div className="w-full flex flex-col items-center">
               <p className="mb-4 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-200 p-4 font-bold text-indigo-700 text-center">
-                Trace the letter <span className="text-3xl font-black mx-1">{currentQuestion.correctAnswer}</span>
+                {say('Trace the letter')} <span className="text-3xl font-black mx-1">{currentQuestion.correctAnswer}</span>
               </p>
               <DrawingCanvas
                 template={currentQuestion.correctAnswer}
                 onFinish={(data, match) => {
                   // A client-side shape check, no AI call — see utils/traceMatch.js.
                   if (match && !match.passed) {
-                    setTraceFeedback('Try to trace a little more of the letter! ✏️');
+                    setTraceFeedback(say('Try to trace a little more of the letter! ✏️'));
                     setTimeout(() => setTraceFeedback(null), 3000);
                     return;
                   }
@@ -964,7 +992,7 @@ export default function TaskContentPage() {
         <div className="fixed inset-0 z-[700] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-learn">
           <div className="bg-white rounded-3xl shadow-2xl p-3 sm:p-5 relative w-full max-w-4xl max-h-[92vh] flex flex-col items-center">
             <button type="button" onClick={() => setShowDrawingTool(false)} aria-label="Close" className="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg z-10"><FaTimesCircle size={22} /></button>
-            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><FaPaintBrush className={theme.text} /> Write your answer</h3>
+            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><FaPaintBrush className={theme.text} /> {say('Write your answer')}</h3>
             <div className="w-full overflow-y-auto rounded-2xl">
               <DrawingCanvas onFinish={handleDrawingFinish} />
             </div>
