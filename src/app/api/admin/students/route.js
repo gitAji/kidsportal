@@ -3,8 +3,8 @@
 // account, with support controls — view a stats summary, reset a login
 // password, and block/unblock login — for when a parent asks support for
 // a report, a reset, or to pause their child's account. Children aren't
-// Firebase Auth users (they sign in via a username/password compared
-// straight against their child doc, see src/app/api/child-login/route.js),
+// Firebase Auth users (they sign in with a username and password checked by
+// src/app/api/child-login/route.js; see src/lib/childPassword.js),
 // so none of this goes through Firebase Auth — it's direct, admin-privileged
 // Firestore reads/writes via adminDb, which is why it needs to live behind
 // verifySuperAdmin rather than being a client-side Firestore read like the
@@ -15,6 +15,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { verifySuperAdmin } from '@/lib/verifySuperAdmin';
 import { safeErrorResponse } from '@/lib/apiError';
 import { notConfigured } from '@/lib/notConfigured';
+import { setChildPassword } from '@/lib/childPassword';
 
 function toMillis(ts) {
     if (!ts) return null;
@@ -167,8 +168,8 @@ export async function POST(request) {
 
         if (action === 'resetPassword') {
             const newPassword = generatePassword();
+            await setChildPassword(child.ref, newPassword);
             await child.ref.set({
-                password: newPassword,
                 passwordResetBy: admin.email,
                 passwordResetAt: FieldValue.serverTimestamp(),
             }, { merge: true });

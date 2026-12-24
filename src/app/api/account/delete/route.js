@@ -62,6 +62,8 @@ export async function POST(request) {
         // Left over from the former approval step; holds the parent's email.
         await adminDb.doc(`approvals/${verifiedUid}`).delete();
         await adminDb.doc(`loginChecks/${verifiedUid}`).delete();
+        await adminDb.doc(`parentPins/${verifiedUid}`).delete();
+        await adminDb.recursiveDelete(adminDb.collection(`users/${verifiedUid}/childSecrets`));
         await userRef.delete();
         await adminAuth.deleteUser(verifiedUid);
 
