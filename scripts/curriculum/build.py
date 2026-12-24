@@ -1,0 +1,110 @@
+"""Writes a subject's deeper lessons and questions into src/app/data/db.json.
+
+    python3 scripts/curriculum/build.py scripts/curriculum/grade1_math.py
+
+The unit file sets SUBJECT ('math-1') and UNITS, a dict keyed by level number.
+Level names, modules and task ids are kept, so children's progress survives.
+"""
+import importlib.util
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DB = ROOT / 'src/app/data/db.json'
+PER_PAPER = 10
+
+
+def shuffle(key, items):
+    items = list(items)
+    random.Random(key).shuffle(items)
+    return items
+
+
+def M(text, answer, *wrong):
+    """Multiple choice with three wrong answers."""
+    return ('mc', text, str(answer), [str(w) for w in wrong])
+
+
+def N(text, answer, unit=''):
+    """A number answer; the wrong ones are its near neighbours."""
+    near = [n for n in (answer - 1, answer + 1, answer - 2, answer + 2, answer + 10, answer + 3) if n >= 0 and n != answer]
+    wrong = shuffle(text, near[:5])[:3]
+    return ('mc', text, f'{answer}{unit}', [f'{w}{unit}' for w in wrong])
+
+
+def PAIRS(text, *lines):
+    """Match each left to its right: 'left = right'."""
+    return ('match', text, [dict(zip(('left', 'right'), line.split(' = ', 1))) for line in lines])
+
+
+def ORDER(text, *words):
+    """Tap the pieces into the right order; give them in that order."""
+    return ('order', text, [str(w) for w in words])
+
+
+def question(spec, question_id):
+    kind, text = spec[0], spec[1]
+    if kind == 'mc':
+        answer, wrong = spec[2], spec[3]
+        assert len({answer, *wrong}) == 4, f'{question_id}: needs 4 different options: {text}'
+        return {'questionId': question_id, 'questionText': text, 'correctAnswer': answer,
+                'type': 'multiple-choice', 'options': shuffle(question_id, [answer, *wrong])}
+    if kind == 'match':
+        pairs = spec[2]
+        for side in ('left', 'right'):
+            assert len({p[side] for p in pairs}) == len(pairs), f'{question_id}: repeated {side} side'
+        return {'questionId': question_id, 'questionText': text, 'type': 'match', 'pairs': pairs,
+                'correctAnswer': ', '.join(f"{p['left']} → {p['right']}" for p in pairs)}
+    words = spec[2]
+    assert len(words) >= 3, f'{question_id}: too short to build: {text}'
+    return {'questionId': question_id, 'questionText': text, 'type': 'order',
+            'words': words, 'correctAnswer': ' '.join(words)}
+
+
+def check(level_id, lesson, spec):
+    index, answer, *wrong = spec
+    sentence = lesson[index]
+    assert re.search(rf'(?<![\w]){re.escape(answer)}(?![\w])', sentence), f'{level_id}: "{answer}" not in card {index}'
+    return {'sentence': sentence, 'answer': answer, 'options': shuffle(f'{level_id}-{answer}', [answer, *wrong])}
+
+
+def main(path):
+    spec = importlib.util.spec_from_file_location('units', path)
+    units = importlib.util.module_from_spec(spec)
+    units.__dict__.update(M=M, N=N, PAIRS=PAIRS, ORDER=ORDER)
+    spec.loader.exec_module(units)
+
+    db = json.loads(DB.read_text(encoding='utf-8'))
+    subject = next(s for g in db['grades'] for s in g['subjects'] if s['subjectId'] == units.SUBJECT)
+    seen = set()
+    for level in subject['levels']:
+        level_id = level['levelId']
+        number = int(level_id.rsplit('-', 1)[1])
+        unit = units.UNITS.get(number)
+        if unit is None:
+            continue
+        for task in level['tasks']:
+            if task['type'] == 'lesson':
+                task['content'] = ' '.join(unit['lesson'])
+                task['checks'] = [check(level_id, unit['lesson'], c) for c in unit['checks']]
+                continue
+            # Picture-counting questions are kept; the rest are written here.
+            kept = [q for q in task['questions'] if q['type'] == 'counting']
+            written = [question(s, f"{level_id}-{task['type']}-v2q{i}") for i, s in enumerate(unit[task['type']], 1)]
+            task['questions'] = kept + written[:PER_PAPER - len(kept)]
+            assert len(task['questions']) == PER_PAPER, f"{level_id} {task['type']}: {len(task['questions'])} questions"
+            task['timeLimit'] = 600
+            for q in task['questions']:
+                key = (q['questionText'], q['correctAnswer'])
+                assert key not in seen, f'{level_id}: asked twice: {key}'
+                seen.add(key)
+
+    DB.write_text(json.dumps(db, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    print(f'{units.SUBJECT}: {len(units.UNITS)} levels, {len(seen)} questions')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
