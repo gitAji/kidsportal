@@ -12,12 +12,16 @@ import { QuestionPrompt, Options, TypedAnswer } from '../../../components/learn/
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { getNarrationLang } from '../../../utils/narrationLang';
 import { cleanLabel, isRightAnswer } from '../../../utils/lessonText';
+import AutoReadToggle from '../../../components/ui/AutoReadToggle';
+import { useAutoRead } from '../../../utils/autoRead';
+import { playSfx } from '../../../utils/sfx';
 
 export default function DailyChallengePlayPage() {
   const { childUser } = useChild();
   const { t } = useLanguage();
   const router = useRouter();
   const childId = childUser?.uid || childUser?.id;
+  const read = useAutoRead(childUser);
 
   const questions = useMemo(
     () => (childUser?.gradeId ? getDailyChallengeQuestions(childUser.gradeId) : []),
@@ -76,7 +80,7 @@ export default function DailyChallengePlayPage() {
     setShowResult(true);
     const right = isRightAnswer(question, value);
     if (right) setCorrectCount((c) => c + 1);
-    new Audio(`/sounds/${right ? 'correct' : 'incorrect'}.mp3`).play().catch(() => {});
+    playSfx(right ? 'correct' : 'incorrect');
   };
 
   const next = () => {
@@ -114,13 +118,13 @@ export default function DailyChallengePlayPage() {
       total={questions.length}
       footer={footer}
       footerTone={showResult ? (correct ? 'bg-emerald-50' : 'bg-rose-50') : 'bg-white'}
-      chips={<Chip aria-label={t('correctText')}><FaStar className="text-amber-400" /> {correctCount}</Chip>}
+      chips={<><AutoReadToggle {...read} /><Chip aria-label={t('correctText')}><FaStar className="text-amber-400" /> {correctCount}</Chip></>}
     >
       <motion.div key={question.questionId} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
         <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>
           Daily challenge · {question.subjectName} · {index + 1} / {questions.length}
         </p>
-        <QuestionPrompt theme={theme} text={cleanLabel(question.questionText)} lang={lang} imageUrl={question.imageUrl} />
+        <QuestionPrompt theme={theme} text={cleanLabel(question.questionText)} lang={lang} imageUrl={question.imageUrl} autoPlay={read.auto} />
         {question.options?.length ? (
           <Options options={question.options} correctAnswer={question.correctAnswer} selected={answer} answered={showResult} correct={correct} reveal lang={lang} onSelect={submit} />
         ) : (

@@ -4,7 +4,7 @@
 //   interactive visual) → Quick check → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaVolumeMute, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaLanguage, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaLanguage, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
@@ -15,19 +15,19 @@ import { unlockAudio } from '@/app/utils/narrator';
 import { LearnShell, PlayButton, ChoiceTile, Chip, Mascot, Feedback, getProfessor } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
 import { aiHeaders } from '../../utils/apiClient';
+import ReadAlong from './ReadAlong';
+import AutoReadToggle from './AutoReadToggle';
+import { useAutoRead } from '@/app/utils/autoRead';
+import { playSfx } from '@/app/utils/sfx';
 
 const SWIPE_THRESHOLD = 80;
-const AUTOREAD_KEY = 'kp_autoread';
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
-
-const playSound = (name) => { new Audio(`/sounds/${name}.mp3`).play().catch(() => {}); };
 
 export default function InteractiveLesson({ taskData, childUser, onComplete, onClose }) {
     const { t } = useLanguage();
     const [pos, setPos] = useState(-1); // -1 is the start screen
     const [stars, setStars] = useState(0);
-    const [autoRead, setAutoRead] = useState(true);
-    const [wordRange, setWordRange] = useState(null);
+    const read = useAutoRead(childUser);
     const [tried, setTried] = useState([]);
     const [solved, setSolved] = useState(false);
     const [showTutor, setShowTutor] = useState(false);
@@ -65,10 +65,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const lang = isTamil && !showEnglish ? 'ta-IN' : 'en-GB';
 
     useEffect(() => {
-        setAutoRead(localStorage.getItem(AUTOREAD_KEY) !== 'off');
-    }, []);
-
-    useEffect(() => {
         setPos(-1);
         setStars(0);
         setShowEnglish(false);
@@ -81,7 +77,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     useEffect(() => {
         setTried([]);
         setSolved(false);
-        setWordRange(null);
         setShowTutor(false);
         setAiResponse('');
     }, [pos]);
@@ -105,12 +100,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     };
     const next = () => (pos >= plan.length - 1 ? finish() : setPos(p => p + 1));
     const back = () => setPos(p => Math.max(-1, p - 1));
-
-    const toggleAutoRead = () => {
-        const on = !autoRead;
-        setAutoRead(on);
-        localStorage.setItem(AUTOREAD_KEY, on ? 'on' : 'off');
-    };
 
     const toggleLanguage = async () => {
         if (showEnglish || translated) return setShowEnglish(v => !v);
@@ -156,26 +145,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         if (option === step.check.answer) {
             setSolved(true);
             if (tried.length === 0) setStars(s => s + 1);
-            playSound('correct');
+            playSfx('correct');
         } else {
             setTried(list => [...list, option]);
-            playSound('incorrect');
+            playSfx('incorrect');
         }
-    };
-
-    // Highlights the word being narrated.
-    const readAlong = (text) => {
-        if (!wordRange || wordRange.charIndex >= text.length) return text;
-        const { charIndex, charLength } = wordRange;
-        const space = text.indexOf(' ', charIndex);
-        const end = charLength > 0 ? charIndex + charLength : space === -1 ? text.length : space;
-        return (
-            <>
-                {text.slice(0, charIndex)}
-                <span className="rounded-md bg-amber-200 -mx-0.5 px-0.5">{text.slice(charIndex, end)}</span>
-                {text.slice(end)}
-            </>
-        );
     };
 
     const shell = {
@@ -186,9 +160,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         total: plan.length,
         chips: (
             <>
-                <button type="button" onClick={toggleAutoRead} aria-pressed={autoRead} aria-label={autoRead ? 'Turn auto-read off' : 'Turn auto-read on'} className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400">
-                    {autoRead ? <FaVolumeUp size={20} /> : <FaVolumeMute size={20} />}
-                </button>
+                <AutoReadToggle {...read} />
                 <Chip aria-label="Stars collected"><FaStar className="text-amber-400" /> {stars}</Chip>
             </>
         ),
@@ -264,7 +236,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25`}
                         />
                         <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words">
-                            {solved ? check.sentence : check.prompt}
+                            <ReadAlong text={solved ? check.sentence : check.prompt} as={solved ? undefined : check.prompt.replace('_____', lang === 'ta-IN' ? '…' : 'blank')} />
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -277,7 +249,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                                 onClick={() => choose(option)}
                                 after={<AudioPlayer text={option} lang={lang} customClassName={LISTEN_BUTTON} icon={<FaVolumeUp />} />}
                             >
-                                {option}
+                                <ReadAlong text={option} />
                             </ChoiceTile>
                         ))}
                     </div>
@@ -340,16 +312,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                             <p className={isCode(step.sentence)
                                 ? 'whitespace-pre-wrap break-words rounded-2xl bg-slate-800 p-4 text-left font-mono text-sm sm:text-base font-semibold leading-relaxed text-slate-50'
                                 : `font-black text-slate-800 leading-snug break-words whitespace-pre-line ${isYoung ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-3xl'}`}>
-                                {readAlong(step.sentence)}
+                                <ReadAlong text={step.sentence} />
                             </p>
                             <div className="mt-5 flex justify-center">
                                 <AudioPlayer
                                     text={step.sentence}
                                     lang={lang}
                                     label="Listen"
-                                    autoPlay={autoRead}
+                                    autoPlay={read.auto}
                                     onPlay={() => trackEvent(childId, 'audio_listen_used', { taskId: taskData?.taskId, cardIndex: step.i + 1 })}
-                                    onWordBoundary={(charIndex, charLength) => setWordRange(charIndex < 0 ? null : { charIndex, charLength })}
                                     customClassName={`inline-flex items-center gap-2 min-h-12 px-6 rounded-full ${theme.soft} ${theme.text} border-2 ${theme.border} border-b-[5px] font-black text-lg active:translate-y-[3px] active:border-b-2`}
                                 />
                             </div>
@@ -386,7 +357,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                         {aiLoading && <p role="status" className="mt-4 text-center font-bold text-violet-700"><FaSpinner className="inline animate-spin mr-2" />Thinking…</p>}
                         {aiResponse && (
                             <div className="mt-4 rounded-2xl bg-violet-50 border border-violet-200 p-4">
-                                <p className="font-bold text-slate-700 leading-relaxed break-words">{aiResponse}</p>
+                                <p className="font-bold text-slate-700 leading-relaxed break-words"><ReadAlong text={aiResponse} /></p>
                                 <div className="mt-3 flex justify-end">
                                     <AudioPlayer text={aiResponse} label="Listen" customClassName="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border border-violet-200 text-violet-700 font-black text-sm" icon={<FaVolumeUp />} />
                                 </div>

@@ -1,45 +1,52 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { doc, updateDoc, deleteDoc, runTransaction, getDoc, onSnapshot } from 'firebase/firestore';
+import { doc, updateDoc, runTransaction, getDoc, onSnapshot } from 'firebase/firestore';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import SkeletonLoader from '../ui/SkeletonLoader';
 import AddChildForm from './AddChildForm';
 import {
-  FaEdit, FaUser, FaChartLine, FaTasks, FaCog, FaSignInAlt,
+  FaEdit, FaChartLine, FaTasks, FaCog, FaSignInAlt,
   FaTrophy, FaStar, FaKey, FaEye, FaEyeSlash, FaUserLock,
-  FaFilePdf, FaExclamationTriangle, FaClipboard, FaArrowLeft,
-  FaBookOpen, FaAward, FaGamepad, FaShieldAlt, FaCheck,
-  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope
+  FaExclamationTriangle, FaArrowLeft,
+  FaAward, FaShieldAlt, FaCheck,
+  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown
 } from 'react-icons/fa';
-import Link from 'next/link';
 import Image from 'next/image';
 import RewardsDisplay from './RewardsDisplay';
 import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
 import StickerBook from './StickerBook';
 import Reports from './Reports';
-import Modal from '../ui/Modal';
 import CustomAvatar from '../ui/CustomAvatar';
 import SaveMessage from '../ui/SaveMessage';
 import { debounce } from 'lodash';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cleanUsername, renameChild } from '@/app/utils/childUsername';
+import { autoReadByDefault } from '@/app/utils/autoRead';
 
 const tabs = [
-  { id: 'about', label: 'Overview', icon: <FaUser /> },
-  { id: 'reports', label: 'Reports', icon: <FaFilePdf /> },
   { id: 'progress', label: 'Progress', icon: <FaChartLine /> },
   { id: 'rewards', label: 'Rewards', icon: <FaTrophy /> },
-  { id: 'stickers', label: 'Stickers', icon: <FaAward /> },
   { id: 'messages', label: 'Messages', icon: <FaEnvelope /> },
   { id: 'settings', label: 'Settings', icon: <FaCog /> },
 ];
 
+const Switch = ({ label, hint, checked, onChange }) => (
+  <label className="flex items-center justify-between gap-4 cursor-pointer">
+    <span>
+      <span className="block text-sm font-bold text-slate-700">{label}</span>
+      <span className="block text-xs text-slate-500 font-medium">{hint}</span>
+    </span>
+    <input type="checkbox" role="switch" className="sr-only peer" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    <span aria-hidden="true" className="relative shrink-0 w-12 h-7 rounded-full bg-slate-200 transition-colors peer-checked:bg-blue-600 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-5" />
+  </label>
+);
+
 const ChildDashboard = ({ child, onClose }) => {
   const db = getFirestore(app);
   const [currentView, setCurrentView] = useState('details');
-  const [activeTab, setActiveTab] = useState('about');
+  const [activeTab, setActiveTab] = useState('progress');
   const [childData, setChildData] = useState(child);
   const [loading, setLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
@@ -61,7 +68,8 @@ const ChildDashboard = ({ child, onClose }) => {
   const [startTime, setStartTime] = useState(child?.learningSchedule?.startTime ?? '08:00');
   const [endTime, setEndTime] = useState(child?.learningSchedule?.endTime ?? '19:00');
   const [sequentialProgression, setSequentialProgression] = useState(child?.sequentialProgression !== false);
-  const [showLoginHelper, setShowLoginHelper] = useState(false);
+  // Left unset until the parent touches it, so the age default keeps applying.
+  const [autoRead, setAutoRead] = useState(child?.autoRead);
 
   const router = useRouter();
 
@@ -88,6 +96,7 @@ const ChildDashboard = ({ child, onClose }) => {
     setLoginEnabled(child?.loginEnabled ?? true);
     setProfessorCharacter(child?.professorCharacter || 'owl');
     setTimeAlertsEnabled(child?.timeAlertsEnabled ?? true);
+    setAutoRead(child?.autoRead);
     setTimeLimitsEnabled(child?.timeLimits?.enabled ?? false);
     setDailyMinutes(child?.timeLimits?.dailyMinutes ?? 60);
     setWeeklyMinutes(child?.timeLimits?.weeklyMinutes ?? 300);
@@ -96,7 +105,7 @@ const ChildDashboard = ({ child, onClose }) => {
     setStartTime(child?.learningSchedule?.startTime ?? '08:00');
     setEndTime(child?.learningSchedule?.endTime ?? '19:00');
     setCurrentView('details');
-    setActiveTab('about');
+    setActiveTab('progress');
   }, [child]);
 
   useEffect(() => {
@@ -208,6 +217,7 @@ const ChildDashboard = ({ child, onClose }) => {
         },
         learningSchedule: { enabled: scheduleEnabled, days: scheduleDays, startTime, endTime },
       };
+      if (autoRead !== undefined) updates.autoRead = autoRead;
       if (newPassword.trim()) updates.password = newPassword.trim();
       if (username !== childData.username) {
         await renameChild(db, {
@@ -232,23 +242,20 @@ const ChildDashboard = ({ child, onClose }) => {
     }
   };
 
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setSaveStatus('success');
-      setErrorMessage('Copied to clipboard!');
-      setTimeout(() => setSaveStatus(null), 2000);
-    });
+  const startLearning = () => {
+    // As on the dashboard: a sibling's saved session must not outrank this one.
+    localStorage.removeItem('childUser');
+    sessionStorage.setItem('childUser', JSON.stringify(childData));
+    router.push('/learning-zone');
   };
 
   if (loading) return <SkeletonLoader />;
   if (!childData) return <div>No Child Data Available</div>;
 
-  // Quick-stat cards for the overview
   const stats = [
-    { label: "Stars Earned", value: childData.points || 0, icon: <FaStar />, color: "amber" },
-    { label: "Stickers", value: childData.stickers?.length || 0, icon: <FaAward />, color: "violet" },
-    { label: "Grade", value: childData.grade || "—", icon: <FaBookOpen />, color: "blue" },
-    { label: "Status", value: loginEnabled ? "Active" : "Paused", icon: <FaShieldAlt />, color: loginEnabled ? "emerald" : "rose" },
+    { label: "Stars Earned", value: childData.points || 0, icon: <FaStar />, color: "text-amber-500" },
+    { label: "Stickers", value: childData.stickers?.length || 0, icon: <FaAward />, color: "text-violet-500" },
+    { label: "Status", value: loginEnabled ? "Active" : "Paused", icon: <FaShieldAlt />, color: loginEnabled ? "text-emerald-500" : "text-rose-500" },
   ];
 
   const inputCls = "w-full bg-white border-2 border-slate-100 text-slate-800 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all placeholder:text-slate-400";
@@ -311,14 +318,14 @@ const ChildDashboard = ({ child, onClose }) => {
               <div className="text-center sm:text-left flex-grow">
                 <h1 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight mb-1">{childData.name}</h1>
                 <p className="text-slate-400 font-bold text-sm mb-4">
-                  Age {childData.age} • Grade {childData.grade} • @{childData.username}
+                  Age {childData.age} • {childData.grade} • @{childData.username}
                 </p>
 
                 {/* Quick Stats Row */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-3 gap-3">
                   {stats.map(s => (
                     <div key={s.label} className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                      <div className={`text-lg mb-0.5 text-${s.color}-500`}>{s.icon}</div>
+                      <div className={`text-lg mb-0.5 ${s.color}`}>{s.icon}</div>
                       <p className="text-lg font-black text-slate-800">{s.value}</p>
                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{s.label}</p>
                     </div>
@@ -329,10 +336,10 @@ const ChildDashboard = ({ child, onClose }) => {
               {/* Launch Button */}
               <div className="flex-shrink-0">
                 <button
-                  onClick={() => setShowLoginHelper(true)}
+                  onClick={startLearning}
                   className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-blue-200/50 hover:shadow-blue-300/60 hover:scale-[1.02] transition-all"
                 >
-                  <FaSignInAlt /> Launch Zone
+                  <FaSignInAlt /> Start Learning
                 </button>
               </div>
             </div>
@@ -363,89 +370,16 @@ const ChildDashboard = ({ child, onClose }) => {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
             >
-              {/* ABOUT TAB */}
-              {activeTab === 'about' && (
+              {activeTab === 'progress' && (
                 <div className="space-y-6">
-                  {/* Info Cards Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Child Details Card */}
-                    <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
-                      <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5">Learner Details</h3>
-                      <div className="space-y-4">
-                        {[
-                          { label: "Full Name", value: childData.name },
-                          { label: "Age", value: `${childData.age} years old` },
-                          { label: "Grade Level", value: childData.grade },
-                          { label: "Username", value: `@${childData.username}` },
-                        ].map(item => (
-                          <div key={item.label} className="flex items-center justify-between">
-                            <span className="text-sm text-slate-400 font-bold">{item.label}</span>
-                            <span className="text-sm text-slate-700 font-black">{item.value}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Account Status Card */}
-                    <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
-                      <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5">Account Status</h3>
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-400 font-bold">Login Access</span>
-                          <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-widest ${loginEnabled
-                            ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
-                            : "bg-rose-50 text-rose-600 border border-rose-200"
-                            }`}>
-                            {loginEnabled ? "Enabled" : "Disabled"}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-400 font-bold">Stars Earned</span>
-                          <span className="text-sm text-amber-500 font-black flex items-center gap-1"><FaStar /> {childData.points || 0}</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-400 font-bold">Stickers Collected</span>
-                          <span className="text-sm text-violet-500 font-black flex items-center gap-1"><FaAward /> {childData.stickers?.length || 0}</span>
-                        </div>
-                      </div>
-
-                      <div className="mt-6 pt-5 border-t border-slate-50">
-                        <button
-                          onClick={() => setShowLoginHelper(true)}
-                          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-cyan-50 text-blue-600 font-black text-xs uppercase tracking-widest rounded-xl border-2 border-blue-100 hover:border-blue-200 transition-all"
-                        >
-                          <FaSignInAlt /> Login as {childData.name}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* REPORTS TAB */}
-              {activeTab === 'reports' && (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <ProgressTracker child={childData} />
                   <Reports childData={childData} />
                 </div>
               )}
 
-              {/* PROGRESS TAB */}
-              {activeTab === 'progress' && (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <ProgressTracker child={childData} />
-                </div>
-              )}
-
-              {/* REWARDS TAB */}
               {activeTab === 'rewards' && (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="space-y-6">
                   <RewardsDisplay points={childData.points || 0} />
-                </div>
-              )}
-
-              {/* STICKERS TAB */}
-              {activeTab === 'stickers' && (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <StickerBook collectedStickerIds={childData.stickers} />
                 </div>
               )}
@@ -457,49 +391,13 @@ const ChildDashboard = ({ child, onClose }) => {
               {/* SETTINGS TAB */}
               {activeTab === 'settings' && (
                 <form onSubmit={handleSettingsSave} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  {/* Account Access */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
-                      <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                        <FaUserLock className="text-blue-500" /> Account Access
-                      </h3>
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-bold text-slate-700">Enable Child Login</p>
-                          <p className="text-xs text-slate-400 font-medium">Allow sign in to Student Zone</p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            className="sr-only peer"
-                            checked={loginEnabled}
-                            onChange={(e) => handleToggleLogin(e.target.checked)}
-                          />
-                          <div className="w-12 h-7 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-sm peer-checked:bg-blue-600"></div>
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
-                      <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                        <FaClock className="text-amber-500" /> Exam Helpers
-                      </h3>
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-bold text-slate-700">Professor Time Alerts</p>
-                          <p className="text-xs text-slate-400 font-medium">Professor alerts when time is low</p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            className="sr-only peer"
-                            checked={timeAlertsEnabled}
-                            onChange={(e) => setTimeAlertsEnabled(e.target.checked)}
-                          />
-                          <div className="w-12 h-7 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-200 after:border after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-sm peer-checked:bg-amber-500"></div>
-                        </label>
-                      </div>
-                    </div>
+                  <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
+                    <Switch
+                      label="Read aloud automatically"
+                      hint={`Lessons and questions are spoken as they open, with each word highlighted. ${childData.name} can always tap the speaker.`}
+                      checked={autoRead ?? autoReadByDefault(childData.grade)}
+                      onChange={setAutoRead}
+                    />
                   </div>
 
                   {/* Screen Time Limits */}
@@ -547,6 +445,84 @@ const ChildDashboard = ({ child, onClose }) => {
                     </div>
                   </div>
 
+                  {/* Login Credentials */}
+                  <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
+                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
+                      <FaKey className="text-amber-500" /> Login Credentials
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-2">Username</label>
+                        <input
+                          type="text"
+                          value={username}
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          onChange={(e) => setUsername(cleanUsername(e.target.value))}
+                          className={inputCls}
+                          required
+                        />
+                        {usernameStatus.status !== 'idle' && (
+                          <p className={`text-xs mt-2 font-bold ${usernameStatus.status === 'available' ? 'text-emerald-500' : usernameStatus.status === 'taken' ? 'text-rose-500' : 'text-slate-400'
+                            }`}>
+                            {usernameStatus.message}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-2">Current Password</label>
+                        <div className="relative">
+                          <input
+                            type={showCurrentPassword ? 'text' : 'password'}
+                            value={childData.password || 'Not Set'}
+                            readOnly
+                            className={`${inputCls} bg-slate-50`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                            className="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-600"
+                          >
+                            {showCurrentPassword ? <FaEyeSlash /> : <FaEye />}
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-2">New Password</label>
+                        <input
+                          type="password"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder="Leave blank to keep current"
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-2">Confirm New Password</label>
+                        <input
+                          type="password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          placeholder="Confirm new password"
+                          className={inputCls}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-slate-100">
+                      <Switch label="Child login" hint="Allow sign in to the Student Zone" checked={loginEnabled} onChange={handleToggleLogin} />
+                    </div>
+                  </div>
+
+                  <details className="group rounded-2xl border border-slate-200 bg-slate-50/60">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-5 text-sm font-black text-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 [&::-webkit-details-marker]:hidden">
+                      <span>
+                        Advanced settings
+                        <span className="block text-xs font-medium text-slate-500">Learning hours, level order, exam alerts, professor, deactivate</span>
+                      </span>
+                      <FaChevronDown className="shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="space-y-6 p-3 pt-0 sm:p-5 sm:pt-0">
                   {/* Learning Hours */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-5">
@@ -633,6 +609,10 @@ const ChildDashboard = ({ child, onClose }) => {
                     </div>
                   </div>
 
+                  <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
+                    <Switch label="Exam time alerts" hint="The professor warns when time is low" checked={timeAlertsEnabled} onChange={setTimeAlertsEnabled} />
+                  </div>
+
                   {/* Professor Customization */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
@@ -676,82 +656,6 @@ const ChildDashboard = ({ child, onClose }) => {
                     </div>
                   </div>
 
-                  {/* Login Credentials */}
-                  <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
-                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaKey className="text-amber-500" /> Login Credentials
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-500 mb-2">Username</label>
-                        <input
-                          type="text"
-                          value={username}
-                          autoCapitalize="none"
-                          spellCheck={false}
-                          onChange={(e) => setUsername(cleanUsername(e.target.value))}
-                          className={inputCls}
-                          required
-                        />
-                        {usernameStatus.status !== 'idle' && (
-                          <p className={`text-xs mt-2 font-bold ${usernameStatus.status === 'available' ? 'text-emerald-500' : usernameStatus.status === 'taken' ? 'text-rose-500' : 'text-slate-400'
-                            }`}>
-                            {usernameStatus.message}
-                          </p>
-                        )}
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-500 mb-2">Current Password</label>
-                        <div className="relative">
-                          <input
-                            type={showCurrentPassword ? 'text' : 'password'}
-                            value={childData.password || 'Not Set'}
-                            readOnly
-                            className={`${inputCls} bg-slate-50`}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                            className="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-600"
-                          >
-                            {showCurrentPassword ? <FaEyeSlash /> : <FaEye />}
-                          </button>
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-500 mb-2">New Password</label>
-                        <input
-                          type="password"
-                          value={newPassword}
-                          onChange={(e) => setNewPassword(e.target.value)}
-                          placeholder="Leave blank to keep current"
-                          className={inputCls}
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-500 mb-2">Confirm New Password</label>
-                        <input
-                          type="password"
-                          value={confirmPassword}
-                          onChange={(e) => setConfirmPassword(e.target.value)}
-                          placeholder="Confirm new password"
-                          className={inputCls}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex justify-end mt-6">
-                      <button
-                        type="submit"
-                        disabled={loading || usernameStatus.status === 'checking' || usernameStatus.status === 'taken'}
-                        className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-blue-700 transition-all disabled:opacity-40 shadow-lg shadow-blue-200/40"
-                      >
-                        {loading ? <FaSpinner className="animate-spin" /> : <FaCheck />}
-                        {loading ? "Saving..." : "Save Changes"}
-                      </button>
-                    </div>
-                  </div>
-
                   {/* Danger Zone */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border-2 border-rose-100">
                     <h3 className="text-xs font-black text-rose-400 uppercase tracking-widest mb-5 flex items-center gap-2">
@@ -771,6 +675,19 @@ const ChildDashboard = ({ child, onClose }) => {
                       </button>
                     </div>
                   </div>
+                    </div>
+                  </details>
+
+                    <div className="sticky bottom-4 z-10 flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={loading || usernameStatus.status === 'checking' || usernameStatus.status === 'taken'}
+                        className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-blue-700 transition-all disabled:opacity-40 shadow-lg shadow-blue-200/40"
+                      >
+                        {loading ? <FaSpinner className="animate-spin" /> : <FaCheck />}
+                        {loading ? "Saving..." : "Save Changes"}
+                      </button>
+                    </div>
                 </form>
               )}
             </motion.div>
@@ -792,60 +709,6 @@ const ChildDashboard = ({ child, onClose }) => {
             <AddChildForm childToEdit={childData} onClose={handleCancel} onSaveSuccess={handleSaveSuccess} />
           </div>
         </div>
-      )}
-
-      {/* ── Login Helper Modal ── */}
-      {showLoginHelper && (
-        <Modal onClose={() => setShowLoginHelper(false)}>
-          <div className="p-8 text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-400 text-white rounded-[1.5rem] flex items-center justify-center mx-auto mb-6 text-3xl shadow-lg shadow-blue-200/50">
-              <FaSignInAlt />
-            </div>
-            <h3 className="text-2xl font-black text-slate-800 mb-2">Login Details for {childData.name}</h3>
-            <p className="text-slate-400 mb-8 font-medium text-sm">Use these credentials to sign in as your learner.</p>
-
-            <div className="bg-slate-50 rounded-2xl p-6 mb-8 border border-slate-100">
-              <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Username</p>
-              <p className="text-2xl font-black text-blue-600">{childData.username}</p>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <button
-                onClick={() => {
-                  // A sibling's sessionStorage session (e.g. from "Launch
-                  // Learning Zone" on the children list) would otherwise be
-                  // orphaned here, and could resurface and shadow this child
-                  // the next time ChildProvider checks it.
-                  sessionStorage.removeItem("childUser");
-                  localStorage.setItem("childUser", JSON.stringify(childData));
-                  router.push("/learning-zone");
-                }}
-                className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black uppercase tracking-widest text-xs rounded-xl shadow-lg hover:shadow-blue-500/30 transition-all flex items-center justify-center gap-2 group"
-              >
-                <FaSignInAlt className="group-hover:translate-x-1 transition-transform" /> Launch Student Zone
-              </button>
-              <button
-                onClick={() => copyToClipboard(childData.username)}
-                className="w-full py-3 bg-white text-slate-400 font-bold uppercase tracking-widest text-[10px] rounded-xl border border-slate-100 hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
-              >
-                <FaClipboard /> Copy Username
-              </button>
-              <button
-                onClick={() => {
-                  setActiveTab('settings');
-                  setShowLoginHelper(false);
-                }}
-                className="w-full py-3 bg-white text-slate-400 font-bold uppercase tracking-widest text-[10px] rounded-xl border border-slate-100 hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
-              >
-                <FaKey /> Manage PIN in Settings
-              </button>
-            </div>
-
-            <p className="text-[10px] text-slate-400 mt-8 font-bold flex items-center justify-center gap-2">
-              <FaUserLock className="text-blue-500" /> Security first: Passwords are only visible in Settings.
-            </p>
-          </div>
-        </Modal>
       )}
     </div>
   );

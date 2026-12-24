@@ -25,6 +25,9 @@ import { getNarrationLang } from '../../../../../utils/narrationLang';
 import { cleanLabel, isOpenAnswer, isRightAnswer } from '../../../../../utils/lessonText';
 import { isBonusLevel } from '../../../../../utils/levels';
 import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
+import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
+import { useAutoRead } from '../../../../../utils/autoRead';
+import { playSfx } from '../../../../../utils/sfx';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
 // retaking the same lesson doesn't show an identical, memorizable order.
@@ -89,9 +92,7 @@ export default function TaskContentPage() {
   // voice (unintelligible) or vice versa.
   const contentLanguage = isTamilSubject ? 'ta' : 'en';
 
-  const correctSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/correct.mp3') : null, []);
-  const incorrectSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/incorrect.mp3') : null, []);
-  const completionSound = useMemo(() => typeof Audio !== 'undefined' ? new Audio('/sounds/completed.mp3') : null, []);
+  const read = useAutoRead(childUser);
 
   useEffect(() => {
     if (!childUser) { router.push("/child-login"); return; }
@@ -321,13 +322,13 @@ export default function TaskContentPage() {
       setScore(s => s + pointsToAdd);
       setCorrectAnswersCount(c => c + 1);
       setShowReviewOption(false);
-      correctSound?.play();
+      playSfx('correct');
       confetti({ particleCount: 25, spread: 50, origin: { y: 0.6 } });
     } else {
       setFeedbackMessage({ type: 'wrong', message });
       setWrongAnswersCount(c => c + 1);
       setShowReviewOption(canRetry);
-      incorrectSound?.play();
+      playSfx('incorrect');
     }
     const historyItem = {
       question: currentQuestion.questionText,
@@ -389,7 +390,7 @@ export default function TaskContentPage() {
     }
 
     const isSuccess = (finalCorrect / total) >= 0.5;
-    if (isSuccess) completionSound?.play();
+    if (isSuccess) playSfx('completed');
     triggerConfetti(isSuccess);
     if (childUser?.uid || childUser?.id) {
       const childId = childUser.uid || childUser.id;
@@ -487,7 +488,7 @@ export default function TaskContentPage() {
   };
 
   const handleLessonComplete = async () => {
-    completionSound?.play();
+    playSfx('completed');
     triggerConfetti(true);
     const childId = childUser?.uid || childUser?.id;
     if (!childId) {
@@ -717,7 +718,6 @@ export default function TaskContentPage() {
   const answered = ['correct', 'wrong', 'self'].includes(feedbackMessage?.type);
   const lang = getNarrationLang(subjectId);
   const questionText = cleanLabel(currentQuestion.questionText);
-  const isEarlyGrade = parseInt(String(childUser.gradeId || '').replace(/\D/g, ''), 10) <= 3;
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
   // Typed and tracing questions have no tiles, even if empty choices were saved with them.
   const choices = !['identification', 'writing', 'match', 'order'].includes(currentQuestion.type) && currentQuestion.options?.length
@@ -792,6 +792,7 @@ export default function TaskContentPage() {
                 )}
               </div>
             ) : null}
+            <AutoReadToggle {...read} />
             <Chip aria-label={t('scoreLabel')}><FaStar className="text-amber-400" /> {score}</Chip>
           </>
         }
@@ -814,7 +815,7 @@ export default function TaskContentPage() {
               count={parseInt(currentQuestion.correctAnswer, 10) || parseInt(currentQuestion.count, 10) || 1}
               clicked={clickedCountingItems}
               onToggle={(idx) => {
-                if (!clickedCountingItems.includes(idx)) new Audio('/sounds/pop.mp3').play().catch(() => {});
+                if (!clickedCountingItems.includes(idx)) playSfx('pop');
                 setClickedCountingItems(prev => (prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]));
               }}
             />
@@ -826,7 +827,7 @@ export default function TaskContentPage() {
             theme={theme}
             text={questionText}
             lang={lang}
-            autoPlay={isEarlyGrade}
+            autoPlay={read.auto}
             imageUrl={currentQuestion.type !== 'counting' ? currentQuestion.imageUrl : null}
             hint={currentQuestion.type === 'counting' ? t('counting_instruction') : null}
             onListen={() => trackEvent(childUser?.uid || childUser?.id, 'audio_listen_used', { taskId: taskData?.taskId, questionIndex: currentQuestionIndex + 1 })}

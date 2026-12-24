@@ -72,6 +72,17 @@ if (inBrowser()) {
 let player = null;
 let current = null;
 
+// The word being read right now, for ReadAlong.
+let spoken = null;
+const listeners = new Set();
+export const subscribeSpoken = (listener) => { listeners.add(listener); return () => listeners.delete(listener); };
+export const getSpoken = () => spoken;
+function setSpoken(next) {
+  if (next?.text === spoken?.text && next?.index === spoken?.index) return;
+  spoken = next;
+  listeners.forEach((listener) => listener());
+}
+
 const getPlayer = () => (player ||= new Audio());
 
 // Browsers (iOS Safari above all) only let audio start from a tap. Call this
@@ -83,6 +94,9 @@ export function unlockAudio() {
   audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   audio.play().catch(() => {});
 }
+
+// The first tap anywhere is enough, whichever screen a child arrives on.
+if (inBrowser()) window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
 
 function detachPlayer() {
   if (!player) return;
@@ -109,8 +123,12 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
   if (!clean || !inBrowser()) return { stop() {} };
   const voiceLang = resolveLang(clean, lang);
 
+  const follow = (index, length) => {
+    setSpoken(index < 0 ? null : { text: clean, index });
+    onWord?.(index, length);
+  };
   const session = {
-    finish() { onWord?.(-1, 0); onEnd?.(); },
+    finish() { follow(-1, 0); onEnd?.(); },
   };
   current = session;
   const done = () => {
@@ -139,11 +157,9 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     utterance.onstart = () => onStart?.();
     utterance.onend = done;
     utterance.onerror = done;
-    if (onWord) {
-      utterance.onboundary = (e) => {
-        if (e.name === 'word' || e.name === undefined) onWord(e.charIndex, e.charLength || 0);
-      };
-    }
+    utterance.onboundary = (e) => {
+      if (e.name === 'word' || e.name === undefined) follow(e.charIndex, e.charLength || 0);
+    };
     window.speechSynthesis.speak(utterance);
   };
 
@@ -156,16 +172,14 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     audio.onplaying = () => onStart?.();
     audio.onended = done;
     audio.onerror = useDevice;
-    if (onWord) {
-      // Audio files carry no word timings, so follow along proportionally.
-      audio.ontimeupdate = () => {
-        if (!audio.duration || !Number.isFinite(audio.duration)) return;
-        const at = Math.floor((audio.currentTime / audio.duration) * clean.length);
-        const start = clean.lastIndexOf(' ', at) + 1;
-        const end = clean.indexOf(' ', start);
-        onWord(start, (end === -1 ? clean.length : end) - start);
-      };
-    }
+    // Audio files carry no word timings, so follow along proportionally.
+    audio.ontimeupdate = () => {
+      if (!audio.duration || !Number.isFinite(audio.duration)) return;
+      const at = Math.floor((audio.currentTime / audio.duration) * clean.length);
+      const start = clean.lastIndexOf(' ', at) + 1;
+      const end = clean.indexOf(' ', start);
+      follow(start, (end === -1 ? clean.length : end) - start);
+    };
     audio.play().catch((err) => {
       if (err.name === 'NotAllowedError') done(); // needs a tap first
       else if (err.name !== 'AbortError') useDevice();
