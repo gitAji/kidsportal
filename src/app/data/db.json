@@ -43708,63 +43708,164 @@
                   "taskId": "lifeskills-1-level-1-lesson",
                   "taskName": "Lesson: Personal Hygiene Basics",
                   "type": "lesson",
-                  "content": "Washing your hands with soap before eating and after using the toilet stops germs from making you sick. Brushing your teeth twice a day, morning and night, keeps them strong and healthy. Taking a bath or shower and wearing clean clothes helps your whole body feel fresh and ready for the day.",
-                  "questions": []
+                  "content": "Keeping clean helps stop germs. Wash your hands with soap before eating. Wash them again after using the toilet. Brush your teeth twice a day, morning and night. Take a bath and put on clean clothes. Keep your nails short and clean. Use your own towel and toothbrush. Sneeze into a tissue or your elbow.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Wash your hands with soap before eating.",
+                      "answer": "soap",
+                      "options": [
+                        "paint",
+                        "sand",
+                        "soap"
+                      ]
+                    },
+                    {
+                      "sentence": "Brush your teeth twice a day, morning and night.",
+                      "answer": "twice",
+                      "options": [
+                        "once",
+                        "never",
+                        "twice"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-1-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-1-quiz-q1",
+                      "questionId": "lifeskills-1-level-1-quiz-v2q1",
                       "questionText": "When should you wash your hands?",
-                      "correctAnswer": "Before eating and after the toilet",
+                      "correctAnswer": "before eating",
                       "type": "multiple-choice",
                       "options": [
-                        "Only on Mondays",
-                        "Before eating and after the toilet",
-                        "Never",
-                        "Only when they look dirty"
+                        "once a month",
+                        "before eating",
+                        "after sleeping all week",
+                        "only on holidays"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-quiz-q2",
-                      "questionText": "How many times a day should you brush your teeth?",
-                      "correctAnswer": "Twice",
+                      "questionId": "lifeskills-1-level-1-quiz-v2q2",
+                      "questionText": "What should you wash your hands with?",
+                      "correctAnswer": "soap and water",
                       "type": "multiple-choice",
                       "options": [
-                        "Once a week",
-                        "Twice",
-                        "Never",
-                        "Five times"
+                        "soap and water",
+                        "only air",
+                        "juice and sugar",
+                        "mud and sand"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-quiz-q3",
-                      "questionText": "What do you use to wash your hands properly?",
-                      "correctAnswer": "Soap and water",
+                      "questionId": "lifeskills-1-level-1-quiz-v2q3",
+                      "questionText": "How often should you brush your teeth?",
+                      "correctAnswer": "twice a day",
                       "type": "multiple-choice",
                       "options": [
-                        "Just water",
-                        "Soap and water",
-                        "Juice",
-                        "Sand"
+                        "never",
+                        "once a week",
+                        "once a year",
+                        "twice a day"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-quiz-q4",
-                      "questionText": "Why do we wear clean clothes?",
-                      "correctAnswer": "To feel fresh and healthy",
+                      "questionId": "lifeskills-1-level-1-quiz-v2q4",
+                      "questionText": "Where should you sneeze?",
+                      "correctAnswer": "into a tissue or elbow",
                       "type": "multiple-choice",
                       "options": [
-                        "To feel fresh and healthy",
-                        "To get dirty faster",
-                        "Clothes don't matter",
-                        "To avoid washing"
+                        "onto food",
+                        "onto the table",
+                        "into a friend’s face",
+                        "into a tissue or elbow"
                       ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q5",
+                      "questionText": "Which should be only yours?",
+                      "correctAnswer": "your toothbrush",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the park bench",
+                        "the class board",
+                        "the door",
+                        "your toothbrush"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q6",
+                      "questionText": "Why do we bathe?",
+                      "correctAnswer": "to keep the body clean",
+                      "type": "multiple-choice",
+                      "options": [
+                        "to keep the body clean",
+                        "to stay sleepy",
+                        "to get muddy",
+                        "to make germs grow"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q7",
+                      "questionText": "What do germs do?",
+                      "correctAnswer": "can make us sick",
+                      "type": "multiple-choice",
+                      "options": [
+                        "can make us sick",
+                        "give us sweets",
+                        "make us taller",
+                        "clean our teeth"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q8",
+                      "questionText": "Wash your hands.",
+                      "type": "order",
+                      "words": [
+                        "wet",
+                        "soap",
+                        "rub",
+                        "rinse",
+                        "dry"
+                      ],
+                      "correctAnswer": "wet soap rub rinse dry"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q9",
+                      "questionText": "Dirty nails can hide",
+                      "correctAnswer": "germs",
+                      "type": "multiple-choice",
+                      "options": [
+                        "germs",
+                        "stars",
+                        "books",
+                        "music"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-quiz-v2q10",
+                      "questionText": "Match the thing to what we clean with it.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "toothbrush",
+                          "right": "teeth"
+                        },
+                        {
+                          "left": "soap",
+                          "right": "hands"
+                        },
+                        {
+                          "left": "comb",
+                          "right": "hair"
+                        }
+                      ],
+                      "correctAnswer": "toothbrush → teeth, soap → hands, comb → hair"
                     }
                   ]
                 },
@@ -43772,67 +43873,127 @@
                   "taskId": "lifeskills-1-level-1-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-1-exam-q1",
-                      "questionText": "What can happen if you don't wash your hands?",
-                      "correctAnswer": "You can get sick from germs",
+                      "questionId": "lifeskills-1-level-1-exam-v2q1",
+                      "questionText": "After using the toilet you should",
+                      "correctAnswer": "wash your hands",
                       "type": "multiple-choice",
                       "options": [
-                        "You can get sick from germs",
-                        "Nothing at all",
-                        "Your hands grow bigger",
-                        "You become stronger"
+                        "skip washing",
+                        "wash your hands",
+                        "go to bed",
+                        "eat straight away"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-exam-q2",
-                      "questionText": "What should you do after using the toilet?",
-                      "correctAnswer": "Wash your hands",
+                      "questionId": "lifeskills-1-level-1-exam-v2q2",
+                      "questionText": "Which is clean to wear?",
+                      "correctAnswer": "washed clothes",
                       "type": "multiple-choice",
                       "options": [
-                        "Wash your hands",
-                        "Go straight to bed",
-                        "Eat a snack",
-                        "Nothing"
+                        "clothes with food on them",
+                        "washed clothes",
+                        "a sweaty shirt",
+                        "muddy socks"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-exam-q3",
-                      "questionText": "When should you brush your teeth?",
-                      "correctAnswer": "Morning and night",
+                      "questionId": "lifeskills-1-level-1-exam-v2q3",
+                      "questionText": "A used tissue goes",
+                      "correctAnswer": "in the bin",
                       "type": "multiple-choice",
                       "options": [
-                        "Morning and night",
-                        "Only on weekends",
-                        "Once a year",
-                        "Never"
+                        "on the floor",
+                        "on a friend’s desk",
+                        "in the bin",
+                        "in a lunch box"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-exam-q4",
-                      "questionText": "What helps keep your whole body feeling fresh?",
-                      "correctAnswer": "A bath or shower and clean clothes",
+                      "questionId": "lifeskills-1-level-1-exam-v2q4",
+                      "questionText": "Which time should you brush your teeth?",
+                      "correctAnswer": "before bed",
                       "type": "multiple-choice",
                       "options": [
-                        "A bath or shower and clean clothes",
-                        "Staying dirty",
-                        "Wearing the same clothes all week",
-                        "Skipping baths"
+                        "while running",
+                        "before bed",
+                        "during class",
+                        "while crossing the road"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-1-exam-q5",
-                      "questionText": "Which of these is a hygiene habit?",
-                      "correctAnswer": "Washing hands before eating",
+                      "questionId": "lifeskills-1-level-1-exam-v2q5",
+                      "questionText": "Which should you not share?",
+                      "correctAnswer": "a comb",
                       "type": "multiple-choice",
                       "options": [
-                        "Washing hands before eating",
-                        "Never brushing teeth",
-                        "Wearing muddy clothes",
-                        "Skipping baths"
+                        "a story",
+                        "a comb",
+                        "a song",
+                        "a smile"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-exam-v2q6",
+                      "questionText": "About how long should you rub with soap?",
+                      "correctAnswer": "as long as a short song",
+                      "type": "multiple-choice",
+                      "options": [
+                        "no time",
+                        "as long as a short song",
+                        "half a blink",
+                        "a whole day"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-exam-v2q7",
+                      "questionText": "Which keeps flies and germs away from food?",
+                      "correctAnswer": "covering it",
+                      "type": "multiple-choice",
+                      "options": [
+                        "leaving it open",
+                        "putting it on the floor",
+                        "touching it with dirty hands",
+                        "covering it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-exam-v2q8",
+                      "questionText": "Who can help you keep clean at first?",
+                      "correctAnswer": "a parent",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a television",
+                        "a stranger",
+                        "a cat",
+                        "a parent"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-exam-v2q9",
+                      "questionText": "Get ready in the morning.",
+                      "type": "order",
+                      "words": [
+                        "wake up",
+                        "brush teeth",
+                        "bathe",
+                        "dress"
+                      ],
+                      "correctAnswer": "wake up brush teeth bathe dress"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-1-exam-v2q10",
+                      "questionText": "Clean water is best for",
+                      "correctAnswer": "drinking and washing",
+                      "type": "multiple-choice",
+                      "options": [
+                        "filling shoes",
+                        "painting walls only",
+                        "keeping in pockets",
+                        "drinking and washing"
                       ]
                     }
                   ]
@@ -43849,63 +44010,163 @@
                   "taskId": "lifeskills-1-level-2-lesson",
                   "taskName": "Lesson: Dressing Myself & Tidying Up",
                   "type": "lesson",
-                  "content": "Learning to dress yourself, like doing up buttons and zips, helps you become more independent every day. After playing, putting your toys back in their place keeps your room tidy and makes it easy to find them again next time. Hanging up your clothes or putting them in the laundry basket is a simple job you can do all by yourself.",
-                  "questions": []
+                  "content": "Dressing yourself helps you grow independent. Practise doing up buttons and zips. Put shoes on the right feet. Fold clothes or put them in the basket. After playing, put toys back in their place. A tidy room is safer and easier to use. Pack your school bag the night before. Small jobs help the whole family.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "After playing, put toys back in their place.",
+                      "answer": "toys",
+                      "options": [
+                        "toys",
+                        "clouds",
+                        "soup"
+                      ]
+                    },
+                    {
+                      "sentence": "Pack your school bag the night before.",
+                      "answer": "night",
+                      "options": [
+                        "minute",
+                        "week",
+                        "night"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-2-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-2-quiz-q1",
-                      "questionText": "Where should toys go after you finish playing?",
-                      "correctAnswer": "Back in their place",
+                      "questionId": "lifeskills-1-level-2-quiz-v2q1",
+                      "questionText": "Where do toys go after playing?",
+                      "correctAnswer": "back in their place",
                       "type": "multiple-choice",
                       "options": [
-                        "Back in their place",
-                        "Under the bed forever",
-                        "In the garden",
-                        "Nowhere"
+                        "on the stairs",
+                        "back in their place",
+                        "in the sink",
+                        "under someone’s feet"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-quiz-q2",
-                      "questionText": "What does tidying your room make easier?",
-                      "correctAnswer": "Finding things again",
+                      "questionId": "lifeskills-1-level-2-quiz-v2q2",
+                      "questionText": "Dirty clothes go in the",
+                      "correctAnswer": "laundry basket",
                       "type": "multiple-choice",
                       "options": [
-                        "Finding things again",
-                        "Losing things",
-                        "Making more mess",
-                        "Nothing"
+                        "school bag",
+                        "laundry basket",
+                        "fridge",
+                        "garden"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-quiz-q3",
-                      "questionText": "Where do dirty clothes go?",
-                      "correctAnswer": "In the laundry basket",
+                      "questionId": "lifeskills-1-level-2-quiz-v2q3",
+                      "questionText": "Why keep the floor tidy?",
+                      "correctAnswer": "so nobody trips",
                       "type": "multiple-choice",
                       "options": [
-                        "In the laundry basket",
-                        "On the floor forever",
-                        "In the toy box",
-                        "In the fridge"
+                        "so toys get lost",
+                        "so nobody trips",
+                        "so it is slippery",
+                        "so ants come"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-quiz-q4",
-                      "questionText": "What skill helps you dress yourself?",
-                      "correctAnswer": "Doing up buttons and zips",
+                      "questionId": "lifeskills-1-level-2-quiz-v2q4",
+                      "questionText": "When is a good time to pack your bag?",
+                      "correctAnswer": "the night before",
                       "type": "multiple-choice",
                       "options": [
-                        "Doing up buttons and zips",
-                        "Watching TV",
-                        "Eating breakfast",
-                        "Sleeping"
+                        "while running late",
+                        "after school starts",
+                        "the night before",
+                        "next month"
                       ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q5",
+                      "questionText": "Which fastens a coat?",
+                      "correctAnswer": "a zip",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a ruler",
+                        "a spoon",
+                        "a sponge",
+                        "a zip"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q6",
+                      "questionText": "Get dressed.",
+                      "type": "order",
+                      "words": [
+                        "underwear",
+                        "shirt",
+                        "socks",
+                        "shoes"
+                      ],
+                      "correctAnswer": "underwear shirt socks shoes"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q7",
+                      "questionText": "Which job can a young child do?",
+                      "correctAnswer": "set out spoons",
+                      "type": "multiple-choice",
+                      "options": [
+                        "drive a car",
+                        "set out spoons",
+                        "fix electric wires",
+                        "cook on a hot stove alone"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q8",
+                      "questionText": "If shoes are on the wrong feet, you should",
+                      "correctAnswer": "swap them",
+                      "type": "multiple-choice",
+                      "options": [
+                        "swap them",
+                        "cry and give up",
+                        "throw them away",
+                        "walk faster"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q9",
+                      "questionText": "A raincoat is for",
+                      "correctAnswer": "rainy days",
+                      "type": "multiple-choice",
+                      "options": [
+                        "bath time",
+                        "rainy days",
+                        "swimming only",
+                        "bed time"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-quiz-v2q10",
+                      "questionText": "Match the thing to its place.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "books",
+                          "right": "shelf"
+                        },
+                        {
+                          "left": "shoes",
+                          "right": "rack"
+                        },
+                        {
+                          "left": "clothes",
+                          "right": "cupboard"
+                        }
+                      ],
+                      "correctAnswer": "books → shelf, shoes → rack, clothes → cupboard"
                     }
                   ]
                 },
@@ -43913,68 +44174,136 @@
                   "taskId": "lifeskills-1-level-2-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-2-exam-q1",
-                      "questionText": "Why is tidying up a good habit?",
-                      "correctAnswer": "It keeps things easy to find",
+                      "questionId": "lifeskills-1-level-2-exam-v2q1",
+                      "questionText": "A button goes through a",
+                      "correctAnswer": "buttonhole",
                       "type": "multiple-choice",
                       "options": [
-                        "It keeps things easy to find",
-                        "It makes more mess",
-                        "It wastes time",
-                        "It has no benefit"
+                        "window",
+                        "drain",
+                        "keyhole of a car",
+                        "buttonhole"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-exam-q2",
-                      "questionText": "What is something you can do all by yourself?",
-                      "correctAnswer": "Put clothes in the laundry basket",
+                      "questionId": "lifeskills-1-level-2-exam-v2q2",
+                      "questionText": "Which clothes suit a hot day?",
+                      "correctAnswer": "light cotton clothes",
                       "type": "multiple-choice",
                       "options": [
-                        "Put clothes in the laundry basket",
-                        "Drive the family car to the shops",
-                        "Cook a big meal on a hot stove",
-                        "Pay the bills for the whole home"
+                        "thick wool coats",
+                        "heavy gloves",
+                        "snow boots",
+                        "light cotton clothes"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-exam-q3",
-                      "questionText": "What does dressing yourself help you become?",
-                      "correctAnswer": "More independent",
+                      "questionId": "lifeskills-1-level-2-exam-v2q3",
+                      "questionText": "Wet clothes should be",
+                      "correctAnswer": "hung to dry",
                       "type": "multiple-choice",
                       "options": [
-                        "More independent",
-                        "More tired",
-                        "Less careful",
-                        "More forgetful"
+                        "left in a bag",
+                        "worn all night",
+                        "put on the bed",
+                        "hung to dry"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-exam-q4",
-                      "questionText": "After playing with blocks, what should you do?",
-                      "correctAnswer": "Put them away",
+                      "questionId": "lifeskills-1-level-2-exam-v2q4",
+                      "questionText": "Who is responsible for your toys?",
+                      "correctAnswer": "you",
                       "type": "multiple-choice",
                       "options": [
-                        "Put them away",
-                        "Leave them out forever",
-                        "Hide them",
-                        "Throw them away"
+                        "a passer-by",
+                        "the neighbour",
+                        "the postman",
+                        "you"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-2-exam-q5",
-                      "questionText": "Which is a tidying-up job?",
-                      "correctAnswer": "Hanging up your clothes",
+                      "questionId": "lifeskills-1-level-2-exam-v2q5",
+                      "questionText": "If you cannot tie a lace, you can",
+                      "correctAnswer": "ask for help and practise",
                       "type": "multiple-choice",
                       "options": [
-                        "Hanging up your clothes",
-                        "Watching cartoons",
-                        "Eating lunch",
-                        "Taking a nap"
+                        "never wear shoes",
+                        "cut the lace",
+                        "ask for help and practise",
+                        "hide it"
                       ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-exam-v2q6",
+                      "questionText": "A tidy desk helps you",
+                      "correctAnswer": "find things quickly",
+                      "type": "multiple-choice",
+                      "options": [
+                        "spill water",
+                        "lose your pencil",
+                        "break crayons",
+                        "find things quickly"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-exam-v2q7",
+                      "questionText": "Tidy up after art.",
+                      "type": "order",
+                      "words": [
+                        "cap the pens",
+                        "put paper away",
+                        "wipe the table",
+                        "wash hands"
+                      ],
+                      "correctAnswer": "cap the pens put paper away wipe the table wash hands"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-exam-v2q8",
+                      "questionText": "Before leaving a room you can",
+                      "correctAnswer": "push in your chair",
+                      "type": "multiple-choice",
+                      "options": [
+                        "leave rubbish",
+                        "spill the paint",
+                        "pull out drawers",
+                        "push in your chair"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-exam-v2q9",
+                      "questionText": "Hanging your bag on a hook keeps it",
+                      "correctAnswer": "off the floor",
+                      "type": "multiple-choice",
+                      "options": [
+                        "wet",
+                        "off the floor",
+                        "lost",
+                        "upside down in mud"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-2-exam-v2q10",
+                      "questionText": "Match the day to the dress.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "school day",
+                          "right": "uniform"
+                        },
+                        {
+                          "left": "bedtime",
+                          "right": "pyjamas"
+                        },
+                        {
+                          "left": "rainy day",
+                          "right": "raincoat"
+                        }
+                      ],
+                      "correctAnswer": "school day → uniform, bedtime → pyjamas, rainy day → raincoat"
                     }
                   ]
                 }
@@ -43990,62 +44319,158 @@
                   "taskId": "lifeskills-1-level-3-lesson",
                   "taskName": "Lesson: Healthy Eating Basics",
                   "type": "lesson",
-                  "content": "Eating fruits and vegetables every day gives your body the vitamins it needs to grow strong. Drinking water instead of sugary drinks keeps you healthy and helps your body work well. Treats like sweets and crisps are fine sometimes, but they shouldn't be eaten every single day.",
-                  "questions": []
+                  "content": "Good food helps your body grow strong. Eat fruits and vegetables every day. Rice, bread and roti give energy. Dhal, eggs, fish and milk help you grow. Drink water instead of sugary drinks. Sweets and crisps are for sometimes only. Eat breakfast before school. Try new foods in small bites.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Eat fruits and vegetables every day.",
+                      "answer": "vegetables",
+                      "options": [
+                        "vegetables",
+                        "crisps",
+                        "sweets"
+                      ]
+                    },
+                    {
+                      "sentence": "Drink water instead of sugary drinks.",
+                      "answer": "water",
+                      "options": [
+                        "syrup",
+                        "water",
+                        "cola"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-3-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-3-quiz-q1",
-                      "questionText": "What gives your body vitamins to grow strong?",
-                      "correctAnswer": "Fruits and vegetables",
+                      "questionId": "lifeskills-1-level-3-quiz-v2q1",
+                      "questionText": "Which should you eat every day?",
+                      "correctAnswer": "fruit",
                       "type": "multiple-choice",
                       "options": [
-                        "Fruits and vegetables",
-                        "Sweets",
-                        "Crisps",
-                        "Fizzy drinks"
+                        "fruit",
+                        "fizzy sweets",
+                        "lollipops",
+                        "cake"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-quiz-q2",
-                      "questionText": "What should you drink instead of sugary drinks?",
-                      "correctAnswer": "Water",
+                      "questionId": "lifeskills-1-level-3-quiz-v2q2",
+                      "questionText": "Which drink is healthiest?",
+                      "correctAnswer": "water",
                       "type": "multiple-choice",
                       "options": [
-                        "Water",
-                        "More sugary drinks",
-                        "Nothing",
-                        "Only juice"
+                        "cola",
+                        "water",
+                        "sweet syrup",
+                        "fizzy orange"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-quiz-q3",
-                      "questionText": "How often should you eat treats like sweets?",
-                      "correctAnswer": "Sometimes, not every day",
+                      "questionId": "lifeskills-1-level-3-quiz-v2q3",
+                      "questionText": "Which food gives energy to play?",
+                      "correctAnswer": "bread",
                       "type": "multiple-choice",
                       "options": [
-                        "Sometimes, not every day",
-                        "Every single meal",
-                        "Never think about food",
-                        "All day long"
+                        "salt",
+                        "bread",
+                        "ice cube",
+                        "pepper"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-quiz-q4",
-                      "questionText": "Why is water a healthy drink choice?",
-                      "correctAnswer": "It helps your body work well",
+                      "questionId": "lifeskills-1-level-3-quiz-v2q4",
+                      "questionText": "Which is a treat for sometimes?",
+                      "correctAnswer": "crisps",
                       "type": "multiple-choice",
                       "options": [
-                        "It helps your body work well",
-                        "It has lots of sugar",
-                        "It makes you sick",
-                        "It has no benefit"
+                        "carrots",
+                        "crisps",
+                        "papaya",
+                        "spinach"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q5",
+                      "questionText": "Which meal should you not skip before school?",
+                      "correctAnswer": "breakfast",
+                      "type": "multiple-choice",
+                      "options": [
+                        "midnight snack",
+                        "third dinner",
+                        "late supper",
+                        "breakfast"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q6",
+                      "questionText": "A new food looks strange. You could",
+                      "correctAnswer": "try a small bite",
+                      "type": "multiple-choice",
+                      "options": [
+                        "try a small bite",
+                        "refuse all food",
+                        "shout at it",
+                        "throw it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q7",
+                      "questionText": "Which is a vegetable?",
+                      "correctAnswer": "beans",
+                      "type": "multiple-choice",
+                      "options": [
+                        "beans",
+                        "banana",
+                        "apple",
+                        "mango"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q8",
+                      "questionText": "Which helps you grow?",
+                      "correctAnswer": "fish",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fish",
+                        "sweets",
+                        "toffee",
+                        "jam"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q9",
+                      "questionText": "Every day or sometimes?",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "vegetables",
+                          "right": "every day"
+                        },
+                        {
+                          "left": "chocolate",
+                          "right": "sometimes"
+                        }
+                      ],
+                      "correctAnswer": "vegetables → every day, chocolate → sometimes"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-quiz-v2q10",
+                      "questionText": "Before eating, you should",
+                      "correctAnswer": "wash your hands",
+                      "type": "multiple-choice",
+                      "options": [
+                        "close your eyes",
+                        "blow on your toys",
+                        "wash your hands",
+                        "run around the table"
                       ]
                     }
                   ]
@@ -44054,67 +44479,127 @@
                   "taskId": "lifeskills-1-level-3-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-3-exam-q1",
-                      "questionText": "Name a healthy food that gives you vitamins.",
-                      "correctAnswer": "Fruits or vegetables",
+                      "questionId": "lifeskills-1-level-3-exam-v2q1",
+                      "questionText": "Which lunch is the healthiest?",
+                      "correctAnswer": "rice, vegetables and egg",
                       "type": "multiple-choice",
                       "options": [
-                        "Fruits or vegetables",
-                        "Sweets",
-                        "Crisps",
-                        "Fizzy drinks"
+                        "only biscuits",
+                        "candy and jam",
+                        "chips and cola",
+                        "rice, vegetables and egg"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-exam-q2",
-                      "questionText": "What is the healthiest drink for your body?",
-                      "correctAnswer": "Water",
+                      "questionId": "lifeskills-1-level-3-exam-v2q2",
+                      "questionText": "Which fruit is rich and juicy in summer?",
+                      "correctAnswer": "mango",
                       "type": "multiple-choice",
                       "options": [
-                        "Water",
-                        "Fizzy drinks",
-                        "Sugary juice",
-                        "Soda"
+                        "mango",
+                        "potato",
+                        "garlic",
+                        "onion"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-exam-q3",
-                      "questionText": "How often is it okay to eat sweets?",
-                      "correctAnswer": "Sometimes",
+                      "questionId": "lifeskills-1-level-3-exam-v2q3",
+                      "questionText": "Too many sweets can harm your",
+                      "correctAnswer": "teeth",
                       "type": "multiple-choice",
                       "options": [
-                        "Sometimes",
-                        "Every meal",
-                        "All day",
-                        "Instead of dinner"
+                        "books",
+                        "shoes",
+                        "teeth",
+                        "hair band"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-exam-q4",
-                      "questionText": "What do fruits and vegetables help you do?",
-                      "correctAnswer": "Grow strong",
+                      "questionId": "lifeskills-1-level-3-exam-v2q4",
+                      "questionText": "Which gives strong bones?",
+                      "correctAnswer": "milk",
                       "type": "multiple-choice",
                       "options": [
-                        "Grow strong",
-                        "Feel sick",
-                        "Get smaller",
-                        "Nothing"
+                        "salt",
+                        "milk",
+                        "fizzy drink",
+                        "sugar"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-3-exam-q5",
-                      "questionText": "Which is better every day, water or sugary drinks?",
-                      "correctAnswer": "Water",
+                      "questionId": "lifeskills-1-level-3-exam-v2q5",
+                      "questionText": "If you feel full, you should",
+                      "correctAnswer": "stop eating politely",
                       "type": "multiple-choice",
                       "options": [
-                        "Water",
-                        "Sugary drinks",
-                        "Both are the same",
-                        "Neither"
+                        "hide food in your bag",
+                        "keep stuffing food",
+                        "stop eating politely",
+                        "throw food"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-exam-v2q6",
+                      "questionText": "Leftover food should",
+                      "correctAnswer": "not be wasted",
+                      "type": "multiple-choice",
+                      "options": [
+                        "go on the road",
+                        "stay on the floor",
+                        "not be wasted",
+                        "be thrown at friends"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-exam-v2q7",
+                      "questionText": "Which snack is best for break time?",
+                      "correctAnswer": "sliced cucumber",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a bag of sweets",
+                        "sliced cucumber",
+                        "a salty packet",
+                        "a cream bun every day"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-exam-v2q8",
+                      "questionText": "Fruit should be",
+                      "correctAnswer": "washed before eating",
+                      "type": "multiple-choice",
+                      "options": [
+                        "washed before eating",
+                        "kept in shoes",
+                        "painted",
+                        "eaten with soil on it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-exam-v2q9",
+                      "questionText": "Eat a healthy snack.",
+                      "type": "order",
+                      "words": [
+                        "wash hands",
+                        "wash fruit",
+                        "eat",
+                        "bin the peel"
+                      ],
+                      "correctAnswer": "wash hands wash fruit eat bin the peel"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-3-exam-v2q10",
+                      "questionText": "Colourful plates usually have",
+                      "correctAnswer": "many kinds of food",
+                      "type": "multiple-choice",
+                      "options": [
+                        "only one sweet",
+                        "only salt",
+                        "no vegetables",
+                        "many kinds of food"
                       ]
                     }
                   ]
@@ -44131,62 +44616,162 @@
                   "taskId": "lifeskills-1-level-4-lesson",
                   "taskName": "Lesson: Understanding Feelings",
                   "type": "lesson",
-                  "content": "Everyone feels happy, sad, angry, or scared sometimes, and all feelings are okay to have. Naming your feeling, like saying 'I feel sad,' helps grown-ups understand how to help you. Taking slow, deep breaths can help you feel calmer when you are upset.",
-                  "questions": []
+                  "content": "Everyone has feelings. We can feel happy, sad, angry or scared. All feelings are okay to have. It is not okay to hurt others because of a feeling. Name your feeling: \"I feel sad.\" Take slow, deep breaths to calm down. Talk to someone you trust. Notice how friends feel and be gentle.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Take slow, deep breaths to calm down.",
+                      "answer": "breaths",
+                      "options": [
+                        "jumps",
+                        "breaths",
+                        "snacks"
+                      ]
+                    },
+                    {
+                      "sentence": "Talk to someone you trust.",
+                      "answer": "trust",
+                      "options": [
+                        "fear",
+                        "forget",
+                        "trust"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-4-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-4-quiz-q1",
-                      "questionText": "Are feelings like anger or sadness okay to have?",
-                      "correctAnswer": "Yes, all feelings are okay",
+                      "questionId": "lifeskills-1-level-4-quiz-v2q1",
+                      "questionText": "Which is a feeling?",
+                      "correctAnswer": "happy",
                       "type": "multiple-choice",
                       "options": [
-                        "Yes, all feelings are okay",
-                        "No, you should hide them",
-                        "Only happy feelings are okay",
-                        "Feelings are bad"
+                        "happy",
+                        "seven",
+                        "chair",
+                        "window"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-quiz-q2",
-                      "questionText": "What helps grown-ups understand how you feel?",
-                      "correctAnswer": "Naming your feeling",
+                      "questionId": "lifeskills-1-level-4-quiz-v2q2",
+                      "questionText": "Is it okay to feel angry?",
+                      "correctAnswer": "yes, but we must not hurt",
                       "type": "multiple-choice",
                       "options": [
-                        "Naming your feeling",
-                        "Staying silent",
-                        "Running away",
-                        "Ignoring it"
+                        "yes, and we may hit",
+                        "only for adults",
+                        "no, never",
+                        "yes, but we must not hurt"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-quiz-q3",
-                      "questionText": "What can help you feel calmer when upset?",
-                      "correctAnswer": "Taking slow, deep breaths",
+                      "questionId": "lifeskills-1-level-4-quiz-v2q3",
+                      "questionText": "What can calm you down?",
+                      "correctAnswer": "deep breaths",
                       "type": "multiple-choice",
                       "options": [
-                        "Taking slow, deep breaths",
-                        "Shouting louder",
-                        "Holding your breath",
-                        "Running fast"
+                        "slamming doors",
+                        "throwing toys",
+                        "shouting at friends",
+                        "deep breaths"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-quiz-q4",
-                      "questionText": "Name a feeling everyone has sometimes.",
-                      "correctAnswer": "Sad",
+                      "questionId": "lifeskills-1-level-4-quiz-v2q4",
+                      "questionText": "😢 This face shows",
+                      "correctAnswer": "sad",
                       "type": "multiple-choice",
                       "options": [
-                        "Sad",
-                        "Invisible",
-                        "Purple",
-                        "Square"
+                        "sleepy and glad",
+                        "proud",
+                        "sad",
+                        "happy"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q5",
+                      "questionText": "😊 This face shows",
+                      "correctAnswer": "happy",
+                      "type": "multiple-choice",
+                      "options": [
+                        "angry",
+                        "sick",
+                        "frightened",
+                        "happy"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q6",
+                      "questionText": "A loud storm makes you feel scared. You can",
+                      "correctAnswer": "tell a grown-up",
+                      "type": "multiple-choice",
+                      "options": [
+                        "keep it forever",
+                        "hide all day alone",
+                        "hit your brother",
+                        "tell a grown-up"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q7",
+                      "questionText": "Your friend is crying. You could",
+                      "correctAnswer": "ask \"Are you okay?\"",
+                      "type": "multiple-choice",
+                      "options": [
+                        "ask \"Are you okay?\"",
+                        "walk past quickly",
+                        "laugh",
+                        "copy them loudly"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q8",
+                      "questionText": "Which sentence names a feeling well?",
+                      "correctAnswer": "I feel worried",
+                      "type": "multiple-choice",
+                      "options": [
+                        "The sky is up",
+                        "I have shoes",
+                        "It is a table",
+                        "I feel worried"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q9",
+                      "questionText": "Match the event to a likely feeling.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "birthday party",
+                          "right": "excited"
+                        },
+                        {
+                          "left": "lost toy",
+                          "right": "sad"
+                        },
+                        {
+                          "left": "loud bang",
+                          "right": "scared"
+                        }
+                      ],
+                      "correctAnswer": "birthday party → excited, lost toy → sad, loud bang → scared"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-quiz-v2q10",
+                      "questionText": "Who can you talk to about big feelings?",
+                      "correctAnswer": "a parent or teacher",
+                      "type": "multiple-choice",
+                      "options": [
+                        "no one ever",
+                        "a stranger online",
+                        "only a pillow",
+                        "a parent or teacher"
                       ]
                     }
                   ]
@@ -44195,67 +44780,126 @@
                   "taskId": "lifeskills-1-level-4-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-4-exam-q1",
-                      "questionText": "What should you do if you feel sad?",
-                      "correctAnswer": "Tell a grown-up how you feel",
+                      "questionId": "lifeskills-1-level-4-exam-v2q1",
+                      "questionText": "You did not win a game. A healthy way is to",
+                      "correctAnswer": "say well done and try again",
                       "type": "multiple-choice",
                       "options": [
-                        "Tell a grown-up how you feel",
-                        "Hide in a cupboard",
-                        "Pretend to be happy",
-                        "Say nothing ever"
+                        "never play",
+                        "say well done and try again",
+                        "break the game",
+                        "cry at the winner"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-exam-q2",
-                      "questionText": "Is it okay to feel angry sometimes?",
-                      "correctAnswer": "Yes",
+                      "questionId": "lifeskills-1-level-4-exam-v2q2",
+                      "questionText": "Your tummy feels fluttery before a show. You may feel",
+                      "correctAnswer": "nervous",
                       "type": "multiple-choice",
                       "options": [
-                        "Yes",
-                        "No",
-                        "Only on weekends",
-                        "Never"
+                        "nervous",
+                        "full",
+                        "bored",
+                        "sleepy"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-exam-q3",
-                      "questionText": "What can calm you down when upset?",
-                      "correctAnswer": "Deep breaths",
+                      "questionId": "lifeskills-1-level-4-exam-v2q3",
+                      "questionText": "Which helps when you feel cross?",
+                      "correctAnswer": "counting to ten",
                       "type": "multiple-choice",
                       "options": [
-                        "Deep breaths",
-                        "Holding your breath",
-                        "Shouting",
-                        "Running in circles"
+                        "kicking a chair",
+                        "counting to ten",
+                        "pushing",
+                        "tearing a book"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-exam-q4",
-                      "questionText": "Why is naming your feeling helpful?",
-                      "correctAnswer": "It helps others understand and help you",
+                      "questionId": "lifeskills-1-level-4-exam-v2q4",
+                      "questionText": "Feelings",
+                      "correctAnswer": "can change",
                       "type": "multiple-choice",
                       "options": [
-                        "It helps others understand and help you",
-                        "It makes you more upset",
-                        "It is not helpful at all",
-                        "It confuses people"
+                        "can change",
+                        "only come to grown-ups",
+                        "stay the same forever",
+                        "are always bad"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-4-exam-q5",
-                      "questionText": "Which is an example of naming a feeling?",
-                      "correctAnswer": "Saying \"I feel scared\"",
+                      "questionId": "lifeskills-1-level-4-exam-v2q5",
+                      "questionText": "A new pupil looks shy. You can",
+                      "correctAnswer": "smile and invite them",
                       "type": "multiple-choice",
                       "options": [
-                        "Saying \"I feel scared\"",
-                        "Slamming a door",
-                        "Ignoring everyone",
-                        "Running away silently"
+                        "take their bag",
+                        "ignore them",
+                        "smile and invite them",
+                        "stare and point"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-exam-v2q6",
+                      "questionText": "Saying \"Stop, I do not like that\" is",
+                      "correctAnswer": "a calm way to speak up",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the same as hitting",
+                        "a kind of sleep",
+                        "a calm way to speak up",
+                        "rude and wrong"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-exam-v2q7",
+                      "questionText": "Which face shows surprise?",
+                      "correctAnswer": "😮",
+                      "type": "multiple-choice",
+                      "options": [
+                        "😋",
+                        "🤒",
+                        "😮",
+                        "😴"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-exam-v2q8",
+                      "questionText": "When someone hugs you and you do not want it, you may",
+                      "correctAnswer": "say no politely",
+                      "type": "multiple-choice",
+                      "options": [
+                        "say no politely",
+                        "have to agree",
+                        "keep it secret",
+                        "hit them"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-exam-v2q9",
+                      "questionText": "Calm down.",
+                      "type": "order",
+                      "words": [
+                        "stop",
+                        "breathe slowly",
+                        "say how you feel"
+                      ],
+                      "correctAnswer": "stop breathe slowly say how you feel"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-4-exam-v2q10",
+                      "questionText": "Listening to a sad friend shows you",
+                      "correctAnswer": "care",
+                      "type": "multiple-choice",
+                      "options": [
+                        "want to leave",
+                        "are bored",
+                        "care",
+                        "are angry"
                       ]
                     }
                   ]
@@ -44272,62 +44916,162 @@
                   "taskId": "lifeskills-1-level-5-lesson",
                   "taskName": "Lesson: Good Manners",
                   "type": "lesson",
-                  "content": "Saying 'please' when you ask for something and 'thank you' when you receive it shows good manners and makes people feel appreciated. Sharing your toys and taking turns helps everyone have fun together. Waiting patiently instead of interrupting shows that you respect what other people are saying.",
-                  "questions": []
+                  "content": "Good manners make others feel valued. Say \"please\" when you ask. Say \"thank you\" when you receive. Say \"sorry\" when you make a mistake. Share your things and take turns. Wait quietly while others speak. Greet people and respect elders. Listen to ideas different from yours.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Say \"please\" when you ask.",
+                      "answer": "please",
+                      "options": [
+                        "maybe",
+                        "never",
+                        "please"
+                      ]
+                    },
+                    {
+                      "sentence": "Share your things and take turns.",
+                      "answer": "turns",
+                      "options": [
+                        "naps",
+                        "sides",
+                        "turns"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-5-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-5-quiz-q1",
-                      "questionText": "What word do you say when you ask for something?",
-                      "correctAnswer": "Please",
+                      "questionId": "lifeskills-1-level-5-quiz-v2q1",
+                      "questionText": "What do you say when asking for something?",
+                      "correctAnswer": "please",
                       "type": "multiple-choice",
                       "options": [
-                        "Please",
-                        "No",
-                        "Mine",
-                        "Go away"
+                        "give it",
+                        "now",
+                        "please",
+                        "mine"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-quiz-q2",
-                      "questionText": "What word do you say when you receive something?",
-                      "correctAnswer": "Thank you",
+                      "questionId": "lifeskills-1-level-5-quiz-v2q2",
+                      "questionText": "What do you say when you receive a gift?",
+                      "correctAnswer": "thank you",
                       "type": "multiple-choice",
                       "options": [
-                        "Thank you",
-                        "Give me more",
-                        "Nothing",
-                        "Hurry up"
+                        "is that all",
+                        "go away",
+                        "no",
+                        "thank you"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-quiz-q3",
-                      "questionText": "What helps everyone have fun when playing together?",
-                      "correctAnswer": "Sharing and taking turns",
+                      "questionId": "lifeskills-1-level-5-quiz-v2q3",
+                      "questionText": "You bump into someone. You say",
+                      "correctAnswer": "sorry",
                       "type": "multiple-choice",
                       "options": [
-                        "Sharing and taking turns",
-                        "Grabbing all the toys",
-                        "Pushing others",
-                        "Playing alone only"
+                        "your fault",
+                        "sorry",
+                        "ha ha",
+                        "move"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-quiz-q4",
-                      "questionText": "What shows you respect what others are saying?",
-                      "correctAnswer": "Waiting and not interrupting",
+                      "questionId": "lifeskills-1-level-5-quiz-v2q4",
+                      "questionText": "Two children want one swing. They should",
+                      "correctAnswer": "take turns",
                       "type": "multiple-choice",
                       "options": [
-                        "Waiting and not interrupting",
-                        "Talking over what they say",
-                        "Walking away while they talk",
-                        "Looking at something else"
+                        "take turns",
+                        "argue all day",
+                        "break it",
+                        "push"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q5",
+                      "questionText": "While the teacher speaks, you",
+                      "correctAnswer": "listen",
+                      "type": "multiple-choice",
+                      "options": [
+                        "listen",
+                        "play with toys",
+                        "walk out",
+                        "talk loudly"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q6",
+                      "questionText": "Which shows respect to an elder?",
+                      "correctAnswer": "greeting them politely",
+                      "type": "multiple-choice",
+                      "options": [
+                        "greeting them politely",
+                        "ignoring them",
+                        "mocking them",
+                        "interrupting them"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q7",
+                      "questionText": "You want to speak in class. You",
+                      "correctAnswer": "raise your hand",
+                      "type": "multiple-choice",
+                      "options": [
+                        "shout out",
+                        "bang the desk",
+                        "stand on a chair",
+                        "raise your hand"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q8",
+                      "questionText": "A friend likes a different game. You",
+                      "correctAnswer": "respect it",
+                      "type": "multiple-choice",
+                      "options": [
+                        "say it is stupid",
+                        "stop them",
+                        "respect it",
+                        "tear their cards"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q9",
+                      "questionText": "Match the situation to the words.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "asking",
+                          "right": "please"
+                        },
+                        {
+                          "left": "receiving",
+                          "right": "thank you"
+                        },
+                        {
+                          "left": "mistake",
+                          "right": "sorry"
+                        }
+                      ],
+                      "correctAnswer": "asking → please, receiving → thank you, mistake → sorry"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-quiz-v2q10",
+                      "questionText": "Sharing means",
+                      "correctAnswer": "letting others use some too",
+                      "type": "multiple-choice",
+                      "options": [
+                        "taking all",
+                        "hiding everything",
+                        "letting others use some too",
+                        "breaking things"
                       ]
                     }
                   ]
@@ -44336,67 +45080,127 @@
                   "taskId": "lifeskills-1-level-5-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-5-exam-q1",
-                      "questionText": "What should you say after someone gives you a gift?",
-                      "correctAnswer": "Thank you",
+                      "questionId": "lifeskills-1-level-5-exam-v2q1",
+                      "questionText": "Someone holds the door for you. You say",
+                      "correctAnswer": "thank you",
                       "type": "multiple-choice",
                       "options": [
-                        "Thank you",
-                        "Nothing",
-                        "Give me another",
-                        "Is that all?"
+                        "about time",
+                        "shut it",
+                        "nothing and push",
+                        "thank you"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-exam-q2",
-                      "questionText": "What should you say when asking for help?",
-                      "correctAnswer": "Please",
+                      "questionId": "lifeskills-1-level-5-exam-v2q2",
+                      "questionText": "Which is rude?",
+                      "correctAnswer": "speaking with a full mouth",
                       "type": "multiple-choice",
                       "options": [
-                        "Please",
-                        "Now!",
-                        "Hurry",
-                        "Mine"
+                        "waiting in line",
+                        "saying please",
+                        "speaking with a full mouth",
+                        "saying hello"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-exam-q3",
-                      "questionText": "What is a good way to play with others?",
-                      "correctAnswer": "Take turns and share",
+                      "questionId": "lifeskills-1-level-5-exam-v2q3",
+                      "questionText": "In a queue you should",
+                      "correctAnswer": "wait your turn",
                       "type": "multiple-choice",
                       "options": [
-                        "Take turns and share",
-                        "Keep everything for yourself",
-                        "Push and grab",
-                        "Play alone and ignore others"
+                        "wait your turn",
+                        "sit on the floor",
+                        "jump to the front",
+                        "push others"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-exam-q4",
-                      "questionText": "What should you avoid doing while someone else is talking?",
-                      "correctAnswer": "Interrupting",
+                      "questionId": "lifeskills-1-level-5-exam-v2q4",
+                      "questionText": "You want to pass between two people talking. You say",
+                      "correctAnswer": "excuse me",
                       "type": "multiple-choice",
                       "options": [
-                        "Interrupting",
-                        "Listening",
-                        "Nodding",
-                        "Waiting"
+                        "nothing and shove",
+                        "go home",
+                        "excuse me",
+                        "move it"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-5-exam-q5",
-                      "questionText": "Which word shows good manners?",
-                      "correctAnswer": "Please",
+                      "questionId": "lifeskills-1-level-5-exam-v2q5",
+                      "questionText": "Before borrowing a crayon you",
+                      "correctAnswer": "ask first",
                       "type": "multiple-choice",
                       "options": [
-                        "Please",
-                        "Gimme",
-                        "Now",
-                        "Mine"
+                        "grab it",
+                        "ask first",
+                        "take the whole box",
+                        "hide it"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-exam-v2q6",
+                      "questionText": "A guest arrives. A polite thing is",
+                      "correctAnswer": "welcome them",
+                      "type": "multiple-choice",
+                      "options": [
+                        "shout at them",
+                        "close the door on them",
+                        "hide the chairs",
+                        "welcome them"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-exam-v2q7",
+                      "questionText": "Losing politely sounds like",
+                      "correctAnswer": "Good game!",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Good game!",
+                        "Never again!",
+                        "I hate this!",
+                        "You cheated!"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-exam-v2q8",
+                      "questionText": "Which shows care for shared places?",
+                      "correctAnswer": "putting litter in the bin",
+                      "type": "multiple-choice",
+                      "options": [
+                        "putting litter in the bin",
+                        "breaking branches",
+                        "writing on walls",
+                        "leaving the tap running"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-exam-v2q9",
+                      "questionText": "Ask politely.",
+                      "type": "order",
+                      "words": [
+                        "excuse me",
+                        "may I",
+                        "have a turn",
+                        "please"
+                      ],
+                      "correctAnswer": "excuse me may I have a turn please"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-5-exam-v2q10",
+                      "questionText": "Being kind to someone different from you is",
+                      "correctAnswer": "good manners",
+                      "type": "multiple-choice",
+                      "options": [
+                        "only for adults",
+                        "good manners",
+                        "a waste",
+                        "against the rules"
                       ]
                     }
                   ]
@@ -44413,62 +45217,158 @@
                   "taskId": "lifeskills-1-level-6-lesson",
                   "taskName": "Lesson: Safety at Home",
                   "type": "lesson",
-                  "content": "Sharp objects like knives and scissors should only be used with a grown-up watching. The stove and oven get very hot, so children should stay away unless an adult says it's okay. If there is ever an emergency at home, like a fire, get out straight away, shout to warn others and tell a grown-up. Never hide, and never go back inside.",
-                  "questions": []
+                  "content": "Home is usually safe, but we must take care. Use knives and scissors only with a grown-up watching. Stoves and ovens are very hot. Never touch plugs or wires with wet hands. Take medicine only from a trusted adult. In a fire, get out straight away. Shout to warn others and tell a grown-up. Never hide and never go back inside.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Stoves and ovens are very hot.",
+                      "answer": "hot",
+                      "options": [
+                        "soft",
+                        "quiet",
+                        "hot"
+                      ]
+                    },
+                    {
+                      "sentence": "In a fire, get out straight away.",
+                      "answer": "out",
+                      "options": [
+                        "out",
+                        "asleep",
+                        "under"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-6-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-6-quiz-q1",
-                      "questionText": "Who should be with you when using sharp objects?",
-                      "correctAnswer": "A grown-up",
+                      "questionId": "lifeskills-1-level-6-quiz-v2q1",
+                      "questionText": "Which is very hot in the kitchen?",
+                      "correctAnswer": "the stove",
                       "type": "multiple-choice",
                       "options": [
-                        "A grown-up",
-                        "No one",
-                        "A pet",
-                        "A toy"
+                        "the spoon drawer",
+                        "the stove",
+                        "the towel",
+                        "the fruit bowl"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-quiz-q2",
-                      "questionText": "What parts of the kitchen are very hot?",
-                      "correctAnswer": "The stove and oven",
+                      "questionId": "lifeskills-1-level-6-quiz-v2q2",
+                      "questionText": "Who should watch when you use scissors?",
+                      "correctAnswer": "a grown-up",
                       "type": "multiple-choice",
                       "options": [
-                        "The stove and oven",
-                        "The fridge",
-                        "The sink",
-                        "The table"
+                        "a toy",
+                        "a grown-up",
+                        "nobody",
+                        "a baby"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-quiz-q3",
-                      "questionText": "What should you do in an emergency?",
-                      "correctAnswer": "Tell a grown-up or call for help",
+                      "questionId": "lifeskills-1-level-6-quiz-v2q3",
+                      "questionText": "If there is a fire, you should",
+                      "correctAnswer": "get out and shout",
                       "type": "multiple-choice",
                       "options": [
-                        "Tell a grown-up or call for help",
-                        "Hide quietly until it all goes away",
-                        "Keep playing and say nothing about it",
-                        "Try to sort it out all by yourself"
+                        "get out and shout",
+                        "hide under the bed",
+                        "watch it grow",
+                        "go back for toys"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-quiz-q4",
-                      "questionText": "Should children use scissors alone?",
-                      "correctAnswer": "No, only with a grown-up",
+                      "questionId": "lifeskills-1-level-6-quiz-v2q4",
+                      "questionText": "Wet hands and plugs are",
+                      "correctAnswer": "dangerous together",
                       "type": "multiple-choice",
                       "options": [
-                        "No, only with a grown-up",
-                        "Yes, anytime",
-                        "Only at night",
-                        "Only outside"
+                        "good friends",
+                        "dangerous together",
+                        "fine to mix",
+                        "a game"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q5",
+                      "questionText": "Who may give you medicine?",
+                      "correctAnswer": "a trusted adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a stranger",
+                        "yourself",
+                        "a friend your age",
+                        "a trusted adult"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q6",
+                      "questionText": "Matches and lighters are",
+                      "correctAnswer": "for adults only",
+                      "type": "multiple-choice",
+                      "options": [
+                        "for adults only",
+                        "for bath time",
+                        "toys",
+                        "pencils"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q7",
+                      "questionText": "A spill on the floor should be",
+                      "correctAnswer": "wiped and told about",
+                      "type": "multiple-choice",
+                      "options": [
+                        "left to slip on",
+                        "splashed around",
+                        "hidden under a mat",
+                        "wiped and told about"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q8",
+                      "questionText": "Which is safe to play with?",
+                      "correctAnswer": "a soft ball",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a sharp knife",
+                        "a bottle of cleaner",
+                        "a soft ball",
+                        "a hot iron"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q9",
+                      "questionText": "Safe or ask an adult?",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "picture book",
+                          "right": "safe"
+                        },
+                        {
+                          "left": "hot kettle",
+                          "right": "ask an adult"
+                        }
+                      ],
+                      "correctAnswer": "picture book → safe, hot kettle → ask an adult"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-quiz-v2q10",
+                      "questionText": "Climbing on tall shelves may make you",
+                      "correctAnswer": "fall",
+                      "type": "multiple-choice",
+                      "options": [
+                        "fall",
+                        "glow",
+                        "fly",
+                        "shrink"
                       ]
                     }
                   ]
@@ -44477,67 +45377,127 @@
                   "taskId": "lifeskills-1-level-6-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-6-exam-q1",
-                      "questionText": "Why should you stay away from the stove?",
-                      "correctAnswer": "It gets very hot",
+                      "questionId": "lifeskills-1-level-6-exam-v2q1",
+                      "questionText": "A bottle under the sink has a warning sign. You",
+                      "correctAnswer": "do not touch it",
                       "type": "multiple-choice",
                       "options": [
-                        "It gets very hot",
-                        "It is very cold",
-                        "It is a toy",
-                        "It is soft"
+                        "do not touch it",
+                        "shake it",
+                        "taste it",
+                        "pour it out"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-exam-q2",
-                      "questionText": "What should you do if you see a fire at home?",
-                      "correctAnswer": "Get out and tell a grown-up at once",
+                      "questionId": "lifeskills-1-level-6-exam-v2q2",
+                      "questionText": "You smell smoke. First",
+                      "correctAnswer": "tell an adult or shout",
                       "type": "multiple-choice",
                       "options": [
-                        "Get out and tell a grown-up at once",
-                        "Hide under the bed until it is quiet",
-                        "Collect your toys before you leave",
-                        "Open the windows and go back to play"
+                        "tell an adult or shout",
+                        "keep playing",
+                        "close your eyes",
+                        "go to sleep"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-exam-q3",
-                      "questionText": "Who should watch you use sharp objects?",
-                      "correctAnswer": "A grown-up",
+                      "questionId": "lifeskills-1-level-6-exam-v2q3",
+                      "questionText": "If your clothes catch fire, you should",
+                      "correctAnswer": "stop, drop and roll",
                       "type": "multiple-choice",
                       "options": [
-                        "A grown-up",
-                        "No one",
-                        "Your pet",
-                        "A friend your age"
+                        "wave your arms",
+                        "run around",
+                        "stop, drop and roll",
+                        "hide in a cupboard"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-exam-q4",
-                      "questionText": "Name something hot you should stay away from.",
-                      "correctAnswer": "Stove or oven",
+                      "questionId": "lifeskills-1-level-6-exam-v2q4",
+                      "questionText": "A stranger knocks while you are alone. You",
+                      "correctAnswer": "do not open the door",
                       "type": "multiple-choice",
                       "options": [
-                        "Stove or oven",
-                        "Pillow",
-                        "Blanket",
-                        "Toy box"
+                        "do not open the door",
+                        "go outside with them",
+                        "give your address",
+                        "let them in"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-6-exam-q5",
-                      "questionText": "What is the safest way to use scissors?",
-                      "correctAnswer": "With a grown-up present",
+                      "questionId": "lifeskills-1-level-6-exam-v2q5",
+                      "questionText": "Which should you learn by heart?",
+                      "correctAnswer": "a parent’s phone number",
                       "type": "multiple-choice",
                       "options": [
-                        "With a grown-up present",
-                        "Alone in your room",
-                        "In the dark",
-                        "Running with them"
+                        "a parent’s phone number",
+                        "the colour of a car",
+                        "the price of sweets",
+                        "a cartoon’s name"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-exam-v2q6",
+                      "questionText": "Stairs are safest when you",
+                      "correctAnswer": "walk and hold the rail",
+                      "type": "multiple-choice",
+                      "options": [
+                        "carry a huge box that hides the steps",
+                        "jump down many",
+                        "run in socks",
+                        "walk and hold the rail"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-exam-v2q7",
+                      "questionText": "Water and electricity together can",
+                      "correctAnswer": "give a bad shock",
+                      "type": "multiple-choice",
+                      "options": [
+                        "give a bad shock",
+                        "make juice",
+                        "charge faster safely",
+                        "clean the wires"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-exam-v2q8",
+                      "questionText": "Plastic bags should never go",
+                      "correctAnswer": "over your head",
+                      "type": "multiple-choice",
+                      "options": [
+                        "into a drawer",
+                        "into a bin",
+                        "over your head",
+                        "in a shop"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-exam-v2q9",
+                      "questionText": "Leave in a fire.",
+                      "type": "order",
+                      "words": [
+                        "shout",
+                        "get out",
+                        "stay out",
+                        "call for help"
+                      ],
+                      "correctAnswer": "shout get out stay out call for help"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-6-exam-v2q10",
+                      "questionText": "A hot pan handle should be turned",
+                      "correctAnswer": "away from the edge",
+                      "type": "multiple-choice",
+                      "options": [
+                        "away from the edge",
+                        "toward children",
+                        "out over the edge",
+                        "upward into the fire"
                       ]
                     }
                   ]
@@ -44554,63 +45514,159 @@
                   "taskId": "lifeskills-1-level-7-lesson",
                   "taskName": "Lesson: Safety Outside",
                   "type": "lesson",
-                  "content": "Before crossing the road, always stop, look both ways, and listen for cars. You should never go anywhere with a stranger or get into a stranger's car, even if they say it's an emergency. If you ever get lost, look for a police officer, a shop worker, or another grown-up with children to ask for help.",
-                  "questions": []
+                  "content": "Stay close to your grown-up when outside. Before crossing, stop, look and listen. Cross at a zebra crossing when you can. Never run into the road after a ball. Never go with a stranger, even if they are friendly. If you get lost, stay where you are. Ask a police officer or shop worker for help. Wear a helmet when cycling.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "Before crossing, stop, look and listen.",
+                      "answer": "listen",
+                      "options": [
+                        "sleep",
+                        "listen",
+                        "shout"
+                      ]
+                    },
+                    {
+                      "sentence": "Wear a helmet when cycling.",
+                      "answer": "helmet",
+                      "options": [
+                        "scarf",
+                        "helmet",
+                        "mask"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-7-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-7-quiz-q1",
-                      "questionText": "What should you do before crossing the road?",
-                      "correctAnswer": "Stop, look both ways, and listen",
+                      "questionId": "lifeskills-1-level-7-quiz-v2q1",
+                      "questionText": "Before crossing a road you",
+                      "correctAnswer": "stop, look and listen",
                       "type": "multiple-choice",
                       "options": [
-                        "Stop, look both ways, and listen",
-                        "Run across quickly",
-                        "Close your eyes",
-                        "Look at your phone"
+                        "run fast",
+                        "stop, look and listen",
+                        "close your eyes",
+                        "skip backwards"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-quiz-q2",
-                      "questionText": "Should you go anywhere with a stranger?",
-                      "correctAnswer": "No, never",
+                      "questionId": "lifeskills-1-level-7-quiz-v2q2",
+                      "questionText": "Where is a safe place to cross?",
+                      "correctAnswer": "at a zebra crossing",
                       "type": "multiple-choice",
                       "options": [
-                        "No, never",
-                        "Yes, if they are nice",
-                        "Only on weekends",
-                        "Yes, always"
+                        "behind a bus",
+                        "at a zebra crossing",
+                        "between parked cars",
+                        "on a bend"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-quiz-q3",
-                      "questionText": "If you get lost, who can you ask for help?",
-                      "correctAnswer": "A police officer or shop worker",
+                      "questionId": "lifeskills-1-level-7-quiz-v2q3",
+                      "questionText": "Your ball rolls into the road. You",
+                      "correctAnswer": "ask an adult to get it",
                       "type": "multiple-choice",
                       "options": [
-                        "A police officer or shop worker",
-                        "Anyone at all",
-                        "No one",
-                        "A stranger in a car"
+                        "lie on the road",
+                        "dash after it",
+                        "ask an adult to get it",
+                        "shout at the cars"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-quiz-q4",
-                      "questionText": "What should you check for before crossing?",
-                      "correctAnswer": "Cars",
+                      "questionId": "lifeskills-1-level-7-quiz-v2q4",
+                      "questionText": "A stranger offers a sweet. You",
+                      "correctAnswer": "say no and tell an adult",
                       "type": "multiple-choice",
                       "options": [
-                        "Cars",
-                        "Clouds",
-                        "Birds",
-                        "Nothing"
+                        "say no and tell an adult",
+                        "keep it a secret",
+                        "get into their car",
+                        "take it and go"
                       ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q5",
+                      "questionText": "If you are lost in a shop, ask",
+                      "correctAnswer": "a shop worker",
+                      "type": "multiple-choice",
+                      "options": [
+                        "no one and wander off",
+                        "anyone to drive you home",
+                        "a shop worker",
+                        "a dog"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q6",
+                      "questionText": "What protects your head on a bike?",
+                      "correctAnswer": "a helmet",
+                      "type": "multiple-choice",
+                      "options": [
+                        "sunglasses",
+                        "a cap of paper",
+                        "a helmet",
+                        "a ribbon"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q7",
+                      "questionText": "A red light for people walking means",
+                      "correctAnswer": "wait",
+                      "type": "multiple-choice",
+                      "options": [
+                        "run",
+                        "dance",
+                        "wait",
+                        "cross slowly"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q8",
+                      "questionText": "Walk on the",
+                      "correctAnswer": "pavement",
+                      "type": "multiple-choice",
+                      "options": [
+                        "edge of a well",
+                        "railway line",
+                        "pavement",
+                        "middle of the road"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q9",
+                      "questionText": "Cross the road.",
+                      "type": "order",
+                      "words": [
+                        "stop",
+                        "look",
+                        "listen",
+                        "walk"
+                      ],
+                      "correctAnswer": "stop look listen walk"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-quiz-v2q10",
+                      "questionText": "Match the sign or light to the action.",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "green person",
+                          "right": "walk"
+                        },
+                        {
+                          "left": "red person",
+                          "right": "wait"
+                        }
+                      ],
+                      "correctAnswer": "green person → walk, red person → wait"
                     }
                   ]
                 },
@@ -44618,67 +45674,127 @@
                   "taskId": "lifeskills-1-level-7-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-7-exam-q1",
-                      "questionText": "What are the three steps before crossing a road?",
-                      "correctAnswer": "Stop, look, listen",
+                      "questionId": "lifeskills-1-level-7-exam-v2q1",
+                      "questionText": "Who is safe to hold hands with on a busy street?",
+                      "correctAnswer": "your parent",
                       "type": "multiple-choice",
                       "options": [
-                        "Stop, look, listen",
-                        "Run, jump, skip",
-                        "Sing, dance, wave",
-                        "Close eyes and go"
+                        "nobody",
+                        "an unknown person",
+                        "a passing cyclist",
+                        "your parent"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-exam-q2",
-                      "questionText": "What should you do if a stranger offers you a ride?",
-                      "correctAnswer": "Say no and find a trusted adult",
+                      "questionId": "lifeskills-1-level-7-exam-v2q2",
+                      "questionText": "Near a pond or river you should",
+                      "correctAnswer": "stay with an adult",
                       "type": "multiple-choice",
                       "options": [
-                        "Say no and find a trusted adult",
-                        "Get in the car",
-                        "Follow them quietly",
-                        "Ignore your instincts"
+                        "lean far over",
+                        "run on the edge",
+                        "stay with an adult",
+                        "jump in"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-exam-q3",
-                      "questionText": "Who is a safe person to ask for help if lost?",
-                      "correctAnswer": "A police officer",
+                      "questionId": "lifeskills-1-level-7-exam-v2q3",
+                      "questionText": "A strange dog comes near. You",
+                      "correctAnswer": "stay calm and do not touch",
                       "type": "multiple-choice",
                       "options": [
-                        "A police officer",
-                        "Any stranger",
-                        "No one",
-                        "A person in a car offering candy"
+                        "chase it",
+                        "pull its tail",
+                        "shout in its face",
+                        "stay calm and do not touch"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-exam-q4",
-                      "questionText": "Why do we look both ways before crossing?",
-                      "correctAnswer": "To check for cars",
+                      "questionId": "lifeskills-1-level-7-exam-v2q4",
+                      "questionText": "Someone you do not know says \"Your mum sent me\". You",
+                      "correctAnswer": "do not go and get help",
                       "type": "multiple-choice",
                       "options": [
-                        "To check for cars",
-                        "To see the sky",
-                        "For fun",
-                        "No reason"
+                        "get in the car",
+                        "go with them",
+                        "do not go and get help",
+                        "give your house key"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-7-exam-q5",
-                      "questionText": "Is it safe to get into a stranger's car for any reason?",
-                      "correctAnswer": "No",
+                      "questionId": "lifeskills-1-level-7-exam-v2q5",
+                      "questionText": "In a car you should",
+                      "correctAnswer": "wear a seat belt",
                       "type": "multiple-choice",
                       "options": [
-                        "No",
-                        "Yes, always",
-                        "Only if they smile",
-                        "Only if it is raining"
+                        "wear a seat belt",
+                        "put your head out",
+                        "stand on the seat",
+                        "open the door while moving"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-exam-v2q6",
+                      "questionText": "A safe place to play is",
+                      "correctAnswer": "a park with an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a building site",
+                        "a busy road",
+                        "a car park",
+                        "a park with an adult"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-exam-v2q7",
+                      "questionText": "If you find a sharp object outside, you",
+                      "correctAnswer": "tell an adult",
+                      "type": "multiple-choice",
+                      "options": [
+                        "throw it to a friend",
+                        "pick it up",
+                        "tell an adult",
+                        "put it in your pocket"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-exam-v2q8",
+                      "questionText": "At night, drivers see you better if you wear",
+                      "correctAnswer": "bright or shiny clothes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "a blanket over your head",
+                        "bright or shiny clothes",
+                        "camouflage",
+                        "all black"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-exam-v2q9",
+                      "questionText": "Which should you know if you get lost?",
+                      "correctAnswer": "your name and a parent’s number",
+                      "type": "multiple-choice",
+                      "options": [
+                        "the prices inside every shop",
+                        "your name and a parent’s number",
+                        "the words of your favourite song",
+                        "the colours of the parked cars"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-7-exam-v2q10",
+                      "questionText": "Before getting off a bus you",
+                      "correctAnswer": "wait until it stops",
+                      "type": "multiple-choice",
+                      "options": [
+                        "jump while it moves",
+                        "wait until it stops",
+                        "push others",
+                        "climb the window"
                       ]
                     }
                   ]
@@ -44695,62 +45811,158 @@
                   "taskId": "lifeskills-1-level-8-lesson",
                   "taskName": "Lesson: Recognising Coins & Simple Money",
                   "type": "lesson",
-                  "content": "Money comes in coins and notes, and each one is worth a different amount. We use money to buy things we need, like food, and things we want, like toys. Saving some of your money in a money box instead of spending it all means you can buy something bigger later.",
-                  "questions": []
+                  "content": "Money comes as coins and notes. Each one has its own value. We use money to buy things. A need is something we must have, like food. A want is something nice to have, like a toy. Saving means keeping money for later. A money box helps you save. Count your change carefully with a grown-up.",
+                  "questions": [],
+                  "checks": [
+                    {
+                      "sentence": "A need is something we must have, like food.",
+                      "answer": "need",
+                      "options": [
+                        "need",
+                        "game",
+                        "colour"
+                      ]
+                    },
+                    {
+                      "sentence": "Saving means keeping money for later.",
+                      "answer": "later",
+                      "options": [
+                        "later",
+                        "never",
+                        "yesterday"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "taskId": "lifeskills-1-level-8-quiz",
                   "taskName": "Practice Quiz",
                   "type": "quiz",
-                  "timeLimit": 180,
+                  "timeLimit": 600,
                   "content": "Let's practice what we just learned!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-8-quiz-q1",
-                      "questionText": "What are the two main forms money comes in?",
-                      "correctAnswer": "Coins and notes",
+                      "questionId": "lifeskills-1-level-8-quiz-v2q1",
+                      "questionText": "Which is a need?",
+                      "correctAnswer": "water",
                       "type": "multiple-choice",
                       "options": [
-                        "Coins and notes",
-                        "Leaves and rocks",
-                        "Stickers and cards",
-                        "Toys and books"
+                        "water",
+                        "stickers",
+                        "a toy car",
+                        "a balloon"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-quiz-q2",
-                      "questionText": "What do we use money for?",
-                      "correctAnswer": "To buy things we need and want",
+                      "questionId": "lifeskills-1-level-8-quiz-v2q2",
+                      "questionText": "Which is a want?",
+                      "correctAnswer": "a new game",
                       "type": "multiple-choice",
                       "options": [
-                        "To buy things we need and want",
-                        "To make the weather nice outside",
-                        "To grow taller and stronger each day",
-                        "To draw pictures and colour them in"
+                        "a new game",
+                        "a home",
+                        "food",
+                        "clean water"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-quiz-q3",
-                      "questionText": "What happens when you save money instead of spending it?",
-                      "correctAnswer": "You can buy something bigger later",
+                      "questionId": "lifeskills-1-level-8-quiz-v2q3",
+                      "questionText": "What does saving mean?",
+                      "correctAnswer": "keeping money for later",
                       "type": "multiple-choice",
                       "options": [
-                        "You can buy something bigger later",
-                        "Your money disappears from the jar",
-                        "Nothing at all will ever change",
-                        "You have to give it all away"
+                        "throwing it away",
+                        "keeping money for later",
+                        "spending it all",
+                        "eating it"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-quiz-q4",
-                      "questionText": "Where can you keep money you are saving?",
-                      "correctAnswer": "A money box",
+                      "questionId": "lifeskills-1-level-8-quiz-v2q4",
+                      "questionText": "Where can you keep savings?",
+                      "correctAnswer": "a money box",
                       "type": "multiple-choice",
                       "options": [
-                        "A money box",
-                        "The bin",
-                        "The fridge",
-                        "Outside in the rain"
+                        "a sink",
+                        "a money box",
+                        "a shoe in the rain",
+                        "a bin"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q5",
+                      "questionText": "You have 2 coins of 5. How much altogether?",
+                      "correctAnswer": "10",
+                      "type": "multiple-choice",
+                      "options": [
+                        "11",
+                        "10",
+                        "8",
+                        "20"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q6",
+                      "questionText": "A pencil costs 3. You have 5. How much is left?",
+                      "correctAnswer": "2",
+                      "type": "multiple-choice",
+                      "options": [
+                        "1",
+                        "3",
+                        "0",
+                        "2"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q7",
+                      "questionText": "You save 1 coin each day for 7 days. How many coins?",
+                      "correctAnswer": "7",
+                      "type": "multiple-choice",
+                      "options": [
+                        "5",
+                        "7",
+                        "17",
+                        "9"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q8",
+                      "questionText": "Which is used to pay?",
+                      "correctAnswer": "coins and notes",
+                      "type": "multiple-choice",
+                      "options": [
+                        "crayons",
+                        "buttons and string",
+                        "leaves and stones",
+                        "coins and notes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q9",
+                      "questionText": "Need or want?",
+                      "type": "match",
+                      "pairs": [
+                        {
+                          "left": "rice",
+                          "right": "need"
+                        },
+                        {
+                          "left": "video game",
+                          "right": "want"
+                        }
+                      ],
+                      "correctAnswer": "rice → need, video game → want"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-quiz-v2q10",
+                      "questionText": "A toy costs more than you have. You can",
+                      "correctAnswer": "save until you have enough",
+                      "type": "multiple-choice",
+                      "options": [
+                        "hide it in your bag",
+                        "save until you have enough",
+                        "take it anyway",
+                        "cry until given"
                       ]
                     }
                   ]
@@ -44759,67 +45971,127 @@
                   "taskId": "lifeskills-1-level-8-exam",
                   "taskName": "Level Challenge!",
                   "type": "exam",
-                  "timeLimit": 300,
+                  "timeLimit": 600,
                   "content": "Time to show what you know!",
                   "questions": [
                     {
-                      "questionId": "lifeskills-1-level-8-exam-q1",
-                      "questionText": "Name something you might buy with money.",
-                      "correctAnswer": "Food or a toy",
+                      "questionId": "lifeskills-1-level-8-exam-v2q1",
+                      "questionText": "You have 10 and spend 4. What is left?",
+                      "correctAnswer": "6",
                       "type": "multiple-choice",
                       "options": [
-                        "Food or a toy",
-                        "Sunshine",
-                        "Air",
-                        "A rainbow"
+                        "7",
+                        "8",
+                        "6",
+                        "4"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-exam-q2",
-                      "questionText": "What is a 'need'?",
-                      "correctAnswer": "Something you must have, like food",
+                      "questionId": "lifeskills-1-level-8-exam-v2q2",
+                      "questionText": "Two sweets cost 2 each. What is the total?",
+                      "correctAnswer": "4",
                       "type": "multiple-choice",
                       "options": [
-                        "Something you must have, like food",
-                        "Something fun but not necessary",
-                        "A type of coin",
-                        "A toy only"
+                        "5",
+                        "4",
+                        "14",
+                        "3"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-exam-q3",
-                      "questionText": "What is a 'want'?",
-                      "correctAnswer": "Something nice to have, like a toy",
+                      "questionId": "lifeskills-1-level-8-exam-v2q3",
+                      "questionText": "You save 5 and then 3 more. How much?",
+                      "correctAnswer": "8",
                       "type": "multiple-choice",
                       "options": [
-                        "Something nice to have, like a toy",
-                        "Something you must have to live",
-                        "A kind of note",
-                        "Food only"
+                        "6",
+                        "18",
+                        "8",
+                        "10"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-exam-q4",
-                      "questionText": "Why might you save money instead of spending it right away?",
-                      "correctAnswer": "To buy something bigger later",
+                      "questionId": "lifeskills-1-level-8-exam-v2q4",
+                      "questionText": "Which should be bought first?",
+                      "correctAnswer": "school shoes that are needed",
                       "type": "multiple-choice",
                       "options": [
-                        "To buy something bigger later",
-                        "To throw it away",
-                        "Money cannot be saved",
-                        "For no reason"
+                        "a party hat",
+                        "school shoes that are needed",
+                        "a fifth toy",
+                        "extra stickers"
                       ]
                     },
                     {
-                      "questionId": "lifeskills-1-level-8-exam-q5",
-                      "questionText": "What are coins and notes both examples of?",
-                      "correctAnswer": "Money",
+                      "questionId": "lifeskills-1-level-8-exam-v2q5",
+                      "questionText": "Money you find on the floor at school should be",
+                      "correctAnswer": "given to a teacher",
                       "type": "multiple-choice",
                       "options": [
-                        "Money",
-                        "Food",
-                        "Toys",
-                        "Clothes"
+                        "kept secretly",
+                        "spent at once",
+                        "given to a teacher",
+                        "thrown out"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-exam-v2q6",
+                      "questionText": "Who earns money for many families?",
+                      "correctAnswer": "grown-ups who work",
+                      "type": "multiple-choice",
+                      "options": [
+                        "grown-ups who work",
+                        "babies",
+                        "trees",
+                        "pets"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-exam-v2q7",
+                      "questionText": "Before buying, a wise question is",
+                      "correctAnswer": "Do I really need it?",
+                      "type": "multiple-choice",
+                      "options": [
+                        "Is it the loudest?",
+                        "Can I break it?",
+                        "Do I really need it?",
+                        "Who can I push?"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-exam-v2q8",
+                      "questionText": "A bank is a place that",
+                      "correctAnswer": "keeps money safe",
+                      "type": "multiple-choice",
+                      "options": [
+                        "keeps money safe",
+                        "washes cars",
+                        "teaches swimming",
+                        "sells mangoes"
+                      ]
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-exam-v2q9",
+                      "questionText": "Buy something.",
+                      "type": "order",
+                      "words": [
+                        "choose",
+                        "check price",
+                        "pay",
+                        "collect change"
+                      ],
+                      "correctAnswer": "choose check price pay collect change"
+                    },
+                    {
+                      "questionId": "lifeskills-1-level-8-exam-v2q10",
+                      "questionText": "Sharing some of what you have with others is",
+                      "correctAnswer": "generous",
+                      "type": "multiple-choice",
+                      "options": [
+                        "unfair",
+                        "careless",
+                        "generous",
+                        "greedy"
                       ]
                     }
                   ]
