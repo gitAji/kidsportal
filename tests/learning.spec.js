@@ -129,7 +129,7 @@ test('the voice follows the language most of a line is written in', () => {
 // A Tamil class whose first quiz has no English of its own, so the translator is asked.
 const untranslated = db.grades.find((g) => g.subjects.some((s) => s.subjectId.startsWith('tamil')
     && s.levels[0].tasks.every((t) => !t.en?.content && !t.questions?.some((q) => q.en))
-    && s.levels[0].tasks.find((t) => t.type === 'quiz').questions.every((q) => q.type === 'multiple-choice')));
+    && s.levels[0].tasks.find((t) => t.type === 'quiz').questions.every((q) => ['multiple-choice', 'identification'].includes(q.type))));
 const gradeName = `Grade ${untranslated.gradeId.split('-')[1]}`;
 
 test('a Tamil quiz can be shown in English and is still graded on the Tamil answer', async ({ page, context }) => {
@@ -161,8 +161,13 @@ test('a Tamil quiz can be shown in English and is still graded on the Tamil answ
         await expect(heading).toContainText('In English');
         const shown = (await heading.innerText()).replace('In English: ', '').trim();
         const question = tamil.questions.find((q) => cleanLabel(q.questionText) === shown);
-        await page.locator('main button:has(span.shrink-0)')
-            .filter({ has: page.getByText(`${question.correctAnswer} (en)`, { exact: true }) }).click();
+        if (question.type === 'identification') {
+            await page.locator('main input, main textarea').first().fill(question.correctAnswer);
+            await page.getByRole('button', { name: /check/i }).click();
+        } else {
+            await page.locator('main button:has(span.shrink-0)')
+                .filter({ has: page.getByText(`${question.correctAnswer} (en)`, { exact: true }) }).click();
+        }
     }
     await expect(page.getByRole('button', { name: /practi[cs]e again/i })).toBeVisible();
     await expect.poll(() => saved.length).toBe(1);
