@@ -9,7 +9,7 @@ import { FaCheck, FaRedo, FaArrowRight, FaLightbulb } from 'react-icons/fa';
 // component never needs to know whether it's building a sum or a sentence.
 //
 // levels: [{ id, name, prompt, bank: string[], hint, check(tiles) => boolean }]
-export default function TileBuilder({ levels, accent = 'blue', promptLabel = 'Build this', tileDir = 'ltr' }) {
+export default function TileBuilder({ levels, accent = 'sky', promptLabel = 'Build this', tileDir = 'ltr' }) {
   const [levelIndex, setLevelIndex] = useState(0);
   const level = levels[levelIndex];
   // Each bank tile is tracked by its own slot index so duplicate tile text
@@ -22,10 +22,10 @@ export default function TileBuilder({ levels, accent = 'blue', promptLabel = 'Bu
   const selectedTiles = usedSlots.map((slot) => level.bank[slot]);
 
   const accentClasses = {
-    blue: { active: 'bg-blue-600 border-blue-600 shadow-blue-200/50', text: 'text-blue-600', ring: 'border-blue-200', grad: 'from-blue-600 to-cyan-500', chip: 'bg-blue-50 text-blue-700' },
-    amber: { active: 'bg-amber-500 border-amber-500 shadow-amber-200/50', text: 'text-amber-600', ring: 'border-amber-200', grad: 'from-amber-500 to-orange-600', chip: 'bg-amber-50 text-amber-700' },
-    emerald: { active: 'bg-emerald-600 border-emerald-600 shadow-emerald-200/50', text: 'text-emerald-600', ring: 'border-emerald-200', grad: 'from-emerald-500 to-teal-600', chip: 'bg-emerald-50 text-emerald-700' },
-    fuchsia: { active: 'bg-fuchsia-600 border-fuchsia-600 shadow-fuchsia-200/50', text: 'text-fuchsia-600', ring: 'border-fuchsia-200', grad: 'from-fuchsia-500 to-pink-600', chip: 'bg-fuchsia-50 text-fuchsia-700' },
+    sky: { active: 'bg-sky-700 border-sky-700 shadow-sky-200/50', text: 'text-sky-700', ring: 'border-sky-200', grad: 'from-sky-600 to-sky-800', chip: 'bg-sky-50 text-sky-700' },
+    amber: { active: 'bg-amber-700 border-amber-700 shadow-amber-200/50', text: 'text-amber-700', ring: 'border-amber-200', grad: 'from-amber-600 to-amber-700', chip: 'bg-amber-50 text-amber-800' },
+    emerald: { active: 'bg-emerald-700 border-emerald-700 shadow-emerald-200/50', text: 'text-emerald-700', ring: 'border-emerald-200', grad: 'from-emerald-600 to-green-700', chip: 'bg-emerald-50 text-emerald-800' },
+    red: { active: 'bg-red-600 border-red-600 shadow-red-200/50', text: 'text-red-700', ring: 'border-red-200', grad: 'from-red-600 to-red-700', chip: 'bg-red-50 text-red-700' },
   }[accent];
 
   const goToLevel = (index) => {

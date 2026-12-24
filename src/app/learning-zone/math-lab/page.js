@@ -24,8 +24,8 @@ export default function MathLabPage() {
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-16 left-[8%] text-blue-100 opacity-60 text-7xl rotate-[-10deg] font-black">123</div>
-        <div className="absolute bottom-16 right-[10%] text-cyan-100 opacity-60 text-7xl rotate-12"><FaShapes /></div>
+        <div className="absolute top-16 left-[8%] text-sky-100 opacity-60 text-7xl rotate-[-10deg] font-black">123</div>
+        <div className="absolute bottom-16 right-[10%] text-sky-100 opacity-60 text-7xl rotate-12"><FaShapes /></div>
       </div>
       <MinimalBackButton />
       <div className="px-4 py-8 relative z-10">
@@ -34,10 +34,10 @@ export default function MathLabPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 bg-sky-100 text-sky-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
             <FaCalculator /> Build Lab
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 drop-shadow-sm">
+          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-sky-800 drop-shadow-sm">
             Tap Tiles, Build Equations!
           </h1>
           <p className="text-slate-500 font-medium mt-3 max-w-xl mx-auto">
@@ -45,7 +45,7 @@ export default function MathLabPage() {
           </p>
         </motion.div>
 
-        <TileBuilder levels={mathLevels} accent="blue" promptLabel="Build an equation" />
+        <TileBuilder levels={mathLevels} accent="sky" promptLabel="Build an equation" />
       </div>
     </div>
   );

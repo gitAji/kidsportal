@@ -24,8 +24,8 @@ export default function ScienceLabPage() {
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-16 right-[8%] text-emerald-100 opacity-60 text-7xl rotate-12"><FaFlask /></div>
-        <div className="absolute bottom-16 left-[9%] text-teal-100 opacity-60 text-7xl rotate-[-10deg]"><FaLeaf /></div>
+        <div className="absolute top-16 right-[8%] text-amber-100 opacity-60 text-7xl rotate-12"><FaFlask /></div>
+        <div className="absolute bottom-16 left-[9%] text-amber-100 opacity-60 text-7xl rotate-[-10deg]"><FaLeaf /></div>
       </div>
       <MinimalBackButton />
       <div className="px-4 py-8 relative z-10">
@@ -34,10 +34,10 @@ export default function ScienceLabPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
             <FaLeaf /> Build Lab
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 drop-shadow-sm">
+          <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-700 drop-shadow-sm">
             Sort Creatures, Build Habitats!
           </h1>
           <p className="text-slate-500 font-medium mt-3 max-w-xl mx-auto">
@@ -45,7 +45,7 @@ export default function ScienceLabPage() {
           </p>
         </motion.div>
 
-        <SortBuilder levels={scienceLevels} accent="emerald" />
+        <SortBuilder levels={scienceLevels} accent="amber" />
       </div>
     </div>
   );
