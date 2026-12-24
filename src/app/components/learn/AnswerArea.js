@@ -52,12 +52,13 @@ export function Passage({ text, lang }) {
 }
 
 // Multiple-choice tiles. `reveal` shows the right answer once no retry is left.
-export function Options({ options, correctAnswer, selected, answered, correct, reveal, lang, onSelect }) {
+// `labels` shows an option in another language; the option itself is still what's chosen.
+export function Options({ options, labels, correctAnswer, selected, answered, correct, reveal, lang, onSelect }) {
   const items = (options || []).filter(o => o !== null && o !== undefined && String(o).trim() !== '');
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {items.map((option, index) => {
-        const label = cleanLabel(option) || String(option);
+        const label = labels?.[option] || cleanLabel(option) || String(option);
         const isSelected = selected === option;
         let state = isSelected ? 'selected' : 'idle';
         if (answered) {

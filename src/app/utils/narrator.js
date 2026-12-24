@@ -15,6 +15,7 @@ const DEVICE_PRIORITY = {
 };
 const MALE_VOICE = /\b(male|daniel|arthur|oliver|ryan|thomas|george|david|mark|guy|alex|fred|aaron|gordon|rishi|valluvar)\b/i;
 const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
+const count = (text, pattern) => (text.match(pattern) || []).length;
 // Must match MAX_CHARS in api/tts/route.js.
 const MAX_NEURAL_CHARS = 900;
 
@@ -30,7 +31,28 @@ export function speechText(text) {
     .trim();
 }
 
-export const resolveLang = (text, lang = 'en-GB') => (TAMIL_SCRIPT.test(text || '') ? 'ta-IN' : lang);
+// The language most of the text is written in: an English sentence that quotes
+// a Tamil word is still English.
+export function resolveLang(text, lang = 'en-GB') {
+  const value = String(text || '');
+  const tamil = count(value, /[\u0B80-\u0BFF]/g);
+  const latin = count(value, /[A-Za-z]/g);
+  if (tamil > latin) return 'ta-IN';
+  return latin && langCodeOf(lang) === 'ta' ? 'en-GB' : lang;
+}
+
+// Splits mixed text into runs of one script, so each gets its own device voice.
+export function splitByScript(text, lang) {
+  const runs = [];
+  for (const { 0: word, index } of String(text).matchAll(/\S+/g)) {
+    const own = TAMIL_SCRIPT.test(word) ? 'ta-IN' : /[A-Za-z]/.test(word) ? 'en-GB' : null;
+    const last = runs[runs.length - 1];
+    // Numbers and punctuation stay with whatever came before them.
+    if (last && (!own || langCodeOf(own) === langCodeOf(last.lang))) last.end = index + word.length;
+    else runs.push({ lang: own || lang, start: index, end: index + word.length });
+  }
+  return runs.map((run) => ({ lang: run.lang, start: run.start, text: String(text).slice(run.start, run.end) }));
+}
 
 export function pickVoice(voices, lang) {
   const code = langCodeOf(lang);
@@ -143,24 +165,33 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
     onDevice = true;
     detachPlayer();
     if (!hasDeviceSpeech()) return done();
-    const voice = pickVoice(window.speechSynthesis.getVoices(), voiceLang);
+    const voices = window.speechSynthesis.getVoices();
+    const voice = pickVoice(voices, voiceLang);
     if (!voice && langCodeOf(voiceLang) !== 'en') {
       failed.add(langCodeOf(voiceLang));
       window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
       return done();
     }
 
-    const utterance = new SpeechSynthesisUtterance(clean);
-    utterance.lang = voiceLang;
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.92;
-    utterance.onstart = () => onStart?.();
-    utterance.onend = done;
-    utterance.onerror = done;
-    utterance.onboundary = (e) => {
-      if (e.name === 'word' || e.name === undefined) follow(e.charIndex, e.charLength || 0);
-    };
-    window.speechSynthesis.speak(utterance);
+    // Without a voice for every script, one voice reads the whole line.
+    let runs = splitByScript(clean, voiceLang).map((run) => ({ ...run, voice: pickVoice(voices, run.lang) }));
+    if (runs.length < 2 || runs.some((run) => !run.voice)) runs = [{ text: clean, start: 0, lang: voiceLang, voice }];
+
+    // Kept on the session: Chrome drops events of utterances nothing refers to.
+    session.utterances = runs.map((run, i) => {
+      const utterance = new SpeechSynthesisUtterance(run.text);
+      utterance.lang = run.lang;
+      if (run.voice) utterance.voice = run.voice;
+      utterance.rate = 0.92;
+      if (i === 0) utterance.onstart = () => onStart?.();
+      if (i === runs.length - 1) utterance.onend = done;
+      utterance.onerror = done;
+      utterance.onboundary = (e) => {
+        if (current === session && (e.name === 'word' || e.name === undefined)) follow(run.start + e.charIndex, e.charLength || 0);
+      };
+      return utterance;
+    });
+    session.utterances.forEach((utterance) => window.speechSynthesis.speak(utterance));
   };
 
   if (neuralState === false || clean.length > MAX_NEURAL_CHARS) {
@@ -168,7 +199,7 @@ export function narrate({ text, lang, onStart, onEnd, onWord }) {
   } else {
     const audio = getPlayer();
     // Browsers and the CDN keep audio for a year: raise v when the sound changes.
-    audio.src = `/api/tts?v=2&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
+    audio.src = `/api/tts?v=${TAMIL_SCRIPT.test(clean) ? 3 : 2}&l=${langCodeOf(voiceLang)}&t=${encodeURIComponent(clean)}`;
     audio.onplaying = () => onStart?.();
     audio.onended = done;
     audio.onerror = useDevice;
