@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { FaHome, FaCompass, FaGamepad, FaUserCircle, FaEnvelope } from 'react-icons/fa';
 import { useChild } from '../../providers/ChildProvider';
 import { postJson } from '../../utils/apiClient';
@@ -38,7 +37,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-[300] bg-white/90 backdrop-blur-xl border-t-2 border-slate-100 shadow-[0_-8px_24px_-8px_rgba(0,0,0,0.08)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 left-0 right-0 z-[300] border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]"
       aria-label="Learning zone navigation"
     >
       <div className="max-w-xl mx-auto flex items-stretch justify-around px-2">
@@ -49,22 +48,18 @@ export default function BottomNav() {
             <Link
               key={tab.href}
               href={tab.href}
-              className="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 group"
+              aria-current={isActive ? 'page' : undefined}
+              className="group flex flex-1 flex-col items-center justify-center gap-0.5 py-2"
             >
-              <motion.div
-                animate={{ scale: isActive ? 1.1 : 1, y: isActive ? -2 : 0 }}
-                className={`relative w-11 h-11 rounded-2xl flex items-center justify-center text-lg transition-colors ${
-                  isActive
-                    ? 'child-accent text-white shadow-lg'
-                    : 'text-slate-400 group-hover:text-slate-500'
-                }`}
-              >
+              <span className={`relative flex h-8 w-14 items-center justify-center rounded-full text-lg transition-colors ${
+                isActive ? 'child-solid text-white' : 'text-slate-500 group-hover:bg-slate-100'
+              }`}>
                 <Icon />
                 {tab.label === 'Messages' && unread > 0 && !isActive && (
-                  <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">{unread}</span>
+                  <span className="absolute -top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">{unread}</span>
                 )}
-              </motion.div>
-              <span className={`text-[10px] font-black uppercase tracking-wider ${isActive ? 'child-accent-text' : 'text-slate-400'}`}>
+              </span>
+              <span className={`text-xs ${isActive ? 'font-bold child-accent-text' : 'font-semibold text-slate-500'}`}>
                 {tab.label}
               </span>
             </Link>
