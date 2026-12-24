@@ -717,3 +717,27 @@ MORE = {
 for _number, _pairs in MORE.items():
     UNITS[_number]['lesson'] += [tamil for tamil, _ in _pairs]
     UNITS[_number]['english'] += [english for _, english in _pairs]
+
+# The last details of the lessons that were still shorter than the ones they replaced.
+MORE = {
+    2: [('அவள் பௌத்தத் துறவறத்தோடு மக்கள் தொண்டுக்கும் தன்னை ஒப்படைக்கிறாள்.', 'She commits herself both to Buddhist monastic life and to serving others.'),
+        ('எனவே இக்காப்பியத்தைப் பயில்வது அதன் வரலாற்று, தத்துவச் சிறப்பையும் ஆராய்வதாகும்.', 'So studying this epic today means weighing its historical and philosophical importance, not only retelling its plot.')],
+    7: [('சங்கப் பாடல் தலைவி, வீரன் போன்ற மரபுப் பாத்திரங்களின் வழியாகப் பேசுகிறது.', 'A Sangam poem speaks through set figures such as the heroine or the warrior.'),
+        ('புதுக்கவிதை அந்த மரபுக்கு வெளியே உள்ள அரசியல் அநீதி, தனிமனித உளவியல் போன்றவற்றையும் தொடுகிறது.', "New poetry also takes up subjects outside that old system, such as political injustice and the workings of one person's mind.")],
+    3: [('ஜெயமோகன் செவ்வியல், நாட்டார் கதைகளை இன்றைய அறக் கேள்விகளாக மறுபடைப்புச் செய்வதுண்டு.', 'Jeyamohan often reworks classical and folk stories into moral questions for today.')],
+    4: [('முன்னாய்வுகளைச் சுருக்கிக் கூறிய பின்னரே உங்கள் சொந்தப் பகுப்பாய்வை முன்வைக்க வேண்டும்.', 'Summarise what others have written first, and only then present your own analysis.'),
+        ('பல பிரிவுகளின் சான்றுகள் ஒன்றுசேர்ந்து மைய ஆய்வுக் கேள்விக்கு விடை தர வேண்டும்.', 'The evidence in all the sections should build together towards the answer to your central question.')],
+    9: [('பிறரின் விமர்சனக் கருத்துகளைப் பயன்படுத்தினாலும் இறுதி வாதம் உங்களுடையதாக இருக்க வேண்டும்.', 'You may draw on what other critics have written, but the final argument must be your own.')],
+    8: [('தலைப்புகள் சில சொற்களையும் உருபுகளையும் விட்டு இறுக்கமாக அமைந்தாலும், செய்தியைச் சரியாகக் காட்ட வேண்டும்.', 'A headline may drop small words to save space, but it must still show the story truly.'),
+        ('ஒவ்வோர் இதழும் தனக்கென ஒரு நடை மரபை வைத்திருக்கலாம்.', 'Each newspaper or magazine may have its own house style.'),
+        ('இடமும் வாசகர் கவனமும் குறைவாக உள்ளபோது துல்லியமாக எழுத இப்பயிற்சி கற்றுத் தருகிறது.', "Studying it teaches you to write precisely when space and the reader's attention are limited.")],
+    5: [('சமூக ஊடகங்களும் குறுஞ்செய்திகளும் அன்றாடத் தமிழ்ப் பயன்பாட்டை மாற்றியுள்ளன.', 'Social media and messaging have changed the way in which Tamil is used every day.'),
+        ('இளைஞர்களிடையே கலப்பு நடை வேகமாகப் பரவும் நிலையிலும் எழுத்துத் தமிழின் தரத்தைக் காக்க வேண்டும்.', 'Formal written standards need care even while mixed, informal Tamil spreads quickly among young people.')],
+    10: [('நல்ல மீள்பார்வைத் திட்டம் இலக்கணம், இலக்கியம், எழுத்துப் பயிற்சி என்று ஒழுங்காகச் செல்ல வேண்டும்.', 'A strong revision plan moves in order, from grammar to literature and then to writing practice.'),
+        ('குறைந்த மதிப்பெண் வினாவுக்கு அதிக நேரம் செலவிடக் கூடாது.', 'Do not spend a long time on a question that carries few marks.'),
+        ('விடைகளின் தெளிவையும் பிழையின்மையையும் இறுதியில் சரிபாருங்கள்.', 'At the end, check your answers for clarity and correctness.'),
+        ('குறிப்புகளை வெறுமனே பார்த்துக்கொண்டிராமல் எழுதியும் சொல்லியும் பழகுங்கள்.', 'Revise actively, by writing and speaking, rather than only looking over your notes.')],
+}
+for _number, _pairs in MORE.items():
+    UNITS[_number]['lesson'] += [tamil for tamil, _ in _pairs]
+    UNITS[_number]['english'] += [english for _, english in _pairs]
