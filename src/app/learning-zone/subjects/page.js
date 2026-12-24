@@ -89,7 +89,7 @@ export default function SubjectsPage() {
               const completed = levelsCompleted.filter((id) => id.startsWith(`${subject.subjectId}-level-`)).length;
 
               return (
-                <Link key={subject.subjectId} href={`/learning-zone/subjects/${subject.subjectId}`}>
+                <Link key={subject.subjectId} data-guide={index === 0 ? 'first-subject' : undefined} href={`/learning-zone/subjects/${subject.subjectId}`}>
                   <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}

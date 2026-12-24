@@ -77,6 +77,7 @@ export default function PlaceValueExplorer({ numbers, onComplete }) {
                 key={idx}
                 type="button"
                 onClick={() => tapColumn(idx)}
+                data-guide-start={index === 0 && !tagged.size && idx === 0 ? 'digit-first' : undefined}
                 disabled={isTagged}
                 className="flex flex-col items-center gap-1.5"
                 style={{ cursor: isTagged ? 'default' : 'pointer' }}
@@ -121,6 +122,7 @@ export default function PlaceValueExplorer({ numbers, onComplete }) {
         {done && (
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
+            data-guide={`digits-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
             <FaCheckCircle /> {isLast ? 'Done!' : 'Next Number'} <FaArrowRight className="text-xs" />
           </motion.button>

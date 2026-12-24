@@ -451,6 +451,7 @@ function LevelCard({ level, index, theme, shake, onClick }) {
         type="button"
         onClick={onClick}
         aria-disabled={isLocked}
+        data-guide={isNextUp ? `level-${level.levelId}` : undefined}
         className={`w-full h-full text-left rounded-2xl border-2 border-b-[6px] p-3 flex items-center gap-3 transition-[border-width,background-color] ${isLocked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : `bg-white hover:bg-slate-50 active:border-b-2 ${isNextUp ? `${theme.border} ring-4 ring-amber-300` : 'border-slate-200'}`}`}
       >
         <span className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center text-2xl border-b-[5px] ${badge}`}>

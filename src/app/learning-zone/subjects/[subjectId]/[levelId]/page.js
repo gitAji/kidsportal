@@ -233,6 +233,7 @@ export default function LevelTasksPage() {
               <motion.button
                 type="button"
                 onClick={() => openTask(task, isLocked)}
+                data-guide={isNext ? `task-${task.taskId}` : undefined}
                 aria-disabled={isLocked}
                 animate={shakeTaskId === task.taskId ? { x: [0, -8, 8, -8, 8, 0] } : { x: 0 }}
                 className={`flex-1 min-w-0 mb-4 text-left rounded-2xl border-2 border-b-[6px] p-4 flex items-center gap-3 transition-[border-width,background-color] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${isLocked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : `bg-white active:border-b-2 ${isNext ? theme.border : 'border-slate-200'} hover:bg-slate-50`}`}
