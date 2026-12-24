@@ -166,7 +166,7 @@ UNITS[5] = {
         'Changing a number updates the total.',
         'Label your columns clearly.',
     ],
-    'checks': [(2, 'B', '3', 'SUM'), (4, '=', '+', '#')],
+    'checks': [(2, 'B', '3', 'SUM'), (5, 'SUM', 'MAX', 'TOTAL')],
     'quiz': [
         M('Where column C meets row 4 is cell', 'C4', '4C', 'C-four-row', 'D4'),
         M('A formula starts with', '=', '?', '!', '@'),

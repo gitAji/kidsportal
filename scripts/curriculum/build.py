@@ -130,6 +130,11 @@ def main(path):
             # Picture-counting questions are kept; the rest are written here.
             kept = [q for q in task['questions'] if q['type'] == 'counting']
             written = [question(s, f"{level_id}-{task['type']}-v2q{i}") for i, s in enumerate(unit[task['type']], 1)]
+            if units.SUBJECT.startswith('tamil'):
+                # Without its own English a question is sent to the translator.
+                for q in written:
+                    if q['type'] == 'match':
+                        q.setdefault('en', {'questionText': 'Match the pairs.'})
             task['questions'] = kept + written[:PER_PAPER - len(kept)]
             assert len(task['questions']) == PER_PAPER, f"{level_id} {task['type']}: {len(task['questions'])} questions"
             task['timeLimit'] = 600

@@ -8,7 +8,7 @@ UNITS[1] = {
         'Letters make sounds, and we join the sounds to read a word.',
         'c-a-t makes the word cat.',
         'Sometimes two letters make one sound, like sh in ship.',
-        'ch says the first sound in chin, and th says the first sound in thin.',
+        'The letters ch say the first sound in chin, and th says the first sound in thin.',
         'Add s to show more than one, like cats.',
         'Add es after sh, ch, s or x, like boxes.',
         'Add ing or ed to some words, like jumping and jumped.',

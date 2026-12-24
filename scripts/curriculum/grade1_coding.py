@@ -577,7 +577,7 @@ UNITS[16] = {
     'lesson': [
         'We can code a greeting card.',
         'Choose a background and a character.',
-        'Add a message like "Happy Birthday!".',
+        'Add a message such as Happy Birthday.',
         'Add a sound or a tune.',
         'Make the character dance or wave.',
         'Start it with a tap.',
