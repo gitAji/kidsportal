@@ -30,6 +30,7 @@ import { unlockAudio, stopNarration } from '../../../../../utils/narrator';
 import AutoReadToggle from '../../../../../components/ui/AutoReadToggle';
 import { useAutoRead } from '../../../../../utils/autoRead';
 import { playSfx } from '../../../../../utils/sfx';
+import { assessmentTask, isAssessmentLevel } from '../../../../../utils/assessments';
 
 // Quiz/exam questions (and multiple-choice options) get shuffled so
 // retaking the same lesson doesn't show an identical, memorizable order.
@@ -126,6 +127,16 @@ export default function TaskContentPage() {
     if (!childUser) { router.push("/child-login"); return; }
     const fetchTask = async () => {
       setLoading(true);
+      // A mid-term or final is put together from the subject's own questions.
+      if (isAssessmentLevel(levelId)) {
+        const { default: dbData } = await import('../../../../../data/db.json');
+        const subject = dbData.grades.find(g => g.gradeId === childUser.gradeId)?.subjects?.find(s => s.subjectId === subjectId);
+        const test = assessmentTask(subject, childUser.gradeId, taskId);
+        setTaskData(test ? prepareTaskData(test, childUser.uid || childUser.id) : null);
+        if (test) setTimeLeft(test.timeLimit);
+        setLoading(false);
+        return;
+      }
       try {
         // Try Firestore first
         const docRef = doc(db, 'levels', `${childUser.gradeId}_${subjectId}_${levelId}`);

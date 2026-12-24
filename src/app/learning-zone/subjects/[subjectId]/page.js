@@ -10,6 +10,7 @@ import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
 import { loadStats, saveStats } from '../../../utils/achievements';
+import { assessmentsFor } from '../../../utils/assessments';
 import { motion, AnimatePresence } from "framer-motion";
 
 // Friendly display names for subjectId prefixes (e.g. "math-3" -> "Math"),
@@ -231,6 +232,48 @@ export default function SubjectLevelsPage() {
     });
   }, [levels, childStats, subjectId, childUser?.isSubscriptionActive, childUser?.sequentialProgression]);
 
+  // The mid-term and final open once the levels they cover are finished.
+  const tests = useMemo(() => {
+    const done = new Set(childStats?.completedTasks_list || []);
+    const free = childUser?.sequentialProgression === false;
+    return assessmentsFor({ subjectId, levels }).map((test) => {
+      const covered = new Set(test.levels.map(l => l.levelId));
+      const mine = processedLevels.filter(l => covered.has(l.levelId));
+      const left = mine.filter(l => !l.isCompleted).length;
+      return {
+        ...test,
+        left,
+        isDone: done.has(test.taskId),
+        isLocked: (!childUser?.isSubscriptionActive) || (!free && left > 0),
+        // The mid-term sits under the module where its half of the subject ends.
+        after: test.levels[test.levels.length - 1]?.moduleName || 'Standard Lessons',
+      };
+    });
+  }, [levels, processedLevels, childStats, subjectId, childUser]);
+
+  const testCard = (test) => (
+    <button
+      key={test.kind}
+      type="button"
+      data-testid={`test-${test.kind}`}
+      disabled={test.isLocked}
+      onClick={() => router.push(`/learning-zone/subjects/${subjectId}/${test.levelId}/${test.taskId}`)}
+      className={`mt-4 flex w-full items-center gap-4 rounded-3xl border-2 border-b-[6px] p-4 text-left transition-[border-width] ${test.isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-50' : 'border-amber-300 bg-amber-50 active:border-b-2'}`}
+    >
+      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${test.isLocked ? 'bg-slate-200 text-slate-400' : 'bg-amber-400 text-amber-950'}`}>
+        {test.isLocked ? <FaLock aria-label="Locked" /> : test.isDone ? <FaCheck aria-label="Completed" /> : <FaTrophy aria-hidden="true" />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-lg font-black leading-snug text-slate-800">{test.name}</span>
+        <span className="block text-sm font-bold text-slate-600">
+          {test.isLocked
+            ? (test.left > 0 ? `Finish ${test.left} more level${test.left === 1 ? '' : 's'} to open it` : 'Subscribe to unlock')
+            : test.isDone ? 'Done. You can take it again.' : test.kind === 'mid' ? 'Questions from the first half' : 'Questions from the whole subject'}
+        </span>
+      </span>
+    </button>
+  );
+
   // Once every level in the subject is finished, offer a shuffled "Replay
   // Round" for review practice. This only reorders what's displayed —
   // completion, XP and lock state are untouched, and turning it off goes
@@ -422,9 +465,14 @@ export default function SubjectLevelsPage() {
                 <LevelCard key={level.levelId} level={level} index={index} theme={theme} shake={shakeId === level.levelId} onClick={() => handleLevelClick(level)} />
               ))}
             </ul>
+            {tests.filter(t => t.kind === 'mid' && t.after === moduleTitle).map(testCard)}
           </section>
         );
       })}
+
+      {tests.some(t => t.kind === 'final') && (
+        <section aria-label="Final exam" className="mt-8">{tests.filter(t => t.kind === 'final').map(testCard)}</section>
+      )}
 
       {levels.length === 0 && (
         <div className="mt-6 rounded-[2rem] bg-white border-2 border-slate-200 p-8 text-center">
