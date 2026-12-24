@@ -4,7 +4,7 @@
 //   interactive visual) → Quick check → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaLanguage, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import AudioPlayer from './AudioPlayer';
 import { getConceptEmoji } from '@/app/utils/conceptEmoji';
@@ -18,6 +18,8 @@ import { aiHeaders } from '../../utils/apiClient';
 import ReadAlong from './ReadAlong';
 import AutoReadToggle from './AutoReadToggle';
 import { useAutoRead } from '@/app/utils/autoRead';
+import { useEnglishChoice, useTranslation } from '@/app/utils/tamilInEnglish';
+import TamilEnglishToggle from '@/app/components/learn/TamilEnglishToggle';
 import { playSfx } from '@/app/utils/sfx';
 
 const SWIPE_THRESHOLD = 80;
@@ -33,10 +35,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const [showTutor, setShowTutor] = useState(false);
     const [aiResponse, setAiResponse] = useState('');
     const [aiLoading, setAiLoading] = useState(false);
-    const [showEnglish, setShowEnglish] = useState(false);
-    const [translated, setTranslated] = useState(null);
-    const [translating, setTranslating] = useState(false);
-    const [translateError, setTranslateError] = useState(false);
     const finished = useRef(false);
     const seen = useRef(new Set());
 
@@ -51,7 +49,10 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const conceptVisual = getConceptVisual(taskData?.taskId);
     const title = cleanLabel(taskData?.taskName) || 'Lesson';
 
-    const content = showEnglish && translated ? translated : taskData?.content || '';
+    const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childId);
+    const translation = useTranslation(isTamil && wantsEnglish && taskData?.content ? { text: taskData.content } : null);
+    const showEnglish = !!translation.data;
+    const content = translation.data?.translatedText || taskData?.content || '';
     const sentences = useMemo(() => splitSentences(content), [content]);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
     const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
@@ -67,9 +68,6 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     useEffect(() => {
         setPos(-1);
         setStars(0);
-        setShowEnglish(false);
-        setTranslated(null);
-        setTranslateError(false);
         finished.current = false;
         seen.current = new Set();
     }, [taskData?.taskId]);
@@ -101,25 +99,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const next = () => (pos >= plan.length - 1 ? finish() : setPos(p => p + 1));
     const back = () => setPos(p => Math.max(-1, p - 1));
 
-    const toggleLanguage = async () => {
-        if (showEnglish || translated) return setShowEnglish(v => !v);
-        setTranslating(true);
-        setTranslateError(false);
-        try {
-            const res = await fetch('/api/translate', {
-                method: 'POST',
-                headers: await aiHeaders(),
-                body: JSON.stringify({ text: taskData?.content || '', targetLanguage: 'en' }),
-            });
-            const data = await res.json();
-            if (!data.translatedText) throw new Error('no translation');
-            setTranslated(data.translatedText);
-            setShowEnglish(true);
-            trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
-        } catch {
-            setTranslateError(true);
-        }
-        setTranslating(false);
+    const chooseEnglish = (on) => {
+        setWantsEnglish(on);
+        if (on) trackEvent(childId, 'lesson_translated', { taskId: taskData?.taskId, subjectId: taskData?.subjectId, toLanguage: 'en' });
     };
 
     const askTutor = async (actionType) => {
@@ -279,14 +261,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
             >
                 <div className="flex items-center justify-between gap-2 mb-3">
                     <p className={`font-black uppercase tracking-widest text-xs ${theme.text}`}>{title} · {step.i + 1} / {sentences.length}</p>
-                    {isTamil && (
-                        <button type="button" onClick={toggleLanguage} disabled={translating} className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border-2 border-orange-200 text-orange-700 font-black text-sm disabled:opacity-60">
-                            {translating ? <FaSpinner className="animate-spin" /> : <FaLanguage />}
-                            {translating ? 'Translating…' : showEnglish ? 'தமிழ்' : 'English'}
-                        </button>
-                    )}
+                    {isTamil && <TamilEnglishToggle english={wantsEnglish} onChange={chooseEnglish} translation={translation} />}
                 </div>
-                {translateError && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
+                {translation.failed && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
 
                 <AnimatePresence mode="wait">
                     <motion.article
