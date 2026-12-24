@@ -5,9 +5,11 @@ import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { auth, db } from '@/firebase/config';
 import Notifications from './Notifications';
 import { postJson } from '../../utils/apiClient';
+import { useT } from '@/app/i18n';
 
 // `render` draws only the unread ones its own way, and nothing until one arrives.
 export default function LiveNotifications({ render }) {
+  const tr = useT();
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function LiveNotifications({ render }) {
     <>
       {items.some((n) => !n.read) && (
         <button type="button" onClick={markRead} className="block ml-auto px-3 pt-2 text-xs font-bold text-blue-600 hover:underline">
-          Mark all as read
+          {tr("Mark all as read")}
         </button>
       )}
       <Notifications notifications={items} />

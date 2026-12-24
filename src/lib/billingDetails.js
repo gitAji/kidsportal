@@ -65,6 +65,23 @@ export function invoiceView(inv) {
     };
 }
 
+// What a plan subscription brings in per month, from the newest paid invoice that
+// charged for a whole period (prorations are skipped). This is the price the family
+// really pays, in their own currency, after discounts; a yearly charge is divided by 12.
+export function monthlyRevenue(invoices, subscriptionId) {
+    for (const invoice of newestFirst(invoices)) {
+        if (invoice.subscription !== subscriptionId || invoice.status !== 'paid') continue;
+        const line = invoice.lines?.data?.find((l) => !l.proration && l.price?.recurring);
+        if (!line) continue;
+        const { interval, interval_count: count = 1 } = line.price.recurring;
+        const months = { month: 1, year: 12 }[interval];
+        if (!months) continue;
+        const discount = (line.discount_amounts || []).reduce((sum, d) => sum + d.amount, 0);
+        return { amount: (line.amount - discount) / 100 / (months * count), currency: (line.currency || invoice.currency).toUpperCase() };
+    }
+    return null;
+}
+
 export function familyBilling(user = {}, { subscriptions = [], invoices = [] } = {}) {
     const subs = newestFirst(subscriptions);
     const bills = newestFirst(invoices);
@@ -113,6 +130,7 @@ export function familyBilling(user = {}, { subscriptions = [], invoices = [] } =
         granted: !!user.pilotAccess,
         addOn: extra ? describe(extra) : user.aiTutorPack?.active ? { method: null, promo: null } : null,
         codesUsed: [...new Set(codes.map((c) => c.label))],
+        monthlyRevenue: main ? monthlyRevenue(bills, main.id) : null,
         payments: bills.map(invoiceView),
     };
 }

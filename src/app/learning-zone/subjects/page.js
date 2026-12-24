@@ -9,6 +9,7 @@ import { getSubjectsByGrade, DEFAULT_LEARNING_SUBJECTS } from '../../utils/learn
 import { loadStats } from '../../utils/achievements';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../../utils/subjectStyles';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import LoadFailed from '../../components/child/LoadFailed';
 import { FaMapMarkedAlt, FaCompass, FaTrophy } from 'react-icons/fa';
 import MinimalBackButton from '../../components/child/MinimalBackButton';
 import { motion } from 'framer-motion';
@@ -18,6 +19,7 @@ export default function SubjectsPage() {
   const { t } = useLanguage();
   const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [levelsCompleted, setLevelsCompleted] = useState([]);
 
   useEffect(() => {
@@ -36,7 +38,12 @@ export default function SubjectsPage() {
         // Keep the already-resolved default/child-level list.
       }
 
-      setSubjects(getSubjectsByGrade(childUser.gradeId, learningSubjects));
+      try {
+        setSubjects(await getSubjectsByGrade(childUser.gradeId, learningSubjects));
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+      }
 
       const childId = childUser.uid || childUser.id;
       if (childId) {
@@ -48,6 +55,7 @@ export default function SubjectsPage() {
   }, [childUser]);
 
   if (!childUser) return null;
+  if (loadFailed) return <LoadFailed />;
 
   return (
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">

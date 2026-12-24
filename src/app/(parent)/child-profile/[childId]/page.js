@@ -7,8 +7,11 @@ import SkeletonLoader from "@/app/components/ui/SkeletonLoader";
 import AddChildForm from "@/app/components/dashboard/AddChildForm"; // Re-use for editing
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { useT, gradeLabel } from '@/app/i18n';
+import { msg } from '@/app/i18n/msg';
 
 export default function ChildProfilePage() {
+  const tr = useT();
   const { childId } = useParams();
   const router = useRouter();
   const [childData, setChildData] = useState(null);
@@ -41,14 +44,14 @@ export default function ChildProfilePage() {
         if (docSnap.exists()) {
           setChildData({ id: docSnap.id, ...docSnap.data() });
         } else {
-          setMessage("Child not found.");
+          setMessage(msg("Child not found."));
           setChildData(null);
         }
         setLoading(false);
       },
       (error) => {
         console.error("Error fetching child data:", error);
-        setMessage("Error loading child data.");
+        setMessage(msg("Error loading child data."));
         setLoading(false);
       }
     );
@@ -58,13 +61,13 @@ export default function ChildProfilePage() {
 
   const handleSaveSuccess = () => {
     setIsEditing(false);
-    setMessage("Child details updated successfully!");
+    setMessage(msg("Child details updated successfully!"));
   };
 
   const handleDeleteChild = async () => {
     if (
       window.confirm(
-        "Are you sure you want to delete this child's profile? This action cannot be undone."
+        tr("Are you sure you want to delete this child's profile? This action cannot be undone.")
       )
     ) {
       try {
@@ -76,10 +79,10 @@ export default function ChildProfilePage() {
           childId
         );
         await deleteDoc(childDocRef);
-        setMessage("Child profile deleted successfully!");
+        setMessage(msg("Child profile deleted successfully!"));
         router.push("/dashboard"); // Redirect to dashboard after deletion
       } catch (error) {
-        setMessage(`Error deleting child: ${error.message}`);
+        setMessage(tr('Error deleting child: {error}', { error: error.message }));
         console.error("Error deleting child:", error);
       }
     }
@@ -99,7 +102,7 @@ export default function ChildProfilePage() {
     return (
       <div className="flex flex-col min-h-screen bg-[var(--background)]">
         <main className="flex-grow p-4 flex items-center justify-center text-red-500 text-xl">
-          {message || "Child data could not be loaded."}
+          {tr(message || msg("Child data could not be loaded."))}
         </main>
       </div>
     );
@@ -134,7 +137,7 @@ export default function ChildProfilePage() {
                         : "text-[var(--foreground)] hover:bg-gray-100"
                     }`}
                   >
-                    Details
+                    {tr("Details")}
                   </button>
                 </li>
                 <li>
@@ -149,7 +152,7 @@ export default function ChildProfilePage() {
                         : "text-[var(--foreground)] hover:bg-gray-100"
                     }`}
                   >
-                    Insights
+                    {tr("Insights")}
                   </button>
                 </li>
                 <li>
@@ -164,7 +167,7 @@ export default function ChildProfilePage() {
                         : "text-[var(--foreground)] hover:bg-gray-100"
                     }`}
                   >
-                    Settings
+                    {tr("Settings")}
                   </button>
                 </li>
               </ul>
@@ -180,7 +183,7 @@ export default function ChildProfilePage() {
                       : "bg-green-100 text-green-700"
                   }`}
                 >
-                  {message}
+                  {tr(message)}
                 </div>
               )}
               <AnimatePresence mode="wait">
@@ -194,7 +197,7 @@ export default function ChildProfilePage() {
                     transition={{ duration: 0.3 }}
                   >
                     <h2 className="text-3xl font-bold text-[var(--text-dark)] mb-4">
-                      Child Details
+                      {tr("Child Details")}
                     </h2>
                     <div className="mb-4 text-center">
                       {childData.photoURL ? (
@@ -214,21 +217,21 @@ export default function ChildProfilePage() {
                       )}
                     </div>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Name:</strong> {childData.name}
+                      <strong>{tr("Name:")}</strong> {childData.name}
                     </p>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Age:</strong> {childData.age}
+                      <strong>{tr("Age:")}</strong> {childData.age}
                     </p>
                     {childData.weight != null && childData.weight !== '' && (
                       <p className="text-lg text-[var(--foreground)] mb-2">
-                        <strong>Weight:</strong> {childData.weight} kg
+                        <strong>{tr("Weight:")}</strong> {childData.weight}{' '}{tr("kg")}
                       </p>
                     )}
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Grade:</strong> {childData.grade}
+                      <strong>{tr("Grade:")}</strong> {gradeLabel(tr, childData.grade)}
                     </p>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Phone Number:</strong>{" "}
+                      <strong>{tr("Phone Number:")}</strong>{" "}
                       {childData.phoneNumber || "N/A"}
                     </p>
                   </motion.div>
@@ -244,20 +247,20 @@ export default function ChildProfilePage() {
                     transition={{ duration: 0.3 }}
                   >
                     <h2 className="text-3xl font-bold text-[var(--text-dark)] mb-4">
-                      Learning Insights
+                      {tr("Learning Insights")}
                     </h2>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Assigned Tasks:</strong>{" "}
+                      <strong>{tr("Assigned Tasks:")}</strong>{" "}
                       {childData.assignedTasks?.length || 0}
                     </p>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Completed Tasks:</strong>{" "}
+                      <strong>{tr("Completed Tasks:")}</strong>{" "}
                       {childData.assignedTasks?.filter(
                         (task) => task.status === "completed"
                       ).length || 0}
                     </p>
                     <p className="text-lg text-[var(--foreground)] mb-2">
-                      <strong>Overall Progress:</strong>{" "}
+                      <strong>{tr("Overall Progress:")}</strong>{" "}
                       {childData.progress?.overall || 0}%
                     </p>
                     {/* Add more detailed insights here */}
@@ -274,7 +277,7 @@ export default function ChildProfilePage() {
                     transition={{ duration: 0.3 }}
                   >
                     <h2 className="text-3xl font-bold text-[var(--text-dark)] mb-4">
-                      Child Settings
+                      {tr("Child Settings")}
                     </h2>
                     <AddChildForm
                       onClose={() => setIsEditing(false)}
@@ -285,7 +288,7 @@ export default function ChildProfilePage() {
                       onClick={handleDeleteChild}
                       className="mt-6 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition-colors duration-200"
                     >
-                      Delete Child Profile
+                      {tr("Delete Child Profile")}
                     </button>
                   </motion.div>
                 )}

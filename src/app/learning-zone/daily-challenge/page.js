@@ -12,6 +12,9 @@ import {
   hasCompletedToday,
   isStreakActive,
 } from '../../utils/dailyChallenge';
+import { useGrade } from '../../utils/useGrade';
+import LoadFailed from '../../components/child/LoadFailed';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 export default function DailyChallengePage() {
   const { childUser } = useChild();
@@ -26,12 +29,15 @@ export default function DailyChallengePage() {
     setCompletedToday(hasCompletedToday(childId));
   }, [childId]);
 
+  const { grade, failed } = useGrade(childUser?.gradeId);
   const questionCount = useMemo(
-    () => (childUser?.gradeId ? getDailyChallengeQuestions(childUser.gradeId).length : 0),
-    [childUser?.gradeId]
+    () => (grade ? getDailyChallengeQuestions(grade).length : 0),
+    [grade]
   );
 
   if (!childUser) return null;
+  if (failed) return <LoadFailed />;
+  if (childUser.gradeId && grade === undefined) return <SkeletonLoader />;
 
   const streakAlive = isStreakActive(stats);
 

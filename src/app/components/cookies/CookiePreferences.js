@@ -2,12 +2,14 @@
 import { useState } from "react";
 import { FaChevronDown, FaLock } from "react-icons/fa";
 import { CATEGORIES, saveConsent } from "../../utils/consent";
+import { useT, dateLocale } from '@/app/i18n';
 
 const BUTTON = "min-h-11 flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors";
 
 // The category switches and save buttons, shared by the side panel and /cookies.
 // Give it key={consent?.date} so the switches follow a choice made elsewhere.
 export default function CookiePreferences({ consent, onSaved, stickyActions = false }) {
+  const tr = useT();
   const [draft, setDraft] = useState({ analytics: !!consent?.analytics });
 
   const save = (choice) => {
@@ -21,19 +23,19 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
         <section key={id} className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-black text-slate-900">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">{summary}</p>
+              <h3 className="font-black text-slate-900">{tr(title)}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{tr(summary)}</p>
             </div>
             {required ? (
               <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
-                <FaLock className="text-[10px]" /> Always on
+                <FaLock className="text-[10px]" />{' '}{tr("Always on")}
               </span>
             ) : (
               <button
                 type="button"
                 role="switch"
                 aria-checked={draft[id]}
-                aria-label={title}
+                aria-label={tr(title)}
                 onClick={() => setDraft(d => ({ ...d, [id]: !d[id] }))}
                 className="flex h-11 w-14 shrink-0 items-center justify-center rounded-full"
               >
@@ -45,13 +47,13 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
           </div>
           <details className="group mt-2">
             <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 text-xs font-bold text-wp-blue">
-              What is stored <FaChevronDown className="text-[10px] transition-transform group-open:rotate-180" />
+              {tr("What is stored")}{' '}<FaChevronDown className="text-[10px] transition-transform group-open:rotate-180" />
             </summary>
             <ul className="space-y-2 border-t border-slate-100 pt-3">
               {items.map(item => (
                 <li key={item.name} className="text-xs leading-relaxed text-slate-600">
-                  <span className="font-bold text-slate-800">{item.name}.</span> {item.what}
-                  <span className="block text-slate-500">Kept: {item.kept}</span>
+                  <span className="font-bold text-slate-800">{tr(item.name)}.</span> {tr(item.what)}
+                  <span className="block text-slate-500">{tr("Kept:")}{' '}{tr(item.kept)}</span>
                 </li>
               ))}
             </ul>
@@ -61,19 +63,19 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
 
       <p className="text-xs text-slate-500">
         {consent?.date
-          ? `Your choice was saved on ${new Date(consent.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`
-          : "You have not chosen yet, so optional items are off."}
+          ? tr("Your choice was saved on {date}.", { date: new Date(consent.date).toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" }) })
+          : tr("You have not chosen yet, so optional items are off.")}
       </p>
 
       <div className={`flex flex-wrap gap-2 ${stickyActions ? "sticky bottom-0 -mx-4 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:-mx-5 sm:px-5" : ""}`}>
         <button type="button" onClick={() => { setDraft({ analytics: false }); save({ analytics: false }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
-          Reject optional
+          {tr("Reject optional")}
         </button>
         <button type="button" onClick={() => { setDraft({ analytics: true }); save({ analytics: true }); }} className={`${BUTTON} border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-300`}>
-          Accept all
+          {tr("Accept all")}
         </button>
         <button type="button" onClick={() => save(draft)} className={`${BUTTON} basis-full bg-wp-blue text-white hover:bg-wp-ink`}>
-          Save my choices
+          {tr("Save my choices")}
         </button>
       </div>
     </div>

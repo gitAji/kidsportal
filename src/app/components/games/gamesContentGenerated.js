@@ -3097,7 +3097,7 @@ export const GENERATED_GAMES_BY_GRADE = {
             "correctIndex": 0
           },
           {
-            "prompt": "Which approach to answering a comparison question is considered weakest at GCSE?",
+            "prompt": "Which approach to answering a comparison question is considered weakest in an exam?",
             "options": [
               "Using precise comparative connectives throughout",
               "Writing entirely about text one, then entirely about text two, with no connecting comparison",

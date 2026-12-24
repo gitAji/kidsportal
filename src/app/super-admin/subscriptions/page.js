@@ -17,6 +17,14 @@ export default function SubscriptionsManagement() {
         && `${s.name} ${s.email} ${s.how} ${s.codesUsed.join(' ')}`.toLowerCase().includes(search.trim().toLowerCase()));
     const paying = subscriptions.filter((s) => s.access === 'paid' && s.status === 'active' && !s.promo?.free);
 
+    // One total per currency: there are no exchange rates here to add them together.
+    const revenue = {};
+    paying.forEach(({ monthlyRevenue: m }) => {
+        if (m) revenue[m.currency] = (revenue[m.currency] || 0) + m.amount;
+    });
+    const totals = Object.entries(revenue).map(([currency, amount]) => new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(amount));
+    const uncounted = paying.filter((s) => !s.monthlyRevenue).length;
+
     useEffect(() => {
         postJson('/api/admin/payments', { action: 'families' })
             .then((data) => setSubscriptions(data.families))
@@ -44,13 +52,19 @@ export default function SubscriptionsManagement() {
             {/* ── Revenue Summary ── */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                    { label: 'Estimated Monthly Revenue', value: `$${paying.reduce((acc, sub) => acc + (sub.plan === 'Premium Monthly' ? 29 : (sub.plan === 'Premium Yearly' ? 24 : 0)), 0)}`, color: 'blue' },
+                    {
+                        label: 'Estimated Monthly Revenue',
+                        value: totals.length ? totals.map((total) => <span key={total} className="block">{total}</span>) : '—',
+                        note: `Premium plans, from what each active subscriber was last charged. Yearly is divided by 12.${uncounted ? ` Not counted, no payment found: ${uncounted}.` : ''}`,
+                        color: 'blue',
+                    },
                     { label: 'Active Subscriptions', value: subscriptions.filter(s => s.access === 'paid' && s.status === 'active').length, color: 'emerald' },
                     { label: 'Past Due / Issues', value: subscriptions.filter(s => s.status === 'past_due').length, color: 'rose' },
                 ].map((stat, i) => (
                     <div key={i} className="bg-adm-950 border border-adm-800 p-8 rounded-[2rem]">
                         <p className="text-[10px] font-black uppercase tracking-[2px] text-adm-500 mb-2">{stat.label}</p>
                         <h3 className={`text-4xl font-black text-${stat.color}-400 tracking-tighter`}>{stat.value}</h3>
+                        {stat.note && <p className="mt-3 text-xs text-slate-500">{stat.note}</p>}
                     </div>
                 ))}
             </div>

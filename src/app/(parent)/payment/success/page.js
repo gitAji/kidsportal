@@ -7,9 +7,11 @@ import Link from "next/link";
 import { auth } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { saveOffer } from "@/app/components/offer/offerStore";
+import { useT } from '@/app/i18n';
 
 
 export default function PaymentSuccessPage() {
+  const tr = useT();
     const searchParams = useSearchParams();
     const router = useRouter();
     const [status, setStatus] = useState("verifying"); // verifying, success, error
@@ -88,8 +90,8 @@ export default function PaymentSuccessPage() {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen bg-white">
                 <FaSpinner className="animate-spin text-blue-500 text-4xl mb-4" />
-                <h2 className="text-xl font-bold text-slate-800">Verifying your payment...</h2>
-                <p className="text-slate-400 text-sm mt-2">Connecting to Stripe to confirm your premium status.</p>
+                <h2 className="text-xl font-bold text-slate-800">{tr("Verifying your payment...")}</h2>
+                <p className="text-slate-400 text-sm mt-2">{tr("Connecting to Stripe to confirm your premium status.")}</p>
             </div>
         );
     }
@@ -98,9 +100,9 @@ export default function PaymentSuccessPage() {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen bg-white p-6 text-center">
                 <FaCheckCircle className="text-amber-400 text-6xl mb-6 opacity-20" />
-                <h1 className="text-2xl font-black text-slate-800 mb-2">Almost there!</h1>
-                <p className="text-slate-500 max-w-sm">We couldn&apos;t confirm your payment instantly, but it&apos;s likely being processed. Check your dashboard in a minute.</p>
-                <Link href="/dashboard" className="mt-8 px-8 py-3 bg-slate-800 text-white rounded-xl font-bold">Go to Dashboard</Link>
+                <h1 className="text-2xl font-black text-slate-800 mb-2">{tr("Almost there!")}</h1>
+                <p className="text-slate-500 max-w-sm">{tr("We couldn't confirm your payment instantly, but it's likely being processed. Check your dashboard in a minute.")}</p>
+                <Link href="/dashboard" className="mt-8 px-8 py-3 bg-slate-800 text-white rounded-xl font-bold">{tr("Go to Dashboard")}</Link>
             </div>
         );
     }
@@ -119,18 +121,18 @@ export default function PaymentSuccessPage() {
                     <FaCheckCircle className="text-white text-4xl" />
                 </div>
 
-                <h1 className="text-3xl font-black text-slate-800 mb-3">Welcome to Premium! 🎉</h1>
-                <p className="text-slate-500 mb-6 font-medium">Your subscription is now active. All features are unlocked for your family.</p>
+                <h1 className="text-3xl font-black text-slate-800 mb-3">{tr("Welcome to Premium! 🎉")}</h1>
+                <p className="text-slate-500 mb-6 font-medium">{tr("Your subscription is now active. All features are unlocked for your family.")}</p>
 
                 <div className="bg-blue-50 rounded-2xl p-4 mb-8 flex items-center gap-3">
                     <FaRocket className="text-blue-500 text-2xl flex-shrink-0" />
                     <p className="text-sm text-slate-600 font-medium text-left">
-                        Redirecting to your dashboard in <span className="font-black text-blue-600">{countdown}s</span>...
+                        {tr("Redirecting to your dashboard in")}{' '}<span className="font-black text-blue-600">{countdown}s</span>...
                     </p>
                 </div>
 
                 <Link href="/dashboard" className="inline-block w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-blue-700 transition-all">
-                    Access Dashboard Now
+                    {tr("Access Dashboard Now")}
                 </Link>
             </motion.div>
         </div>

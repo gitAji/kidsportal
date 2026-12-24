@@ -57,7 +57,11 @@ export function Options({ options, labels, correctAnswer, selected, answered, co
   const items = (options || []).filter(o => o !== null && o !== undefined && String(o).trim() !== '');
   // Numbers and single words sit two to a row on phones too, so that all the
   // answers stay above the bottom bar.
-  const short = items.every(o => (labels?.[o] || cleanLabel(o) || String(o)).length <= 6);
+  // Tamil letters are much wider, and a word must not break in half.
+  const short = items.every(o => {
+    const label = labels?.[o] || cleanLabel(o) || String(o);
+    return label.length <= (/[\u0B80-\u0BFF]/.test(label) ? 2 : 6);
+  });
   return (
     <div className={`grid gap-3 ${short ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
       {items.map((option, index) => {

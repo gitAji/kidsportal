@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaUserCircle, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
 import { AVATAR_ICONS } from '@/app/utils/avatarIcons';
 import { loadStats } from '@/app/utils/achievements';
+import Logo from "@/app/components/ui/Logo";
 
 export default function ChildLearningZoneHeader() {
   const { childUser } = useChild();
@@ -108,7 +109,7 @@ export default function ChildLearningZoneHeader() {
             >
               <div className="relative mb-8">
                 <div className="w-24 h-24 bg-blue-100 rounded-[2.5rem] animate-pulse absolute -inset-4 blur-2xl opacity-50" />
-                <Image src="/logo-horizontal.png" alt="WonderPupil" width={259} height={48} className="relative z-10 w-auto h-12" />
+                <Logo className="relative z-10 text-3xl" />
               </div>
               <h2 className="text-3xl font-black text-slate-800 mb-2">{t('see_you_soon')}</h2>
               <p className="text-slate-500 font-bold uppercase tracking-[4px] text-xs">{t('preparing_logout')}</p>

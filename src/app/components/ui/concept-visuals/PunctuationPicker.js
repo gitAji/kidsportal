@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaTimesCircle } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { gameWords } from '@/app/utils/tamilGameWords';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -21,7 +22,8 @@ function speak(text, lang) {
 // finished sentence aloud, and either confirms or nudges to try again
 // — practising the actual judgement call instead of reading a
 // paragraph that explains the rule.
-export default function PunctuationPicker({ rounds, lang, onComplete }) {
+export default function PunctuationPicker({ rounds, lang, english, onComplete }) {
+  const { say, show } = gameWords(lang, english);
   const ROUNDS = useMemo(() => (rounds && rounds.length > 0 ? rounds : [
     { prompt: 'Pick the mark that finishes the sentence', sentence: 'Is the cat sleeping___', options: ['.', '?', '!'], correctIndex: 1 },
   ]), [rounds]);
@@ -43,7 +45,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
       speak(round.sentence.replace('___', round.options[i]), lang);
     } else {
       setStatus('wrong');
-      speak('Not quite — try another one!', lang);
+      speak(say('Not quite — try another one!'), lang);
       setTimeout(() => { setStatus('idle'); setChosen(null); }, 700);
     }
   }, [status, round, lang]);
@@ -59,7 +61,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
         ))}
       </div>
 
-      <p className="text-sm font-bold text-slate-400 mb-4 text-center">{round.prompt}</p>
+      <p className="text-sm font-bold text-slate-400 mb-4 text-center">{show(round.prompt)}</p>
 
       <div className="w-full max-w-md bg-slate-50 border-2 border-slate-100 rounded-3xl px-6 py-8 mb-6 text-center">
         <p className="text-xl sm:text-2xl font-black text-slate-800 leading-snug">
@@ -101,7 +103,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
 
       {status === 'correct' && (
         <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm mb-2">
-          <FaCheckCircle /> That's it!
+          <FaCheckCircle /> {say("That's it!")}
           <button onClick={replay} aria-label="Listen" className="ml-2 p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
             <FaVolumeUp className="text-xs" />
           </button>
@@ -109,7 +111,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
       )}
       {status === 'wrong' && (
         <div className="flex items-center gap-2 text-rose-500 font-bold text-sm mb-2">
-          <FaTimesCircle /> Try again!
+          <FaTimesCircle /> {say('Try again!')}
         </div>
       )}
 
@@ -118,7 +120,7 @@ export default function PunctuationPicker({ rounds, lang, onComplete }) {
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {isLast ? 'Done!' : 'Next Round'} <FaArrowRight className="text-xs" />
+            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

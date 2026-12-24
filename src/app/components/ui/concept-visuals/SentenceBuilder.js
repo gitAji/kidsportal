@@ -3,6 +3,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaRedo } from 'react-icons/fa';
 import { speakUtterance } from '@/app/utils/narrator';
+import { gameWords } from '@/app/utils/tamilGameWords';
 
 function speak(text, lang) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -29,7 +30,8 @@ function shuffle(arr) {
 // correct sentence order; the component shuffles them for display and
 // the child taps them back into order — building the actual sentence
 // with their own choices instead of reading one that's already built.
-export default function SentenceBuilder({ rounds, lang, onComplete }) {
+export default function SentenceBuilder({ rounds, lang, english, onComplete }) {
+  const { say, show } = gameWords(lang, english);
   const ROUNDS = useMemo(() => (rounds && rounds.length > 0 ? rounds : [
     { prompt: 'Tap the words in the right order', words: ['The', 'cat', 'is', 'sleeping'] },
   ]), [rounds]);
@@ -82,11 +84,11 @@ export default function SentenceBuilder({ rounds, lang, onComplete }) {
         ))}
       </div>
 
-      <p className="text-sm font-bold text-slate-400 mb-4 text-center">{round.prompt}</p>
+      <p className="text-sm font-bold text-slate-400 mb-4 text-center">{show(round.prompt)}</p>
 
       <div className="w-full max-w-lg min-h-[4.5rem] bg-slate-50 border-2 border-dashed border-slate-200 rounded-3xl px-5 py-4 mb-6 flex flex-wrap items-center gap-2 justify-center">
         {built.length === 0 ? (
-          <span className="text-slate-300 font-bold text-sm">Tap words below to build the sentence</span>
+          <span className="text-slate-300 font-bold text-sm">{say('Tap words below to build the sentence')}</span>
         ) : (
           built.map((origIndex, i) => (
             <motion.span
@@ -120,7 +122,7 @@ export default function SentenceBuilder({ rounds, lang, onComplete }) {
 
       {!complete && built.length > 0 && (
         <button onClick={resetRound} className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-slate-600 mb-2">
-          <FaRedo className="text-[10px]" /> Start over
+          <FaRedo className="text-[10px]" /> {say('Start over')}
         </button>
       )}
 
@@ -135,7 +137,7 @@ export default function SentenceBuilder({ rounds, lang, onComplete }) {
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {isLast ? 'Done!' : 'Next Round'} <FaArrowRight className="text-xs" />
+            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

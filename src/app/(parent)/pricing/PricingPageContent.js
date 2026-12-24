@@ -17,9 +17,12 @@ import { OFFER, priceWithOffer } from "@/lib/offer";
 import { useRegion } from "@/app/utils/region";
 import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "@/app/components/pages/PageKit";
+import { msg } from '@/app/i18n/msg';
+import { useT } from '@/app/i18n';
 
 // ─── Currency Selector ────────────────────────────────────────────────────────
 function CurrencySelector({ selected, onChange }) {
+  const tr = useT();
   const [open, setOpen] = useState(false);
   const cur = CURRENCY_PRICES[selected];
 
@@ -54,9 +57,9 @@ function CurrencySelector({ selected, onChange }) {
                 >
                   <span className="text-lg">{c.flag}</span>
                   <span className="font-semibold w-10 flex-shrink-0">{code}</span>
-                  <span className="text-slate-400">{c.name}</span>
+                  <span className="text-slate-400">{tr(c.name)}</span>
                   {!NATIVE_CURRENCIES.has(code) && (
-                    <span className="ml-auto text-xs text-slate-300">~USD</span>
+                    <span className="ml-auto text-xs text-slate-300">{tr("~USD")}</span>
                   )}
                 </button>
               ))}
@@ -70,6 +73,7 @@ function CurrencySelector({ selected, onChange }) {
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 export default function PricingPage() {
+  const tr = useT();
   const [billingCycle, setBillingCycle] = useState("monthly");
   const { currency: currencyCode, setCurrency: setCurrencyCode } = useRegion();
   const offer = useOfferClaimed();
@@ -117,11 +121,11 @@ export default function PricingPage() {
         window.location.href = data.url;
       } else {
         console.error("Stripe error:", data.error);
-        setAiTutorError("We couldn't start checkout. Please try again in a moment.");
+        setAiTutorError(msg("We couldn't start checkout. Please try again in a moment."));
       }
     } catch (err) {
       console.error("AI Tutor checkout error:", err);
-      setAiTutorError("We couldn't start checkout. Please check your connection and try again.");
+      setAiTutorError(msg("We couldn't start checkout. Please check your connection and try again."));
     } finally {
       setLoadingAiTutor(false);
     }
@@ -135,33 +139,33 @@ export default function PricingPage() {
 
   const plans = [
     {
-      name: "Free Trial",
+      name: msg("Free Trial"),
       icon: FaShieldAlt,
-      price: "Free",
-      period: "for 1 month",
-      tagline: "Try out our platform",
+      price: msg("Free"),
+      period: msg("for 1 month"),
+      tagline: msg("Try out our platform"),
       features: [
-        "Access to selected grades & subjects",
-        "Basic practice sessions",
-        "Up to 2 children accounts",
-        "Standard support",
-        "Trial expires after 30 days",
+        msg("Access to selected grades & subjects"),
+        msg("Basic practice sessions"),
+        msg("Up to 2 children accounts"),
+        msg("Standard support"),
+        msg("Trial expires after 30 days"),
       ],
       isFree: true,
     },
     {
-      name: "Premium",
+      name: msg("Premium"),
       icon: FaRocket,
       price: offer ? priceWithOffer(fullPrice) : fullPrice,
-      period: offer ? (billingCycle === "monthly" ? " first month" : " first year") : (billingCycle === "monthly" ? "/month" : "/year"),
-      tagline: "Everything your family needs",
+      period: offer ? (billingCycle === "monthly" ? " first month" : " first year") : (billingCycle === "monthly" ? msg("/month") : msg("/year")),
+      tagline: msg("Everything your family needs"),
       features: [
-        "Full access to all grades & subjects",
-        "Unlimited practice sessions",
-        "Detailed progress & analytics",
-        "Up to 4 children accounts",
-        "Priority support",
-        "Exclusive premium content",
+        msg("Full access to all grades & subjects"),
+        msg("Unlimited practice sessions"),
+        msg("Detailed progress & analytics"),
+        msg("Up to 4 children accounts"),
+        msg("Priority support"),
+        msg("Exclusive premium content"),
       ],
       isFree: false,
     },
@@ -198,11 +202,11 @@ export default function PricingPage() {
         setCheckoutError(data.error);
       } else {
         console.error("Stripe error:", data.error);
-        setCheckoutError("We couldn't start checkout. Please try again in a moment.");
+        setCheckoutError(msg("We couldn't start checkout. Please try again in a moment."));
       }
     } catch (err) {
       console.error("Checkout error:", err);
-      setCheckoutError("We couldn't start checkout. Please check your connection and try again.");
+      setCheckoutError(msg("We couldn't start checkout. Please check your connection and try again."));
     } finally {
       setLoadingPlan(null);
     }
@@ -214,29 +218,29 @@ export default function PricingPage() {
   return (
     <PageShell
       current="/pricing"
-      label="Pricing"
+      label={msg("Pricing")}
       icon={FaStar}
-      title={<>Choose Your Learning <Highlight>Adventure</Highlight></>}
+      title={<>{tr("Choose Your Learning")}{' '}<Highlight>{tr("Adventure")}</Highlight></>}
       intro={
         <>
-          Showing prices in <span className="font-extrabold text-wp-ink">{currency.flag} {currency.name}</span>
-          {!NATIVE_CURRENCIES.has(currencyCode) && <span className="text-base"> (indicative · charged in USD)</span>}
+          {tr("Showing prices in")}{' '}<span className="font-extrabold text-wp-ink">{currency.flag} {tr(currency.name)}</span>
+          {!NATIVE_CURRENCIES.has(currencyCode) && <span className="text-base">{' '}{tr("(indicative · charged in USD)")}</span>}
         </>
       }
       heroExtra={
         <div className="flex flex-wrap items-center gap-4">
-          <div className={`${CARD} flex items-center gap-1 !rounded-full p-1.5`} role="group" aria-label="Billing period">
+          <div className={`${CARD} flex items-center gap-1 !rounded-full p-1.5`} role="group" aria-label={tr("Billing period")}>
             <button type="button" aria-pressed={billingCycle === "monthly"} onClick={() => setBillingCycle("monthly")} className={cycleButton("monthly")}>
-              Monthly
+              {tr("Monthly")}
             </button>
             <button type="button" aria-pressed={billingCycle === "yearly"} onClick={() => setBillingCycle("yearly")} className={cycleButton("yearly")}>
-              Yearly
-              <span className="rounded-full bg-wp-sun px-2 py-0.5 text-xs font-extrabold text-wp-ink">Save ~26%</span>
+              {tr("Yearly")}
+              <span className="rounded-full bg-wp-sun px-2 py-0.5 text-xs font-extrabold text-wp-ink">{tr("Save ~26%")}</span>
             </button>
           </div>
           <CurrencySelector selected={currencyCode} onChange={setCurrencyCode} />
           {billingCycle === "yearly" && (
-            <p className="w-full text-sm font-extrabold text-wp-green">Yearly plan — best value! Pay once, learn all year.</p>
+            <p className="w-full text-sm font-extrabold text-wp-green">{tr("Yearly plan — best value! Pay once, learn all year.")}</p>
           )}
         </div>
       }
@@ -254,7 +258,7 @@ export default function PricingPage() {
             <div key={plan.name} className={`${CARD} relative flex flex-col justify-between p-7 sm:p-9 ${!plan.isFree ? "!border-wp-blue" : ""}`}>
               {!plan.isFree && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-wp-sun px-5 py-1.5 text-sm font-extrabold text-wp-ink">
-                  Most Popular
+                  {tr("Most Popular")}
                 </div>
               )}
 
@@ -262,14 +266,14 @@ export default function PricingPage() {
                 <div className="mb-6 flex items-center gap-5">
                   <IconNode icon={plan.icon} tone={plan.isFree ? "green" : "blue"} />
                   <div>
-                    <h2 className="font-learn text-2xl font-extrabold text-wp-ink">{plan.name}</h2>
-                    <p className="text-sm font-bold text-slate-500">{plan.tagline}</p>
+                    <h2 className="font-learn text-2xl font-extrabold text-wp-ink">{tr(plan.name)}</h2>
+                    <p className="text-sm font-bold text-slate-500">{tr(plan.tagline)}</p>
                   </div>
                 </div>
 
                 <p className="mb-6 flex items-end gap-1" aria-live="polite">
-                  <span className="font-learn text-5xl font-extrabold leading-none text-wp-ink">{plan.price}</span>
-                  <span className="text-sm font-bold text-slate-500">{plan.period}</span>
+                  <span className="font-learn text-5xl font-extrabold leading-none text-wp-ink">{tr(plan.price)}</span>
+                  <span className="text-sm font-bold text-slate-500">{tr(plan.period)}</span>
                 </p>
                 {offer && !plan.isFree && (
                   <p className="-mt-4 mb-6 text-sm font-bold text-slate-500">
@@ -283,7 +287,7 @@ export default function PricingPage() {
                       <span aria-hidden="true" className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs text-white ${plan.isFree ? "bg-wp-green" : "bg-wp-blue"}`}>
                         <FaCheck />
                       </span>
-                      {feature}
+                      {tr(feature)}
                     </li>
                   ))}
                 </ul>
@@ -291,19 +295,19 @@ export default function PricingPage() {
 
               {plan.isFree ? (
                 <button type="button" onClick={() => router.push('/register')} className={`${BUTTONS.secondary} w-full`}>
-                  Start Free Trial
+                  {tr("Start Free Trial")}
                 </button>
               ) : (
                 <button type="button" onClick={handleChoosePlan} disabled={loadingPlan === "Premium"} className={`${BUTTONS.primary} w-full disabled:cursor-wait disabled:opacity-70`}>
                   {loadingPlan === "Premium" ? (
-                    <><FaSpinner className="animate-spin" /> Redirecting to Stripe...</>
+                    <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting to Stripe...")}</>
                   ) : (
-                    <>Get Premium · {plan.price}{plan.period}</>
+                    <>{tr("Get Premium ·")}{' '}{plan.price}{tr(plan.period)}</>
                   )}
                 </button>
               )}
               {!plan.isFree && checkoutError && (
-                <p role="alert" className="mt-3 text-center text-sm font-bold text-wp-red">{checkoutError}</p>
+                <p role="alert" className="mt-3 text-center text-sm font-bold text-wp-red">{tr(checkoutError)}</p>
               )}
             </div>
           ))}
@@ -319,24 +323,24 @@ export default function PricingPage() {
           <IconNode icon={FaRobot} tone="red" />
           <div className="flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-              <h2 className="font-learn text-2xl font-extrabold text-wp-ink">AI Tutor Pack</h2>
-              <span className="rounded-full bg-wp-red/10 px-3 py-1 text-xs font-extrabold text-wp-red">+ $25/month</span>
+              <h2 className="font-learn text-2xl font-extrabold text-wp-ink">{tr("AI Tutor Pack")}</h2>
+              <span className="rounded-full bg-wp-red/10 px-3 py-1 text-xs font-extrabold text-wp-red">{tr("+ $25/month")}</span>
             </div>
             <p className="mt-1 max-w-md font-semibold text-slate-600">
-              Unlock a personal AI tutor on every lesson: simpler explanations, live examples, and challenge questions — on top of any plan.
+              {tr("Unlock a personal AI tutor on every lesson: simpler explanations, live examples, and challenge questions — on top of any plan.")}
             </p>
-            {aiTutorError && <p role="alert" className="mt-2 text-sm font-bold text-wp-red">{aiTutorError}</p>}
+            {aiTutorError && <p role="alert" className="mt-2 text-sm font-bold text-wp-red">{tr(aiTutorError)}</p>}
           </div>
           {hasAiTutorPack ? (
             <div className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-wp-green/10 px-6 font-extrabold text-wp-green">
-              <FaCheck /> Added
+              <FaCheck />{' '}{tr("Added")}
             </div>
           ) : (
             <button type="button" onClick={handleAddAiTutor} disabled={loadingAiTutor} className={`${BUTTONS.secondary} shrink-0 disabled:cursor-wait disabled:opacity-70`}>
               {loadingAiTutor ? (
-                <><FaSpinner className="animate-spin" /> Redirecting...</>
+                <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
               ) : (
-                <>Add AI Tutor · $25/mo</>
+                <>{tr("Add AI Tutor · $25/mo")}</>
               )}
             </button>
           )}
@@ -347,29 +351,29 @@ export default function PricingPage() {
           <div className={`${CARD} flex items-center gap-7 p-7`}>
             <IconNode icon={FaShieldAlt} tone="green" />
             <div>
-              <h2 className="font-learn text-xl font-extrabold text-wp-ink">Our guarantee</h2>
+              <h2 className="font-learn text-xl font-extrabold text-wp-ink">{tr("Our guarantee")}</h2>
               <p className="font-semibold leading-relaxed text-slate-600">
-                If you&apos;re not satisfied within 30 days, we&apos;ll gladly provide a full refund.
+                {tr("If you're not satisfied within 30 days, we'll gladly provide a full refund.")}
               </p>
             </div>
           </div>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-extrabold text-slate-600">
-            <li className="flex items-center gap-2"><SiStripe aria-hidden="true" className="text-2xl" /> Powered by Stripe</li>
-            <li className="flex items-center gap-2"><FaLock aria-hidden="true" /> SSL Encrypted</li>
-            <li className="flex items-center gap-2"><FaUserShield aria-hidden="true" className="text-lg" /> PCI-DSS Ready</li>
+            <li className="flex items-center gap-2"><SiStripe aria-hidden="true" className="text-2xl" />{' '}{tr("Powered by Stripe")}</li>
+            <li className="flex items-center gap-2"><FaLock aria-hidden="true" />{' '}{tr("SSL Encrypted")}</li>
+            <li className="flex items-center gap-2"><FaUserShield aria-hidden="true" className="text-lg" />{' '}{tr("PCI-DSS Ready")}</li>
           </ul>
 
           <p className="text-center text-sm font-semibold text-slate-600">
-            Your membership will be renewed automatically. You can cancel online anytime. Sales tax may apply.
-            {!NATIVE_CURRENCIES.has(currencyCode) && <span className="mt-1 block italic">Indicative prices — card charged in USD.</span>}
+            {tr("Your membership will be renewed automatically. You can cancel online anytime. Sales tax may apply.")}
+            {!NATIVE_CURRENCIES.has(currencyCode) && <span className="mt-1 block italic">{tr("Indicative prices — card charged in USD.")}</span>}
           </p>
         </div>
       </Section>
 
-      <ClosingPanel title="Questions about plans or billing?" text="Guaranteed Safe Checkout · Cancel Anytime with One Click">
-        <Link href="/contact" className={BUTTONS.sun}>Contact Us</Link>
-        <Link href="/help" className={BUTTONS.ghost}>Read the Help Center</Link>
+      <ClosingPanel title={msg("Questions about plans or billing?")} text={msg("Guaranteed Safe Checkout · Cancel Anytime with One Click")}>
+        <Link href="/contact" className={BUTTONS.sun}>{tr("Contact Us")}</Link>
+        <Link href="/help" className={BUTTONS.ghost}>{tr("Read the Help Center")}</Link>
       </ClosingPanel>
     </PageShell>
   );

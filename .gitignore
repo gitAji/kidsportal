@@ -187,3 +187,6 @@ vite.config.ts.timestamp-*
 
 # Local Netlify folder
 .netlify
+
+# Python caches from the curriculum builder
+scripts/curriculum/__pycache__/

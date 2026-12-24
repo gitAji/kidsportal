@@ -3,6 +3,7 @@
 // sticker cards and a navy closing panel. Colours come from the logo.
 import { FaStar } from "react-icons/fa";
 import TrailNav from "./TrailNav";
+import T from "@/app/i18n/T";
 
 export const TONES = {
   blue: { chip: "bg-wp-blue/10 text-wp-blue", solid: "bg-wp-blue", ring: "ring-wp-blue/20" },
@@ -79,10 +80,10 @@ export function PageShell({ current, label, icon, title, intro, heroExtra, child
         <div className="mx-auto flex max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 md:py-16">
           <div className="min-w-0 flex-1">
             <p className="mb-4 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.14em] text-wp-blue">
-              <Dots /> {label}
+              <Dots /> <T>{label}</T>
             </p>
-            <h1 className="font-learn text-[2.6rem] font-extrabold leading-[1.12] text-wp-ink sm:text-6xl">{title}</h1>
-            {intro && <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-slate-600">{intro}</p>}
+            <h1 className="font-learn text-[2.6rem] font-extrabold leading-[1.12] text-wp-ink sm:text-6xl"><T>{title}</T></h1>
+            {intro && <p className="mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-slate-600"><T>{intro}</T></p>}
             {heroExtra && <div className="mt-7">{heroExtra}</div>}
           </div>
           <Constellation icon={icon} className="hidden w-80 shrink-0 lg:block" />
@@ -101,8 +102,8 @@ export function Section({ title, intro, tint = false, narrow = false, id, childr
         {title && (
           <div className="mb-10 max-w-2xl">
             <Dots className="mb-3" />
-            <h2 className="font-learn text-3xl font-extrabold leading-tight text-wp-ink sm:text-4xl">{title}</h2>
-            {intro && <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-600">{intro}</p>}
+            <h2 className="font-learn text-3xl font-extrabold leading-tight text-wp-ink sm:text-4xl"><T>{title}</T></h2>
+            {intro && <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-600"><T>{intro}</T></p>}
           </div>
         )}
         {children}
@@ -123,8 +124,8 @@ export function Card({ icon, tone = "blue", title, children, className = "" }) {
   return (
     <div className={`${CARD} flex h-full flex-col p-7 ${className}`}>
       {icon && <IconNode icon={icon} tone={tone} className="mb-6" />}
-      {title && <h3 className="font-learn text-2xl font-extrabold leading-snug text-wp-ink">{title}</h3>}
-      <div className="mt-2 font-semibold leading-relaxed text-slate-600">{children}</div>
+      {title && <h3 className="font-learn text-2xl font-extrabold leading-snug text-wp-ink"><T>{title}</T></h3>}
+      <div className="mt-2 font-semibold leading-relaxed text-slate-600"><T>{children}</T></div>
     </div>
   );
 }
@@ -145,11 +146,11 @@ export function Path({ items }) {
               {item.icon ? <item.icon /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
-              {item.tag && <p className={`mb-2 inline-block rounded-full px-3 py-1 text-xs font-extrabold ${TONES[tone].chip}`}>{item.tag}</p>}
-              <h3 className="font-learn text-xl font-extrabold text-wp-ink">{item.title}</h3>
-              {item.meta && <p className="text-sm font-bold text-slate-500">{item.meta}</p>}
-              <p className="mt-1 font-semibold leading-relaxed text-slate-600">{item.text}</p>
-              {item.quote && <p className="mt-3 rounded-2xl bg-wp-ink/5 px-4 py-3 text-sm font-bold italic text-wp-ink">{item.quote}</p>}
+              {item.tag && <p className={`mb-2 inline-block rounded-full px-3 py-1 text-xs font-extrabold ${TONES[tone].chip}`}><T>{item.tag}</T></p>}
+              <h3 className="font-learn text-xl font-extrabold text-wp-ink"><T>{item.title}</T></h3>
+              {item.meta && <p className="text-sm font-bold text-slate-500"><T>{item.meta}</T></p>}
+              <p className="mt-1 font-semibold leading-relaxed text-slate-600"><T>{item.text}</T></p>
+              {item.quote && <p className="mt-3 rounded-2xl bg-wp-ink/5 px-4 py-3 text-sm font-bold italic text-wp-ink"><T>{item.quote}</T></p>}
             </div>
           </li>
         );
@@ -166,8 +167,8 @@ export function ClosingPanel({ title, text, children }) {
         <Constellation faint className="absolute -left-16 -top-10 w-72" />
         <Constellation faint className="absolute -bottom-12 -right-16 w-72 rotate-180" />
         <div className="relative">
-          <h2 className="font-learn text-3xl font-extrabold text-white sm:text-4xl">{title}</h2>
-          {text && <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-blue-100">{text}</p>}
+          <h2 className="font-learn text-3xl font-extrabold text-white sm:text-4xl"><T>{title}</T></h2>
+          {text && <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-blue-100"><T>{text}</T></p>}
           <div className="mt-7 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">{children}</div>
         </div>
       </div>
@@ -181,7 +182,7 @@ export function LegalSection({ id, index, title, icon, children }) {
     <section id={id} className={`${CARD} scroll-mt-32 p-6 sm:p-10`}>
       <div className="mb-6 flex items-center gap-5">
         <IconNode icon={icon} tone={toneAt(index)} />
-        <h2 className="font-learn text-2xl font-extrabold leading-snug text-wp-ink">{title}</h2>
+        <h2 className="font-learn text-2xl font-extrabold leading-snug text-wp-ink"><T>{title}</T></h2>
       </div>
       {children}
     </section>

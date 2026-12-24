@@ -2,7 +2,6 @@
 // refreshes once per day and tracks a streak. Deliberately separate from
 // achievements.js/gameStats.js's curriculum and game stats so playing the
 // Daily Challenge never affects a child's subject/level analytics.
-import db from '../data/db.json';
 import { isOpenAnswer } from './lessonText';
 
 const STATS_KEY = "kidsportal_daily_challenge";
@@ -40,8 +39,7 @@ function shuffle(arr, rand) {
 // levels -> tasks -> questions). Only quick multiple-choice and typed questions
 // are used: tracing, matching, sentence building, reading and sentence-long answers
 // need their own screen.
-function collectQuestionPool(gradeId) {
-  const grade = db.grades.find((g) => g.gradeId === gradeId);
+function collectQuestionPool(grade) {
   if (!grade) return [];
   const pool = [];
   grade.subjects.forEach((subject) => {
@@ -63,10 +61,11 @@ function collectQuestionPool(gradeId) {
   return pool;
 }
 
-export function getDailyChallengeQuestions(gradeId, date = new Date()) {
-  const pool = collectQuestionPool(gradeId);
+// `grade` is the child's class as loaded by useGrade.
+export function getDailyChallengeQuestions(grade, date = new Date()) {
+  const pool = collectQuestionPool(grade);
   if (pool.length === 0) return [];
-  const seed = `${gradeId}_${getTodayDateString(date)}`;
+  const seed = `${grade.gradeId}_${getTodayDateString(date)}`;
   const rand = seededRandom(seed);
   const shuffled = shuffle(pool, rand);
   return shuffled.slice(0, Math.min(QUESTIONS_PER_CHALLENGE, shuffled.length));

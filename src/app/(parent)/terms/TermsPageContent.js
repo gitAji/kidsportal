@@ -1,6 +1,8 @@
 "use client";
 import Link from 'next/link';
 import { FaFileContract, FaUserCheck, FaCreditCard, FaCopyright, FaBan, FaEnvelope, FaGavel, FaShieldAlt, FaExternalLinkAlt } from 'react-icons/fa';
+import { useLocale, useT } from '@/app/i18n';
+import TermsPageContentNb from './TermsPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight, BUTTONS } from '../../components/pages/PageKit';
 
@@ -16,6 +18,9 @@ const CONTENTS = [
 ];
 
 export default function TermsOfServicePage() {
+  const locale = useLocale();
+  const tr = useT();
+  if (locale === 'nb') return <TermsPageContentNb />;
   return (
     <PageShell
       current="/terms"
@@ -23,7 +28,7 @@ export default function TermsOfServicePage() {
       icon={FaGavel}
       title={<>Terms of <Highlight>Service</Highlight></>}
       intro={<>Clear rules for a safe and inspiring community. By joining WonderPupil, you agree to follow these guidelines.</>}
-      heroExtra={<p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Valid from: March 1, 2026 &middot; Last updated: October 31, 2026</p>}
+      heroExtra={<><p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Valid from: March 1, 2026 &middot; Last updated: October 31, 2026</p>{locale !== 'en' && <p className="mt-3 font-bold text-slate-600">{tr('This page is only available in English.')}</p>}</>}
     >
       <LegalLayout contents={CONTENTS}>
         <LegalSection id="your-agreement" index={0} title="1. Your Agreement" icon={FaFileContract}>

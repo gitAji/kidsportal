@@ -27,7 +27,7 @@ const THINGS = [
     ['globe-showing-asia-australia', 'the earth|earth\'s|the world'], ['world-map', 'maps?(?! each)'], ['ringed-planet', 'planets?|solar system'], ['rocket', 'rockets?|astronauts?|outer space'],
     // science
     ['telescope', 'telescopes?'], ['microscope', 'microscopes?'], ['test-tube', 'test tubes?|chemical reactions?|experiments?'], ['dna', 'dna|genes?|chromosomes?'], ['atom-symbol', 'atoms?'],
-    ['magnet', 'magnets?|magnetism|magnetic'], ['thermometer', 'thermometers?|temperatures?'], ['rock', 'rocks?|minerals?'], ['microbe', 'germs?|bacteria|virus(?:es)?(?!.*\\b(?:file|program|computer|software)s?\\b)|microbes?'],
+    ['magnet', 'magnets?|magnetism|magnetic'], ['thermometer', 'thermometers?|temperatures?'], ['rock', 'rocks?|stones?|minerals?'], ['leaf', 'leaf|leaves(?= are| grow| on)'], ['microbe', 'germs?|bacteria|virus(?:es)?(?!.*\\b(?:file|program|computer|software)s?\\b)|microbes?'],
     // body and health
     ['eye', 'eyes?(?!-catching)'], ['ear', 'ears?'], ['nose', 'nose'], ['mouth', 'mouth'], ['tooth', 'tooth|teeth'], ['bone', 'bones?|skeletons?'], ['brain', 'brains?(?!storm)'], ['lungs', 'lungs?|breathing'],
     ['anatomical-heart', 'the heart|heart(?:beat| rate)'], ['drop-of-blood', 'blood'], ['flexed-biceps', 'muscles?'], ['soap', 'soap|wash(?:ing)? (?:your )?hands'], ['toothbrush', 'toothbrush|brush(?:ing)? (?:your )?teeth'],
@@ -64,6 +64,7 @@ const TAMIL = [
     ['cloud-with-rain', ['மழை']], ['water-wave', ['கடல்', 'கடலில்'], true], ['mountain', ['மலை'], true], ['droplet', ['தண்ணீர்', 'நீர்'], true], ['fire', ['நெருப்பு'], true], ['deciduous-tree', ['மரம்', 'மரத்த', 'மரங்க']], ['hibiscus', ['பூ', 'பூக்கள்', 'மலர்'], true],
     ['banana', ['வாழைப்பழ']], ['mango', ['மாம்பழ', 'மாங்கா']], ['house', ['வீடு', 'வீட்டில்', 'வீட்டு'], true], ['school', ['பள்ளி']], ['open-book', ['புத்தக']], ['eye', ['கண்', 'கண்கள்'], true], ['ear', ['காது', 'காதுகள்'], true], ['nose', ['மூக்கு'], true], ['tooth', ['பல்', 'பற்கள்'], true],
     ['bus', ['பேருந்']], ['airplane', ['விமான']], ['ship', ['கப்பல்']], ['laptop', ['கணினி']], ['spiral-calendar', ['கிழமை']],
+    ['leaf', ['இலை'], true], ['red-apple', ['ஆப்பிள்']], ['banana', ['வாழைப்பழம்']], ['glass-of-milk', ['பால்'], true], ['cloud', ['வானம்'], true], ['cow', ['பசு'], true], ['people-hugging', ['குடும்ப']],
 ];
 
 const compile = (list) => list.map(([file, words]) => [file, new RegExp(`(?<![\\p{L}\\p{N}-])(?:${words})(?![\\p{L}\\p{N}])`, 'giu')]);

@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaLock, FaPlay, FaStar, FaGamepad, FaDice, FaPuzzlePiece } from 'react-icons/fa';
 import { useChild } from '../../providers/ChildProvider';
-import dbData from '../../data/db.json';
+import { useGrade } from '../../utils/useGrade';
+import LoadFailed from '../../components/child/LoadFailed';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 import { loadStats } from '../../utils/achievements';
 import { loadGameStats, hasCompletedLessonInSubject } from '../../utils/gameStats';
 import { getGamesForGrade, CODING_GAME_LINK } from '../../components/games/gamesContent';
@@ -20,9 +22,13 @@ export default function GamesHubPage() {
   const completedTasksList = childId ? (loadStats(childId).completedTasks_list || []) : [];
   const gameStats = childId ? loadGameStats(childId) : {};
 
-  if (!childUser) return null;
+  const { grade, failed } = useGrade(childUser?.gradeId);
 
-  const isUnlocked = (game) => hasCompletedLessonInSubject(completedTasksList, dbData, childUser.gradeId, game.subjectId);
+  if (!childUser) return null;
+  if (failed) return <LoadFailed />;
+  if (childUser.gradeId && grade === undefined) return <SkeletonLoader />;
+
+  const isUnlocked = (game) => hasCompletedLessonInSubject(completedTasksList, { grades: grade ? [grade] : [] }, childUser.gradeId, game.subjectId);
   // Playable games first, so a child never has to scroll past locked ones.
   const orderedGames = [...games].sort((a, b) => isUnlocked(b) - isUnlocked(a));
 

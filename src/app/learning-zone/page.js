@@ -8,6 +8,7 @@ import { getSubjectsByGrade, DEFAULT_LEARNING_SUBJECTS } from '../utils/learning
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
+import LoadFailed from '../components/child/LoadFailed';
 import { FaPlay, FaGamepad, FaFire, FaChevronRight } from 'react-icons/fa';
 import { LearnerProgress, TILE, PRESSABLE } from '../components/child/kit';
 import { fetchChildHistory } from '@/app/utils/childData';
@@ -28,6 +29,7 @@ export default function LearningZonePage() {
   const { t } = useLanguage();
   const [subjects, setSubjects] = useState([]);
   const [subjectsLoading, setSubjectsLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [stats, setStats] = useState({ level: 1, points: 0, stars: 0, streak: 0, levelsCompleted: [] });
   const [weekActivity, setWeekActivity] = useState([]);
   const [greeting, setGreeting] = useState(timeGreeting());
@@ -89,8 +91,12 @@ export default function LearningZonePage() {
         }
       } catch (err) {}
       
-      const fetchedSubjects = getSubjectsByGrade(childUser.gradeId, learningSubjects);
-      setSubjects(fetchedSubjects);
+      try {
+        setSubjects(await getSubjectsByGrade(childUser.gradeId, learningSubjects));
+      } catch (err) {
+        console.error("Error loading lessons:", err);
+        setLoadFailed(true);
+      }
       setTimeout(() => setSubjectsLoading(false), 500);
     };
     loadSubjects();
@@ -177,7 +183,9 @@ export default function LearningZonePage() {
           </TourTip>
         )}
 
-        {subjectsLoading ? (
+        {loadFailed ? (
+          <LoadFailed />
+        ) : subjectsLoading ? (
           <SkeletonLoader variant="subjects" count={6} />
         ) : (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">

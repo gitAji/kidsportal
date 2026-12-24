@@ -1,4 +1,4 @@
-import db from '../data/db.json';
+import { loadGrade } from './curriculum';
 
 // The subjects a family sees when they've never touched the "Learning
 // Subjects" toggles in Profile — every subject that actually has curriculum
@@ -8,20 +8,19 @@ import db from '../data/db.json';
 export const DEFAULT_LEARNING_SUBJECTS = ['English', 'Math', 'Science', 'Tamil', 'Computer Science', 'Coding', 'Life Skills'];
 
 /**
- * Fetches subjects from db.json based on the child's grade,
+ * Fetches the built-in subjects for the child's grade,
  * filtered by the parent's chosen learning subjects.
  *
  * @param {string} gradeString - The grade string (e.g., "grade-1").
  * @param {string[]} [learningSubjects] - The parent's selected subjects (e.g., ["English", "Tamil", "Math", "Science"]).
- * @returns {Array} An array of subjects for the given grade.
+ * @returns {Promise<Array>} The subjects for the given grade.
  */
-export function getSubjectsByGrade(gradeString, learningSubjects) {
+export async function getSubjectsByGrade(gradeString, learningSubjects) {
   if (!gradeString) {
     return [];
   }
 
-  const gradeIdToMatch = gradeString;
-  const gradeData = db.grades.find(g => g.gradeId === gradeIdToMatch);
+  const gradeData = await loadGrade(gradeString);
 
   if (!gradeData) {
     return [];
@@ -35,10 +34,10 @@ export function getSubjectsByGrade(gradeString, learningSubjects) {
     return true;
   });
 
-  // Filter by parent's selected subjects if provided. Preschool is left alone:
-  // its one subject, Early Learning, isn't among the toggles.
-  if (gradeIdToMatch !== 'grade-0' && learningSubjects && Array.isArray(learningSubjects) && learningSubjects.length > 0) {
-    subjects = subjects.filter(s => learningSubjects.includes(s.subjectName));
+  // Filter by parent's selected subjects if provided. Early Learning (preschool)
+  // isn't among the toggles, so it always stays.
+  if (learningSubjects && Array.isArray(learningSubjects) && learningSubjects.length > 0) {
+    subjects = subjects.filter(s => s.subjectName === 'Early Learning' || learningSubjects.includes(s.subjectName));
   }
 
   return subjects;
