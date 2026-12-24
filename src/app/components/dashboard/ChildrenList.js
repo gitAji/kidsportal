@@ -8,12 +8,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import CustomAvatar from '../ui/CustomAvatar';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaChartBar, FaCheckCircle, FaGraduationCap, FaClock, FaTimes, FaPlay, FaUserCircle, FaKey } from 'react-icons/fa';
-import { getChildStats, grantBonusTime } from '@/app/utils/firestoreService';
-import { loadStats } from '@/app/utils/achievements';
-import { computeLevelProgress } from '@/app/utils/childProgress';
+import { FaChartBar, FaCog, FaClock, FaTimes, FaPlay, FaUserCircle, FaKey } from 'react-icons/fa';
+import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
-import { DEFAULT_LEARNING_SUBJECTS } from '@/app/utils/learningData';
 
 function formatLastActive(ts) {
   if (!ts) return null;
@@ -27,50 +24,6 @@ function formatLastActive(ts) {
   const diffDays = Math.round(diffHours / 24);
   if (diffDays < 7) return `Active ${diffDays}d ago`;
   return `Active ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
-}
-
-function ChildQuickStats({ child, learningSubjects }) {
-  const [stats, setStats] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const fs = await getChildStats(child.id);
-        if (!cancelled) setStats(Object.keys(fs).length ? fs : loadStats(child.id));
-      } catch {
-        if (!cancelled) setStats(loadStats(child.id));
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [child.id]);
-
-  if (!stats) {
-    return (
-      <div className="flex gap-2">
-        <div className="h-6 w-16 bg-slate-100 rounded-full animate-pulse" />
-        <div className="h-6 w-16 bg-slate-100 rounded-full animate-pulse" />
-        <div className="h-6 w-16 bg-slate-100 rounded-full animate-pulse" />
-      </div>
-    );
-  }
-
-  const tasks = stats.totalTasksCompleted || 0;
-  const completedTaskIds = new Set(stats.completedTasks_list || []);
-  const { totalLevels, completedLevels } = computeLevelProgress(child, learningSubjects, completedTaskIds);
-
-  return (
-    <div className="flex flex-wrap gap-2">
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-2.5 py-1">
-        <FaCheckCircle className="text-[10px]" /> {tasks} tasks
-      </span>
-      {totalLevels > 0 && (
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-100 rounded-md px-2.5 py-1">
-          <FaGraduationCap className="text-[10px]" /> {completedLevels}/{totalLevels} levels
-        </span>
-      )}
-    </div>
-  );
 }
 
 // Shown on a child's card when they've hit their screen-time limit and
@@ -126,9 +79,10 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
   );
 }
 
+const SECOND_BUTTON = 'flex items-center justify-center gap-2 min-h-12 rounded-lg border-2 border-slate-200 bg-white text-slate-700 text-sm font-semibold hover:border-blue-300 hover:text-blue-700 transition-colors';
+
 const ChildrenList = ({ refreshKey } = {}) => {
   const [children, setChildren] = useState([]);
-  const [learningSubjects, setLearningSubjects] = useState(DEFAULT_LEARNING_SUBJECTS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const router = useRouter();
@@ -146,10 +100,7 @@ const ChildrenList = ({ refreshKey } = {}) => {
         const childrenCollectionRef = collection(db, 'users', parentUid, 'children');
         const q = query(childrenCollectionRef);
 
-        const [querySnapshot, parentSnap] = await Promise.all([
-          getDocs(q),
-          getDoc(doc(db, 'users', parentUid)).catch(() => null),
-        ]);
+        const querySnapshot = await getDocs(q);
 
         const childrenData = querySnapshot.docs.map(childDoc => ({
           id: childDoc.id,
@@ -158,9 +109,6 @@ const ChildrenList = ({ refreshKey } = {}) => {
         }));
 
         setChildren(childrenData);
-        if (parentSnap?.exists() && Array.isArray(parentSnap.data().learningSubjects) && parentSnap.data().learningSubjects.length > 0) {
-          setLearningSubjects(parentSnap.data().learningSubjects);
-        }
 
         // Self-heal the child_usernames registry: /api/child-login looks a
         // child up by this doc, so a child whose entry is missing (stale
@@ -278,38 +226,37 @@ const ChildrenList = ({ refreshKey } = {}) => {
               transition={{ delay: index * 0.05 }}
               className="relative bg-white rounded-xl border border-slate-200 p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 sm:gap-4 min-w-[140px] flex-1">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0">
-                    <CustomAvatar child={child} size="text-2xl" />
+              <div className="flex items-center gap-3 sm:gap-4">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0">
+                  <CustomAvatar child={child} size="text-2xl" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg font-semibold text-slate-800 truncate">{child.name}</h3>
+                  <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                    <span className="text-[11px] font-medium text-blue-600">{child.grade} Explorer</span>
+                    {lastActive && (
+                      <span className="text-[11px] text-slate-400">• {lastActive}</span>
+                    )}
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base sm:text-lg font-semibold text-slate-800 truncate">{child.name}</h3>
-                    <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                      <span className="text-[11px] font-medium text-blue-600">{child.grade} Explorer</span>
-                      {lastActive && (
-                        <span className="text-[11px] text-slate-400">• {lastActive}</span>
+                  <details className="mt-1">
+                    <summary className="cursor-pointer py-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600">Login details</summary>
+                    <div className="flex items-center gap-2 mt-1 flex-wrap">
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
+                        <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
+                      </div>
+                      {child.password && (
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Password">
+                          <FaKey className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.password}</span>
+                        </div>
                       )}
                     </div>
-                    <details className="mt-1">
-                      <summary className="cursor-pointer py-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600">Login details</summary>
-                      <div className="flex items-center gap-2 mt-1 flex-wrap">
-                        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Username">
-                          <FaUserCircle className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.username}</span>
-                        </div>
-                        {child.password && (
-                          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md max-w-full" title="Child Password">
-                            <FaKey className="text-slate-400 flex-shrink-0" /> <span className="truncate">{child.password}</span>
-                          </div>
-                        )}
-                      </div>
-                    </details>
-                  </div>
+                  </details>
                 </div>
+              </div>
 
-                {/* Labeled, not icon-only — a parent who isn't comfortable
-                    with apps shouldn't have to guess what a bare play-icon
-                    button does. */}
+              {/* Words on every button: a parent who isn't comfortable with
+                  apps shouldn't have to guess what an icon does. */}
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
                   onClick={() => {
                     // See handleManageChild above — clear a sibling's stale
@@ -318,33 +265,16 @@ const ChildrenList = ({ refreshKey } = {}) => {
                     sessionStorage.setItem('childUser', JSON.stringify(child));
                     router.push('/learning-zone');
                   }}
-                  className="flex-shrink-0 flex items-center justify-center gap-2 h-11 px-4 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+                  className="col-span-2 flex items-center justify-center gap-2 min-h-12 rounded-lg bg-emerald-600 text-white text-base font-semibold hover:bg-emerald-700 transition-colors"
                 >
-                  <FaPlay className="text-xs" /> Start Learning
+                  <FaPlay className="text-sm" /> Start Learning
                 </button>
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                <ChildQuickStats child={child} learningSubjects={learningSubjects} />
-                {/* Explicit, labeled links — not an unmarked "click the
-                    whole card" affordance, which a touch-screen parent has
-                    no way to discover. py-2.5 keeps their text small but
-                    gives each a ~44px tap target, not just the text's own
-                    line-height. */}
-                <div className="flex items-center gap-5 flex-shrink-0 -my-2.5">
-                  <button
-                    onClick={() => handleManageChild(child)}
-                    className="py-2.5 text-[11px] font-semibold text-slate-500 hover:text-blue-600 transition-colors"
-                  >
-                    Manage
-                  </button>
-                  <Link
-                    href={`/analytics/${child.id}`}
-                    className="inline-flex items-center gap-1.5 py-2.5 text-[11px] font-semibold text-slate-500 hover:text-blue-600 transition-colors"
-                  >
-                    <FaChartBar className="text-[10px]" /> Report
-                  </Link>
-                </div>
+                <button onClick={() => handleManageChild(child)} className={SECOND_BUTTON}>
+                  <FaCog /> Manage
+                </button>
+                <Link href={`/analytics/${child.id}`} className={SECOND_BUTTON}>
+                  <FaChartBar /> Report
+                </Link>
               </div>
 
               <AnimatePresence>
