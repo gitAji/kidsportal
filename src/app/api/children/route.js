@@ -31,7 +31,6 @@ export async function POST(request) {
         const child = {
             name,
             age: Number.parseInt(body.age, 10) || null,
-            weight: Number.parseFloat(body.weight) || null,
             grade: text(body.grade),
             gender: ['girl', 'boy'].includes(body.gender) ? body.gender : '',
             username,
