@@ -1,10 +1,11 @@
 "use client";
 // The lesson player. Every subject and grade follows the same path:
 //   Start → Listen & learn (one idea per card) → Play (if the lesson has an
-//   interactive visual) → Quick check → Results (shown by the caller).
+//   interactive visual) → Your turn (hands-on maths, Grades 1–3) → Quick check
+//   → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble, FaHandPointer } from 'react-icons/fa';
 import { useSubjectWords } from '@/app/utils/subjectWords';
 import AudioPlayer from './AudioPlayer';
 import { lessonPicture } from '@/app/utils/lessonPicture';
@@ -21,6 +22,8 @@ import { useAutoRead } from '@/app/utils/autoRead';
 import { useEnglishChoice, useTranslation } from '@/app/utils/tamilInEnglish';
 import TamilEnglishToggle from '@/app/components/learn/TamilEnglishToggle';
 import { playSfx } from '@/app/utils/sfx';
+import HandsOnStep from '../learn/HandsOn';
+import { handsOnFor } from '@/lib/handsOn';
 
 const SWIPE_THRESHOLD = 80;
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
@@ -58,13 +61,15 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const content = englishText || taskData?.content || '';
     const title = cleanLabel((showEnglish && taskData?.en?.taskName) || taskData?.taskName) || 'Lesson';
     const sentences = useMemo(() => splitSentences(content), [content]);
+    const handsOn = useMemo(() => handsOnFor(taskData?.taskId) || [], [taskData?.taskId]);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
     const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
     const plan = useMemo(() => [
         ...sentences.map((sentence, i) => ({ kind: 'card', sentence, i })),
         ...(conceptVisual ? [{ kind: 'visual' }] : []),
+        ...handsOn.map((task, i) => ({ kind: 'hands', task, i })),
         ...checks.map(check => ({ kind: 'check', check })),
-    ], [sentences, conceptVisual, checks]);
+    ], [sentences, conceptVisual, handsOn, checks]);
 
     const step = plan[Math.min(pos, plan.length - 1)];
     const lang = isTamil && !showEnglish ? 'ta-IN' : 'en-GB';
@@ -158,6 +163,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         const journey = [
             { icon: FaHeadphones, label: say('Listen & learn') },
             ...(conceptVisual ? [{ icon: FaGamepad, label: say('Play') }] : []),
+            ...(handsOn.length ? [{ icon: FaHandPointer, label: say('Your turn') }] : []),
             ...(checks.length ? [{ icon: FaCheckDouble, label: say('Quick check') }] : []),
         ];
         return (
@@ -172,7 +178,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · {say('Lesson')}</p>
                     <h1 className="text-3xl sm:text-4xl font-black mt-1 leading-tight">{title}</h1>
                 </motion.div>
-                <ol className="grid gap-3 mt-4" style={{ gridTemplateColumns: `repeat(${journey.length}, minmax(0, 1fr))` }}>
+                <ol className={`grid gap-3 mt-4 ${journey.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : journey.length === 3 ? 'grid-cols-3' : journey.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                     {journey.map((j, i) => (
                         <li key={j.label} className="rounded-2xl bg-white border-2 border-slate-200 border-b-[5px] p-3 text-center">
                             <j.icon className={`mx-auto mb-1 text-2xl ${theme.text}`} />
@@ -188,12 +194,37 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     if (step?.kind === 'visual') {
         return (
-            <LearnShell {...shell} footer={<PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>}>
+            <LearnShell {...shell} footer={
+                <div className="flex justify-between">
+                    <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
+                    <PlayButton tone="plain" onClick={next}>{t('skip')}</PlayButton>
+                </div>
+            }>
                 {!conceptVisual.compact && <p className={`font-black uppercase tracking-widest text-xs mb-3 text-center ${theme.text}`}>{say('Play and explore')}</p>}
                 <div className="rounded-[2rem] bg-white border-2 border-slate-200 border-b-[6px] overflow-hidden">
                     <conceptVisual.Component {...conceptVisual.props} english={isTamil && wantsEnglish} onComplete={next} />
                 </div>
             </LearnShell>
+        );
+    }
+
+    if (step?.kind === 'hands') {
+        return (
+            <HandsOnStep
+                key={`${taskData?.taskId}-${step.i}`}
+                shell={shell}
+                theme={theme}
+                task={step.task}
+                index={step.i}
+                count={handsOn.length}
+                run={run}
+                read={read}
+                words={{ t, say }}
+                onRight={(firstTry) => { setRun(n => n + 1); if (firstTry) setStars(s => s + 1); }}
+                onWrong={() => setRun(0)}
+                onNext={next}
+                onBack={back}
+            />
         );
     }
 
