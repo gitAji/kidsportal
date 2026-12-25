@@ -73,7 +73,7 @@ MODULES = [
              Which is a sign of too much screen time?|missing meals and sleep|finishing chores|meeting friends outdoors|reading a chapter
              Feeling you must reply at once is|pressure you can limit|a law|healthy always|unavoidable
              Good posture matters because|strain builds up|screens need it|it saves power|it speeds typing only
-             The twenty second rest is for your|eyes|ears|toes|hair
+             To rest your eyes from a screen, you can|look far away|stare much closer|rub them very hard|dim all the lights
              Sleep supports the brain in|storing memories|losing all facts|printing notes|making noise
              Which habit helps sleep most?|a regular bedtime|a midnight snack of cola|a phone in bed|long evening naps
              ORDER|Cut late scrolling.|notice the habit|set a limit|move the phone|try for a week"""),

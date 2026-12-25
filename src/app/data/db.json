@@ -275816,14 +275816,14 @@
                     },
                     {
                       "questionId": "lifeskills-6-level-3-exam-q7",
-                      "questionText": "The twenty second rest is for your",
-                      "correctAnswer": "eyes",
+                      "questionText": "To rest your eyes from a screen, you can",
+                      "correctAnswer": "look far away",
                       "type": "multiple-choice",
                       "options": [
-                        "ears",
-                        "hair",
-                        "toes",
-                        "eyes"
+                        "stare much closer",
+                        "rub them very hard",
+                        "dim all the lights",
+                        "look far away"
                       ]
                     },
                     {
