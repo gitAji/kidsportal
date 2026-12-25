@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FaUserGraduate } from "react-icons/fa";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthField, AuthNotice } from "@/app/components/auth/AuthShell";
+import SecurityCheck from "@/app/components/security/SecurityCheck";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -28,6 +29,7 @@ function StudentLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [cleared, setCleared] = useState(false); // past the robot check
 
   useEffect(() => {
     if (localStorage.getItem("childUser") || sessionStorage.getItem("childUser")) {
@@ -82,7 +84,8 @@ function StudentLogin() {
           accent="teal" label={tr("Password")} id="password" type="password" autoComplete="current-password" required
           placeholder={tr("Your secret password")} value={password} onChange={(e) => setPassword(e.target.value)}
         />
-        <AuthButton accent="teal" busy={loading}>{tr("Start learning")}</AuthButton>
+        <SecurityCheck onCleared={setCleared} />
+        <AuthButton accent="teal" busy={loading} disabled={!cleared}>{tr("Start learning")}</AuthButton>
       </form>
     </AuthShell>
   );

@@ -10,6 +10,7 @@ import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import { safeRedirect } from "@/app/utils/safeRedirect";
 import { planSteps } from "@/app/utils/planSignUp";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
+import SecurityCheck from "@/app/components/security/SecurityCheck";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -39,6 +40,7 @@ function ParentLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [cleared, setCleared] = useState(false); // past the robot check
   const [checking, setChecking] = useState(true);
 
   // Already signed in? Skip the form. Checked once, so it can't race the
@@ -106,7 +108,7 @@ function ParentLogin() {
         </AuthNotice>
       ) : (error || pageError) && <AuthNotice>{tr(error || pageError)}</AuthNotice>}
 
-      <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading} />
+      <GoogleButton onClick={() => run(signInWithGoogle)} disabled={loading || !cleared} />
       <AuthDivider>{tr("or use email")}</AuthDivider>
       <form onSubmit={handleSubmit} className="space-y-4">
         <AuthField
@@ -118,7 +120,8 @@ function ParentLogin() {
           value={password} onChange={(e) => setPassword(e.target.value)}
           right={<Link href="/forgot-password" className={`text-sm ${accentLink("blue")}`}>{tr("Forgot password?")}</Link>}
         />
-        <AuthButton busy={loading}>{tr("Log in")}</AuthButton>
+        <SecurityCheck onCleared={setCleared} />
+        <AuthButton busy={loading} disabled={!cleared}>{tr("Log in")}</AuthButton>
       </form>
     </AuthShell>
   );

@@ -16,6 +16,7 @@ import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
 import GiftCardCta from "../components/home/GiftCardCta";
+import SecurityCheck from "../components/security/SecurityCheck";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 import T from '@/app/i18n/T';
 import { msg } from '@/app/i18n/msg';
@@ -156,6 +157,9 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
       />
       <HeroSection />
+
+      {/* Shows only while the robot check is switched on */}
+      <SecurityCheck className="px-4 py-5" />
 
       {/* Stats Section */}
       <section className="py-14 bg-white border-y border-slate-100">

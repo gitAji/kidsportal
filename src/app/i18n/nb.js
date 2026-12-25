@@ -1127,6 +1127,9 @@ const nb = {
     "Your account is ready. One tap adds the AI Tutor.": "Kontoen din er klar. Ett trykk legger til AI-læreren.",
     "Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.": "Kontoen din er klar. Ett trykk fullfører Premium, og du betaler ingenting før gratismåneden er over.",
     "Your account is ready. One tap finishes Premium.": "Kontoen din er klar. Ett trykk fullfører Premium.",
+    "Secure. Protected by Cloudflare.": "Sikker. Beskyttet av Cloudflare.",
+    "The security check did not finish. Turn off any blocker for this site, then reload the page.": "Sikkerhetskontrollen ble ikke fullført. Slå av blokkering for dette nettstedet, og last siden på nytt.",
+    "Checking you are human...": "Sjekker at du er et menneske...",
 };
 
 export default nb;
