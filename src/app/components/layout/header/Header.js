@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, logout } from "@/firebase/auth";
-import { FaBell, FaUserCircle, FaCaretDown, FaQuestionCircle, FaHome, FaGraduationCap, FaEnvelope, FaInfoCircle, FaShieldAlt, FaStar, FaCookieBite } from "react-icons/fa";
+import { FaBell, FaUserCircle, FaCaretDown, FaQuestionCircle, FaHome, FaGraduationCap, FaEnvelope, FaInfoCircle, FaShieldAlt, FaStar, FaCalculator, FaCookieBite } from "react-icons/fa";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "@/firebase/config";
 import { motion, AnimatePresence } from "framer-motion";
@@ -181,9 +181,10 @@ export default function Header({
 
           {/* Desktop links */}
           <nav className="hidden lg:flex items-center gap-1">
-            <Link href="/" className={navLink("/")}>{tr("Home")}</Link>
+            <Link href="/" className={`hidden xl:block ${navLink("/")}`}>{tr("Home")}</Link>
             <Link href="/about" className={navLink("/about")}>{tr("About")}</Link>
             {!user && <Link href="/learning" className={navLink("/learning")}>{tr("Curriculum")}</Link>}
+            <Link href="/maths-practice" className={navLink("/maths-practice")}>{tr("Free Maths")}</Link>
             <Link href="/pricing" className={navLink("/pricing")}>{tr("Pricing")}</Link>
             <Link href="/help" className={navLink("/help")}>{tr("Help")}</Link>
           </nav>
@@ -335,6 +336,7 @@ export default function Header({
                   { href: "/", label: msg("Home"), icon: <FaHome /> },
                   { href: "/about", label: msg("About Us"), icon: <FaInfoCircle /> },
                   ...(!user ? [{ href: "/learning", label: msg("Curriculum"), icon: <FaGraduationCap /> }] : []),
+                  { href: "/maths-practice", label: msg("Free Maths"), icon: <FaCalculator /> },
                   { href: "/pricing", label: msg("Pricing"), icon: <FaStar /> },
                   { href: "/help", label: msg("Help"), icon: <FaQuestionCircle /> },
                   { href: "/contact", label: msg("Contact"), icon: <FaEnvelope /> },

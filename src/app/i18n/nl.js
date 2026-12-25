@@ -1135,6 +1135,8 @@ const nl = {
     "Your free trial expires in {days} days.": "Je gratis proefperiode verloopt over {days} dagen.",
     "We save what is needed to sign you in and keep learning progress. Analytics stays off unless you allow it.": "We bewaren wat nodig is om je in te loggen en de leervoortgang te behouden. Statistieken staan uit tenzij je ze toestaat.",
     "Gift Cards": "Cadeaubonnen",
+    "Free Maths": "Gratis rekenen",
+    "Try free maths practice, no sign-up": "Oefen gratis rekenen, zonder account",
     "Claim a Gift": "Cadeau verzilveren",
     "Human check (wp-human)": "Mensencontrole (wp-human)",
     "Shows you passed Cloudflare’s check that you are not a robot.": "Laat zien dat je de controle van Cloudflare hebt doorstaan dat je geen robot bent.",

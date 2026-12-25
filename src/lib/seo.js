@@ -16,6 +16,7 @@ export const GRADE_RANGE = "Preschool to Grade 10";
 // built from this list.
 export const PUBLIC_PAGES = [
   { path: "/", name: "Home", summary: "Product overview, features and curriculum highlights." },
+  { path: "/maths-practice", name: "Free maths practice", summary: "Addition, subtraction, multiplication and division for pre-school to Grade 10, with no account." },
   { path: "/pricing", name: "Pricing", summary: "Free trial, Premium plan and the AI Tutor add-on." },
   { path: "/gift", name: "Gift cards", summary: "Buy 1 month, 6 months or a year of Premium as a gift." },
   { path: "/learning", name: "Curriculum", summary: "Subjects and grades." },
