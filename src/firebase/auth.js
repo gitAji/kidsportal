@@ -63,7 +63,8 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
       if (!existingDoc.exists() || !existingDoc.data().role) {
         userData.role = 'parent';
         userData.planType = 'free_trial';
-        userData.trialEndDate = trialEnd;
+        // The rules refuse to move a date that is already there.
+        if (!existingDoc.data()?.trialEndDate) userData.trialEndDate = trialEnd;
         userData.subscription = {
           plan: 'trial',
           status: 'active',
@@ -73,7 +74,7 @@ export const signInWithGoogle = async (onSuccess, isTeacherFlow = false) => {
         // Every other admin-listed collection (teachers, tickets, admins)
         // sets this at creation and orders by it — the parents list needs
         // it too, or Firestore's orderBy silently drops any doc missing it.
-        userData.createdAt = serverTimestamp();
+        if (!existingDoc.data()?.createdAt) userData.createdAt = serverTimestamp();
       }
 
       await setDoc(userRef, userData, { merge: true });

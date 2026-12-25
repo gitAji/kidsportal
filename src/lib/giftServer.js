@@ -44,6 +44,7 @@ export async function issueGiftCard(session) {
 
     if (await claimOnce(`gift_mail_${session.id}`)) {
         const paid = formatMoney(card.amount, card.currency);
+        const claimUrl = `${process.env.NEXT_PUBLIC_BASE_URL || SITE_URL}/redeem?code=${card.code}`;
         const results = await Promise.allSettled([
             sendMail({
                 to: card.buyerEmail,
@@ -54,12 +55,13 @@ export async function issueGiftCard(session) {
                     `Gift code: ${card.code}`,
                     '',
                     'Give the code to the child\'s parent. They claim it here:',
-                    `${process.env.NEXT_PUBLIC_BASE_URL || SITE_URL}/redeem?code=${card.code}`,
+                    claimUrl,
                     '',
                     'The code works once and does not expire.',
                     '',
                     '— WonderPupil',
                 ].join('\n'),
+                action: { label: 'Claim this gift', url: claimUrl },
             }),
             notifyAdmins({ title: 'Gift card sold', message: `${card.buyerEmail || 'Someone'} bought a ${option.label} gift card (${paid}).` }),
         ]);
@@ -91,7 +93,10 @@ export async function redeemGiftCard(uid, code) {
         if (user.pilotAccess) {
             throw new GiftError('Your family already has free access from WonderPupil, so we have not used your code.', 409);
         }
-        const paying = user.planType === 'paid' && ['active', 'trialing'].includes(user.subscriptionStatus);
+        // Stripe retries an overdue payment, so that subscription is still running too.
+        // Overdue accounts are not always stored with planType 'paid'.
+        const paying = user.subscriptionStatus === 'past_due'
+            || (user.planType === 'paid' && ['active', 'trialing'].includes(user.subscriptionStatus));
         if (paying && !user.subscription?.cancelAtPeriodEnd) {
             throw new GiftError('You already have a running subscription, so we have not used your code. Stop the renewal in Billing, then claim it: your gift starts when your paid time ends.', 409);
         }

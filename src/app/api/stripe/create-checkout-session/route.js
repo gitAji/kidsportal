@@ -7,6 +7,7 @@ import { safeErrorResponse } from '@/lib/apiError';
 import { getAccountStatus } from '@/lib/accountStatus';
 import { giftEndsAt, hasGiftAccess } from '@/lib/giftCards';
 import { OFFER_GONE, welcomeOfferId } from '@/lib/offerServer';
+import { firstChargeAt } from '@/lib/trialEnd';
 
 // Native Stripe Price IDs per currency
 const PRICE_IDS = {
@@ -118,11 +119,9 @@ export async function POST(request) {
             const trialEndDate = existingTrialEndDate.toDate
                 ? existingTrialEndDate.toDate()
                 : new Date(existingTrialEndDate);
-            const trialEndUnix = Math.floor(trialEndDate.getTime() / 1000);
-            const oneHourFromNow = Math.floor(Date.now() / 1000) + 3600;
-            // Trial already lapsed (or ends too soon for Stripe to accept) —
-            // charge immediately rather than inventing a new free period.
-            trialParams = trialEndUnix > oneHourFromNow ? { trial_end: trialEndUnix } : {};
+            const firstCharge = firstChargeAt(trialEndDate);
+            // Trial already lapsed: charge immediately rather than inventing a new free period.
+            trialParams = firstCharge ? { trial_end: firstCharge } : {};
         }
 
         // The welcome offer is for a family's first subscription only. Stripe takes
