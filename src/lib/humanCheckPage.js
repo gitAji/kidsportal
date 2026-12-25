@@ -15,6 +15,7 @@ export const humanCheckPage = (siteKey) => `<!DOCTYPE html>
   h1 { font-size: 1.5rem; margin: .75rem 0 .5rem }
   p { margin: .5rem 0; color: #475569; line-height: 1.5 }
   #widget { display: flex; justify-content: center; margin-top: 1rem; min-height: 65px }
+  .secure { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: 1rem; font-size: .8rem; font-weight: 700; color: #047857 }
   button { min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 12px; background: #1d5bd0; color: #fff; font-weight: 700; cursor: pointer }
 </style>
 </head>
@@ -27,6 +28,7 @@ export const humanCheckPage = (siteKey) => `<!DOCTYPE html>
   <p id="status" role="status"></p>
   <button id="retry" type="button" hidden onclick="location.reload()">Try again</button>
   <noscript><p>Please turn on JavaScript to continue.</p></noscript>
+  <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg>Secure. Protected by Cloudflare.</p>
 </main>
 <script>
   function say(text) { document.getElementById('status').textContent = text; }

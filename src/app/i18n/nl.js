@@ -1153,6 +1153,9 @@ const nl = {
     "Your account is ready. One tap adds the AI Tutor.": "Je account is klaar. Met één tik voeg je de AI-tutor toe.",
     "Your account is ready. One tap finishes Premium, and you won't be charged until your free month ends.": "Je account is klaar. Met één tik rond je Premium af, en je betaalt pas als je gratis maand voorbij is.",
     "Your account is ready. One tap finishes Premium.": "Je account is klaar. Met één tik rond je Premium af.",
+    "Secure. Protected by Cloudflare.": "Veilig. Beschermd door Cloudflare.",
+    "The security check did not finish. Turn off any blocker for this site, then reload the page.": "De beveiligingscontrole is niet voltooid. Zet blokkeringen voor deze site uit en laad de pagina opnieuw.",
+    "Checking you are human...": "We controleren of je een mens bent...",
 };
 
 export default nl;

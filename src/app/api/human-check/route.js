@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createPass, humanCheckOn, passCookie } from '@/lib/humanCheck';
 
+/** What a page needs to show the check itself: nothing while it is off. */
+export function GET() {
+    return NextResponse.json(humanCheckOn() ? { siteKey: process.env.TURNSTILE_SITE_KEY } : {}, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 /** Asks Cloudflare whether the widget's answer is real, then hands out a pass. */
 export async function POST(request) {
     if (!humanCheckOn()) return NextResponse.json({ ok: true });
