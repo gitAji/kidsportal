@@ -9,6 +9,7 @@ import Logo from "@/app/components/ui/Logo";
 const LINKS = {
   [msg('Product')]: [
     { href: "/learning", label: msg("Curriculum") },
+    { href: "/maths-practice", label: msg("Free Maths") },
     { href: "/pricing", label: msg("Pricing") },
     { href: "/gift", label: msg("Gift Cards") },
     { href: "/redeem", label: msg("Claim a Gift") },

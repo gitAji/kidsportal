@@ -277,7 +277,10 @@ export default function HeroSection() {
                   </Link>
                 </motion.div>
 
-                <p className="mb-8 text-sm font-semibold text-slate-500">{tr("No credit card required")}</p>
+                <p className="mb-8 text-sm font-semibold text-slate-500">
+                  {tr("No credit card required")}{" · "}
+                  <Link href="/maths-practice" className="font-extrabold text-sky-700 underline underline-offset-4 hover:text-indigo-700">{tr("Try free maths practice, no sign-up")}</Link>
+                </p>
 
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
                   className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"

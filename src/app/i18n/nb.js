@@ -1109,6 +1109,8 @@ const nb = {
     "Adverts": "Reklame",
     "We save what is needed to sign you in and keep learning progress. Analytics stays off unless you allow it.": "Vi lagrer det som trengs for å logge deg inn og ta vare på læringsfremgangen. Analyse er avslått til du tillater det.",
     "Gift Cards": "Gavekort",
+    "Free Maths": "Gratis matte",
+    "Try free maths practice, no sign-up": "Prøv gratis matteøving uten registrering",
     "Claim a Gift": "Løs inn en gave",
     "Human check (wp-human)": "Menneskesjekk (wp-human)",
     "Shows you passed Cloudflare’s check that you are not a robot.": "Viser at du har bestått Cloudflares sjekk av at du ikke er en robot.",
