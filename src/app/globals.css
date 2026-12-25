@@ -196,6 +196,127 @@ button {
   }
 }
 
+/* Super admin light/dark switch. Its pages use the adm-* greys, which flip here. */
+[data-admin-theme="dark"] {
+  color-scheme: dark;
+  --adm-100: 241 245 249;
+  --adm-200: 226 232 240;
+  --adm-300: 203 213 225;
+  --adm-400: 148 163 184;
+  --adm-500: 100 116 139;
+  --adm-600: 71 85 105;
+  --adm-700: 51 65 85;
+  --adm-800: 30 41 59;
+  --adm-900: 15 23 42;
+  --adm-950: 2 6 23;
+  --adm-strong: 255 255 255;
+}
+[data-admin-theme="light"] {
+  color-scheme: only light;
+  --adm-100: 15 23 42;
+  --adm-200: 30 41 59;
+  --adm-300: 51 65 85;
+  --adm-400: 71 85 105;
+  --adm-500: 71 85 105;
+  --adm-600: 100 116 139;
+  --adm-700: 203 213 225;
+  --adm-800: 226 232 240;
+  --adm-900: 241 245 249;
+  --adm-950: 255 255 255;
+  --adm-strong: 15 23 42;
+}
+/* The brighter accent text is unreadable on white, so light mode deepens it. */
+:where([data-admin-theme="light"]) .text-emerald-300,
+:where([data-admin-theme="light"]) .text-emerald-400,
+:where([data-admin-theme="light"]) .text-emerald-500,
+:where([data-admin-theme="light"]) .hover\:text-emerald-300:hover,
+:where([data-admin-theme="light"]) .hover\:text-emerald-400:hover,
+:where([data-admin-theme="light"]) .hover\:text-emerald-500:hover {
+  color: #047857;
+}
+:where([data-admin-theme="light"]) .text-blue-300,
+:where([data-admin-theme="light"]) .text-blue-400,
+:where([data-admin-theme="light"]) .text-blue-500,
+:where([data-admin-theme="light"]) .hover\:text-blue-300:hover,
+:where([data-admin-theme="light"]) .hover\:text-blue-400:hover,
+:where([data-admin-theme="light"]) .hover\:text-blue-500:hover {
+  color: #1d4ed8;
+}
+:where([data-admin-theme="light"]) .text-rose-300,
+:where([data-admin-theme="light"]) .text-rose-400,
+:where([data-admin-theme="light"]) .text-rose-500,
+:where([data-admin-theme="light"]) .hover\:text-rose-300:hover,
+:where([data-admin-theme="light"]) .hover\:text-rose-400:hover,
+:where([data-admin-theme="light"]) .hover\:text-rose-500:hover,
+:where([data-admin-theme="light"]) .text-rose-400\/70 {
+  color: #be123c;
+}
+:where([data-admin-theme="light"]) .text-red-400,
+:where([data-admin-theme="light"]) .hover\:text-red-400:hover {
+  color: #b91c1c;
+}
+:where([data-admin-theme="light"]) .text-amber-300,
+:where([data-admin-theme="light"]) .text-amber-400,
+:where([data-admin-theme="light"]) .text-amber-500,
+:where([data-admin-theme="light"]) .hover\:text-amber-300:hover,
+:where([data-admin-theme="light"]) .hover\:text-amber-400:hover,
+:where([data-admin-theme="light"]) .hover\:text-amber-500:hover {
+  color: #b45309;
+}
+:where([data-admin-theme="light"]) .text-yellow-400,
+:where([data-admin-theme="light"]) .hover\:text-yellow-400:hover {
+  color: #a16207;
+}
+:where([data-admin-theme="light"]) .text-violet-400,
+:where([data-admin-theme="light"]) .hover\:text-violet-400:hover {
+  color: #6d28d9;
+}
+:where([data-admin-theme="light"]) .text-purple-400,
+:where([data-admin-theme="light"]) .text-purple-500,
+:where([data-admin-theme="light"]) .hover\:text-purple-400:hover,
+:where([data-admin-theme="light"]) .hover\:text-purple-500:hover {
+  color: #7e22ce;
+}
+:where([data-admin-theme="light"]) .text-orange-500,
+:where([data-admin-theme="light"]) .hover\:text-orange-500:hover {
+  color: #c2410c;
+}
+/* Paper is white, so printed reports always use the light values. */
+@media print {
+  [data-admin-theme] {
+    --adm-100: 15 23 42;
+    --adm-200: 30 41 59;
+    --adm-300: 51 65 85;
+    --adm-400: 71 85 105;
+    --adm-500: 71 85 105;
+    --adm-600: 100 116 139;
+    --adm-700: 203 213 225;
+    --adm-800: 226 232 240;
+    --adm-900: 241 245 249;
+    --adm-950: 255 255 255;
+    --adm-strong: 15 23 42;
+  }
+}
+
+/* ── The night sky in the footer (NightSky.js) ─────────────────────────── */
+.sky-star { animation: sky-twinkle 3s ease-in-out infinite; }
+.sky-float { animation: sky-bob 5s ease-in-out infinite; }
+.sky-flight { animation: sky-fly 26s linear infinite; animation-delay: -7s; }
+/* Waits under the pointer so it can be caught, and rests in view for the keyboard. */
+.sky-flight:hover { animation-play-state: paused; }
+.sky-flight:has(:focus-visible) { animation: none; }
+.sky-loop { animation: sky-loop 1s ease-in-out; transform-origin: 50% -10px; }
+
+@keyframes sky-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes sky-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+/* The row is as wide as the sky, so these move the rocket from off one side to off the other. */
+@keyframes sky-fly { from { transform: translateX(-60px); } to { transform: translateX(100%); } }
+@keyframes sky-loop { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-star, .sky-float, .sky-flight, .sky-loop { animation: none; }
+}
+
 /* The heart over the "i" in the logo. It beats and sends up two small hearts
    when the logo, or the link around it, is hovered or focused. */
 .kp-logo-heart {

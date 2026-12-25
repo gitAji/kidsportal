@@ -13,6 +13,9 @@ import {
 import { SiStripe } from "react-icons/si";
 
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
+import { OFFER, priceWithOffer } from "@/lib/offer";
+import { useRegion } from "@/app/utils/region";
+import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
 import { planReturnPath, planSteps } from "@/app/utils/planSignUp";
 import SignUpSteps from "@/app/components/auth/SignUpSteps";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "@/app/components/pages/PageKit";
@@ -74,7 +77,8 @@ function CurrencySelector({ selected, onChange }) {
 export default function PricingPage() {
   const tr = useT();
   const [billingCycle, setBillingCycle] = useState("monthly");
-  const [currencyCode, setCurrencyCode] = useState("USD");
+  const { currency: currencyCode, setCurrency: setCurrencyCode } = useRegion();
+  const offer = useOfferClaimed();
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [checkoutError, setCheckoutError] = useState(null);
   const [hasAiTutorPack, setHasAiTutorPack] = useState(false);
@@ -155,6 +159,8 @@ export default function PricingPage() {
   const finishing = finish === "tutor" ? loadingAiTutor : loadingPlan === "Premium";
   const finishError = finish === "tutor" ? aiTutorError : checkoutError;
 
+  const fullPrice = billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay;
+
   const plans = [
     {
       name: msg("Free Trial"),
@@ -174,8 +180,8 @@ export default function PricingPage() {
     {
       name: msg("Premium"),
       icon: FaRocket,
-      price: billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay,
-      period: billingCycle === "monthly" ? msg("/month") : msg("/year"),
+      price: offer ? priceWithOffer(fullPrice) : fullPrice,
+      period: offer ? (billingCycle === "monthly" ? " first month" : " first year") : (billingCycle === "monthly" ? msg("/month") : msg("/year")),
       tagline: msg("Everything your family needs"),
       features: [
         msg("Full access to all grades & subjects"),
@@ -206,11 +212,15 @@ export default function PricingPage() {
           billingCycle,
           // Use native currency if supported, otherwise Stripe charges USD
           currency: NATIVE_CURRENCIES.has(currencyCode) ? currencyCode : "USD",
+          offer,
         }),
       });
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
+      } else if (data.offerGone) {
+        saveOffer({ claimed: false, used: true });
+        setCheckoutError(data.error);
       } else {
         console.error("Stripe error:", data.error);
         setCheckoutError(msg("We couldn't start checkout. Please try again in a moment."));
@@ -257,6 +267,11 @@ export default function PricingPage() {
       }
     >
       <Section narrow>
+        {offer && (
+          <p role="status" className="mb-10 rounded-2xl border-2 border-dashed border-wp-blue bg-wp-blue/5 p-4 text-center font-extrabold text-wp-ink">
+            {OFFER.code} applied: {OFFER.percent}% off your first payment.
+          </p>
+        )}
         {/* The last step for someone who has just signed up to buy */}
         {showFinish && (
           <div className={`${CARD} mb-10 !border-wp-blue p-7 text-center`}>
@@ -271,7 +286,9 @@ export default function PricingPage() {
             <button type="button" onClick={finish === "tutor" ? handleAddAiTutor : handleChoosePlan} disabled={finishing} className={`${BUTTONS.primary} disabled:cursor-wait disabled:opacity-70`}>
               {finishing ? <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
                 : finish === "tutor" ? tr("Add AI Tutor · $25/mo")
-                : <>{tr("Get Premium ·")}{' '}{billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay}{tr(billingCycle === "monthly" ? "/month" : "/year")}</>}
+                : <>{tr("Get Premium ·")}{' '}{offer
+                  ? <>{priceWithOffer(billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay)}{billingCycle === "monthly" ? " first month" : " first year"}</>
+                  : <>{billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay}{tr(billingCycle === "monthly" ? "/month" : "/year")}</>}</>}
             </button>
             {finishError && <p role="alert" className="mt-3 text-sm font-bold text-wp-red">{tr(finishError)}</p>}
           </div>
@@ -300,6 +317,11 @@ export default function PricingPage() {
                   <span className="font-learn text-5xl font-extrabold leading-none text-wp-ink">{tr(plan.price)}</span>
                   <span className="text-sm font-bold text-slate-500">{tr(plan.period)}</span>
                 </p>
+                {offer && !plan.isFree && (
+                  <p className="-mt-4 mb-6 text-sm font-bold text-slate-500">
+                    Then <span className="text-wp-ink">{fullPrice}</span> a {billingCycle === "monthly" ? "month" : "year"}.
+                  </p>
+                )}
 
                 <ul className="mb-8 space-y-3">
                   {plan.features.map((feature) => (
@@ -332,6 +354,11 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
+
+        <p className="mt-6 text-center font-semibold text-slate-600">
+          Buying for someone else&apos;s child? <Link href="/gift" className="font-extrabold text-wp-blue underline">Give a gift card</Link>.
+          Have a code? <Link href="/redeem" className="font-extrabold text-wp-blue underline">Claim it</Link>.
+        </p>
 
         {/* AI Tutor Pack add-on */}
         <div className={`${CARD} mt-8 flex flex-col items-center gap-7 p-7 sm:flex-row sm:p-9`}>

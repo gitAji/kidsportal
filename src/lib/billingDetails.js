@@ -3,6 +3,7 @@
 // so this also works for people who paid before these details were shown.
 import { getStripe } from '@/lib/stripe';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
+import { giftEndsAt, hasGiftAccess } from '@/lib/giftCards';
 
 const LIVE = ['active', 'trialing', 'past_due'];
 export const SUBSCRIPTION_DETAILS = ['data.default_payment_method', 'data.discount.promotion_code'];
@@ -103,6 +104,7 @@ export function familyBilling(user = {}, { subscriptions = [], invoices = [] } =
     let access;
     if (paid) access = 'paid';
     else if (user.pilotAccess) access = 'granted';
+    else if (hasGiftAccess(user)) access = 'gift';
     else access = resolveSubscription(user)?.status === 'active' && user.planType !== 'paid' ? 'trial' : 'none';
 
     const plan = paid ? PLAN_NAMES[main?.metadata?.plan || user.subscriptionPlan] || 'Premium' : null;
@@ -111,6 +113,7 @@ export function familyBilling(user = {}, { subscriptions = [], invoices = [] } =
         if (promo?.free) how = `Promo code ${promo.label}`;
         else how = [method || 'Stripe', promo && `promo code ${promo.label}`].filter(Boolean).join(' + ');
     } else if (access === 'granted') how = 'Free access given by WonderPupil';
+    else if (access === 'gift') how = `Gift card, until ${giftEndsAt(user).toLocaleDateString('en-GB')}`;
     else if (access === 'trial') how = 'Free trial, nothing paid yet';
     else how = 'Not paying';
 

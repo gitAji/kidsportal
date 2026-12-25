@@ -10,10 +10,23 @@
 // showing as "Active" with no upgrade prompt (and, via useSubscription(),
 // kept granting access to premium content) no matter how long ago it
 // actually lapsed. Route every trial-status read through here instead.
+import { giftEndsAt, hasGiftAccess } from './giftCards';
+
 export function resolveSubscription(userData) {
     if (!userData) return null;
 
     const toDate = (v) => (v?.toDate ? v.toDate() : v ? new Date(v) : null);
+
+    // A claimed gift card gives Premium unless a subscription is already paying for it.
+    const paying = userData.planType === 'paid' && ['active', 'trialing'].includes(userData.subscriptionStatus || userData.subscription?.status);
+    if (hasGiftAccess(userData) && !paying) {
+        return {
+            plan: 'premium_gift',
+            status: 'active',
+            currentPeriodEnd: giftEndsAt(userData),
+            stripeCustomerId: userData.subscription?.stripeCustomerId || null,
+        };
+    }
 
     if (userData.planType === 'paid') {
         const sub = userData.subscription || {};

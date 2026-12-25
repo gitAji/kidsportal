@@ -14,6 +14,8 @@ import LiveNotifications from './LiveNotifications';
 import { DashboardSkeleton } from "../ui/SkeletonLoader";
 import Modal from "../ui/Modal";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
+import ClaimGiftBanner from "@/app/components/gift/ClaimGiftBanner";
+import ClaimOfferBanner from "@/app/components/offer/ClaimOfferBanner";
 import { childLimitForPlan } from "@/lib/pricingConfig";
 import { FaBell, FaLock } from 'react-icons/fa';
 import { useT, dateLocale } from '@/app/i18n';
@@ -92,6 +94,8 @@ const ParentDashboard = () => {
   return (
     <div className="min-h-screen bg-[#f6f7fb]">
       <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+        <ClaimGiftBanner />
+        {!paidUp && <ClaimOfferBanner />}
         {childCount === 0 ? (
           <>
             <NewNotifications />

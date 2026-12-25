@@ -14,6 +14,7 @@ import { useUI } from "@/app/providers/UIProvider";
 
 
 import ParentGuard from "./ParentGuard";
+import ExitOffer from "@/app/components/offer/ExitOffer";
 
 // Dynamic imports for optimized loading
 const RightSidePanel = dynamic(() => import("@/app/components/RightSidePanel"), { ssr: false });
@@ -62,6 +63,7 @@ export default function ParentLayout({ children }) {
 
   return (
     <ParentGuard>
+      <ExitOffer />
       {showSidebar ? (
         <div className="flex bg-slate-50 h-screen overflow-hidden">
           <ParentSidebar />

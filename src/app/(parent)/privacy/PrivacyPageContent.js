@@ -128,7 +128,7 @@ export default function PrivacyPolicyPage() {
 
         <LegalSection id="cookies-analytics" index={4} title="5. Cookies & Analytics" icon={FaCookieBite}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
-            Some browser storage is essential: it signs you in and saves learning progress, and the site can&apos;t work without it. Two things are optional and stay off <strong className="text-slate-900">until you allow them</strong>: Google/Firebase Analytics, and guessing your country from your IP address (geojs.io). Analytics never runs in the children&apos;s learning area. See the full list and change your choice any time in <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Cookie settings</Link>.
+            Some browser storage is essential: it signs you in and saves learning progress, and the site can&apos;t work without it. Google/Firebase Analytics is optional and stays off <strong className="text-slate-900">until you allow it</strong>. We guess your country, to show prices in your currency, from your device&apos;s time zone; nothing is sent to anyone for this. Analytics never runs in the children&apos;s learning area. See the full list and change your choice any time in <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Cookie settings</Link>.
           </p>
         </LegalSection>
 
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             We never sell personal data. We share only what&apos;s necessary with the service providers who help us run WonderPupil, each acting under their own data-processing terms:
           </p>
-          <div className="grid sm:grid-cols-3 gap-4 mb-6">
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div className="p-5 rounded-2xl bg-[#f1f5ff]">
               <strong className="block text-slate-800 text-sm mb-1">Google Firebase</strong>
               <span className="text-slate-500 text-sm">Authentication, database, storage, and (with consent) analytics.</span>
@@ -148,6 +148,10 @@ export default function PrivacyPolicyPage() {
             <div className="p-5 rounded-2xl bg-[#f1f5ff]">
               <strong className="block text-slate-800 text-sm mb-1">Netlify</strong>
               <span className="text-slate-500 text-sm">Website hosting and delivery.</span>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#f1f5ff]">
+              <strong className="block text-slate-800 text-sm mb-1">Cloudflare</strong>
+              <span className="text-slate-500 text-sm">Checks that visitors are people, not robots. It receives your IP address and browser details.</span>
             </div>
           </div>
           <p className="text-slate-600 leading-relaxed">

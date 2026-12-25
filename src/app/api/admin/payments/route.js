@@ -85,7 +85,7 @@ async function listFamilies() {
             name: data.displayName || data.firstName || '',
             lastPayment: last ? { amount: last.amount, currency: last.currency } : null,
         };
-    }).filter((f) => ['paid', 'granted'].includes(f.access) || f.addOn || f.lastPayment || f.codesUsed.length || f.status === 'canceled');
+    }).filter((f) => ['paid', 'granted', 'gift'].includes(f.access) || f.addOn || f.lastPayment || f.codesUsed.length || f.status === 'canceled');
     families.sort((a, b) => (b.renewsAt || b.grantedAt || 0) - (a.renewsAt || a.grantedAt || 0));
     return { families, fromStripe: stripeReady() };
 }

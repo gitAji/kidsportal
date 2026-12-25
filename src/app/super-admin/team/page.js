@@ -121,8 +121,8 @@ export default function TeamPage() {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black tracking-tight text-white mb-2">Team &amp; Roles</h1>
-                    <p className="text-slate-400 font-medium">Manage admin team members and assign roles to delegate access.</p>
+                    <h1 className="text-4xl font-black tracking-tight text-adm-strong mb-2">Team &amp; Roles</h1>
+                    <p className="text-adm-400 font-medium">Manage admin team members and assign roles to delegate access.</p>
                 </div>
                 <button
                     onClick={() => setShowAddForm(!showAddForm)}
@@ -158,37 +158,37 @@ export default function TeamPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                     >
-                        <div className="bg-slate-950 border border-slate-800 rounded-[2rem] p-8 space-y-6">
+                        <div className="bg-adm-950 border border-adm-800 rounded-[2rem] p-8 space-y-6">
                             <div className="flex items-center justify-between">
-                                <h3 className="text-xl font-black text-white">Add New Team Member</h3>
-                                <button onClick={() => setShowAddForm(false)} className="text-slate-600 hover:text-slate-400">
+                                <h3 className="text-xl font-black text-adm-strong">Add New Team Member</h3>
+                                <button onClick={() => setShowAddForm(false)} className="text-adm-600 hover:text-adm-400">
                                     <FaTimes />
                                 </button>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Email Address *</label>
+                                    <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-1.5">Email Address *</label>
                                     <input
                                         value={newEmail}
                                         onChange={e => setNewEmail(e.target.value)}
                                         placeholder="admin@example.com"
-                                        className="w-full bg-slate-900 border border-slate-700 text-white text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-600"
+                                        className="w-full bg-adm-900 border border-adm-700 text-adm-strong text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-adm-600"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Display Name</label>
+                                    <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-1.5">Display Name</label>
                                     <input
                                         value={newName}
                                         onChange={e => setNewName(e.target.value)}
                                         placeholder="John Doe"
-                                        className="w-full bg-slate-900 border border-slate-700 text-white text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-600"
+                                        className="w-full bg-adm-900 border border-adm-700 text-adm-strong text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-adm-600"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">Assign Roles *</label>
+                                <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-3">Assign Roles *</label>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     {AVAILABLE_ROLES.map(role => {
                                         const isSelected = newRoles.includes(role.id);
@@ -204,13 +204,13 @@ export default function TeamPage() {
                                                 }}
                                                 className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${isSelected
                                                         ? `bg-${role.color}-500/10 border-${role.color}-500/40 text-${role.color}-400`
-                                                        : "bg-slate-900/50 border-slate-800 text-slate-600 hover:border-slate-700"
+                                                        : "bg-adm-900/50 border-adm-800 text-adm-600 hover:border-adm-700"
                                                     }`}
                                             >
                                                 <span className="text-lg">{role.icon}</span>
                                                 <div>
                                                     <p className="font-bold text-sm">{role.label}</p>
-                                                    <p className="text-[10px] text-slate-500">{role.desc}</p>
+                                                    <p className="text-[10px] text-adm-500">{role.desc}</p>
                                                 </div>
                                                 {isSelected && <FaCheck className="ml-auto text-xs" />}
                                             </button>
@@ -235,40 +235,40 @@ export default function TeamPage() {
             {/* Role Legend */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {AVAILABLE_ROLES.map(role => (
-                    <div key={role.id} className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center gap-3">
-                        <span className="text-lg text-slate-500">{role.icon}</span>
+                    <div key={role.id} className="bg-adm-950 border border-adm-800 rounded-xl p-4 flex items-center gap-3">
+                        <span className="text-lg text-adm-500">{role.icon}</span>
                         <div>
-                            <p className="text-xs font-black text-white">{role.label}</p>
-                            <p className="text-[10px] text-slate-600">{role.desc}</p>
+                            <p className="text-xs font-black text-adm-strong">{role.label}</p>
+                            <p className="text-[10px] text-adm-600">{role.desc}</p>
                         </div>
                     </div>
                 ))}
             </div>
 
             {/* Team Members List */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[2rem] overflow-hidden">
-                <div className="p-6 border-b border-slate-800">
-                    <h2 className="text-lg font-black text-white">Team Members ({admins.length})</h2>
+            <div className="bg-adm-950 border border-adm-800 rounded-[2rem] overflow-hidden">
+                <div className="p-6 border-b border-adm-800">
+                    <h2 className="text-lg font-black text-adm-strong">Team Members ({admins.length})</h2>
                 </div>
 
                 {admins.length === 0 ? (
                     <div className="p-12 text-center">
-                        <FaUsersCog className="text-4xl text-slate-800 mx-auto mb-4" />
-                        <p className="text-slate-600 font-bold text-sm">No admin team members yet</p>
-                        <p className="text-slate-700 text-xs mt-1">Add your first team member to delegate admin tasks</p>
+                        <FaUsersCog className="text-4xl text-adm-600 mx-auto mb-4" />
+                        <p className="text-adm-600 font-bold text-sm">No admin team members yet</p>
+                        <p className="text-adm-600 text-xs mt-1">Add your first team member to delegate admin tasks</p>
                     </div>
                 ) : (
-                    <div className="divide-y divide-slate-800/50">
+                    <div className="divide-y divide-adm-800/50">
                         {admins.map(admin => (
-                            <div key={admin.docId} className="p-6 hover:bg-slate-900/30 transition-colors">
+                            <div key={admin.docId} className="p-6 hover:bg-adm-900/30 transition-colors">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-4">
                                         <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-white font-black text-sm">
                                             {(admin.name || admin.email || "?").charAt(0).toUpperCase()}
                                         </div>
                                         <div>
-                                            <p className="text-white font-bold">{admin.name || admin.email}</p>
-                                            <p className="text-slate-500 text-xs font-medium">{admin.email}</p>
+                                            <p className="text-adm-strong font-bold">{admin.name || admin.email}</p>
+                                            <p className="text-adm-500 text-xs font-medium">{admin.email}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function TeamPage() {
                                         </button>
                                         <button
                                             onClick={() => removeAdmin(admin.docId)}
-                                            className="p-2 text-slate-700 hover:text-rose-400 transition-colors"
+                                            className="p-2 text-adm-600 hover:text-rose-400 transition-colors"
                                         >
                                             <FaTrash className="text-xs" />
                                         </button>
@@ -300,7 +300,7 @@ export default function TeamPage() {
                                                 onClick={() => toggleRole(admin.docId, role.id)}
                                                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${hasRole
                                                         ? "bg-blue-500/10 border-blue-500/30 text-blue-400"
-                                                        : "bg-slate-900/50 border-slate-800 text-slate-700 hover:border-slate-700"
+                                                        : "bg-adm-900/50 border-adm-800 text-adm-600 hover:border-adm-700"
                                                     }`}
                                             >
                                                 {role.icon}
@@ -317,13 +317,13 @@ export default function TeamPage() {
             </div>
 
             {/* Info */}
-            <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-start gap-4">
+            <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 flex-shrink-0 mt-0.5">
                     💡
                 </div>
                 <div>
-                    <p className="text-sm font-bold text-white mb-1">How roles work</p>
-                    <p className="text-xs text-slate-400 font-medium leading-relaxed">
+                    <p className="text-sm font-bold text-adm-strong mb-1">How roles work</p>
+                    <p className="text-xs text-adm-400 font-medium leading-relaxed">
                         Team members log in via the same Super Admin login page using their Google account.
                         Their email is matched against this list. Each member only sees the sections
                         they have been assigned. The Super Admin whitelist email always has full access regardless.

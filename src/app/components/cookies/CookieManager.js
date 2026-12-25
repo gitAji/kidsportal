@@ -132,12 +132,12 @@ export default function CookieManager() {
               <FaCookieBite className="text-indigo-600" />{' '}{tr("Your privacy, your choice")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              {tr("We save what is needed to sign you in and keep learning progress. Analytics and country detection stay off unless you allow them.")}{" "}
+              {tr("We save what is needed to sign you in and keep learning progress. Analytics stays off unless you allow it.")}{" "}
               <Link href="/cookies" className="font-bold text-indigo-600 underline">{tr("Cookie policy")}</Link>
             </p>
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => saveConsent({ analytics: false, location: false })} className={CHOICE}>{tr("Reject all")}</button>
-              <button type="button" onClick={() => saveConsent({ analytics: true, location: true })} className={CHOICE}>{tr("Accept all")}</button>
+              <button type="button" onClick={() => saveConsent({ analytics: false })} className={CHOICE}>{tr("Reject all")}</button>
+              <button type="button" onClick={() => saveConsent({ analytics: true })} className={CHOICE}>{tr("Accept all")}</button>
             </div>
             <button type="button" onClick={() => setPanelOpen(true)} className="mt-1 min-h-11 w-full text-sm font-bold text-slate-700 underline">
               {tr("Choose what to allow")}

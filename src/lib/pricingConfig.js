@@ -63,6 +63,7 @@ export const PLAN_META = {
     trial: { label: "Free Trial", children: 2, color: "amber" },
     premium_monthly: { label: "Premium Monthly", children: 4, color: "blue" },
     premium_yearly: { label: "Premium Yearly", children: 4, color: "indigo" },
+    premium_gift: { label: "Premium (gift card)", children: 4, color: "indigo" },
     free: { label: "Free", children: 2, color: "slate" },
 };
 

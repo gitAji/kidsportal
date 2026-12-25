@@ -7,6 +7,7 @@ import { useT } from '@/app/i18n';
 const PAGES = [
   ["/learning", msg("Curriculum")],
   ["/pricing", msg("Pricing")],
+  ["/gift", msg("Gift Cards")],
   ["/about", msg("About Us")],
   ["/help", msg("Help Centre")],
   ["/safety", msg("Child Safety")],

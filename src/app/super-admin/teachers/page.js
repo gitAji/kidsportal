@@ -234,11 +234,11 @@ export default function TeachersManagement() {
             {/* ── Header ── */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-4">
+                    <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
                         <FaChalkboardTeacher className="text-blue-500" />
                         Teacher Registry
                     </h1>
-                    <p className="text-slate-500 font-medium font-outfit uppercase tracking-widest text-xs">Manage & authorize platform educators</p>
+                    <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">Manage & authorize platform educators</p>
                 </div>
                 <button
                     onClick={() => setIsAddOpen(true)}
@@ -258,7 +258,7 @@ export default function TeachersManagement() {
                             ? tab.color
                                 ? `bg-${tab.color}-500/10 border-${tab.color}-500/30 text-${tab.color}-400`
                                 : 'bg-blue-500/10 border-blue-500/30 text-blue-400'
-                            : 'bg-slate-900 border-slate-800 text-slate-500 hover:border-slate-700 hover:text-slate-400'
+                            : 'bg-adm-900 border-adm-800 text-adm-500 hover:border-adm-700 hover:text-adm-400'
                             }`}
                     >
                         {tab.icon}
@@ -267,7 +267,7 @@ export default function TeachersManagement() {
                             ? tab.color
                                 ? `bg-${tab.color}-500/20`
                                 : 'bg-blue-500/20'
-                            : 'bg-slate-800'
+                            : 'bg-adm-800'
                             }`}>
                             {tab.count}
                         </span>
@@ -288,7 +288,7 @@ export default function TeachersManagement() {
                         </div>
                         <div>
                             <p className="text-amber-400 font-black text-sm">{pendingCount} teacher{pendingCount > 1 ? 's' : ''} waiting for approval</p>
-                            <p className="text-slate-500 text-xs font-medium mt-0.5">New registrations require your authorization</p>
+                            <p className="text-adm-500 text-xs font-medium mt-0.5">New registrations require your authorization</p>
                         </div>
                     </div>
                     <button
@@ -314,37 +314,37 @@ export default function TeachersManagement() {
                             initial={{ scale: 0.9, y: 20 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.9, y: 20 }}
-                            className="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
+                            className="bg-adm-900 border border-adm-800 w-full max-w-lg rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
                         >
-                            <button onClick={() => setIsAddOpen(false)} className="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors">
+                            <button onClick={() => setIsAddOpen(false)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
                                 <FaTimes className="text-xl" />
                             </button>
 
                             <div className="mb-8">
-                                <h2 className="text-3xl font-black text-white tracking-tight mb-2">Add Teacher Manually</h2>
-                                <p className="text-slate-500 font-medium">Pre-authorize a teacher so they can log in immediately.</p>
+                                <h2 className="text-3xl font-black text-adm-strong tracking-tight mb-2">Add Teacher Manually</h2>
+                                <p className="text-adm-500 font-medium">Pre-authorize a teacher so they can log in immediately.</p>
                             </div>
 
                             <form onSubmit={handleAddTeacher} className="space-y-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black uppercase tracking-[2px] text-slate-500 ml-1">Full Name</label>
+                                    <label className="text-[10px] font-black uppercase tracking-[2px] text-adm-500 ml-1">Full Name</label>
                                     <input
                                         type="text"
                                         value={newName}
                                         onChange={(e) => setNewName(e.target.value)}
                                         placeholder="e.g. John Smith"
-                                        className="w-full bg-slate-950 border-2 border-slate-800 rounded-2xl px-6 py-4 text-white focus:border-blue-500 outline-none transition-all font-bold placeholder:text-slate-700"
+                                        className="w-full bg-adm-950 border-2 border-adm-800 rounded-2xl px-6 py-4 text-adm-strong focus:border-blue-500 outline-none transition-all font-bold placeholder:text-adm-600"
                                         required
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black uppercase tracking-[2px] text-slate-500 ml-1">Google Email Address</label>
+                                    <label className="text-[10px] font-black uppercase tracking-[2px] text-adm-500 ml-1">Google Email Address</label>
                                     <input
                                         type="email"
                                         value={newEmail}
                                         onChange={(e) => setNewEmail(e.target.value)}
                                         placeholder="teacher@gmail.com"
-                                        className="w-full bg-slate-950 border-2 border-slate-800 rounded-2xl px-6 py-4 text-white focus:border-blue-500 outline-none transition-all font-bold placeholder:text-slate-700"
+                                        className="w-full bg-adm-950 border-2 border-adm-800 rounded-2xl px-6 py-4 text-adm-strong focus:border-blue-500 outline-none transition-all font-bold placeholder:text-adm-600"
                                         required
                                     />
                                 </div>
@@ -371,33 +371,33 @@ export default function TeachersManagement() {
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by name or email..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-[2rem] pl-14 pr-8 py-5 text-white font-bold placeholder:text-slate-600 outline-none focus:border-blue-500/50 transition-all"
+                    className="w-full bg-adm-950 border border-adm-800 rounded-[2rem] pl-14 pr-8 py-5 text-adm-strong font-bold placeholder:text-adm-600 outline-none focus:border-blue-500/50 transition-all"
                 />
             </div>
 
             {/* ── Teachers Table ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[2.5rem] overflow-hidden">
+            <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] overflow-hidden">
                 <div className="overflow-x-auto pb-4 custom-scrollbar">
                     <table className="w-full text-left min-w-[1000px] border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-800/50 bg-slate-900/30">
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Instructor</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Contact</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Registered</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Status</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500 text-center">Admin Role</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500 text-right">Actions</th>
+                            <tr className="border-b border-adm-800/50 bg-adm-900/30">
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Instructor</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Contact</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Registered</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Status</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500 text-center">Admin Role</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/30">
+                        <tbody className="divide-y divide-adm-800/30">
                             {filteredTeachers.map((teacher) => (
-                                <tr key={teacher.id} className="hover:bg-slate-900/50 transition-colors group">
+                                <tr key={teacher.id} className="hover:bg-adm-900/50 transition-colors group">
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-3">
                                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm border ${teacher.status === 'active'
@@ -409,22 +409,22 @@ export default function TeachersManagement() {
                                                 {teacher.name?.charAt(0) || teacher.email.charAt(0).toUpperCase()}
                                             </div>
                                             <div>
-                                                <p className="text-white font-black text-sm leading-tight">{teacher.name || "Unnamed Teacher"}</p>
-                                                <p className="text-[9px] text-slate-600 font-bold uppercase tracking-widest mt-0.5">
+                                                <p className="text-adm-strong font-black text-sm leading-tight">{teacher.name || "Unnamed Teacher"}</p>
+                                                <p className="text-[9px] text-adm-600 font-bold uppercase tracking-widest mt-0.5">
                                                     {teacher.status === 'pending' ? 'Awaiting Approval' : teacher.status === 'suspended' ? 'Access Denied' : 'Authorized Educator'}
                                                 </p>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
-                                        <div className="flex items-center gap-2 text-slate-400 font-bold text-xs">
-                                            <FaEnvelope className="text-slate-600" />
+                                        <div className="flex items-center gap-2 text-adm-400 font-bold text-xs">
+                                            <FaEnvelope className="text-adm-600" />
                                             {teacher.email}
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
-                                        <div className="flex items-center gap-2 text-slate-500 font-bold text-[10px] uppercase tracking-tighter">
-                                            <FaCalendarAlt className="text-slate-700" />
+                                        <div className="flex items-center gap-2 text-adm-500 font-bold text-[10px] uppercase tracking-tighter">
+                                            <FaCalendarAlt className="text-adm-600" />
                                             {teacher.createdAt?.toDate?.() ? teacher.createdAt.toDate().toLocaleDateString() : 'Recently'}
                                         </div>
                                     </td>
@@ -445,7 +445,7 @@ export default function TeachersManagement() {
                                                 disabled={actionLoading}
                                                 className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all border ${teacher.isCurriculumAdmin
                                                     ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-900/40'
-                                                    : 'bg-slate-900 border-slate-800 text-slate-500 hover:border-slate-700'
+                                                    : 'bg-adm-900 border-adm-800 text-adm-500 hover:border-adm-700'
                                                     }`}
                                             >
                                                 {teacher.isCurriculumAdmin ? <FaUserShield className="text-[10px]" /> : <FaShieldAlt className="text-[10px]" />}
@@ -487,14 +487,14 @@ export default function TeachersManagement() {
                                             <button
                                                 onClick={() => handleSuspendTeacher(teacher.id)}
                                                 disabled={actionLoading}
-                                                className="p-2 text-slate-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
+                                                className="p-2 text-adm-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
                                                 title="Suspend Access"
                                             >
                                                 <FaBan className="text-xs" />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteTeacher(teacher.id)}
-                                                className="p-2 text-slate-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
+                                                className="p-2 text-adm-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
                                                 title="Delete Permanently"
                                             >
                                                 <FaTrashAlt className="text-xs" />
@@ -522,29 +522,29 @@ export default function TeachersManagement() {
                             initial={{ scale: 0.9, y: 20 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.9, y: 20 }}
-                            className="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
+                            className="bg-adm-900 border border-adm-800 w-full max-w-2xl rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
                         >
-                            <button onClick={() => setIsAssignmentsOpen(false)} className="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors">
+                            <button onClick={() => setIsAssignmentsOpen(false)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
                                 <FaTimes className="text-xl" />
                             </button>
 
                             <div className="mb-8">
-                                <h2 className="text-2xl font-black text-white tracking-tight mb-2 flex items-center gap-3">
+                                <h2 className="text-2xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-3">
                                     <FaTasks className="text-blue-500" />
                                     Manage Assignments
                                 </h2>
-                                <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] mb-1">Instructor: {selectedTeacher.name}</p>
-                                <p className="text-slate-600 text-xs font-medium italic">Configure which grades and subjects this teacher can access.</p>
+                                <p className="text-adm-500 font-bold uppercase tracking-widest text-[10px] mb-1">Instructor: {selectedTeacher.name}</p>
+                                <p className="text-adm-600 text-xs font-medium italic">Configure which grades and subjects this teacher can access.</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 {/* Left Side: Add New Assignment */}
                                 <div className="space-y-6">
-                                    <h3 className="text-sm font-black text-white uppercase tracking-widest border-b border-slate-800 pb-3">New Assignment</h3>
+                                    <h3 className="text-sm font-black text-adm-strong uppercase tracking-widest border-b border-adm-800 pb-3">New Assignment</h3>
 
                                     <div className="space-y-4">
                                         <div>
-                                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1 mb-2 block">Select Grade</label>
+                                            <label className="text-[10px] font-black uppercase tracking-widest text-adm-500 ml-1 mb-2 block">Select Grade</label>
                                             <div className="grid grid-cols-2 gap-2">
                                                 {GRADES.map(g => (
                                                     <button
@@ -552,7 +552,7 @@ export default function TeachersManagement() {
                                                         onClick={() => setAssignGrade(g.id)}
                                                         className={`px-3 py-2 rounded-xl text-[10px] font-black transition-all border ${assignGrade === g.id
                                                             ? 'bg-blue-600 border-blue-500 text-white'
-                                                            : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700'}`}
+                                                            : 'bg-adm-950 border-adm-800 text-adm-500 hover:border-adm-700'}`}
                                                     >
                                                         {g.name}
                                                     </button>
@@ -561,7 +561,7 @@ export default function TeachersManagement() {
                                         </div>
 
                                         <div>
-                                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1 mb-2 block">Select Subject</label>
+                                            <label className="text-[10px] font-black uppercase tracking-widest text-adm-500 ml-1 mb-2 block">Select Subject</label>
                                             <div className="grid grid-cols-2 gap-2">
                                                 {SUBJECTS.map(s => (
                                                     <button
@@ -569,7 +569,7 @@ export default function TeachersManagement() {
                                                         onClick={() => setAssignSubject(s.id)}
                                                         className={`px-3 py-2 rounded-xl text-[10px] font-black transition-all border ${assignSubject === s.id
                                                             ? 'bg-blue-600 border-blue-500 text-white'
-                                                            : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700'}`}
+                                                            : 'bg-adm-950 border-adm-800 text-adm-500 hover:border-adm-700'}`}
                                                     >
                                                         {s.icon} {s.name}
                                                     </button>
@@ -589,8 +589,8 @@ export default function TeachersManagement() {
 
                                 {/* Right Side: Current Assignments */}
                                 <div className="space-y-6">
-                                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                                        <h3 className="text-sm font-black text-white uppercase tracking-widest">Active Scope</h3>
+                                    <div className="flex items-center justify-between border-b border-adm-800 pb-3">
+                                        <h3 className="text-sm font-black text-adm-strong uppercase tracking-widest">Active Scope</h3>
                                         {selectedTeacher.isCurriculumAdmin && (
                                             <span className="text-[8px] font-black bg-blue-500 text-white px-2 py-0.5 rounded-full uppercase tracking-widest">Full Access</span>
                                         )}
@@ -605,29 +605,29 @@ export default function TeachersManagement() {
                                                     </div>
                                                     <div>
                                                         <p className="text-blue-400 font-black text-xs uppercase tracking-widest">Curriculum Admin</p>
-                                                        <p className="text-slate-500 font-bold text-[9px] uppercase tracking-tighter">Authorized for All Grades & Subjects</p>
+                                                        <p className="text-adm-500 font-bold text-[9px] uppercase tracking-tighter">Authorized for All Grades & Subjects</p>
                                                     </div>
                                                 </div>
                                             </div>
                                         ) : null}
 
                                         {(!selectedTeacher.assignments || selectedTeacher.assignments.length === 0) && !selectedTeacher.isCurriculumAdmin ? (
-                                            <div className="py-10 text-center bg-slate-950 rounded-2xl border border-dashed border-slate-800">
-                                                <p className="text-slate-600 text-[10px] font-black uppercase tracking-widest">No Assignments</p>
-                                                <p className="text-slate-400 text-[10px] mt-1 italic">Assign a grade to start</p>
+                                            <div className="py-10 text-center bg-adm-950 rounded-2xl border border-dashed border-adm-800">
+                                                <p className="text-adm-600 text-[10px] font-black uppercase tracking-widest">No Assignments</p>
+                                                <p className="text-adm-400 text-[10px] mt-1 italic">Assign a grade to start</p>
                                             </div>
                                         ) : (
                                             selectedTeacher.assignments.map((asgn, i) => (
-                                                <div key={i} className="flex items-center justify-between p-4 bg-slate-950 border border-slate-800 rounded-2xl group transition-all hover:border-blue-500/30">
+                                                <div key={i} className="flex items-center justify-between p-4 bg-adm-950 border border-adm-800 rounded-2xl group transition-all hover:border-blue-500/30">
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 text-xs">
                                                             {asgn.subject === 'all' ? <FaTasks /> : <FaBookOpen />}
                                                         </div>
                                                         <div>
-                                                            <p className="text-white font-black text-xs">
+                                                            <p className="text-adm-strong font-black text-xs">
                                                                 {GRADES.find(g => g.id === asgn.grade)?.name || asgn.grade}
                                                             </p>
-                                                            <p className="text-slate-500 font-bold text-[9px] uppercase tracking-widest">
+                                                            <p className="text-adm-500 font-bold text-[9px] uppercase tracking-widest">
                                                                 {SUBJECTS.find(s => s.id === asgn.subject)?.name || asgn.subject}
                                                             </p>
                                                         </div>

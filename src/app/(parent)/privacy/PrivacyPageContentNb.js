@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
 
         <LegalSection id="cookies-analytics" index={4} title="5. Informasjonskapsler og analyse" icon={FaCookieBite}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
-            Noe lagring i nettleseren er nødvendig: den logger deg inn og lagrer læringsfremgangen, og nettstedet virker ikke uten. To ting er valgfrie og er avslått <strong className="text-slate-900">til du tillater dem</strong>: Google/Firebase Analytics, og å gjette landet ditt ut fra IP-adressen (geojs.io). Analyse kjører aldri i barnas læringsområde. Se hele listen og endre valget ditt når som helst under <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Informasjonskapsler</Link>.
+            Noe lagring i nettleseren er nødvendig: den logger deg inn og lagrer læringsfremgangen, og nettstedet virker ikke uten. Én ting er valgfri og er avslått <strong className="text-slate-900">til du tillater den</strong>: Google/Firebase Analytics. Analyse kjører aldri i barnas læringsområde. Se hele listen og endre valget ditt når som helst under <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Informasjonskapsler</Link>.
           </p>
         </LegalSection>
 
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             Vi selger aldri personopplysninger. Vi deler bare det som er nødvendig med tjenesteleverandørene som hjelper oss å drive WonderPupil, og de opptrer hver under sine egne databehandlervilkår:
           </p>
-          <div className="grid sm:grid-cols-3 gap-4 mb-6">
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div className="p-5 rounded-2xl bg-[#f1f5ff]">
               <strong className="block text-slate-800 text-sm mb-1">Google Firebase</strong>
               <span className="text-slate-500 text-sm">Innlogging, database, lagring og (med samtykke) analyse.</span>
@@ -149,6 +149,10 @@ export default function PrivacyPolicyPage() {
             <div className="p-5 rounded-2xl bg-[#f1f5ff]">
               <strong className="block text-slate-800 text-sm mb-1">Netlify</strong>
               <span className="text-slate-500 text-sm">Drift og levering av nettstedet.</span>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#f1f5ff]">
+              <strong className="block text-slate-800 text-sm mb-1">Cloudflare</strong>
+              <span className="text-slate-500 text-sm">Sjekker at de besøkende er mennesker, ikke roboter. Tjenesten mottar IP-adressen din og opplysninger om nettleseren.</span>
             </div>
           </div>
           <p className="text-slate-600 leading-relaxed">

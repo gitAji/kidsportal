@@ -15,6 +15,7 @@ import { catalogue } from '../utils/catalogue';
 import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
+import GiftCardCta from "../components/home/GiftCardCta";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 import T from '@/app/i18n/T';
 import { msg } from '@/app/i18n/msg';
@@ -199,6 +200,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <GiftCardCta />
 
       <section id="gradesCard" className="py-24 bg-gradient-to-b from-[#f0f6ff] to-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-72 h-72 bg-sky-200/40 rounded-full blur-3xl" />

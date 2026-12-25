@@ -59,7 +59,7 @@ export default function SuperAdminGuard({ children }) {
 
     if (checking) {
         return (
-            <div className="flex items-center justify-center min-h-screen bg-slate-950">
+            <div className="flex items-center justify-center min-h-screen bg-adm-950">
                 <div className="flex items-center gap-3">
                     <span className="w-3 h-3 bg-blue-500 rounded-full animate-ping" />
                     <span className="text-blue-400 text-sm font-black animate-pulse uppercase tracking-[3px]">

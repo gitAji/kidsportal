@@ -127,11 +127,11 @@ export default function StudentsManagement() {
             {/* ── Header ── */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-white tracking-tight mb-2 flex items-center gap-4">
+                    <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
                         <FaChild className="text-blue-500" />
                         Students
                     </h1>
-                    <p className="text-slate-500 font-medium font-outfit uppercase tracking-widest text-xs">
+                    <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">
                         Every learner across every family — {students.length} total
                     </p>
                 </div>
@@ -149,58 +149,58 @@ export default function StudentsManagement() {
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" />
+                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by student name, ID, username, or parent email..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-[2rem] pl-14 pr-8 py-5 text-white font-bold placeholder:text-slate-600 outline-none focus:border-blue-500/50 transition-all"
+                    className="w-full bg-adm-950 border border-adm-800 rounded-[2rem] pl-14 pr-8 py-5 text-adm-strong font-bold placeholder:text-adm-600 outline-none focus:border-blue-500/50 transition-all"
                 />
             </div>
 
             {/* ── Students Table ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[2.5rem] overflow-hidden">
+            <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] overflow-hidden">
                 <div className="overflow-x-auto pb-4 custom-scrollbar">
                     <table className="w-full text-left min-w-[1000px] border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-800/50 bg-slate-900/30">
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Student</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Grade</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Parent</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500">Status</th>
-                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-slate-500 text-right">Actions</th>
+                            <tr className="border-b border-adm-800/50 bg-adm-900/30">
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Student</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Grade</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Parent</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500">Status</th>
+                                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-[3px] text-adm-500 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/30">
+                        <tbody className="divide-y divide-adm-800/30">
                             {loading ? (
-                                <tr><td colSpan={5} className="px-8 py-16 text-center text-slate-500 font-bold">
+                                <tr><td colSpan={5} className="px-8 py-16 text-center text-adm-500 font-bold">
                                     <FaSpinner className="animate-spin inline-block mr-2" /> Loading students...
                                 </td></tr>
                             ) : filteredStudents.length === 0 ? (
-                                <tr><td colSpan={5} className="px-8 py-16 text-center text-slate-500 font-bold">No students found.</td></tr>
+                                <tr><td colSpan={5} className="px-8 py-16 text-center text-adm-500 font-bold">No students found.</td></tr>
                             ) : filteredStudents.map((student) => (
-                                <tr key={`${student.parentUid}-${student.id}`} className="hover:bg-slate-900/50 transition-colors group">
+                                <tr key={`${student.parentUid}-${student.id}`} className="hover:bg-adm-900/50 transition-colors group">
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-xl bg-slate-800/50 flex items-center justify-center font-black text-blue-500 text-base border border-slate-700">
+                                            <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-blue-500 text-base border border-adm-700">
                                                 <FaUserAlt />
                                             </div>
                                             <div>
-                                                <p className="text-white font-black text-sm leading-tight">{student.name}</p>
-                                                <p className="text-[10px] text-slate-500 font-bold">@{student.username || 'no-username'}</p>
-                                                <p className="text-[10px] text-slate-500 font-mono select-all">ID {student.id}</p>
+                                                <p className="text-adm-strong font-black text-sm leading-tight">{student.name}</p>
+                                                <p className="text-[10px] text-adm-500 font-bold">@{student.username || 'no-username'}</p>
+                                                <p className="text-[10px] text-adm-500 font-mono select-all">ID {student.id}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
-                                        <span className="text-slate-300 font-bold text-xs bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800">
+                                        <span className="text-adm-300 font-bold text-xs bg-adm-900 px-2.5 py-1 rounded-md border border-adm-800">
                                             {student.grade || '—'}
                                         </span>
                                     </td>
                                     <td className="px-8 py-5">
-                                        <p className="text-slate-300 font-bold text-xs leading-tight">{student.parentName || 'Parent'}</p>
-                                        <p className="text-[10px] text-slate-500 font-bold">{student.parentEmail}</p>
+                                        <p className="text-adm-300 font-bold text-xs leading-tight">{student.parentName || 'Parent'}</p>
+                                        <p className="text-[10px] text-adm-500 font-bold">{student.parentEmail}</p>
                                     </td>
                                     <td className="px-8 py-5">
                                         <span className={`px-2.5 py-1 rounded-full text-[9px] font-black tracking-widest uppercase border ${student.loginEnabled
@@ -216,7 +216,7 @@ export default function StudentsManagement() {
                                                 href={`/super-admin/reports?parentUid=${student.parentUid}&childId=${student.id}`}
                                                 title="Full report"
                                                 aria-label={`Full report for ${student.name}`}
-                                                className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"
+                                                className="w-9 h-9 flex items-center justify-center rounded-xl bg-adm-900 border border-adm-800 text-adm-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"
                                             >
                                                 <FaChartBar className="text-xs" />
                                             </Link>
@@ -224,7 +224,7 @@ export default function StudentsManagement() {
                                                 onClick={() => handleResetPassword(student)}
                                                 disabled={busyId === student.id}
                                                 title="Reset password"
-                                                className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-amber-400 hover:border-amber-500/30 transition-all disabled:opacity-40"
+                                                className="w-9 h-9 flex items-center justify-center rounded-xl bg-adm-900 border border-adm-800 text-adm-400 hover:text-amber-400 hover:border-amber-500/30 transition-all disabled:opacity-40"
                                             >
                                                 {busyId === student.id ? <FaSpinner className="animate-spin text-xs" /> : <FaKey className="text-xs" />}
                                             </button>
@@ -233,7 +233,7 @@ export default function StudentsManagement() {
                                                 disabled={busyId === student.id}
                                                 title={student.loginEnabled ? 'Block student' : 'Unblock student'}
                                                 className={`w-9 h-9 flex items-center justify-center rounded-xl border transition-all disabled:opacity-40 ${student.loginEnabled
-                                                    ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-rose-400 hover:border-rose-500/30'
+                                                    ? 'bg-adm-900 border-adm-800 text-adm-400 hover:text-rose-400 hover:border-rose-500/30'
                                                     : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20'
                                                     }`}
                                             >
@@ -258,22 +258,22 @@ export default function StudentsManagement() {
                         <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick={() => setResetResult(null)} />
                         <motion.div
                             initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-                            className="bg-slate-900 border border-slate-800 w-full max-w-md rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50 text-center"
+                            className="bg-adm-900 border border-adm-800 w-full max-w-md rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50 text-center"
                         >
-                            <button onClick={() => setResetResult(null)} className="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors">
+                            <button onClick={() => setResetResult(null)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
                                 <FaTimes className="text-xl" />
                             </button>
                             <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl border border-amber-500/20">
                                 <FaKey />
                             </div>
-                            <h2 className="text-xl font-black text-white mb-1">Password Reset</h2>
-                            <p className="text-slate-500 font-medium text-sm mb-6">
+                            <h2 className="text-xl font-black text-adm-strong mb-1">Password Reset</h2>
+                            <p className="text-adm-500 font-medium text-sm mb-6">
                                 Share this new password with {resetResult.name}&apos;s parent — it won&apos;t be shown again.
                             </p>
-                            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 mb-3">
-                                <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">Username</p>
-                                <p className="text-white font-bold mb-4">@{resetResult.username || '—'}</p>
-                                <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">New Password</p>
+                            <div className="bg-adm-950 border border-adm-800 rounded-2xl p-5 mb-3">
+                                <p className="text-[10px] text-adm-500 font-black uppercase tracking-widest mb-1">Username</p>
+                                <p className="text-adm-strong font-bold mb-4">@{resetResult.username || '—'}</p>
+                                <p className="text-[10px] text-adm-500 font-black uppercase tracking-widest mb-1">New Password</p>
                                 <p className="text-2xl text-amber-400 font-black tracking-widest font-mono">{resetResult.newPassword}</p>
                             </div>
                             <button

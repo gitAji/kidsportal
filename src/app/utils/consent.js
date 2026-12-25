@@ -15,8 +15,11 @@ export const CATEGORIES = [
     summary: msg('Signing in, staying safe and remembering this choice. The site cannot work without these.'),
     items: [
       { name: msg('Parent sign-in'), what: msg('Keeps you signed in on this browser (Google Firebase).'), kept: msg('Until you sign out') },
+      { name: msg('Human check (wp-human)'), what: msg('Shows you passed Cloudflare\u2019s check that you are not a robot.'), kept: msg('24 hours') },
       { name: msg('Child sign-in'), what: msg('Remembers which child is learning and proves they signed in.'), kept: msg('Sign-in proof works for 30 days') },
       { name: msg('Your cookie choice'), what: msg('So we do not ask on every visit.'), kept: msg('12 months') },
+      { name: msg('Country and currency'), what: msg('Guessed from your device\u2019s time zone without sending anything; saved if you pick another.'), kept: msg('Until you clear this browser') },
+      { name: msg('Welcome offer'), what: msg('Whether you have been shown, claimed or used it, and whether you have an account.'), kept: msg('Until you clear this browser') },
     ],
   },
   {
@@ -35,13 +38,6 @@ export const CATEGORIES = [
       { name: msg('Google Analytics (_ga cookies)'), what: msg('Counts visits and pages viewed. Google processes this data.'), kept: msg('Up to 2 years') },
     ],
   },
-  {
-    id: 'location', title: msg('Country detection'),
-    summary: msg('Pre-selects your country at the bottom of the page. You can always pick it yourself.'),
-    items: [
-      { name: msg('geojs.io lookup'), what: msg('Sends your IP address to geojs.io to guess your country. Nothing is stored.'), kept: msg('Not stored') },
-    ],
-  },
 ];
 
 // Child-facing pages: nobody is asked for consent there and analytics stays off.
@@ -50,11 +46,11 @@ export const isChildArea = (pathname) => CHILD_AREAS.some(p => pathname === p ||
 
 // null means "not chosen yet". The plain strings are what the old banner saved.
 function parse(raw) {
-  if (raw === 'accepted' || raw === 'rejected') return { analytics: raw === 'accepted', location: false, date: null };
+  if (raw === 'accepted' || raw === 'rejected') return { analytics: raw === 'accepted', date: null };
   try {
     const c = JSON.parse(raw);
     if (c?.version !== VERSION || !(Date.now() - Date.parse(c.date) < MAX_AGE_MS)) return null;
-    return { analytics: c.analytics === true, location: c.location === true, date: c.date };
+    return { analytics: c.analytics === true, date: c.date };
   } catch {
     return null;
   }
@@ -82,8 +78,8 @@ function subscribe(onChange) {
 /** undefined while rendering on the server, null before a choice, else the choice. */
 export const useConsent = () => useSyncExternalStore(subscribe, snapshot, () => undefined);
 
-export function saveConsent({ analytics, location }) {
-  memory = JSON.stringify({ version: VERSION, analytics: !!analytics, location: !!location, date: new Date().toISOString() });
+export function saveConsent({ analytics }) {
+  memory = JSON.stringify({ version: VERSION, analytics: !!analytics, date: new Date().toISOString() });
   try { localStorage.setItem(STORAGE_KEY, memory); } catch { }
   window.dispatchEvent(new Event(CHANGED));
 }

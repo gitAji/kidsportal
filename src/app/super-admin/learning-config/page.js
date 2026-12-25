@@ -203,8 +203,8 @@ export default function LearningConfigPage() {
                     <Link href="/super-admin" className="text-blue-400 hover:text-blue-300 text-xs font-black uppercase tracking-widest flex items-center gap-2 mb-4 transition-colors">
                         <FaArrowLeft /> Back to Dashboard
                     </Link>
-                    <h1 className="text-4xl font-black tracking-tight text-white mb-2">Learning Configuration</h1>
-                    <p className="text-slate-400 font-medium">Control which languages and subjects are available platform-wide for parents and students.</p>
+                    <h1 className="text-4xl font-black tracking-tight text-adm-strong mb-2">Learning Configuration</h1>
+                    <p className="text-adm-400 font-medium">Control which languages and subjects are available platform-wide for parents and students.</p>
                 </div>
                 <motion.button
                     whileHover={{ scale: 1.03 }}
@@ -236,14 +236,14 @@ export default function LearningConfigPage() {
             </AnimatePresence>
 
             {/* ── Curriculum Maintenance Section ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
+            <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-600 flex items-center justify-center text-xl text-white shadow-lg">
                         <FaWrench />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-black text-white tracking-tight">Curriculum Maintenance</h2>
-                        <p className="text-sm text-slate-500 font-medium">Fix levels stuck showing under the generic &quot;Standard Lessons&quot; group instead of their real syllabus module.</p>
+                        <h2 className="text-2xl font-black text-adm-strong tracking-tight">Curriculum Maintenance</h2>
+                        <p className="text-sm text-adm-500 font-medium">Fix levels stuck showing under the generic &quot;Standard Lessons&quot; group instead of their real syllabus module.</p>
                     </div>
                 </div>
 
@@ -253,7 +253,7 @@ export default function LearningConfigPage() {
                         whileTap={{ scale: 0.98 }}
                         onClick={previewBackfill}
                         disabled={backfillLoading || backfillApplying}
-                        className="flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-black rounded-2xl text-sm uppercase tracking-widest disabled:opacity-60"
+                        className="flex items-center gap-2 px-6 py-3 bg-adm-800 text-adm-strong font-black rounded-2xl text-sm uppercase tracking-widest disabled:opacity-60"
                     >
                         {backfillLoading ? <FaSpinner className="animate-spin" /> : <FaMagic />}
                         {backfillLoading ? "Checking…" : "Preview Fix"}
@@ -280,7 +280,7 @@ export default function LearningConfigPage() {
                 )}
 
                 {backfillPlan && (
-                    <div className="mt-6 text-sm text-slate-400 font-medium space-y-2">
+                    <div className="mt-6 text-sm text-adm-400 font-medium space-y-2">
                         <p>Checked {backfillPlan.checked} levels with a module name in the syllabus data. {backfillPlan.missingDoc} have no live Firestore doc yet (fine — those already use the correct fallback).</p>
                         {backfillPlan.updateCount === 0 ? (
                             <p className="text-emerald-400 font-bold">Nothing to fix — every level's module name already matches the syllabus.</p>
@@ -289,8 +289,8 @@ export default function LearningConfigPage() {
                                 <p className="text-amber-400 font-bold">{backfillPlan.updateCount} level{backfillPlan.updateCount === 1 ? '' : 's'} need their module name corrected. First {backfillPlan.sample.length}:</p>
                                 <ul className="space-y-1 max-h-48 overflow-y-auto pr-2">
                                     {backfillPlan.sample.map((u) => (
-                                        <li key={u.docId} className="text-xs font-mono text-slate-500">
-                                            {u.docId}: &quot;{u.from}&quot; → <span className="text-slate-300">&quot;{u.to}&quot;</span>
+                                        <li key={u.docId} className="text-xs font-mono text-adm-500">
+                                            {u.docId}: &quot;{u.from}&quot; → <span className="text-adm-300">&quot;{u.to}&quot;</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -307,14 +307,14 @@ export default function LearningConfigPage() {
             </div>
 
             {/* ── Languages Section ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
+            <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-xl text-white shadow-lg">
                         <FaGlobeAmericas />
                     </div>
                     <div>
-                        <h2 className="text-2xl font-black text-white tracking-tight">Available Languages</h2>
-                        <p className="text-sm text-slate-500 font-medium">Languages that parents can choose as the display language for their child&apos;s Learning Zone.</p>
+                        <h2 className="text-2xl font-black text-adm-strong tracking-tight">Available Languages</h2>
+                        <p className="text-sm text-adm-500 font-medium">Languages that parents can choose as the display language for their child&apos;s Learning Zone.</p>
                     </div>
                 </div>
 
@@ -329,7 +329,7 @@ export default function LearningConfigPage() {
                                 onClick={() => toggleLanguage(lang.value)}
                                 className={`flex items-center gap-3 px-5 py-4 rounded-2xl border-2 text-sm font-bold transition-all ${isEnabled
                                         ? "bg-blue-500/10 border-blue-500/40 text-blue-400 shadow-lg shadow-blue-500/5"
-                                        : "bg-slate-900/50 border-slate-800 text-slate-600 hover:border-slate-700"
+                                        : "bg-adm-900/50 border-adm-800 text-adm-600 hover:border-adm-700"
                                     }`}
                             >
                                 <span className="text-lg">{lang.label.split(" ")[0]}</span>
@@ -340,21 +340,21 @@ export default function LearningConfigPage() {
                     })}
                 </div>
 
-                <p className="text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-6">
+                <p className="text-[10px] text-adm-600 font-bold uppercase tracking-widest mt-6">
                     {enabledLanguages.length} of {ALL_LANGUAGES.length} languages enabled
                 </p>
             </div>
 
             {/* ── Subjects Section ── */}
-            <div className="bg-slate-950 border border-slate-800 rounded-[3rem] p-10">
+            <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-600 flex items-center justify-center text-xl text-white shadow-lg">
                             <FaBookOpen />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-black text-white tracking-tight">Available Subjects</h2>
-                            <p className="text-sm text-slate-500 font-medium">Subjects that parents can select for their child&apos;s Learning Zone curriculum.</p>
+                            <h2 className="text-2xl font-black text-adm-strong tracking-tight">Available Subjects</h2>
+                            <p className="text-sm text-adm-500 font-medium">Subjects that parents can select for their child&apos;s Learning Zone curriculum.</p>
                         </div>
                     </div>
                     <button
@@ -374,30 +374,30 @@ export default function LearningConfigPage() {
                             exit={{ opacity: 0, height: 0 }}
                             className="overflow-hidden"
                         >
-                            <div className="mt-6 p-6 bg-slate-900/50 border border-slate-800 rounded-2xl flex flex-wrap items-end gap-4">
+                            <div className="mt-6 p-6 bg-adm-900/50 border border-adm-800 rounded-2xl flex flex-wrap items-end gap-4">
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Subject Name</label>
+                                    <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-1.5">Subject Name</label>
                                     <input
                                         value={newSubjectName}
                                         onChange={e => setNewSubjectName(e.target.value)}
                                         placeholder="e.g. Coding"
-                                        className="bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none placeholder:text-slate-600 w-48"
+                                        className="bg-adm-800 border border-adm-700 text-adm-strong text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none placeholder:text-adm-600 w-48"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Emoji</label>
+                                    <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-1.5">Emoji</label>
                                     <input
                                         value={newSubjectEmoji}
                                         onChange={e => setNewSubjectEmoji(e.target.value)}
-                                        className="bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none w-20 text-center text-lg"
+                                        className="bg-adm-800 border border-adm-700 text-adm-strong text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none w-20 text-center text-lg"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Category</label>
+                                    <label className="block text-[10px] font-black text-adm-500 uppercase tracking-widest mb-1.5">Category</label>
                                     <select
                                         value={newSubjectCategory}
                                         onChange={e => setNewSubjectCategory(e.target.value)}
-                                        className="bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none"
+                                        className="bg-adm-800 border border-adm-700 text-adm-strong text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-violet-500 outline-none"
                                     >
                                         <option value="Core">Core</option>
                                         <option value="Language">Language</option>
@@ -413,7 +413,7 @@ export default function LearningConfigPage() {
                                 </button>
                                 <button
                                     onClick={() => setShowAddSubject(false)}
-                                    className="px-4 py-2.5 text-slate-500 hover:text-slate-300 transition-colors"
+                                    className="px-4 py-2.5 text-adm-500 hover:text-adm-300 transition-colors"
                                 >
                                     <FaTimes />
                                 </button>
@@ -428,7 +428,7 @@ export default function LearningConfigPage() {
                         const subjectsInCat = ALL_SUBJECTS.filter(s => s.category === cat);
                         return (
                             <div key={cat}>
-                                <h3 className="text-xs font-black text-slate-500 uppercase tracking-[3px] mb-4">{cat} Subjects</h3>
+                                <h3 className="text-xs font-black text-adm-500 uppercase tracking-[3px] mb-4">{cat} Subjects</h3>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                                     {subjectsInCat.map(subj => {
                                         const isEnabled = enabledSubjects.includes(subj.id);
@@ -440,7 +440,7 @@ export default function LearningConfigPage() {
                                                 onClick={() => toggleSubject(subj.id)}
                                                 className={`flex items-center gap-3 px-5 py-4 rounded-2xl border-2 text-sm font-bold transition-all ${isEnabled
                                                         ? "bg-violet-500/10 border-violet-500/40 text-violet-400 shadow-lg shadow-violet-500/5"
-                                                        : "bg-slate-900/50 border-slate-800 text-slate-600 hover:border-slate-700"
+                                                        : "bg-adm-900/50 border-adm-800 text-adm-600 hover:border-adm-700"
                                                     }`}
                                             >
                                                 <span className="text-lg">{subj.emoji}</span>
@@ -455,19 +455,19 @@ export default function LearningConfigPage() {
                     })}
                 </div>
 
-                <p className="text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-6">
+                <p className="text-[10px] text-adm-600 font-bold uppercase tracking-widest mt-6">
                     {enabledSubjects.length} of {ALL_SUBJECTS.length} subjects enabled
                 </p>
             </div>
 
             {/* ── Info Banner ── */}
-            <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-start gap-4">
+            <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 flex-shrink-0 mt-0.5">
                     💡
                 </div>
                 <div>
-                    <p className="text-sm font-bold text-white mb-1">How this works</p>
-                    <p className="text-xs text-slate-400 font-medium leading-relaxed">
+                    <p className="text-sm font-bold text-adm-strong mb-1">How this works</p>
+                    <p className="text-xs text-adm-400 font-medium leading-relaxed">
                         Languages and subjects you enable here will appear as options in the Parent Profile settings.
                         Parents can then select which languages and subjects their child should see in the Learning Zone.
                         Disabling a language or subject here will hide it from all parents across the platform.

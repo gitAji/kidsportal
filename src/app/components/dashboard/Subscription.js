@@ -52,6 +52,7 @@ const Subscription = () => {
 
   const isPaid = ['premium_monthly', 'premium_yearly'].includes(sub?.plan);
   const isStripeSubscription = !!sub?.stripeSubscriptionId;
+  const isGift = sub?.plan === 'premium_gift';
   const isTrial = sub?.plan === 'trial';
   const isActive = sub?.status === 'active' || sub?.status === 'trialing';
   const isExpired = sub?.status === 'expired';
@@ -65,7 +66,7 @@ const Subscription = () => {
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-base font-bold leading-tight text-slate-900">
-          {isPaid ? tr(getPlanLabel(sub?.plan)) : (isStripeSubscription ? tr("Premium Trial") : tr("Free Trial"))}
+          {isGift ? tr("Premium (gift card)") : isPaid ? tr(getPlanLabel(sub?.plan)) : (isStripeSubscription ? tr("Premium Trial") : tr("Free Trial"))}
         </p>
         <p className={`text-sm ${isExpired || endsSoon ? 'font-semibold text-wp-red' : 'text-slate-500'}`}>
           {endsSoon
@@ -76,7 +77,7 @@ const Subscription = () => {
         </p>
       </div>
       <Link href="/billing" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold !text-slate-700 transition-colors hover:bg-slate-50">
-        {isExpired ? tr("Renew now") : isPaid ? tr("Manage billing") : tr("Upgrade to Premium")}
+        {isExpired ? tr("Renew now") : isPaid ? tr("Manage billing") : isGift ? tr("View billing") : tr("Upgrade to Premium")}
         <FaArrowRight aria-hidden className="text-xs" />
       </Link>
     </section>

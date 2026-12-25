@@ -5,6 +5,9 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { safeErrorResponse } from '@/lib/apiError';
 import { getAccountStatus } from '@/lib/accountStatus';
+import { giftEndsAt, hasGiftAccess } from '@/lib/giftCards';
+import { OFFER_GONE, welcomeOfferId } from '@/lib/offerServer';
+import { firstChargeAt } from '@/lib/trialEnd';
 
 // Native Stripe Price IDs per currency
 const PRICE_IDS = {
@@ -36,7 +39,7 @@ const PRICE_IDS = {
 
 export async function POST(request) {
     try {
-        const { uid, email, billingCycle, currency = 'usd' } = await request.json();
+        const { uid, email, billingCycle, currency = 'usd', offer } = await request.json();
 
         if (!uid) {
             return NextResponse.json({ error: 'Missing uid.' }, { status: 400 });
@@ -80,6 +83,11 @@ export async function POST(request) {
             const sub = userData.subscription || {};
             customerId = sub.stripeCustomerId;
             existingTrialEndDate = userData.trialEndDate || null;
+            // Gifted time is paid for already, so the first charge waits until it ends
+            // (Stripe allows at most two years).
+            if (hasGiftAccess(userData)) {
+                existingTrialEndDate = new Date(Math.min(giftEndsAt(userData).getTime(), Date.now() + 729 * 864e5));
+            }
 
             if (!customerId) {
                 const customer = await stripe.customers.create({
@@ -111,11 +119,22 @@ export async function POST(request) {
             const trialEndDate = existingTrialEndDate.toDate
                 ? existingTrialEndDate.toDate()
                 : new Date(existingTrialEndDate);
-            const trialEndUnix = Math.floor(trialEndDate.getTime() / 1000);
-            const oneHourFromNow = Math.floor(Date.now() / 1000) + 3600;
-            // Trial already lapsed (or ends too soon for Stripe to accept) —
-            // charge immediately rather than inventing a new free period.
-            trialParams = trialEndUnix > oneHourFromNow ? { trial_end: trialEndUnix } : {};
+            const firstCharge = firstChargeAt(trialEndDate);
+            // Trial already lapsed: charge immediately rather than inventing a new free period.
+            trialParams = firstCharge ? { trial_end: firstCharge } : {};
+        }
+
+        // The welcome offer is for a family's first subscription only. Stripe takes
+        // either a discount or a box to type a code in, never both.
+        let discount = { allow_promotion_codes: true };
+        if (offer) {
+            const before = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 1 });
+            const offerId = before.data.length ? null : await welcomeOfferId(stripe);
+            if (!offerId) {
+                const error = before.data.length ? 'The welcome offer is for a first subscription only. The normal price is shown now.' : OFFER_GONE;
+                return NextResponse.json({ error, offerGone: true }, { status: 409 });
+            }
+            discount = { discounts: [{ promotion_code: offerId }] };
         }
 
         const session = await stripe.checkout.sessions.create({
@@ -135,7 +154,7 @@ export async function POST(request) {
                 },
                 ...trialParams,
             },
-            allow_promotion_codes: true,
+            ...discount,
         });
 
         return NextResponse.json({ url: session.url });
