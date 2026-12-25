@@ -93,7 +93,7 @@ def main(path):
         subject = next((s for s in grade['subjects'] if s['subjectId'] == subject_id), None)
         if subject is None:
             subject = {'subjectId': subject_id, 'subjectName': data.NEW_SUBJECTS[subject_id], 'levels': []}
-            grade['subjects'].insert(1, subject)
+            grade['subjects'].insert(1 if subject_id.startswith('math') else len(grade['subjects']), subject)
         for spec in levels:
             if any(l['levelName'] == spec['name'] for l in subject['levels']):
                 continue
