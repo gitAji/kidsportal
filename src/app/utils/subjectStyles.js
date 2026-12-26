@@ -5,7 +5,7 @@
 // before this file existed — the modules page hard-coded its own copy of
 // these exact colors, but cycled through all of them per-level instead of
 // using the one that actually matches the subject you're in.
-import { FaBookOpen, FaCalculator, FaMicroscope, FaLanguage, FaStar, FaCode, FaLaptopCode, FaHandsHelping, FaBaby } from 'react-icons/fa';
+import { EnglishIcon, MathIcon, TamilIcon, ScienceIcon, CodingIcon, ComputerScienceIcon, LifeSkillsIcon, EarlyLearningIcon, DefaultSubjectIcon } from '../components/ui/SubjectIcon';
 
 export const SUBJECT_STYLE_MAP = {
   "English": { bg: "bg-[#FF9B9B]", border: "border-[#FF7272]", icon: "text-[#FF7272]", tint: "bg-rose-50 text-rose-700", bar: "bg-rose-500" },
@@ -20,13 +20,13 @@ export const SUBJECT_STYLE_MAP = {
 };
 
 export const SUBJECT_ICON_MAP = {
-  "English": FaBookOpen,
-  "Math": FaCalculator,
-  "Tamil": FaLanguage,
-  "Science": FaMicroscope,
-  "Coding": FaCode,
-  "Computer Science": FaLaptopCode,
-  "Life Skills": FaHandsHelping,
-  "Early Learning": FaBaby,
-  "default": FaStar,
+  "English": EnglishIcon,
+  "Math": MathIcon,
+  "Tamil": TamilIcon,
+  "Science": ScienceIcon,
+  "Coding": CodingIcon,
+  "Computer Science": ComputerScienceIcon,
+  "Life Skills": LifeSkillsIcon,
+  "Early Learning": EarlyLearningIcon,
+  "default": DefaultSubjectIcon,
 };

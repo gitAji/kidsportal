@@ -55,6 +55,9 @@ const preschool = {
 
 const starterActivities = {
   ...preschool,
+  'math-0-level-1-lesson': activity('en-GB',
+    { trace: ['1', '2', '3'] },
+    pairs([['⭐', '1'], ['🐟🐟', '2'], ['🎈🎈🎈', '3']])),
   'earlylearning-0-level-1-lesson': activity('en-GB',
     { trace: ['A', 'B', 'C'] },
     pairs([['🍎', 'Apple'], ['⚽', 'Ball'], ['🐱', 'Cat']])),

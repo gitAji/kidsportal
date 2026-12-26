@@ -301,3 +301,22 @@ test('lessons that cannot be fetched say so instead of looking empty', async ({ 
         await expect(page.getByRole('alert').filter({ hasText: 'The lessons did not load.' })).toBeVisible({ timeout: 60_000 });
     }
 });
+
+test('a pre-school child can finish a picture-counting quiz', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('childUser', JSON.stringify({ id: 'testchild', parentUid: 'testparent', name: 'Maya', gradeId: 'grade-0' })));
+    await page.route('**/api/child-profile', (r) => r.fulfill({ json: { parentData: { pilotAccess: true }, childData: { name: 'Maya', grade: 'Preschool' } } }));
+    const maths = db.grades[0].subjects.find((s) => s.subjectId === 'math-0');
+    const first = maths.levels[0];
+    const counting = first.tasks.find((t) => t.type === 'quiz');
+    await page.goto(`/learning-zone/subjects/${maths.subjectId}/${first.levelId}/${counting.taskId}`);
+    await page.getByRole('button', { name: 'Start' }).click({ timeout: 60_000 });
+    for (let n = 0; n < counting.questions.length; n++) {
+        await expect(page.getByText(`${n + 1} / ${counting.questions.length}`)).toBeVisible();
+        await expect(page.locator('main h2').first()).toBeVisible();
+        const heading = (await page.locator('main h2').first().innerText()).trim();
+        const question = counting.questions.find((q) => q.questionText.trim() === heading);
+        if (question.type === 'counting') await expect(page.locator(`main img[src*="${question.imageUrl.split('/').pop()}"]`).first()).toBeVisible();
+        await answer(page, question);
+    }
+    await expect(page.getByRole('button', { name: /practi[cs]e again/i })).toBeVisible();
+});

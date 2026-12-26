@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaLock, FaBookOpen, FaChevronRight } from "react-icons/fa";
+import { FaStar, FaLock, FaChevronRight } from "react-icons/fa";
+import { SUBJECT_ICON_MAP } from "@/app/utils/subjectStyles";
 import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -84,6 +85,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
             <div className="bg-slate-50/70 border-b-2 md:border-b-0 md:border-r-2 border-slate-100 p-4 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible">
               {grade.subjects?.map((subject) => {
                 const isActive = subject.subjectId === selectedSubject?.subjectId;
+                const Icon = SUBJECT_ICON_MAP[subject.subjectName] || SUBJECT_ICON_MAP.default;
                 return (
                   <button
                     key={subject.subjectId}
@@ -95,7 +97,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                     style={isActive ? { borderColor: themeColor } : undefined}
                   >
                     <span className="flex items-center gap-2">
-                      <FaBookOpen className="text-xs opacity-60 flex-shrink-0" />
+                      <Icon className="text-xl" />
                       {tr(subject.subjectName)}
                     </span>
                     <FaChevronRight className={`text-[10px] transition-opacity hidden md:block ${isActive ? "opacity-60" : "opacity-0"}`} />

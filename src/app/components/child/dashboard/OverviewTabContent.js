@@ -10,7 +10,7 @@ import { useChild } from '@/app/providers/ChildProvider';
 import { loadStats, computeStreak, getWeekActivity } from '@/app/utils/achievements';
 import { fetchChildHistory } from '@/app/utils/childData';
 import { getSubjectsByGrade, DEFAULT_LEARNING_SUBJECTS } from '@/app/utils/learningData';
-import { SUBJECT_STYLE_MAP, SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
+import { SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
 import { ageBand, buddyFor } from '@/app/utils/kidProfile';
 import { AVATAR_ICONS } from '@/app/utils/avatarIcons';
 
@@ -127,12 +127,11 @@ export default function OverviewTabContent() {
           <h3 id="dashboard-subjects" className={heading}>{words.subjects}</h3>
           <ul className={`grid ${size.grid} gap-3`}>
             {subjects.map((s) => {
-              const style = SUBJECT_STYLE_MAP[s.subjectName] || SUBJECT_STYLE_MAP.default;
               const Icon = SUBJECT_ICON_MAP[s.subjectName] || SUBJECT_ICON_MAP.default;
               return (
                 <li key={s.subjectId}>
                   <Link href={`/learning-zone/subjects/${s.subjectId}`} className={`flex h-full flex-col items-center justify-center gap-2 px-2 ${size.tile} ${PRESSABLE}`}>
-                    <span aria-hidden className={`rounded-xl p-3 leading-none ${style.tint}`}><Icon className={size.icon} /></span>
+                    <Icon className={size.icon} />
                     <span className={`${size.label} break-words text-center font-learn font-bold leading-tight text-slate-900`}>{s.subjectName}</span>
                   </Link>
                 </li>

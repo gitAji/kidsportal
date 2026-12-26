@@ -28,7 +28,7 @@ function SubjectRow({ subject, accuracy }) {
     <details className="group rounded-xl border border-slate-200">
       <summary className="cursor-pointer list-none rounded-xl p-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 [&::-webkit-details-marker]:hidden">
         <div className="mb-2 flex items-center gap-3">
-          <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${style.bg}`}><Icon /></span>
+          <Icon className="text-4xl" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-black text-slate-800">{tr(subject.subjectName)}</span>
             <span className="block text-xs font-medium text-slate-500">
