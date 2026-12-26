@@ -130,6 +130,7 @@ export default function PricingPage() {
         body: JSON.stringify({
           uid: auth.currentUser.uid,
           email: auth.currentUser.email,
+          currency: currencyCode,
         }),
       });
       const data = await res.json();
@@ -282,7 +283,7 @@ export default function PricingPage() {
             </p>
             <button type="button" onClick={finish === "tutor" ? handleAddAiTutor : handleChoosePlan} disabled={finishing} className={`${BUTTONS.primary} disabled:cursor-wait disabled:opacity-70`}>
               {finishing ? <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
-                : finish === "tutor" ? tr("Add AI Tutor · $25/mo")
+                : finish === "tutor" ? tr("Add AI Tutor · {price}/mo", { price: currency.tutor })
                 : <>{tr("Get Premium ·")}{' '}{offer
                   ? <>{priceWithOffer(billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay)}{billingCycle === "monthly" ? " first month" : " first year"}</>
                   : <>{billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay}{tr(billingCycle === "monthly" ? "/month" : "/year")}</>}</>}
@@ -363,7 +364,7 @@ export default function PricingPage() {
           <div className="flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <h2 className="font-learn text-2xl font-extrabold text-wp-ink">{tr("AI Tutor Pack")}</h2>
-              <span className="rounded-full bg-wp-red/10 px-3 py-1 text-xs font-extrabold text-wp-red">{tr("+ $25/month")}</span>
+              <span className="rounded-full bg-wp-red/10 px-3 py-1 text-xs font-extrabold text-wp-red">{tr("+ {price}/month", { price: currency.tutor })}</span>
             </div>
             <p className="mt-1 max-w-md font-semibold text-slate-600">
               {tr("Unlock a personal AI tutor on every lesson: simpler explanations, live examples, and challenge questions — on top of any plan.")}
@@ -379,7 +380,7 @@ export default function PricingPage() {
               {loadingAiTutor ? (
                 <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
               ) : (
-                <>{tr("Add AI Tutor · $25/mo")}</>
+                <>{tr("Add AI Tutor · {price}/mo", { price: currency.tutor })}</>
               )}
             </button>
           )}
