@@ -1,9 +1,10 @@
 "use client";
 import React from 'react';
-import { FaBook, FaCalculator, FaLanguage, FaFlask, FaLaptopCode, FaCode, FaArrowRight } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 import { Card, toneAt } from "../pages/PageKit";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
+import { BookIcon, CalculatorIcon, CodeIcon, FlaskIcon, LanguageIcon, LaptopIcon } from '@/app/components/ui/Drawings';
 
 // The real 6 subjects taught on the platform, each spanning all 10 grades —
 // kept in sync with what's actually in the curriculum (src/app/data/db.json),
@@ -11,32 +12,32 @@ import { useT } from '@/app/i18n';
 const subjects = [
   {
     name: msg('English'),
-    icon: FaBook,
+    icon: BookIcon,
     description: msg('Phonics, spelling, grammar, and reading comprehension — building from early word patterns to fluent, confident writing.'),
   },
   {
     name: msg('Math'),
-    icon: FaCalculator,
+    icon: CalculatorIcon,
     description: msg('Number sense, place value, arithmetic, and problem solving — practiced through interactive lessons, quizzes, and games.'),
   },
   {
     name: msg('Tamil'),
-    icon: FaLanguage,
+    icon: LanguageIcon,
     description: msg('From the uyir ezhuthukkal (vowels) and consonants up through reading and writing fluency in Tamil.'),
   },
   {
     name: msg('Science'),
-    icon: FaFlask,
+    icon: FlaskIcon,
     description: msg('Living things, habitats, matter, and the natural world — explored through real lessons and hands-on quizzes.'),
   },
   {
     name: msg('Computer Science'),
-    icon: FaLaptopCode,
+    icon: LaptopIcon,
     description: msg('What a computer actually is, its parts, and how we use it — the foundation before kids start writing code.'),
   },
   {
     name: msg('Coding'),
-    icon: FaCode,
+    icon: CodeIcon,
     description: msg('Real block-based coding in our Build Lab — solve mazes and match patterns by snapping code blocks together.'),
   },
 ];

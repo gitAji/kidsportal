@@ -1,23 +1,24 @@
 import Link from 'next/link';
-import { FaShieldAlt, FaUserLock, FaDatabase, FaEye, FaCheck } from 'react-icons/fa';
+import { FaCheck } from 'react-icons/fa';
 import { SiStripe } from 'react-icons/si';
 import { PageShell, Section, Card, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from '../../components/pages/PageKit';
 import { msg } from '@/app/i18n/msg';
 import T from '@/app/i18n/T';
+import { DatabaseIcon, EyeIcon, PersonLockIcon, ShieldIcon } from '@/app/components/ui/Drawings';
 
 const FEATURES = [
     {
-        icon: FaEye,
+        icon: EyeIcon,
         title: msg("100% Ad-Free"),
         text: msg("No distractions. No manipulative marketing. We don't sell attention; we foster learning."),
     },
     {
-        icon: FaUserLock,
+        icon: PersonLockIcon,
         title: msg("No Unmoderated Chat"),
         text: msg("Children cannot communicate with strangers. Our platform is a closed learning loop."),
     },
     {
-        icon: FaShieldAlt,
+        icon: ShieldIcon,
         title: msg("COPPA Compliant"),
         text: msg("Exceeding industry standards for children's online privacy and data protection."),
     },
@@ -36,7 +37,7 @@ export default function SafetyHubPage() {
         <PageShell
             current="/safety"
             label={msg("Child Safety")}
-            icon={FaShieldAlt}
+            icon={ShieldIcon}
             title={<><T>{"Your Child's Safety"}</T>{' '}<Highlight><T>{"Our #1 Priority."}</T></Highlight></>}
             intro={msg("We've built more than a portal—we've built a fortress for young minds. Explore our safety standards and parent guarantees.")}
         >
@@ -62,7 +63,7 @@ export default function SafetyHubPage() {
                         ))}
                     </ul>
                     <div className="flex flex-col items-center justify-center rounded-[28px] bg-wp-ink p-8 text-center lg:col-span-2">
-                        <FaDatabase aria-hidden="true" className="mb-5 text-6xl text-wp-sun" />
+                        <DatabaseIcon className="mb-5 h-24 w-24 text-white" />
                         <h3 className="font-learn text-2xl font-extrabold text-white"><T>{"Encrypted Store"}</T></h3>
                         <p className="mt-3 font-semibold leading-relaxed text-blue-100">
                             <T>{"All data is protected by AES-256 bank-level encryption. Your family's data is as secure as a digital vault."}</T>

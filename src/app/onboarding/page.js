@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { updateProfile } from "firebase/auth";
 import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
-import { FaChild, FaCheck } from "react-icons/fa";
 import { resendVerificationEmail } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { postJson } from "@/app/utils/apiClient";
@@ -13,6 +12,7 @@ import { GRADE_OPTIONS, gradeForAge, generatePassword, suggestUsername, randomSu
 import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { ChildIcon, DoneIcon } from '@/app/components/ui/Drawings';
 
 const AGES = Array.from({ length: 13 }, (_, i) => i + 3);
 const selectClass = "w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none focus:border-blue-500";
@@ -115,7 +115,7 @@ export default function OnboardingPage() {
 
   return (
     <AuthShell
-      icon={<FaChild />}
+      icon={<ChildIcon />}
       title={tr("Add your child")}
       subtitle={tr("One short step, then you're ready.")}
       footer={<p><Link href="/dashboard" className={accentLink("blue")}>{tr("Skip for now")}</Link></p>}
@@ -205,7 +205,7 @@ function AllSet({ child, password }) {
   return (
     <AuthShell
       accent="teal"
-      icon={<FaCheck />}
+      icon={<DoneIcon />}
       title={tr("{name} is all set!", { name: child.name })}
       subtitle={tr("Keep these two safe. Your child uses them in Student login.")}
     >

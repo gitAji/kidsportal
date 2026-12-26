@@ -4,13 +4,11 @@ import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/auth";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaRocket, FaPlayCircle, FaCompass,
-  FaCalculator, FaMicroscope, FaBookOpen, FaCode, FaLanguage,
-} from "react-icons/fa";
+import { FaRocket, FaPlayCircle, FaCompass } from "react-icons/fa";
 import ActivityWindow from "./ActivityWindow";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { BookIcon, CalculatorIcon, CodeIcon, LanguageIcon, MicroscopeIcon, SproutIcon } from '@/app/components/ui/Drawings';
 
 // A bright, friendly solar system behind the activity card — a smiling sun,
 // bold saturated planets (one with a Saturn-style ring, instantly recognizable
@@ -136,11 +134,11 @@ function SolarSystemDecoration() {
 // color-coding matches what kids actually see once they're in the Learning
 // Zone, instead of inventing a second palette just for this page.
 const SUBJECT_TABS = [
-  { label: msg("Math"), icon: FaCalculator, bg: "bg-[#72C6FF]", color: "text-[#1C7DC9]" },
-  { label: msg("Science"), icon: FaMicroscope, bg: "bg-[#FFC972]", color: "text-[#B9811F]" },
-  { label: msg("English"), icon: FaBookOpen, bg: "bg-[#FF9B9B]", color: "text-[#D94F4F]" },
-  { label: msg("Coding"), icon: FaCode, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
-  { label: msg("Tamil"), icon: FaLanguage, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
+  { label: msg("Math"), icon: CalculatorIcon, bg: "bg-[#72C6FF]", color: "text-[#1C7DC9]" },
+  { label: msg("Science"), icon: MicroscopeIcon, bg: "bg-[#FFC972]", color: "text-[#B9811F]" },
+  { label: msg("English"), icon: BookIcon, bg: "bg-[#FF9B9B]", color: "text-[#D94F4F]" },
+  { label: msg("Coding"), icon: CodeIcon, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
+  { label: msg("Tamil"), icon: LanguageIcon, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
 ];
 
 export default function HeroSection() {
@@ -241,8 +239,8 @@ export default function HeroSection() {
                             : "text-slate-500 hover:bg-white/60"
                         }`}
                       >
-                        <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] ${bg} ${color}`}>
-                          <Icon />
+                        <span className={`w-7 h-7 rounded-lg flex items-center justify-center [--accent:#fff] ${bg} ${color}`}>
+                          <Icon className="h-5 w-5" strokeWidth="4.5" />
                         </span>
                         {tr(label)}
                       </motion.button>
@@ -285,7 +283,7 @@ export default function HeroSection() {
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
                   className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
                 >
-                  <span aria-hidden="true">🌱</span> {tr("Be one of our first 100 families")}
+                  <SproutIcon className="h-5 w-5 text-emerald-600" strokeWidth="4.5" /> {tr("Be one of our first 100 families")}
                 </motion.p>
               </div>
 
