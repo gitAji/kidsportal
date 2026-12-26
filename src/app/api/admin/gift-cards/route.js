@@ -15,7 +15,7 @@ export async function GET(request) {
         const snap = await adminDb.collection('giftCards').orderBy('createdAt', 'desc').limit(500).get();
         const cards = snap.docs.map((doc) => {
             const card = doc.data();
-            return { ...card, createdAt: millis(card.createdAt), claimedAt: millis(card.claimedAt), cancelledAt: millis(card.cancelledAt), accessUntil: millis(card.accessUntil) };
+            return { ...card, createdAt: millis(card.createdAt), claimedAt: millis(card.claimedAt), cancelledAt: millis(card.cancelledAt), accessUntil: millis(card.accessUntil), expiresAt: millis(card.expiresAt) };
         });
         return Response.json({ cards });
     } catch (error) {

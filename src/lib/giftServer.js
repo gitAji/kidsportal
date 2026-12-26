@@ -4,7 +4,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { claimOnce, notifyAdmins } from '@/lib/notify';
 import { sendMail } from '@/lib/mailer';
 import { SITE_URL } from '@/lib/seo';
-import { addMonths, CODE_ALPHABET, formatMoney, giftEndsAt, giftOption, normalizeCode } from '@/lib/giftCards';
+import { addMonths, CODE_ALPHABET, formatGiftDate, formatMoney, giftEndsAt, giftExpiry, giftOption, normalizeCode } from '@/lib/giftCards';
 
 // giftCards/{code} and giftOrders/{checkout session} are reachable only from the
 // server: the Firestore rules deny everything they do not name.
@@ -36,6 +36,7 @@ export async function issueGiftCard(session) {
             sessionId: session.id,
             status: 'active',
             createdAt: Timestamp.now(),
+            expiresAt: Timestamp.fromDate(giftExpiry()),
         };
         t.create(adminDb.doc(`giftCards/${data.code}`), data);
         t.set(orderRef, { code: data.code });
@@ -45,6 +46,8 @@ export async function issueGiftCard(session) {
     if (await claimOnce(`gift_mail_${session.id}`)) {
         const paid = formatMoney(card.amount, card.currency);
         const claimUrl = `${process.env.NEXT_PUBLIC_BASE_URL || SITE_URL}/redeem?code=${card.code}`;
+        // Cards sold before there was an end date have none, and keep it that way.
+        const validUntil = card.expiresAt ? formatGiftDate(card.expiresAt.toDate()) : null;
         const results = await Promise.allSettled([
             sendMail({
                 to: card.buyerEmail,
@@ -57,11 +60,12 @@ export async function issueGiftCard(session) {
                     'Give the code to the child\'s parent. They claim it here:',
                     claimUrl,
                     '',
-                    'The code works once and does not expire.',
+                    validUntil ? `The code works once and is valid until ${validUntil}.` : 'The code works once.',
                     '',
                     '— WonderPupil',
                 ].join('\n'),
                 action: { label: 'Claim this gift', url: claimUrl },
+                giftCard: { label: option.label, code: card.code, validUntil, to: card.recipientName, from: card.buyerName },
             }),
             notifyAdmins({ title: 'Gift card sold', message: `${card.buyerEmail || 'Someone'} bought a ${option.label} gift card (${paid}).` }),
         ]);
@@ -88,6 +92,9 @@ export async function redeemGiftCard(uid, code) {
             throw new GiftError(card.claimedBy === uid ? 'You have already claimed this gift.' : 'This code has already been used.', 409);
         }
         if (card.status !== 'active') throw new GiftError('This code has been cancelled. Please contact us.', 409);
+        if (card.expiresAt && card.expiresAt.toMillis() < Date.now()) {
+            throw new GiftError(`This gift card expired on ${formatGiftDate(card.expiresAt.toDate())}. Please contact us.`, 409);
+        }
 
         const user = userSnap.data();
         if (user.pilotAccess) {

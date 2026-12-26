@@ -1,11 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FaCheck, FaCopy, FaPrint, FaSpinner } from "react-icons/fa";
-import { BUTTONS, CARD } from "@/app/components/pages/PageKit";
-import { giftOption } from "@/lib/giftCards";
+import { BUTTONS } from "@/app/components/pages/PageKit";
+import GoldGiftCard from "@/app/components/gift/GoldGiftCard";
+import { formatGiftDate, giftOption } from "@/lib/giftCards";
 import { saveOffer } from "@/app/components/offer/offerStore";
 
 // Printing the page prints the gift card alone: everything that is not the
@@ -13,7 +13,7 @@ import { saveOffer } from "@/app/components/offer/offerStore";
 const PRINT = `@media print {
   body :not(:has(#gift-card)):not(#gift-card):not(#gift-card *) { display: none !important }
   body * { transition: none !important; min-height: 0 !important }
-  #gift-card { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  #gift-card, #gift-card * { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }`;
 
 export default function GiftCardReady() {
@@ -76,25 +76,14 @@ export default function GiftCardReady() {
       <h1 className="font-learn text-3xl font-extrabold sm:text-4xl">Your gift card is ready</h1>
       {gift.buyerEmail && <p className="mt-2 font-semibold text-slate-600">We also send the code to {gift.buyerEmail}.</p>}
 
-      <div id="gift-card" className={`${CARD} mt-8 overflow-hidden`}>
-        <div className="flex items-center gap-3 bg-wp-ink px-6 py-5 text-white">
-          <Image src="/logo-mark.png" alt="" width={44} height={44} className="rounded-xl bg-white p-1" />
-          <p className="font-learn text-xl font-extrabold">WonderPupil gift card</p>
-        </div>
-        <div className="p-6 sm:p-9">
-          <p className="font-learn text-3xl font-extrabold">{label} of Premium</p>
-          {(gift.recipientName || gift.buyerName) && (
-            <p className="mt-3 font-bold text-slate-600">
-              {gift.recipientName && <>To {gift.recipientName}</>}
-              {gift.recipientName && gift.buyerName && " · "}
-              {gift.buyerName && <>From {gift.buyerName}</>}
-            </p>
-          )}
-          {gift.message && <p className="mt-3 whitespace-pre-line rounded-2xl bg-wp-ink/5 px-4 py-3 font-semibold italic">{gift.message}</p>}
-          <p className="mt-6 text-sm font-extrabold uppercase tracking-widest text-slate-500">Gift code</p>
-          <p data-testid="gift-code" className="mt-1 rounded-2xl border-2 border-dashed border-wp-blue bg-wp-blue/5 px-3 py-4 text-center font-mono text-xl font-bold tracking-wider sm:text-2xl">{gift.code}</p>
-          <p className="mt-5 font-semibold leading-relaxed text-slate-600">
-            To claim it, a parent goes to <strong className="text-wp-ink">{window.location.host}/redeem</strong> and enters the code. The code works once and does not expire.
+      {/* Everything in here is what gets printed. */}
+      <div id="gift-card" className="mt-8">
+        <GoldGiftCard label={label} code={gift.code} expiresAt={gift.expiresAt ?? null} recipientName={gift.recipientName} buyerName={gift.buyerName} />
+        <div className="mx-auto mt-5 max-w-[520px] rounded-3xl border-2 border-[#d4af37]/50 bg-[#fdf8e8] p-5 text-center">
+          {gift.message && <p className="mb-4 whitespace-pre-line font-serif text-lg italic">{gift.message}</p>}
+          <p className="font-semibold leading-relaxed text-slate-700">
+            To claim it, a parent goes to <strong className="text-wp-ink">{window.location.host}/redeem</strong> and enters the code. The code works once
+            {gift.expiresAt ? <> and is valid until <strong className="text-wp-ink">{formatGiftDate(gift.expiresAt)}</strong>.</> : "."}
           </p>
         </div>
       </div>

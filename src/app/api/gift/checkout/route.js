@@ -1,6 +1,6 @@
 import { getStripe } from '@/lib/stripe';
 import { safeErrorResponse } from '@/lib/apiError';
-import { GIFT_CURRENCIES, giftAmount, giftOption } from '@/lib/giftCards';
+import { GIFT_CURRENCIES, GIFT_VALID_YEARS, giftAmount, giftOption } from '@/lib/giftCards';
 import { OFFER_GONE, welcomeOfferId } from '@/lib/offerServer';
 
 // Anyone can buy a gift card, so there is no sign-in here. The price is worked
@@ -30,7 +30,7 @@ export async function POST(request) {
                 price_data: {
                     currency: currency.toLowerCase(),
                     unit_amount: giftAmount(option.months, currency),
-                    product_data: { name: `WonderPupil gift card: ${option.label} of Premium` },
+                    product_data: { name: `WonderPupil gift card: ${option.label} of Premium`, description: `The code is valid for ${GIFT_VALID_YEARS} years from purchase.` },
                 },
             }],
             metadata: {

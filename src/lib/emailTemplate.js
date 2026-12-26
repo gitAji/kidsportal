@@ -21,11 +21,29 @@ const paragraphs = (text) => String(text ?? '').trim().split(/\n{2,}/)
     .map((p) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#334155;word-break:break-word;">${escape(p).replace(/\n/g, '<br>')}</p>`)
     .join('');
 
+// The gold gift card. The plain background colour is for mail apps that drop gradients.
+const goldCard = ({ label, code, validUntil, to, from }) => {
+    const names = [to && `To ${to}`, from && `From ${from}`].filter(Boolean).map(escape).join('<br>');
+    const small = 'font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e9c765;';
+    // One thing to a row, so that nothing gets squeezed on a phone.
+    const row = (style, content) => `<tr><td style="padding:0 20px;color:#f8e9b5;${style}">${content}</td></tr>`;
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#c9a13b;background-image:linear-gradient(120deg,#8c6a1f,#f7e7a4,#c9a13b,#fbf0bd,#b08a2c);border-radius:18px;"><tr><td style="padding:3px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#1d170b" style="background:#1d170b;background-image:linear-gradient(135deg,#3d2f10,#1d170b,#0f0c06);border-radius:16px;color:#f8e9b5;">
+        ${row(`padding-top:22px;${small}`, 'Gift card')}
+        ${row('padding-top:4px;font-size:22px;font-weight:800;', 'WonderPupil')}
+        ${row("padding-top:20px;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:700;", `${escape(label)} <span style="font-size:19px;font-weight:400;font-style:italic;color:#e9c765;white-space:nowrap;">of Premium</span>`)}
+        ${row("padding-top:16px;padding-bottom:18px;font-family:'Courier New',monospace;font-size:17px;font-weight:700;white-space:nowrap;", escape(code))}
+        <tr><td style="padding:14px 20px 20px;border-top:1px solid #6b5520;font-size:14px;line-height:1.7;color:#f8e9b5;">${names}${names && validUntil ? '<br>' : ''}${validUntil ? `Valid until <strong style="white-space:nowrap;">${escape(validUntil)}</strong>` : ''}</td></tr>
+      </table>
+    </td></tr></table>`;
+};
+
 /**
+ * `giftCard` is drawn above the message: { label, code, validUntil, to, from }.
  * `action` is the button: { label, url }. Leave it out for a link to the site,
  * or pass null for none. `code` is shown large, for sign-in codes.
  */
-export function renderEmail({ title, text, code, action }) {
+export function renderEmail({ title, text, code, action, giftCard }) {
     const button = action === null ? null : action || { label: 'Go to WonderPupil', url: SITE_URL };
     const site = SITE_URL.replace(/^https?:\/\//, '');
     const year = new Date().getFullYear();
@@ -52,6 +70,7 @@ export function renderEmail({ title, text, code, action }) {
   <tr><td style="padding:32px 32px 16px;">
     <h1 style="margin:0 0 20px;font-size:22px;line-height:1.35;color:#14245c;">${escape(title)}</h1>
     ${code ? `<p style="margin:0 0 20px;padding:16px;background:#eff6ff;border-radius:12px;text-align:center;font-size:34px;font-weight:800;letter-spacing:8px;color:#14245c;">${escape(code)}</p>` : ''}
+    ${giftCard ? goldCard(giftCard) : ''}
     ${paragraphs(text)}
     ${button ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 16px;"><tr><td style="background:#2563eb;border-radius:10px;">
       <a href="${escape(button.url)}" style="display:inline-block;padding:14px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">${escape(button.label)}</a>
