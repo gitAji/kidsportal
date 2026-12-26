@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '../../../firebase/config';
 import Link from 'next/link';
-import { FaCrown, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { WpCrown, WpArrowRight, WpExclamationTriangle } from '@/app/components/ui/glyphs';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
 import { SHELL } from './LearnerCard';
 import { useT, dateLocale } from '@/app/i18n';
@@ -62,7 +62,7 @@ const Subscription = () => {
   return (
     <section aria-label={tr("Subscription")} className={`flex flex-wrap items-center gap-3 p-4 sm:px-5 ${SHELL}`}>
       <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50 text-wp-amber">
-        {isExpired || endsSoon ? <FaExclamationTriangle /> : <FaCrown />}
+        {isExpired || endsSoon ? <WpExclamationTriangle /> : <WpCrown />}
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-base font-bold leading-tight text-slate-900">
@@ -78,7 +78,7 @@ const Subscription = () => {
       </div>
       <Link href="/billing" className="flex min-h-11 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-slate-300 px-4 text-sm font-bold !text-slate-700 transition-colors hover:bg-slate-50">
         {isExpired ? tr("Renew now") : isPaid ? tr("Manage billing") : isGift ? tr("View billing") : tr("Upgrade to Premium")}
-        <FaArrowRight aria-hidden className="text-xs" />
+        <WpArrowRight aria-hidden className="text-xs" />
       </Link>
     </section>
   );

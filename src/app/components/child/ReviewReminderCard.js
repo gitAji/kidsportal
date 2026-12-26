@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBrain, FaTimes, FaArrowLeft, FaArrowRight, FaCheckCircle, FaRedo, FaVolumeUp } from 'react-icons/fa';
+import { WpBrain, WpTimes, WpArrowLeft, WpArrowRight, WpCheckCircle, WpRedo, WpVolumeUp } from '@/app/components/ui/glyphs';
 import AudioPlayer from '../ui/AudioPlayer';
 import { PlayButton } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
@@ -86,11 +86,11 @@ export default function ReviewReminderCard({ childUser }) {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[500] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 font-learn">
                 <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', bounce: 0.35 }} role="dialog" aria-modal="true" aria-label="Quick review" className="bg-white rounded-[2rem] shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto relative">
                     <button type="button" onClick={dismiss} aria-label="Maybe later" className="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-white/90 text-slate-500 hover:text-slate-800 flex items-center justify-center">
-                        <FaTimes />
+                        <WpTimes />
                     </button>
 
                     <div className={`bg-gradient-to-br ${theme.hero} px-6 pt-7 pb-6 text-white text-center`}>
-                        <FaBrain className="mx-auto text-4xl mb-2" />
+                        <WpBrain className="mx-auto text-4xl mb-2" />
                         <h2 className="text-2xl font-black">Quick review time!</h2>
                         <p className="text-white/85 font-bold text-sm">Let&apos;s practise a few tricky ones together.</p>
                     </div>
@@ -103,7 +103,7 @@ export default function ReviewReminderCard({ childUser }) {
                             <AudioPlayer
                                 text={revealed ? `${current.question} ${current.correctAnswer}` : current.question}
                                 lang={getNarrationLang(current.subjectId)}
-                                icon={<FaVolumeUp />}
+                                icon={<WpVolumeUp />}
                                 customClassName={`shrink-0 w-12 h-12 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25`}
                             />
                             <p className="flex-1 min-w-0 font-black text-lg text-slate-800 leading-snug break-words"><ReadAlong text={current.question} as={revealed ? `${current.question} ${current.correctAnswer}` : undefined} /></p>
@@ -111,18 +111,18 @@ export default function ReviewReminderCard({ childUser }) {
 
                         {revealed ? (
                             <motion.p initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', bounce: 0.5 }} className="flex items-center gap-3 rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-4 font-black text-lg text-emerald-900 break-words">
-                                <FaCheckCircle className="shrink-0 text-emerald-600" /> {current.correctAnswer}
+                                <WpCheckCircle className="shrink-0 text-emerald-600" /> {current.correctAnswer}
                             </motion.p>
                         ) : (
                             <PlayButton tone="plain" className="w-full" onClick={() => setRevealed(true)}>Show the answer</PlayButton>
                         )}
 
                         <div className="flex gap-3 mt-4">
-                            <PlayButton tone="plain" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous"><FaArrowLeft /></PlayButton>
+                            <PlayButton tone="plain" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous"><WpArrowLeft /></PlayButton>
                             {isLast ? (
-                                <PlayButton tone={theme.solid} className="flex-1" onClick={practiceAgain}><FaRedo /> Practise this level</PlayButton>
+                                <PlayButton tone={theme.solid} className="flex-1" onClick={practiceAgain}><WpRedo /> Practise this level</PlayButton>
                             ) : (
-                                <PlayButton tone={theme.solid} className="flex-1" onClick={() => goTo(activeIndex + 1)}>Next <FaArrowRight /></PlayButton>
+                                <PlayButton tone={theme.solid} className="flex-1" onClick={() => goTo(activeIndex + 1)}>Next <WpArrowRight /></PlayButton>
                             )}
                         </div>
                         {!isLast && (

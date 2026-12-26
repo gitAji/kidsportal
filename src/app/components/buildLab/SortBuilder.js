@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRedo, FaArrowRight, FaLightbulb, FaCheckCircle } from 'react-icons/fa';
+import { WpRedo, WpArrowRight, WpLightbulb, WpCheckCircle } from '@/app/components/ui/glyphs';
 
 // Shared "tap an item, then tap the zone it belongs in" classifier engine —
 // used by the Science Habitat Builder. Each level supplies zones and items;
@@ -111,7 +111,7 @@ export default function SortBuilder({ levels, accent = 'emerald' }) {
         <div className="flex items-center justify-center gap-3 flex-wrap min-h-[64px] bg-white rounded-2xl p-4 shadow-sm">
           <AnimatePresence>
             {unplacedItems.length === 0 && (
-              <span className="text-emerald-500 font-black text-sm flex items-center gap-2"><FaCheckCircle /> All sorted!</span>
+              <span className="text-emerald-500 font-black text-sm flex items-center gap-2"><WpCheckCircle /> All sorted!</span>
             )}
             {unplacedItems.map((item) => (
               <motion.button
@@ -143,20 +143,20 @@ export default function SortBuilder({ levels, accent = 'emerald' }) {
           onClick={handleClear}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-500 font-black hover:border-slate-300 transition-all"
         >
-          <FaRedo /> Start Over
+          <WpRedo /> Start Over
         </button>
         <button
           onClick={() => setShowHint((s) => !s)}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
         >
-          <FaLightbulb /> Hint
+          <WpLightbulb /> Hint
         </button>
         {isComplete && levelIndex < levels.length - 1 && (
           <button
             onClick={() => goToLevel(levelIndex + 1)}
             className={`flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r ${accentClasses.grad} text-white font-black shadow-lg hover:scale-105 transition-all`}
           >
-            Next Level <FaArrowRight />
+            Next Level <WpArrowRight />
           </button>
         )}
       </div>

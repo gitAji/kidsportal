@@ -4,7 +4,7 @@
 // /analytics/[childId] and the Report tab of the child page.
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaExclamationTriangle, FaTimes } from "react-icons/fa";
+import { WpExclamationTriangle, WpTimes } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import ChildReport from "./ChildReport";
 import RequestReportCard from "./RequestReportCard";
@@ -77,10 +77,10 @@ export default function LearnerReport({ parentUid, data }) {
             >
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-500 flex-shrink-0">
-                  <FaExclamationTriangle />
+                  <WpExclamationTriangle />
                 </div>
                 <button onClick={() => !resetting && setResetTarget(null)} className="text-slate-400 hover:text-slate-600">
-                  <FaTimes />
+                  <WpTimes />
                 </button>
               </div>
               <h3 className="text-base font-black text-slate-800 mb-1">{tr("Reset \"")}{resetTarget.levelName}&quot;?</h3>
@@ -118,7 +118,7 @@ export default function LearnerReport({ parentUid, data }) {
             <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl shadow-lg border text-sm font-bold ${resetMessage.type === "success" ? "bg-emerald-50 border-emerald-100 text-emerald-700" : "bg-rose-50 border-rose-100 text-rose-700"}`}>
               {resetMessage.text}
               <button onClick={() => setResetMessage(null)} className="text-slate-400 hover:text-slate-600">
-                <FaTimes />
+                <WpTimes />
               </button>
             </div>
           </motion.div>

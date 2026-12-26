@@ -6,9 +6,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaTicketAlt, FaEnvelope, FaChevronDown, FaQuestionCircle, FaArrowRight
-} from "react-icons/fa";
+import { WpTicketAlt, WpEnvelope, WpChevronDown, WpQuestionCircle, WpArrowRight } from '@/app/components/ui/glyphs';
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import SupportCenter from "@/app/components/support/SupportCenter";
 import { useT } from '@/app/i18n';
@@ -35,7 +33,7 @@ const QUICK_HELP = [
 
 const CONTACT_CHANNELS = [
   {
-    icon: <FaEnvelope />,
+    icon: <WpEnvelope />,
     color: "bg-blue-50 text-blue-600",
     label: msg("Email Us"),
     value: "support@wonderpupil.com",
@@ -80,7 +78,7 @@ export default function SupportPage() {
     <div className="max-w-5xl mx-auto px-4 py-10 md:py-14">
       <div className="flex items-center gap-4 mb-10">
         <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">
-          <FaTicketAlt />
+          <WpTicketAlt />
         </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">{tr("Support")}</h1>
@@ -93,7 +91,7 @@ export default function SupportPage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-black text-slate-400 uppercase tracking-widest">{tr("Quick Help")}</h2>
           <Link href="/help" className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
-            {tr("See all FAQs")}{' '}<FaArrowRight size={10} />
+            {tr("See all FAQs")}{' '}<WpArrowRight size={10} />
           </Link>
         </div>
         <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm divide-y divide-slate-100">
@@ -107,9 +105,9 @@ export default function SupportPage() {
                   className="w-full flex items-center justify-between gap-4 text-left px-6 py-4 hover:bg-slate-50/80 transition-colors rounded-[2rem]"
                 >
                   <span className="flex items-center gap-3 font-bold text-slate-700 text-sm">
-                    <FaQuestionCircle className="text-blue-400 flex-shrink-0" /> {tr(faq.question)}
+                    <WpQuestionCircle className="text-blue-400 flex-shrink-0" /> {tr(faq.question)}
                   </span>
-                  <FaChevronDown className={`text-slate-400 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} size={12} />
+                  <WpChevronDown className={`text-slate-400 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} size={12} />
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (

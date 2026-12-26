@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
 import { db, auth } from '@/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
-import { FaCheckCircle, FaStar, FaCalendarAlt, FaUsers, FaCreditCard, FaExternalLinkAlt, FaSpinner } from 'react-icons/fa';
+import { WpCheckCircle, WpStar, WpCalendarAlt, WpUsers, WpCreditCard, WpExternalLinkAlt, WpSpinner } from '@/app/components/ui/glyphs';
 import { motion } from 'framer-motion';
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -71,7 +71,7 @@ const SubscriptionManagementPage = () => {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <FaSpinner className="animate-spin text-4xl text-blue-600 mx-auto mb-4" />
+          <WpSpinner className="animate-spin text-4xl text-blue-600 mx-auto mb-4" />
           <p className="text-slate-500 font-bold">{tr("Loading billing details...")}</p>
         </div>
       </div>
@@ -118,14 +118,14 @@ const SubscriptionManagementPage = () => {
                   </div>
                 </div>
                 <div className={`p-4 rounded-2xl ${isPremium ? 'bg-blue-50 text-blue-600' : 'bg-slate-50 text-slate-400'}`}>
-                  {isPremium ? <FaStar className="text-2xl" /> : <FaCheckCircle className="text-2xl" />}
+                  {isPremium ? <WpStar className="text-2xl" /> : <WpCheckCircle className="text-2xl" />}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-slate-50 pt-8">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center flex-shrink-0">
-                    <FaCalendarAlt className="text-xl" />
+                    <WpCalendarAlt className="text-xl" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{tr("Next Renewal")}</p>
@@ -134,7 +134,7 @@ const SubscriptionManagementPage = () => {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center flex-shrink-0">
-                    <FaUsers className="text-xl" />
+                    <WpUsers className="text-xl" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{tr("Children Accounts")}</p>
@@ -150,9 +150,9 @@ const SubscriptionManagementPage = () => {
                     disabled={portalLoading}
                     className="flex-grow bg-slate-900 text-white font-bold py-4 px-8 rounded-2xl shadow-xl shadow-slate-900/10 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />}
+                    {portalLoading ? <WpSpinner className="animate-spin" /> : <WpCreditCard />}
                     {tr("Manage Payments & Billing")}
-                    <FaExternalLinkAlt className="text-[10px] opacity-50" />
+                    <WpExternalLinkAlt className="text-[10px] opacity-50" />
                   </button>
                 ) : (
                   <button
@@ -174,7 +174,7 @@ const SubscriptionManagementPage = () => {
             {isPremium && (
               <div className="bg-blue-50 rounded-3xl p-6 border border-blue-100 flex items-start gap-4">
                 <div className="p-3 bg-white rounded-xl text-blue-600 shadow-sm border border-blue-50">
-                  <FaStar className="animate-pulse" />
+                  <WpStar className="animate-pulse" />
                 </div>
                 <div>
                   <h3 className="text-blue-900 font-bold mb-1">{tr("Premium Perks Active")}</h3>

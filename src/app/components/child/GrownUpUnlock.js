@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
-import { FaLock } from 'react-icons/fa';
+import { WpLock } from '@/app/components/ui/glyphs';
 import { postJson } from '@/app/utils/apiClient';
 import { getDateKey } from '@/app/utils/timeLimits';
 
@@ -42,7 +42,7 @@ export default function GrownUpUnlock({ childUser, action, choices, onDone, star
     if (!open) {
         return (
             <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 text-sm font-black text-slate-600 underline hover:text-blue-700">
-                <FaLock aria-hidden /> Grown-up? Use your PIN
+                <WpLock aria-hidden /> Grown-up? Use your PIN
             </button>
         );
     }

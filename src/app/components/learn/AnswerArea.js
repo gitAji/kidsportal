@@ -2,7 +2,7 @@
 // The question card used by quizzes, exams and the daily challenge.
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCheck, FaVolumeUp, FaKeyboard, FaPaintBrush } from 'react-icons/fa';
+import { WpCheck, WpVolumeUp, WpKeyboard, WpPaintBrush } from '@/app/components/ui/glyphs';
 import AudioPlayer from '../ui/AudioPlayer';
 import { ChoiceTile } from './ui';
 import { cleanLabel, isCode } from '../../utils/lessonText';
@@ -25,7 +25,7 @@ export function QuestionPrompt({ theme, text, lang, imageUrl, hint, onListen, au
           lang={lang}
           autoPlay={autoPlay}
           onPlay={onListen}
-          icon={<FaVolumeUp className="text-xl" />}
+          icon={<WpVolumeUp className="text-xl" />}
           customClassName={`shrink-0 w-14 h-14 rounded-2xl ${theme.solid} text-white flex items-center justify-center border-b-[5px] border-black/25 active:translate-y-[3px] active:border-b-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400`}
         />
         <h2 className="flex-1 min-w-0 text-xl sm:text-3xl font-black text-slate-800 leading-snug break-words whitespace-pre-line self-center">{showCode ? first : <ReadAlong text={text} />}</h2>
@@ -44,7 +44,7 @@ export function Passage({ text, lang }) {
       <AudioPlayer
         text={text}
         lang={lang}
-        icon={<FaVolumeUp />}
+        icon={<WpVolumeUp />}
         customClassName="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-white text-sky-700 hover:bg-sky-100"
       />
     </div>
@@ -84,7 +84,7 @@ export function Options({ options, labels, correctAnswer, selected, answered, co
               <AudioPlayer
                 text={label}
                 lang={lang}
-                icon={<FaVolumeUp />}
+                icon={<WpVolumeUp />}
                 customClassName="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50"
               />
             }
@@ -109,7 +109,7 @@ export function CountingObjects({ imageUrl, count, clicked, onToggle }) {
             <img src={imageUrl} alt="" draggable={false} className={`${count > 8 ? 'h-11 w-11' : 'h-16 w-16'} sm:h-32 sm:w-32 object-contain transition ${on ? 'opacity-50 saturate-50' : 'drop-shadow-lg'}`} />
             {on && (
               <span className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center font-black">
-                {clicked.indexOf(i) + 1 || <FaCheck />}
+                {clicked.indexOf(i) + 1 || <WpCheck />}
               </span>
             )}
           </motion.button>
@@ -125,7 +125,7 @@ export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, p
   const tool = 'shrink-0 w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-700 disabled:opacity-40';
   return (
     <div className={`flex items-center gap-2 rounded-2xl border-2 border-b-[5px] p-2 ${border}`}>
-      {onKeyboard && <button type="button" onClick={onKeyboard} disabled={disabled} aria-label="On-screen keyboard" className={tool}><FaKeyboard /></button>}
+      {onKeyboard && <button type="button" onClick={onKeyboard} disabled={disabled} aria-label="On-screen keyboard" className={tool}><WpKeyboard /></button>}
       <Field
         {...(long ? { rows: 3 } : { type: 'text' })}
         value={value}
@@ -137,7 +137,7 @@ export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, p
         autoComplete="off"
         className={`flex-1 min-w-0 bg-transparent py-2 font-black text-slate-800 placeholder:text-slate-300 focus:outline-none ${long ? 'resize-none text-left text-lg' : 'text-center text-xl sm:text-2xl'}`}
       />
-      {onDraw && <button type="button" onClick={onDraw} disabled={disabled} aria-label="Write on screen" className={tool}><FaPaintBrush /></button>}
+      {onDraw && <button type="button" onClick={onDraw} disabled={disabled} aria-label="Write on screen" className={tool}><WpPaintBrush /></button>}
     </div>
   );
 }

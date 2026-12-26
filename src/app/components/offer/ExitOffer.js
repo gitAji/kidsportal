@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaTimes } from "react-icons/fa";
+import { WpTimes } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { BUTTONS } from "@/app/components/pages/PageKit";
 import { OFFER } from "@/lib/offer";
@@ -100,7 +100,7 @@ export default function ExitOffer() {
     <dialog ref={dialog} onClose={close} aria-labelledby="exit-offer-title" className="w-[min(28rem,calc(100vw-2rem))] rounded-3xl p-0 text-wp-ink shadow-2xl backdrop:bg-slate-900/60">
       <div className="relative bg-wp-ink px-6 pb-7 pt-10 text-center text-white">
         <button type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-xl text-white/80 hover:bg-white/10 hover:text-white">
-          <FaTimes />
+          <WpTimes />
         </button>
         <p className="text-sm font-extrabold uppercase tracking-widest text-wp-sun">Before you go</p>
         <h2 id="exit-offer-title" className="mt-2 font-learn text-4xl font-extrabold leading-tight !text-white">{OFFER.percent}% off your purchase</h2>

@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 import { firstChargeAt } from '../src/lib/trialEnd';
 import { welcomeOfferId } from '../src/lib/offerServer';
-import { formatGiftDate, giftExpiry } from '../src/lib/giftCards';
+import { cleanGiftSettings, formatGiftDate, giftAmount, giftExpiry, giftPerk } from '../src/lib/giftCards';
 import { renderEmail } from '../src/lib/emailTemplate';
 
 test('the first charge never comes before the free time ends, and suits Stripe', () => {
@@ -46,6 +46,23 @@ test('a gift card can be claimed for five years, to the end of the last day', ()
     expect(giftExpiry(new Date('2027-01-10T09:00:00Z')).toISOString()).toBe('2032-01-10T23:59:59.999Z');
     expect(giftExpiry(new Date('2028-02-29T12:00:00Z')).toISOString()).toBe('2033-02-28T23:59:59.999Z');
     expect(formatGiftDate('2032-01-10T23:59:59.999Z')).toBe('10 January 2032');
+});
+
+test('admin gift settings are kept within safe limits', () => {
+    const plain = cleanGiftSettings(undefined);
+    expect(plain.validYears).toBe(5);
+    expect(plain.options[12].maxChildren).toBe(4);
+    expect(giftPerk(6, 'NOK', plain)).toBe('1 month free');
+
+    const own = cleanGiftSettings({ validYears: '7', options: { 6: { maxChildren: '2', features: [' Maths ', ''], prices: { NOK: 19900, USD: 1 } } } });
+    expect(own.validYears).toBe(7);
+    expect(own.options[6]).toEqual({ maxChildren: 2, features: ['Maths'], prices: { NOK: 19900 } });
+    expect(giftAmount(6, 'NOK', own)).toBe(19900);
+    expect(giftAmount(6, 'USD', own)).toBe(giftAmount(6, 'USD'));
+    // A price above paying monthly makes no saving claim.
+    expect(giftPerk(6, 'NOK', cleanGiftSettings({ options: { 6: { prices: { NOK: 99900 } } } }))).toBeNull();
+    expect(cleanGiftSettings({ validYears: 99, options: { 1: { maxChildren: 0 } } }).options[1].maxChildren).toBe(4);
+    expect(giftExpiry(new Date('2027-01-10T09:00:00Z'), 2).toISOString()).toBe('2029-01-10T23:59:59.999Z');
 });
 
 test('the gift email shows the gold card, with typed names made safe', () => {

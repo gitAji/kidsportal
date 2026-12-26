@@ -2,8 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBook, faCube, faGraduationCap, faHome } from "@fortawesome/free-solid-svg-icons";
+import { WpBook, WpHome, WpGraduationCap, WpLayerGroup } from '@/app/components/ui/glyphs';
 
 const Timeline = () => {
   const pathname = usePathname();
@@ -13,7 +12,7 @@ const Timeline = () => {
   // Always add Home step
   steps.push({
     label: "Home",
-    icon: faHome,
+    icon: WpHome,
     href: "/",
   });
 
@@ -25,21 +24,21 @@ const Timeline = () => {
     if (grade) {
       steps.push({
         label: `Grade ${grade}`,
-        icon: faGraduationCap,
+        icon: WpGraduationCap,
         href: `/#gradesCard`,
       });
     }
     if (subject) {
       steps.push({
         label: subject.charAt(0).toUpperCase() + subject.slice(1),
-        icon: faBook,
+        icon: WpBook,
         href: `/grades/${grade}/${subject}`,
       });
     }
     if (level) {
       steps.push({
         label: `Level ${level}`,
-        icon: faCube,
+        icon: WpLayerGroup,
         href: `/grades/${grade}/${subject}/${level}`,
       });
     }
@@ -64,7 +63,7 @@ const Timeline = () => {
                 }
               `}
             >
-              <FontAwesomeIcon icon={step.icon} className="text-base sm:text-lg mb-1" />
+              <step.icon className="text-base sm:text-lg mb-1" />
               <span>{step.label}</span>
             </Link>
             {idx < steps.length - 1 && (

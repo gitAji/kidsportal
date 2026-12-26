@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FaCheckCircle } from "react-icons/fa";
+import { WpCheckCircle } from '@/app/components/ui/glyphs';
 import CookiePreferences from "../../components/cookies/CookiePreferences";
 import { useConsent } from "../../utils/consent";
 import { PageShell, Section, Card, ClosingPanel, Highlight, BUTTONS } from "../../components/pages/PageKit";
@@ -29,7 +29,7 @@ export default function CookiePageContent() {
           )}
 
           <p role="status" className="mt-3 flex min-h-6 items-center gap-2 text-sm font-extrabold text-wp-green">
-            {saved && <><FaCheckCircle />{' '}{tr("Saved. You can change this whenever you like.")}</>}
+            {saved && <><WpCheckCircle />{' '}{tr("Saved. You can change this whenever you like.")}</>}
           </p>
         </div>
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FaArrowLeft, FaCheck, FaDownload, FaEnvelope, FaFileAlt, FaPrint, FaSearch, FaSpinner } from "react-icons/fa";
+import { WpArrowLeft, WpCheck, WpDownload, WpEnvelope, WpFileAlt, WpPrint, WpSearch, WpSpinner } from '@/app/components/ui/glyphs';
 import { downloadCsv } from "../../utils/csv";
 import { auth } from "@/firebase/config";
 import ChildReport, { deriveGradeId } from "@/app/components/reports/ChildReport";
@@ -125,11 +125,11 @@ export default function ReportsPage() {
         return (
             <div className="space-y-5">
                 <button onClick={() => router.push("/super-admin/reports")} className="flex items-center gap-2 py-2 text-sm font-bold text-adm-400 hover:text-adm-strong print:hidden">
-                    <FaArrowLeft /> All reports
+                    <WpArrowLeft /> All reports
                 </button>
                 {errorBox}
                 {!report ? (
-                    !error && <p className="py-16 text-center text-adm-400 font-bold"><FaSpinner className="animate-spin inline-block mr-2" /> Building report...</p>
+                    !error && <p className="py-16 text-center text-adm-400 font-bold"><WpSpinner className="animate-spin inline-block mr-2" /> Building report...</p>
                 ) : (
                     <>
                         <div className="bg-adm-950 border border-adm-800 rounded-3xl p-6 print:hidden">
@@ -144,19 +144,19 @@ export default function ReportsPage() {
                             )}
                             <div className="flex flex-wrap gap-3 mt-5">
                                 <button onClick={() => window.print()} className={`${button} bg-blue-600 text-white hover:bg-blue-500`}>
-                                    <FaPrint /> Save as PDF or print
+                                    <WpPrint /> Save as PDF or print
                                 </button>
                                 <button onClick={exportCsv} className={`${button} border border-adm-700 text-adm-200 hover:border-adm-500`}>
-                                    <FaDownload /> Activity (CSV)
+                                    <WpDownload /> Activity (CSV)
                                 </button>
                                 {mailto && (
                                     <a href={mailto} className={`${button} border border-adm-700 text-adm-200 hover:border-adm-500`}>
-                                        <FaEnvelope /> Email parent
+                                        <WpEnvelope /> Email parent
                                     </a>
                                 )}
                                 {report.request?.status === "pending" && (
                                     <button onClick={markSent} disabled={marking} className={`${button} border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-50`}>
-                                        <FaCheck /> {marking ? "Saving..." : "Mark as sent"}
+                                        <WpCheck /> {marking ? "Saving..." : "Mark as sent"}
                                     </button>
                                 )}
                             </div>
@@ -178,7 +178,7 @@ export default function ReportsPage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                    <FaFileAlt className="text-blue-500" /> Student Reports
+                    <WpFileAlt className="text-blue-500" /> Student Reports
                 </h1>
                 <p className="text-adm-400 font-medium">Answer parents&apos; requests, or find any student to build their full report.</p>
             </div>
@@ -187,7 +187,7 @@ export default function ReportsPage() {
             <section className={card}>
                 <label htmlFor="student-search" className="block text-sm font-black text-adm-strong mb-3">Find a student</label>
                 <div className="relative">
-                    <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-adm-500" />
+                    <WpSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-adm-500" />
                     <input
                         id="student-search"
                         type="search"

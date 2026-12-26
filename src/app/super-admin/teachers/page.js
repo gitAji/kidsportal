@@ -6,12 +6,8 @@ import {
 } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaChalkboardTeacher, FaPlus, FaTrashAlt, FaSearch,
-    FaEnvelope, FaCalendarAlt, FaShieldAlt, FaTimes,
-    FaCheckCircle, FaClock, FaBan, FaUsers, FaTasks, FaGraduationCap, FaBookOpen,
-    FaUserShield
-} from 'react-icons/fa';
+import { WpChalkboardTeacher, WpPlus, WpTrashAlt, WpSearch, WpEnvelope, WpCalendarAlt, WpShieldAlt, WpTimes, WpCheckCircle, WpClock, WpBan, WpUsers, WpTasks, WpGraduationCap, WpBookOpen, WpUserShield, WpThLarge } from '@/app/components/ui/glyphs';
+import SubjectArt from '@/app/components/ui/SubjectArt';
 
 const GRADES = [
     { id: 'all', name: 'All Grades' },
@@ -29,14 +25,14 @@ const GRADES = [
 ];
 
 const SUBJECTS = [
-    { id: 'all', name: 'All Subjects', icon: '🌟' },
-    { id: 'English', name: 'English', icon: '📝' },
-    { id: 'Math', name: 'Mathematics', icon: '🔢' },
-    { id: 'Science', name: 'Science', icon: '🔬' },
-    { id: 'Tamil', name: 'Tamil', icon: '📚' },
-    { id: 'Computer Science', name: 'Computer Science', icon: '💻' },
-    { id: 'Coding', name: 'Coding', icon: '⌨️' },
-    { id: 'Early Learning', name: 'Early Learning', icon: '🧸' },
+    { id: 'all', name: 'All Subjects' },
+    { id: 'English', name: 'English' },
+    { id: 'Math', name: 'Mathematics' },
+    { id: 'Science', name: 'Science' },
+    { id: 'Tamil', name: 'Tamil' },
+    { id: 'Computer Science', name: 'Computer Science' },
+    { id: 'Coding', name: 'Coding' },
+    { id: 'Early Learning', name: 'Early Learning' },
 ];
 
 export default function TeachersManagement() {
@@ -223,10 +219,10 @@ export default function TeachersManagement() {
     const suspendedCount = teachers.filter(t => t.status === 'suspended').length;
 
     const statusTabs = [
-        { id: 'all', label: 'All', count: teachers.length, icon: <FaUsers /> },
-        { id: 'pending', label: 'Pending', count: pendingCount, icon: <FaClock />, color: 'amber' },
-        { id: 'active', label: 'Active', count: activeCount, icon: <FaCheckCircle />, color: 'emerald' },
-        { id: 'suspended', label: 'Denied', count: suspendedCount, icon: <FaBan />, color: 'rose' },
+        { id: 'all', label: 'All', count: teachers.length, icon: <WpUsers /> },
+        { id: 'pending', label: 'Pending', count: pendingCount, icon: <WpClock />, color: 'amber' },
+        { id: 'active', label: 'Active', count: activeCount, icon: <WpCheckCircle />, color: 'emerald' },
+        { id: 'suspended', label: 'Denied', count: suspendedCount, icon: <WpBan />, color: 'rose' },
     ];
 
     return (
@@ -235,7 +231,7 @@ export default function TeachersManagement() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                        <FaChalkboardTeacher className="text-blue-500" />
+                        <WpChalkboardTeacher className="text-blue-500" />
                         Teacher Registry
                     </h1>
                     <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">Manage & authorize platform educators</p>
@@ -244,7 +240,7 @@ export default function TeachersManagement() {
                     onClick={() => setIsAddOpen(true)}
                     className="flex items-center gap-3 bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-black text-sm shadow-xl shadow-blue-900/40 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
-                    <FaPlus /> Add Teacher Manually
+                    <WpPlus /> Add Teacher Manually
                 </button>
             </div>
 
@@ -284,7 +280,7 @@ export default function TeachersManagement() {
                 >
                     <div className="flex items-center gap-4">
                         <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400">
-                            <FaClock className="text-lg" />
+                            <WpClock className="text-lg" />
                         </div>
                         <div>
                             <p className="text-amber-400 font-black text-sm">{pendingCount} teacher{pendingCount > 1 ? 's' : ''} waiting for approval</p>
@@ -317,7 +313,7 @@ export default function TeachersManagement() {
                             className="bg-adm-900 border border-adm-800 w-full max-w-lg rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
                         >
                             <button onClick={() => setIsAddOpen(false)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
-                                <FaTimes className="text-xl" />
+                                <WpTimes className="text-xl" />
                             </button>
 
                             <div className="mb-8">
@@ -350,7 +346,7 @@ export default function TeachersManagement() {
                                 </div>
 
                                 <div className="bg-blue-500/5 border border-blue-500/20 p-4 rounded-2xl flex gap-3 items-start">
-                                    <FaShieldAlt className="text-blue-500 mt-1 flex-shrink-0" />
+                                    <WpShieldAlt className="text-blue-500 mt-1 flex-shrink-0" />
                                     <p className="text-[11px] text-blue-400 leading-relaxed font-bold italic">
                                         This teacher will be pre-authorized with &quot;Active&quot; status and can log in immediately using Google.
                                     </p>
@@ -371,7 +367,7 @@ export default function TeachersManagement() {
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
+                <WpSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by name or email..."
@@ -418,13 +414,13 @@ export default function TeachersManagement() {
                                     </td>
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-2 text-adm-400 font-bold text-xs">
-                                            <FaEnvelope className="text-adm-600" />
+                                            <WpEnvelope className="text-adm-600" />
                                             {teacher.email}
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-2 text-adm-500 font-bold text-[10px] uppercase tracking-tighter">
-                                            <FaCalendarAlt className="text-adm-600" />
+                                            <WpCalendarAlt className="text-adm-600" />
                                             {teacher.createdAt?.toDate?.() ? teacher.createdAt.toDate().toLocaleDateString() : 'Recently'}
                                         </div>
                                     </td>
@@ -448,7 +444,7 @@ export default function TeachersManagement() {
                                                     : 'bg-adm-900 border-adm-800 text-adm-500 hover:border-adm-700'
                                                     }`}
                                             >
-                                                {teacher.isCurriculumAdmin ? <FaUserShield className="text-[10px]" /> : <FaShieldAlt className="text-[10px]" />}
+                                                {teacher.isCurriculumAdmin ? <WpUserShield className="text-[10px]" /> : <WpShieldAlt className="text-[10px]" />}
                                                 {teacher.isCurriculumAdmin ? 'Curriculum Admin' : 'Make Admin'}
                                             </button>
                                         </div>
@@ -490,14 +486,14 @@ export default function TeachersManagement() {
                                                 className="p-2 text-adm-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
                                                 title="Suspend Access"
                                             >
-                                                <FaBan className="text-xs" />
+                                                <WpBan className="text-xs" />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteTeacher(teacher.id)}
                                                 className="p-2 text-adm-600 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-all"
                                                 title="Delete Permanently"
                                             >
-                                                <FaTrashAlt className="text-xs" />
+                                                <WpTrashAlt className="text-xs" />
                                             </button>
                                         </div>
                                     </td>
@@ -525,12 +521,12 @@ export default function TeachersManagement() {
                             className="bg-adm-900 border border-adm-800 w-full max-w-2xl rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50"
                         >
                             <button onClick={() => setIsAssignmentsOpen(false)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
-                                <FaTimes className="text-xl" />
+                                <WpTimes className="text-xl" />
                             </button>
 
                             <div className="mb-8">
                                 <h2 className="text-2xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-3">
-                                    <FaTasks className="text-blue-500" />
+                                    <WpTasks className="text-blue-500" />
                                     Manage Assignments
                                 </h2>
                                 <p className="text-adm-500 font-bold uppercase tracking-widest text-[10px] mb-1">Instructor: {selectedTeacher.name}</p>
@@ -571,7 +567,7 @@ export default function TeachersManagement() {
                                                             ? 'bg-blue-600 border-blue-500 text-white'
                                                             : 'bg-adm-950 border-adm-800 text-adm-500 hover:border-adm-700'}`}
                                                     >
-                                                        {s.icon} {s.name}
+                                                        {s.id === 'all' ? <WpThLarge className="mr-1 inline-block align-[-0.25em]" /> : <SubjectArt subject={s.id} className="mr-1 inline-block align-[-0.25em]" />} {s.name}
                                                     </button>
                                                 ))}
                                             </div>
@@ -582,7 +578,7 @@ export default function TeachersManagement() {
                                             disabled={actionLoading}
                                             className="w-full bg-blue-600 hover:bg-blue-500 text-white h-12 rounded-xl font-black shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-3 disabled:opacity-50 text-xs"
                                         >
-                                            <FaPlus /> {actionLoading ? "Updating..." : "Add Assignment"}
+                                            <WpPlus /> {actionLoading ? "Updating..." : "Add Assignment"}
                                         </button>
                                     </div>
                                 </div>
@@ -601,7 +597,7 @@ export default function TeachersManagement() {
                                             <div className="p-4 bg-blue-600/10 border border-blue-500/20 rounded-2xl">
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-8 h-8 rounded-lg bg-blue-600/20 flex items-center justify-center text-blue-400">
-                                                        <FaUserShield />
+                                                        <WpUserShield />
                                                     </div>
                                                     <div>
                                                         <p className="text-blue-400 font-black text-xs uppercase tracking-widest">Curriculum Admin</p>
@@ -621,7 +617,7 @@ export default function TeachersManagement() {
                                                 <div key={i} className="flex items-center justify-between p-4 bg-adm-950 border border-adm-800 rounded-2xl group transition-all hover:border-blue-500/30">
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 text-xs">
-                                                            {asgn.subject === 'all' ? <FaTasks /> : <FaBookOpen />}
+                                                            {asgn.subject === 'all' ? <WpTasks /> : <WpBookOpen />}
                                                         </div>
                                                         <div>
                                                             <p className="text-adm-strong font-black text-xs">
@@ -636,7 +632,7 @@ export default function TeachersManagement() {
                                                         onClick={() => handleRemoveAssignment(i)}
                                                         className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center hover:bg-rose-500 hover:text-white"
                                                     >
-                                                        <FaTrashAlt className="text-[10px]" />
+                                                        <WpTrashAlt className="text-[10px]" />
                                                     </button>
                                                 </div>
                                             ))

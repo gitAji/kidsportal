@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faClock } from '@fortawesome/free-solid-svg-icons';
+import { WpClock } from '@/app/components/ui/glyphs';
 
 const Timer = ({ initialTime, onTimeUp }) => {
   const [time, setTime] = useState(initialTime);
@@ -26,7 +25,7 @@ const Timer = ({ initialTime, onTimeUp }) => {
 
   return (
     <div className="flex items-center text-2xl font-bold text-gray-700">
-      <FontAwesomeIcon icon={faClock} className="mr-2" />
+      <WpClock className="mr-2 inline-block" />
       <span>{formatTime(time)}</span>
     </div>
   );

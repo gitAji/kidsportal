@@ -3,14 +3,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { auth } from "@/firebase/config";
-import {
-  FaUserPlus,
-  FaChild,
-  FaRocket,
-  FaTrophy,
-  FaArrowRight,
-  FaCheckCircle
-} from "react-icons/fa";
+import { WpUserPlus, WpChild, WpRocket, WpTrophy, WpArrowRight, WpCheckCircle } from '@/app/components/ui/glyphs';
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -18,28 +11,28 @@ const steps = [
   {
     title: msg("Parents Register"),
     description: msg("Create your parent account in seconds. Access your secure dashboard to manage everything from one place."),
-    icon: <FaUserPlus />,
+    icon: <WpUserPlus />,
     color: "bg-blue-500",
     shadow: "shadow-blue-200"
   },
   {
     title: msg("Add Children"),
     description: msg("Create custom profiles for each child. Each profile gets its own unique learning path and fun avatar!"),
-    icon: <FaChild />,
+    icon: <WpChild />,
     color: "bg-purple-500",
     shadow: "shadow-purple-200"
   },
   {
     title: msg("Start Learning"),
     description: msg("Children log in to their fun Learning Zone. They explore subjects through interactive lessons and games."),
-    icon: <FaRocket />,
+    icon: <WpRocket />,
     color: "bg-cyan-500",
     shadow: "shadow-cyan-200"
   },
   {
     title: msg("Level Up!"),
     description: msg("As they complete tasks, they earn XP, collect badges, and unlock new exciting levels automatically."),
-    icon: <FaTrophy />,
+    icon: <WpTrophy />,
     color: "bg-yellow-500",
     shadow: "shadow-yellow-200"
   }
@@ -85,7 +78,7 @@ export default function HowItWorksContent({ onClose }) {
                 {step.icon}
                 {index < activeStep && (
                   <div className="absolute -right-2 -bottom-2 w-6 h-6 bg-green-500 rounded-full border-4 border-white flex items-center justify-center text-[10px]">
-                    <FaCheckCircle />
+                    <WpCheckCircle />
                   </div>
                 )}
               </div>
@@ -115,7 +108,7 @@ export default function HowItWorksContent({ onClose }) {
           className="mt-16 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-[2.5rem] p-8 text-center border border-blue-100/50"
         >
           <div className="bg-white w-16 h-16 rounded-3xl flex items-center justify-center text-blue-500 text-2xl mx-auto mb-6 shadow-sm">
-            <FaCheckCircle className="text-green-500" />
+            <WpCheckCircle className="text-green-500" />
           </div>
           <h4 className="text-xl font-black text-slate-800 mb-3">{tr("Ready to transform learning?")}</h4>
           <p className="text-slate-600 font-medium mb-8 max-w-sm mx-auto">
@@ -125,7 +118,7 @@ export default function HowItWorksContent({ onClose }) {
             onClick={getStarted}
             className="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black shadow-xl shadow-blue-200 hover:bg-blue-700 hover:scale-[1.02] transition-all flex items-center gap-2 mx-auto"
           >
-            {tr("Let's Get Started")}{' '}<FaArrowRight />
+            {tr("Let's Get Started")}{' '}<WpArrowRight />
           </button>
         </motion.div>
       </div>

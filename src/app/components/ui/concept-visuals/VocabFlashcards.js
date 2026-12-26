@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { WpCheckCircle, WpVolumeUp, WpLightbulb } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 import { gameWords } from '@/app/utils/tamilGameWords';
 
@@ -90,7 +90,7 @@ export default function VocabFlashcards({ cards, lang, english, onComplete }) {
                       aria-label="Gentle hint"
                       className="absolute top-1.5 right-1.5 p-1.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer"
                     >
-                      <FaLightbulb className="text-[10px]" />
+                      <WpLightbulb className="text-[10px]" />
                     </span>
                   </motion.button>
                 ) : (
@@ -118,14 +118,14 @@ export default function VocabFlashcards({ cards, lang, english, onComplete }) {
             aria-label="Listen to all words"
             className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors mb-4"
           >
-            <FaVolumeUp className="text-sm" />
+            <WpVolumeUp className="text-sm" />
           </button>
           <button
             onClick={onComplete}
             data-guide="flipped-all"
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg"
           >
-            <FaCheckCircle /> {say('Done!')}
+            <WpCheckCircle /> {say('Done!')}
           </button>
         </motion.div>
       )}

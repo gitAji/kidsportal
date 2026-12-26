@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaPlay, FaRedo } from 'react-icons/fa';
+import { WpPlay, WpRedo } from '@/app/components/ui/glyphs';
 import BlocklyWorkspace from './BlocklyWorkspace';
 import { TooManyStepsError } from './engine';
 
@@ -155,13 +155,13 @@ export default function FreeBuild() {
             disabled={running}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-black shadow-lg hover:bg-emerald-600 hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
           >
-            <FaPlay /> Run
+            <WpPlay /> Run
           </button>
           <button
             onClick={handleClear}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-500 font-black hover:border-slate-300 transition-all"
           >
-            <FaRedo /> Clear
+            <WpRedo /> Clear
           </button>
         </div>
         {message && <p className="mt-3 text-lg font-black text-rose-500">{message}</p>}

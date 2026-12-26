@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaCheck } from 'react-icons/fa';
+import { WpCheck } from '@/app/components/ui/glyphs';
 import { SiStripe } from 'react-icons/si';
 import { PageShell, Section, Card, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from '../../components/pages/PageKit';
 import { msg } from '@/app/i18n/msg';
@@ -56,7 +56,7 @@ export default function SafetyHubPage() {
                             <li key={item} className="relative flex items-center gap-4 py-3 font-bold text-wp-ink">
                                 {i < CONTROLS.length - 1 && <span aria-hidden="true" className="absolute left-[15px] top-1/2 h-full w-0.5 bg-wp-ink/10" />}
                                 <span aria-hidden="true" className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm text-white ${TONES[toneAt(i)].solid}`}>
-                                    <FaCheck />
+                                    <WpCheck />
                                 </span>
                                 <T>{item}</T>
                             </li>

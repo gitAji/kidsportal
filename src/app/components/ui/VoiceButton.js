@@ -1,7 +1,7 @@
 "use client";
 // components/ui/VoiceButton.js
 import React from "react";
-import { FaVolumeUp } from "react-icons/fa"; // Importing a volume icon from react-icons
+import { WpVolumeUp } from '@/app/components/ui/glyphs';
 
 const VoiceButton = ({ questionText, lang = "en-GB" }) => {
   const speakQuestion = () => {
@@ -17,7 +17,7 @@ const VoiceButton = ({ questionText, lang = "en-GB" }) => {
       className="flex items-center bg-gradient-to-r from-green-400 to-green-500 text-white py-3 px-4 rounded-lg shadow-lg transition-transform transform hover:scale-105"
       title="Play Question" // Tooltip for accessibility
     >
-      <FaVolumeUp className="mr-2" /> {/* Icon with margin for spacing */}
+      <WpVolumeUp className="mr-2" /> {/* Icon with margin for spacing */}
       <span>Play</span> {/* Text label */}
     </button>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaStar, FaHeart, FaCircle, FaSquare } from 'react-icons/fa';
+import { WpStar, WpHeart, WpCircle, WpSquare } from '@/app/components/ui/glyphs';
 
 // Explicit class strings (not template-built) so Tailwind's scanner keeps them.
 const TEXT_COLOR = {
@@ -12,14 +12,14 @@ const TEXT_COLOR = {
 };
 
 const ICONS = {
-  circle: FaCircle,
-  square: FaSquare,
-  star: FaStar,
-  heart: FaHeart,
+  circle: WpCircle,
+  square: WpSquare,
+  star: WpStar,
+  heart: WpHeart,
 };
 
 export default function Stamp({ shape, color, size = 32 }) {
-  const Icon = ICONS[shape] || FaCircle;
+  const Icon = ICONS[shape] || WpCircle;
   const colorClass = TEXT_COLOR[color] || 'text-slate-400';
   return <Icon size={size} className={`${colorClass} drop-shadow-sm`} />;
 }

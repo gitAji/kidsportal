@@ -1,12 +1,12 @@
 "use client";
 import React from 'react';
-import { FaBook, FaPencilAlt, FaGraduationCap, FaCheckCircle, FaPlayCircle } from 'react-icons/fa';
+import { WpBook, WpPencilAlt, WpGraduationCap, WpCheckCircle, WpPlayCircle } from '@/app/components/ui/glyphs';
 
 const getTaskIcon = (type) => {
   switch (type) {
-    case 'lesson': return <FaBook />;
-    case 'quiz': return <FaPencilAlt />;
-    case 'exam': return <FaGraduationCap />;
+    case 'lesson': return <WpBook />;
+    case 'quiz': return <WpPencilAlt />;
+    case 'exam': return <WpGraduationCap />;
     default: return null;
   }
 };
@@ -37,7 +37,7 @@ const LevelPath = ({ tasks, activeTaskId, completedTaskIds, onTaskSelect }) => {
                 `}
                 title={task.taskName}
               >
-                {isCompleted ? <FaCheckCircle /> : getTaskIcon(task.type)}
+                {isCompleted ? <WpCheckCircle /> : getTaskIcon(task.type)}
               </button>
               <p className="mt-2 text-sm font-semibold text-gray-700 text-center w-24 truncate">
                 {task.taskName?.replace(/^\[.*?\]\s*/i, "").replace(/^(quizz|quiz|exam|lesson)\s*\d+[:\s-]*\s*/i, "").trim()}

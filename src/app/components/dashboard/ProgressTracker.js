@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaCheckCircle, FaChevronDown, FaChartBar } from 'react-icons/fa';
+import { WpCheckCircle, WpChevronDown, WpChartBar } from '@/app/components/ui/glyphs';
 import Certificate from './Certificate';
 import { computeLevelProgress, accuracyFor } from '@/app/utils/childProgress';
 import { SUBJECT_STYLE_MAP, SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
@@ -37,7 +37,7 @@ function SubjectRow({ subject, accuracy }) {
             </span>
           </span>
           <span className="text-lg font-black text-slate-800 tabular-nums">{subject.pct}%</span>
-          <FaChevronDown aria-hidden className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+          <WpChevronDown aria-hidden className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
         </div>
         <Bar pct={subject.pct} label={tr('{subject} progress', { subject: tr(subject.subjectName) })} fill={style.bg} />
       </summary>
@@ -54,7 +54,7 @@ function SubjectRow({ subject, accuracy }) {
                   </span>
                   <span className="flex w-10 shrink-0 justify-end text-xs font-bold text-slate-500 tabular-nums">
                     {level.isCompleted
-                      ? <FaCheckCircle role="img" aria-label={tr("Completed")} className="text-base text-emerald-500" />
+                      ? <WpCheckCircle role="img" aria-label={tr("Completed")} className="text-base text-emerald-500" />
                       : `${level.completedCount}/${level.totalTasks}`}
                   </span>
                 </li>
@@ -129,7 +129,7 @@ const ProgressTracker = ({ child, data, onOpenReport }) => {
               <ul className="space-y-2">
                 {recent.map((task) => (
                   <li key={task.taskId} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-                    <FaCheckCircle aria-hidden className="shrink-0 text-emerald-500" />
+                    <WpCheckCircle aria-hidden className="shrink-0 text-emerald-500" />
                     <span className="flex-1 text-sm font-bold text-slate-700">{task.taskName}</span>
                     {(task.type === 'quiz' || task.type === 'exam') && task.score !== undefined && (
                       <span className="text-sm font-black text-slate-600">{task.score}%</span>
@@ -141,7 +141,7 @@ const ProgressTracker = ({ child, data, onOpenReport }) => {
               <p className="text-sm font-medium text-slate-500">{child.name}{' '}{tr("has not finished an activity yet.")}</p>
             )}
             <button type="button" onClick={onOpenReport} className="mt-3 flex w-full min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
-              <FaChartBar aria-hidden />{' '}{tr("Open full report")}
+              <WpChartBar aria-hidden />{' '}{tr("Open full report")}
             </button>
           </section>
         </div>

@@ -4,7 +4,7 @@ import { adminDb } from '@/lib/firebaseAdmin';
 import { claimOnce, notifyAdmins } from '@/lib/notify';
 import { sendMail } from '@/lib/mailer';
 import { SITE_URL } from '@/lib/seo';
-import { addMonths, CODE_ALPHABET, formatGiftDate, formatMoney, giftEndsAt, giftExpiry, giftOption, normalizeCode } from '@/lib/giftCards';
+import { addMonths, CODE_ALPHABET, DEFAULT_MAX_CHILDREN, formatGiftDate, formatMoney, giftEndsAt, giftExpiry, giftOption, normalizeCode } from '@/lib/giftCards';
 
 // giftCards/{code} and giftOrders/{checkout session} are reachable only from the
 // server: the Firestore rules deny everything they do not name.
@@ -27,6 +27,7 @@ export async function issueGiftCard(session) {
         const data = {
             code: newCode(),
             months: option.months,
+            maxChildren: Number(session.metadata.maxChildren) || DEFAULT_MAX_CHILDREN,
             amount: session.amount_total,
             currency: session.currency.toUpperCase(),
             buyerEmail: session.customer_details?.email || session.customer_email || null,
@@ -36,7 +37,7 @@ export async function issueGiftCard(session) {
             sessionId: session.id,
             status: 'active',
             createdAt: Timestamp.now(),
-            expiresAt: Timestamp.fromDate(giftExpiry()),
+            expiresAt: Timestamp.fromDate(giftExpiry(new Date(), Number(session.metadata.validYears) || undefined)),
         };
         t.create(adminDb.doc(`giftCards/${data.code}`), data);
         t.set(orderRef, { code: data.code });
@@ -114,7 +115,11 @@ export async function redeemGiftCard(uid, code) {
         if (user.planType === 'free_trial') ends.push(user.trialEndDate?.toDate?.());
         const until = addMonths(new Date(Math.max(...ends.filter(Boolean).map(Number))), card.months);
 
-        t.set(userRef, { giftAccess: { until: Timestamp.fromDate(until), lastCode: code, claimedAt: Timestamp.now() } }, { merge: true });
+        // While an earlier gift is still running, its larger child limit stays.
+        const running = giftEndsAt(user) > new Date() ? user.giftAccess.maxChildren || DEFAULT_MAX_CHILDREN : 0;
+        const maxChildren = Math.max(running, card.maxChildren || DEFAULT_MAX_CHILDREN);
+
+        t.set(userRef, { giftAccess: { until: Timestamp.fromDate(until), maxChildren, lastCode: code, claimedAt: Timestamp.now() } }, { merge: true });
         t.update(cardRef, { status: 'claimed', claimedBy: uid, claimedByEmail: user.email || null, claimedAt: Timestamp.now(), accessUntil: Timestamp.fromDate(until) });
         return { months: card.months, until: until.toISOString() };
     });

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaVolumeUp } from 'react-icons/fa';
+import { WpCheckCircle, WpVolumeUp } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -52,7 +52,7 @@ export default function BarChartExplorer({ bars, unit = '', onComplete }) {
         <h3 className="text-xl font-black text-slate-700">Read the Bar Chart</h3>
         {done && (
           <button onClick={replay} aria-label="Listen" className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-            <FaVolumeUp className="text-sm" />
+            <WpVolumeUp className="text-sm" />
           </button>
         )}
       </div>
@@ -83,7 +83,7 @@ export default function BarChartExplorer({ bars, unit = '', onComplete }) {
               >
                 {isTagged && (
                   <motion.span initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} className="mt-1">
-                    <FaCheckCircle className="text-white text-xs" />
+                    <WpCheckCircle className="text-white text-xs" />
                   </motion.span>
                 )}
               </motion.div>
@@ -98,7 +98,7 @@ export default function BarChartExplorer({ bars, unit = '', onComplete }) {
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={onComplete}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> Done!
+            <WpCheckCircle /> Done!
           </motion.button>
         )}
       </div>

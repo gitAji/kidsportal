@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { WpCheckCircle, WpTimesCircle } from '@/app/components/ui/glyphs';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
@@ -135,7 +135,7 @@ export default function PatternContinueGame({ game, onFinish, gradeId }) {
                 {opt}
                 {feedback && i === selected && (
                   <span className="absolute -top-2 -right-2 text-lg">
-                    {feedback === 'correct' ? <FaCheckCircle className="text-green-500" /> : <FaTimesCircle className="text-red-500" />}
+                    {feedback === 'correct' ? <WpCheckCircle className="text-green-500" /> : <WpTimesCircle className="text-red-500" />}
                   </span>
                 )}
               </motion.button>

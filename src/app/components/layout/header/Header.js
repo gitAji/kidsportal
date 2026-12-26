@@ -6,16 +6,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, logout } from "@/firebase/auth";
-import { FaBell, FaUserCircle, FaCaretDown, FaQuestionCircle, FaHome, FaGraduationCap, FaEnvelope, FaInfoCircle, FaShieldAlt, FaStar, FaCalculator, FaCookieBite } from "react-icons/fa";
+import { WpBell, WpChartBar, WpUserAlt, WpSignOutAlt, WpUserCircle, WpCaretDown, WpQuestionCircle, WpHome, WpGraduationCap, WpEnvelope, WpInfoCircle, WpShieldAlt, WpStar, WpCalculator, WpCookieBite } from '@/app/components/ui/glyphs';
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "@/firebase/config";
 import { motion, AnimatePresence } from "framer-motion";
-import { faChartBar, faUser, faSignOutAlt } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
 import Logo from "@/app/components/ui/Logo";
+import { SproutIcon } from '@/app/components/ui/Drawings';
 
 export default function Header({
   setIsHowItWorksOpen,
@@ -156,15 +155,15 @@ export default function Header({
         <div className="bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 text-white text-[11px] font-semibold">
           <div className="container mx-auto px-4 py-2 flex flex-wrap justify-between items-center gap-x-4">
             <div className="flex items-center gap-4 sm:gap-6">
-              <span className="flex items-center gap-1.5"><FaShieldAlt className="text-[10px]" />{' '}{tr("Safe & Ad-Free")}</span>
-              <span className="hidden sm:flex items-center gap-1.5"><span>🌱</span>{' '}{tr("Be one of our first 100 families")}</span>
+              <span className="flex items-center gap-1.5"><WpShieldAlt className="text-[10px]" />{' '}{tr("Safe & Ad-Free")}</span>
+              <span className="hidden sm:flex items-center gap-1.5"><SproutIcon className="text-lg" />{' '}{tr("Be one of our first 100 families")}</span>
             </div>
             <div className="flex items-center gap-4">
               <Link href="/cookies" className="flex items-center gap-1.5 py-2 -my-2 !text-white hover:underline">
-                <FaCookieBite className="text-[10px]" />{' '}{tr("Cookie settings")}
+                <WpCookieBite className="text-[10px]" />{' '}{tr("Cookie settings")}
               </Link>
               <button onClick={setIsHowItWorksOpen} className="flex items-center gap-1.5 py-2 -my-2 hover:underline">
-                <FaQuestionCircle className="text-[10px]" />{' '}{tr("How It Works")}
+                <WpQuestionCircle className="text-[10px]" />{' '}{tr("How It Works")}
               </button>
               <LanguageSwitch onDark className="-my-1" />
             </div>
@@ -201,7 +200,7 @@ export default function Header({
                     aria-expanded={isNotificationDropdownOpen}
                     className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition-all relative"
                   >
-                    <FaBell className="text-lg" />
+                    <WpBell className="text-lg" />
                     {notificationCount > 0 && (
                       <span className="absolute top-1.5 right-1.5 bg-rose-500 text-white text-[8px] font-bold rounded-full h-3.5 w-3.5 flex items-center justify-center">
                         {notificationCount}
@@ -240,13 +239,13 @@ export default function Header({
                     <div className="w-9 h-9 rounded-xl overflow-hidden border-2 border-sky-100">
                       {user.photoURL
                         ? <Image src={user.photoURL} alt={tr("Avatar")} width={36} height={36} className="w-full h-full object-cover" />
-                        : <div className="w-full h-full bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white"><FaUserCircle className="text-xl" /></div>
+                        : <div className="w-full h-full bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white"><WpUserCircle className="text-xl" /></div>
                       }
                     </div>
                     <span className="hidden lg:block text-xs font-bold text-slate-700 max-w-[80px] truncate">
                       {user.displayName || tr("Parent")}
                     </span>
-                    <FaCaretDown className={`text-slate-400 text-[10px] transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
+                    <WpCaretDown className={`text-slate-400 text-[10px] transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   {isDropdownOpen && (
@@ -260,13 +259,13 @@ export default function Header({
                         <p className="text-xs font-bold text-slate-800 truncate">{user.email}</p>
                       </div>
                       <Link href="/dashboard" onClick={toggleDropdown} className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all">
-                        <FontAwesomeIcon icon={faChartBar} className="w-4" />{' '}{tr("Dashboard")}
+                        <WpChartBar className="w-4" />{' '}{tr("Dashboard")}
                       </Link>
                       <Link href="/profile" onClick={toggleDropdown} className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-                        <FontAwesomeIcon icon={faUser} className="w-4" />{' '}{tr("My Profile")}
+                        <WpUserAlt className="w-4" />{' '}{tr("My Profile")}
                       </Link>
                       <button onClick={handleLogout} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-all border-t border-slate-50 mt-1">
-                        <FontAwesomeIcon icon={faSignOutAlt} className="w-4" />{' '}{tr("Sign Out")}
+                        <WpSignOutAlt className="w-4" />{' '}{tr("Sign Out")}
                       </button>
                     </motion.div>
                   )}
@@ -275,7 +274,7 @@ export default function Header({
             ) : (
               <div className="flex items-center gap-2">
                 <Link href="/child-login" className="hidden sm:flex items-center gap-1.5 whitespace-nowrap text-teal-600 font-bold text-xs px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-100 transition-all">
-                  <FaGraduationCap />{' '}{tr("Student Login")}
+                  <WpGraduationCap />{' '}{tr("Student Login")}
                 </Link>
                 <Link href="/login" className="hidden sm:block whitespace-nowrap text-slate-600 font-bold text-sm px-3 xl:px-4 py-2.5 rounded-xl hover:bg-slate-100 transition-all">
                   {tr("Parent Log In")}
@@ -333,14 +332,14 @@ export default function Header({
               {/* Nav items */}
               <nav className="flex flex-col p-3 gap-1 flex-grow">
                 {[
-                  { href: "/", label: msg("Home"), icon: <FaHome /> },
-                  { href: "/about", label: msg("About Us"), icon: <FaInfoCircle /> },
-                  ...(!user ? [{ href: "/learning", label: msg("Curriculum"), icon: <FaGraduationCap /> }] : []),
-                  { href: "/maths-practice", label: msg("Free Maths"), icon: <FaCalculator /> },
-                  { href: "/pricing", label: msg("Pricing"), icon: <FaStar /> },
-                  { href: "/help", label: msg("Help"), icon: <FaQuestionCircle /> },
-                  { href: "/contact", label: msg("Contact"), icon: <FaEnvelope /> },
-                  { href: "/cookies", label: msg("Cookie settings"), icon: <FaCookieBite /> },
+                  { href: "/", label: msg("Home"), icon: <WpHome /> },
+                  { href: "/about", label: msg("About Us"), icon: <WpInfoCircle /> },
+                  ...(!user ? [{ href: "/learning", label: msg("Curriculum"), icon: <WpGraduationCap /> }] : []),
+                  { href: "/maths-practice", label: msg("Free Maths"), icon: <WpCalculator /> },
+                  { href: "/pricing", label: msg("Pricing"), icon: <WpStar /> },
+                  { href: "/help", label: msg("Help"), icon: <WpQuestionCircle /> },
+                  { href: "/contact", label: msg("Contact"), icon: <WpEnvelope /> },
+                  { href: "/cookies", label: msg("Cookie settings"), icon: <WpCookieBite /> },
                 ].map(({ href, label, icon }) => (
                   <Link
                     key={href}
@@ -365,13 +364,13 @@ export default function Header({
                       <p className="text-xs font-bold text-slate-700 truncate">{user.displayName || user.email}</p>
                     </div>
                     <Link href="/dashboard" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-sky-50 hover:text-sky-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-sky-100 text-sky-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faChartBar} /></span>{' '}{tr("Dashboard")}
+                      <span className="w-9 h-9 rounded-xl bg-sky-100 text-sky-500 flex items-center justify-center text-sm"><WpChartBar /></span>{' '}{tr("Dashboard")}
                     </Link>
                     <Link href="/profile" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-500 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faUser} /></span>{' '}{tr("My Profile")}
+                      <span className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-500 flex items-center justify-center text-sm"><WpUserAlt /></span>{' '}{tr("My Profile")}
                     </Link>
                     <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="flex items-center gap-3.5 w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-all">
-                      <span className="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-sm"><FontAwesomeIcon icon={faSignOutAlt} /></span>{' '}{tr("Sign Out")}
+                      <span className="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-sm"><WpSignOutAlt /></span>{' '}{tr("Sign Out")}
                     </button>
                   </div>
                 )}
@@ -380,7 +379,7 @@ export default function Header({
                 {!user && (
                   <div className="mt-auto pt-4 border-t border-slate-100 space-y-3 px-2">
                     <Link href="/child-login" onClick={() => setIsMenuOpen(false)} className="w-full py-3.5 bg-teal-50 text-teal-700 border border-teal-200 rounded-xl font-bold text-sm hover:bg-teal-100 transition-all flex items-center justify-center gap-2">
-                      <FaGraduationCap />{' '}{tr("Student Login")}
+                      <WpGraduationCap />{' '}{tr("Student Login")}
                     </Link>
                     <Link href="/login" onClick={() => setIsMenuOpen(false)} className="block w-full py-3.5 text-center bg-white text-slate-700 border border-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 transition-all">
                       {tr("Parent Log In")}

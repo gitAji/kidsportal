@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import Link from "next/link";
-import { FaArrowLeft, FaPrint } from "react-icons/fa";
+import { WpArrowLeft, WpPrint } from '@/app/components/ui/glyphs';
 import CustomAvatar from "@/app/components/ui/CustomAvatar";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import LearnerReport from "@/app/components/reports/LearnerReport";
@@ -61,13 +61,13 @@ export default function ChildReportPage() {
               onClick={() => window.print()}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:border-blue-400 hover:text-blue-600 transition-all bg-white"
             >
-              <FaPrint className="text-xs" />{' '}{tr("Print")}
+              <WpPrint className="text-xs" />{' '}{tr("Print")}
             </button>
             <Link
               href="/dashboard"
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:border-blue-400 hover:text-blue-600 transition-all bg-white"
             >
-              <FaArrowLeft className="text-xs" />{' '}{tr("Dashboard")}
+              <WpArrowLeft className="text-xs" />{' '}{tr("Dashboard")}
             </Link>
           </div>
         </div>

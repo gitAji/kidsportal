@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaLock, FaPlay, FaStar, FaGamepad, FaDice, FaPuzzlePiece } from 'react-icons/fa';
+import { WpLock, WpPlay, WpStar, WpGamepad, WpDice, WpPuzzlePiece } from '@/app/components/ui/glyphs';
 import { useChild } from '../../providers/ChildProvider';
 import { useGrade } from '../../utils/useGrade';
 import LoadFailed from '../../components/child/LoadFailed';
@@ -37,9 +37,9 @@ export default function GamesHubPage() {
       {/* "Arcade" background motif — distinguishes Games from Home's sky and
           Subjects' map, with a playful scatter of dice and puzzle pieces */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-14 left-[7%] text-violet-200 opacity-50 text-7xl rotate-[-10deg]"><FaDice /></div>
-        <div className="absolute top-28 right-[9%] text-pink-200 opacity-40 text-8xl rotate-12"><FaPuzzlePiece /></div>
-        <div className="absolute bottom-16 left-[12%] text-fuchsia-200 opacity-40 text-6xl rotate-6"><FaPuzzlePiece /></div>
+        <div className="absolute top-14 left-[7%] text-violet-200 opacity-50 text-7xl rotate-[-10deg]"><WpDice /></div>
+        <div className="absolute top-28 right-[9%] text-pink-200 opacity-40 text-8xl rotate-12"><WpPuzzlePiece /></div>
+        <div className="absolute bottom-16 left-[12%] text-fuchsia-200 opacity-40 text-6xl rotate-6"><WpPuzzlePiece /></div>
       </div>
 
       <MinimalBackButton />
@@ -49,7 +49,7 @@ export default function GamesHubPage() {
         className="text-center mb-10 relative z-10"
       >
         <div className="inline-flex items-center gap-2 bg-white px-6 py-1.5 rounded-full text-sm font-bold text-violet-600 mb-4 shadow-sm uppercase tracking-wider">
-          <FaGamepad /> {childUser.grade} Games
+          <WpGamepad /> {childUser.grade} Games
         </div>
         <h1 className="text-4xl md:text-6xl font-black text-slate-800 drop-shadow-sm tracking-tight">
           Learn by Playing!
@@ -80,7 +80,7 @@ export default function GamesHubPage() {
               <p className="text-white/90 text-sm font-medium mt-2">{CODING_GAME_LINK.description}</p>
             </div>
             <div className="relative z-10 flex items-center gap-2 text-white font-bold bg-black/20 w-fit px-4 py-2 rounded-full backdrop-blur-md text-sm">
-              <FaPlay className="text-xs" /> Play
+              <WpPlay className="text-xs" /> Play
             </div>
           </motion.div>
         </Link>
@@ -104,17 +104,17 @@ export default function GamesHubPage() {
               <div className="relative z-10 flex items-center justify-between">
                 {unlocked ? (
                   <div className="flex items-center gap-2 text-white font-bold bg-black/20 w-fit px-4 py-2 rounded-full backdrop-blur-md text-sm">
-                    <FaPlay className="text-xs" /> Play
+                    <WpPlay className="text-xs" /> Play
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 text-white font-bold bg-black/30 w-fit px-4 py-2 rounded-full backdrop-blur-md text-sm">
-                    <FaLock className="text-xs" /> Finish a lesson first
+                    <WpLock className="text-xs" /> Finish a lesson first
                   </div>
                 )}
                 {bestStars > 0 && (
                   <div className="flex items-center gap-0.5">
                     {[0, 1, 2, 3, 4].map(i => (
-                      <FaStar key={i} className={i < bestStars ? 'text-yellow-300' : 'text-white/30'} size={12} />
+                      <WpStar key={i} className={i < bestStars ? 'text-yellow-300' : 'text-white/30'} size={12} />
                     ))}
                   </div>
                 )}
