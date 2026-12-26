@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { BUTTONS } from "../pages/PageKit";
-import { GIFT_OPTIONS } from "@/lib/giftCards";
+import { GIFT_OPTIONS, giftPerk } from "@/lib/giftCards";
+import { giftSettingsForPage } from "@/lib/giftSettings";
 import { GiftIcon } from '@/app/components/ui/Drawings';
 
-export default function GiftCardCta() {
+export default async function GiftCardCta() {
+  const settings = await giftSettingsForPage();
   return (
     <section aria-labelledby="gift-cta" className="bg-white px-4 py-16 sm:py-20">
       <div className="container mx-auto flex max-w-6xl flex-col gap-10 rounded-[36px] bg-wp-ink px-6 py-10 text-white sm:px-12 sm:py-14 lg:flex-row lg:items-center">
@@ -23,14 +25,20 @@ export default function GiftCardCta() {
           </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-3 lg:w-64 lg:shrink-0 lg:grid-cols-1">
-          {GIFT_OPTIONS.map((option) => (
+          {GIFT_OPTIONS.map((option) => {
+            // The home page shows no prices, so the line must hold in US dollars and kroner alike.
+            const perks = [giftPerk(option.months, "USD", settings), giftPerk(option.months, "NOK", settings)];
+            const custom = Object.keys(settings.options[option.months].prices).length > 0;
+            const free = option.months - option.paidMonths;
+            const line = custom ? (perks.every(Boolean) ? "Save on monthly" : `Up to ${settings.options[option.months].maxChildren} ${settings.options[option.months].maxChildren === 1 ? "child" : "children"}`)
+              : option.yearly ? "Yearly plan price" : free > 0 ? `${free} month free` : "A great first try";
+            return (
             <li key={option.months} className="rounded-3xl bg-white px-5 py-4 text-wp-ink">
               <p className="font-learn text-2xl font-extrabold">{option.label}</p>
-              <p className={`text-sm font-extrabold ${option.months > 1 ? "text-wp-green" : "text-slate-500"}`}>
-                {option.yearly ? "Yearly plan price" : option.months > option.paidMonths ? `${option.months - option.paidMonths} month free` : "A great first try"}
-              </p>
+              <p className={`text-sm font-extrabold ${option.months > 1 ? "text-wp-green" : "text-slate-500"}`}>{line}</p>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

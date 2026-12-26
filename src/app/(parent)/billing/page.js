@@ -151,6 +151,8 @@ export default function BillingPage() {
     if (loading) return <DashboardSkeleton />;
 
     const planInfo = getPlanInfo(sub?.plan);
+    // A gift card carries its own child limit.
+    if (sub?.plan === "premium_gift" && sub.maxChildren) planInfo.children = sub.maxChildren;
     const palette = PALETTE[planInfo.color];
     const isPaid = ["premium_monthly", "premium_yearly"].includes(sub?.plan);
     const isTrial = sub?.plan === "trial";

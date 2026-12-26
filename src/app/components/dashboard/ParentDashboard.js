@@ -78,7 +78,7 @@ const ParentDashboard = () => {
   // Never the front half of an email address: with no name saved, greet without one.
   const name = auth.currentUser?.displayName?.trim() || parentData?.firstName?.trim();
   const subscription = resolveSubscription(parentData);
-  const childLimit = childLimitForPlan(subscription?.plan);
+  const childLimit = subscription?.maxChildren ?? childLimitForPlan(subscription?.plan);
   const paidUp = ['premium_monthly', 'premium_yearly'].includes(subscription?.plan) && subscription?.status === 'active';
   const atChildLimit = childCount >= childLimit;
 
