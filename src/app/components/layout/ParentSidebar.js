@@ -4,21 +4,7 @@ import Image from "next/image";
 
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-    FaHome,
-    FaBookOpen,
-    FaUserCog,
-    FaCreditCard,
-    FaSignOutAlt,
-    FaChevronLeft,
-    FaChevronRight,
-    FaChessPawn,
-    FaExternalLinkAlt,
-    FaChalkboardTeacher,
-    FaTicketAlt,
-    FaBars,
-    FaTimes
-} from "react-icons/fa";
+import { WpHome, WpBookOpen, WpUserCog, WpCreditCard, WpSignOutAlt, WpChevronLeft, WpChevronRight, WpChessPawn, WpExternalLinkAlt, WpChalkboardTeacher, WpTicketAlt, WpBars, WpTimes } from '@/app/components/ui/glyphs';
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
@@ -28,10 +14,10 @@ import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
 import Logo from "@/app/components/ui/Logo";
 
 const menuItems = [
-    { name: msg("Dashboard"), icon: <FaHome />, path: "/dashboard" },
-    { name: msg("Billing"), icon: <FaCreditCard />, path: "/billing" },
-    { name: msg("Support"), icon: <FaTicketAlt />, path: "/support" },
-    { name: msg("Settings"), icon: <FaUserCog />, path: "/profile" },
+    { name: msg("Dashboard"), icon: <WpHome />, path: "/dashboard" },
+    { name: msg("Billing"), icon: <WpCreditCard />, path: "/billing" },
+    { name: msg("Support"), icon: <WpTicketAlt />, path: "/support" },
+    { name: msg("Settings"), icon: <WpUserCog />, path: "/profile" },
 ];
 
 export default function ParentSidebar() {
@@ -135,7 +121,7 @@ export default function ParentSidebar() {
             <div className="p-3 md:p-4 border-t border-slate-50 mt-auto space-y-1">
                 <Link href="/" className="w-full flex items-center gap-3 md:gap-4 px-3 md:px-4 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-slate-300 hover:bg-slate-50 hover:text-slate-500 transition-all group">
                     <div className="text-base flex-shrink-0">
-                        <FaExternalLinkAlt />
+                        <WpExternalLinkAlt />
                     </div>
                     {(!isCollapsed || isMobileOpen) && <span className="text-xs font-bold">{tr("Main Site")}</span>}
                 </Link>
@@ -145,7 +131,7 @@ export default function ParentSidebar() {
                     className="w-full flex items-center gap-3 md:gap-4 px-3 md:px-4 py-3 md:py-3.5 rounded-xl md:rounded-2xl text-slate-400 hover:bg-red-50 hover:text-red-500 transition-all group"
                 >
                     <div className="text-lg md:text-xl flex-shrink-0">
-                        <FaSignOutAlt />
+                        <WpSignOutAlt />
                     </div>
                     {(!isCollapsed || isMobileOpen) && <span className="text-sm font-bold">{tr("Sign Out")}</span>}
                 </button>
@@ -161,7 +147,7 @@ export default function ParentSidebar() {
                 className="md:hidden fixed top-4 left-4 z-[60] w-10 h-10 bg-white rounded-xl shadow-lg border border-slate-100 flex items-center justify-center text-slate-500 hover:text-blue-600 transition-colors"
                 aria-label={tr("Open menu")}
             >
-                <FaBars />
+                <WpBars />
             </button>
 
             {/* On phones the sidebar is closed, so the switch also sits at the top. */}
@@ -178,7 +164,7 @@ export default function ParentSidebar() {
                     onClick={() => setIsCollapsed(!isCollapsed)}
                     className="absolute -right-3 top-12 w-6 h-6 bg-white border border-slate-100 rounded-full flex items-center justify-center text-[10px] text-slate-400 hover:text-blue-600 hover:shadow-md transition-all z-10"
                 >
-                    {isCollapsed ? <FaChevronRight /> : <FaChevronLeft />}
+                    {isCollapsed ? <WpChevronRight /> : <WpChevronLeft />}
                 </button>
 
                 {sidebarContent}
@@ -209,7 +195,7 @@ export default function ParentSidebar() {
                                 onClick={() => setIsMobileOpen(false)}
                                 className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 z-10"
                             >
-                                <FaTimes />
+                                <WpTimes />
                             </button>
                             {sidebarContent}
                         </motion.div>

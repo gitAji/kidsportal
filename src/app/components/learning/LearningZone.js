@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { FaLock, FaCheckCircle, FaStar, FaPaintBrush } from "react-icons/fa";
+import { WpLock, WpCheckCircle, WpStar, WpPaintBrush } from '@/app/components/ui/glyphs';
 import { useRouter } from "next/navigation";
 
 const SubjectCard = ({ subject, onLevelClick }) => (
@@ -35,12 +35,12 @@ const LevelCard = ({ level, onClick }) => {
     >
       {level.isLocked && (
         <div className="absolute top-2 right-2 text-xl">
-          <FaLock />
+          <WpLock />
         </div>
       )}
       {isCompleted && (
         <div className="absolute top-2 right-2 text-2xl text-green-300">
-          <FaCheckCircle />
+          <WpCheckCircle />
         </div>
       )}
       <h4 className="text-xl font-bold">{level.levelName}</h4>
@@ -72,13 +72,13 @@ const LearningZone = ({ child, subjects }) => {
             onClick={() => router.push("/sticker-book")}
             className="px-6 py-2 bg-yellow-400 text-white font-bold rounded-full shadow-lg hover:bg-yellow-500 transition-colors duration-300 flex items-center"
           >
-            <FaStar className="mr-2" /> View My Sticker Book
+            <WpStar className="mr-2" /> View My Sticker Book
           </button>
           <button
             onClick={() => router.push("/avatar-customizer")}
             className="px-6 py-2 bg-teal-500 text-white font-bold rounded-full shadow-lg hover:bg-teal-600 transition-colors duration-300 flex items-center"
           >
-            <FaPaintBrush className="mr-2" /> Customize Avatar
+            <WpPaintBrush className="mr-2" /> Customize Avatar
           </button>
         </div>
       </header>

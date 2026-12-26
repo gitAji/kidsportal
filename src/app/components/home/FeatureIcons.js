@@ -100,16 +100,3 @@ export function CurriculumIcon(props) {
     </Drawing>
   );
 }
-
-/** A laughing face with a heart, like the one over the "i" in the logo. */
-export function KidsIcon(props) {
-  return (
-    <Drawing {...props}>
-      <circle cx="29" cy="36" r="23" fill="#FFE4E6" stroke="#E11D48" />
-      <circle cx="29" cy="36" r="17" fill="#FB7185" />
-      <path d="M19.5 34q3.5-5 7 0M31.5 34q3.5-5 7 0" stroke="#fff" />
-      <path d="M21 41q8 9 16 0" stroke="#fff" strokeWidth="3.5" />
-      <path d="M50 27c-13-7-10-18-4-16 2 .5 3.5 2 4 3.5.5-1.5 2-3 4-3.5 6-2 9 9-4 16z" fill="#F43F5E" stroke="#fff" />
-    </Drawing>
-  );
-}

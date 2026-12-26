@@ -5,17 +5,14 @@ import {
 } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaUsersCog, FaSpinner, FaPlus, FaTimes, FaCheck, FaTrash,
-    FaUserShield, FaTicketAlt, FaBookOpen, FaCog, FaArrowLeft
-} from 'react-icons/fa';
+import { WpUsersCog, WpSpinner, WpPlus, WpTimes, WpCheck, WpTrash, WpUserShield, WpTicketAlt, WpBookOpen, WpCog, WpArrowLeft, WpLightbulb } from '@/app/components/ui/glyphs';
 import Link from 'next/link';
 
 const AVAILABLE_ROLES = [
-    { id: "super_admin", label: "Super Admin", icon: <FaUserShield />, color: "violet", desc: "Full platform access" },
-    { id: "ticket_manager", label: "Ticket Manager", icon: <FaTicketAlt />, color: "blue", desc: "View and respond to tickets" },
-    { id: "content_editor", label: "Content Editor", icon: <FaBookOpen />, color: "emerald", desc: "Manage learning content" },
-    { id: "config_manager", label: "Config Manager", icon: <FaCog />, color: "amber", desc: "Manage platform settings" },
+    { id: "super_admin", label: "Super Admin", icon: <WpUserShield />, color: "violet", desc: "Full platform access" },
+    { id: "ticket_manager", label: "Ticket Manager", icon: <WpTicketAlt />, color: "blue", desc: "View and respond to tickets" },
+    { id: "content_editor", label: "Content Editor", icon: <WpBookOpen />, color: "emerald", desc: "Manage learning content" },
+    { id: "config_manager", label: "Config Manager", icon: <WpCog />, color: "amber", desc: "Manage platform settings" },
 ];
 
 export default function TeamPage() {
@@ -111,7 +108,7 @@ export default function TeamPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[60vh]">
-                <FaSpinner className="text-4xl text-blue-500 animate-spin" />
+                <WpSpinner className="text-4xl text-blue-500 animate-spin" />
             </div>
         );
     }
@@ -128,7 +125,7 @@ export default function TeamPage() {
                     onClick={() => setShowAddForm(!showAddForm)}
                     className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-blue-700 transition-all"
                 >
-                    <FaPlus /> Add Team Member
+                    <WpPlus /> Add Team Member
                 </button>
             </div>
 
@@ -144,7 +141,7 @@ export default function TeamPage() {
                                 : "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
                             }`}
                     >
-                        <FaCheck /> {saveMsg}
+                        <WpCheck /> {saveMsg}
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -162,7 +159,7 @@ export default function TeamPage() {
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-black text-adm-strong">Add New Team Member</h3>
                                 <button onClick={() => setShowAddForm(false)} className="text-adm-600 hover:text-adm-400">
-                                    <FaTimes />
+                                    <WpTimes />
                                 </button>
                             </div>
 
@@ -212,7 +209,7 @@ export default function TeamPage() {
                                                     <p className="font-bold text-sm">{role.label}</p>
                                                     <p className="text-[10px] text-adm-500">{role.desc}</p>
                                                 </div>
-                                                {isSelected && <FaCheck className="ml-auto text-xs" />}
+                                                {isSelected && <WpCheck className="ml-auto text-xs" />}
                                             </button>
                                         );
                                     })}
@@ -224,7 +221,7 @@ export default function TeamPage() {
                                 disabled={!newEmail.trim() || newRoles.length === 0 || saving}
                                 className="flex items-center gap-2 px-8 py-3 bg-blue-600 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-blue-700 transition-all disabled:opacity-40"
                             >
-                                {saving ? <FaSpinner className="animate-spin" /> : <FaPlus />}
+                                {saving ? <WpSpinner className="animate-spin" /> : <WpPlus />}
                                 {saving ? "Adding..." : "Add Member"}
                             </button>
                         </div>
@@ -253,7 +250,7 @@ export default function TeamPage() {
 
                 {admins.length === 0 ? (
                     <div className="p-12 text-center">
-                        <FaUsersCog className="text-4xl text-adm-600 mx-auto mb-4" />
+                        <WpUsersCog className="text-4xl text-adm-600 mx-auto mb-4" />
                         <p className="text-adm-600 font-bold text-sm">No admin team members yet</p>
                         <p className="text-adm-600 text-xs mt-1">Add your first team member to delegate admin tasks</p>
                     </div>
@@ -285,7 +282,7 @@ export default function TeamPage() {
                                             onClick={() => removeAdmin(admin.docId)}
                                             className="p-2 text-adm-600 hover:text-rose-400 transition-colors"
                                         >
-                                            <FaTrash className="text-xs" />
+                                            <WpTrash className="text-xs" />
                                         </button>
                                     </div>
                                 </div>
@@ -305,7 +302,7 @@ export default function TeamPage() {
                                             >
                                                 {role.icon}
                                                 <span>{role.label}</span>
-                                                {hasRole && <FaCheck className="text-[10px]" />}
+                                                {hasRole && <WpCheck className="text-[10px]" />}
                                             </button>
                                         );
                                     })}
@@ -318,8 +315,8 @@ export default function TeamPage() {
 
             {/* Info */}
             <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 flex-shrink-0 mt-0.5">
-                    💡
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-xl text-amber-500 flex-shrink-0 mt-0.5">
+                    <WpLightbulb />
                 </div>
                 <div>
                     <p className="text-sm font-bold text-adm-strong mb-1">How roles work</p>

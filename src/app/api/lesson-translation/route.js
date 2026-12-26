@@ -19,7 +19,7 @@ import { isBonusLevel, isOldSeedLevel } from '@/app/utils/levels';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const MODEL = process.env.LESSON_TRANSLATION_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.LESSON_TRANSLATION_MODEL || 'gemini-3.5-flash-lite';
 const BATCH_CHARS = 6000;
 const BATCH_ITEMS = 60;
 // How often a text the model skipped is asked for again.
@@ -77,9 +77,9 @@ ${JSON.stringify(items)}`;
         const response = await ai.models.generateContent({
             model: MODEL,
             contents: prompt,
+            // No temperature or thinking settings: models differ on which they
+            // accept, and one they refuse fails every translation.
             config: {
-                temperature: 0.2,
-                thinkingConfig: { thinkingBudget: 0 },
                 responseMimeType: 'application/json',
                 responseSchema: {
                     type: Type.ARRAY,

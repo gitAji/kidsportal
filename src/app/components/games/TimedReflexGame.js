@@ -8,6 +8,7 @@ import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
 import ReadAlong from '../ui/ReadAlong';
 import { useAutoRead } from '../../utils/autoRead';
+import { WpClock } from '@/app/components/ui/glyphs';
 
 export default function TimedReflexGame({ game, onFinish, gradeId }) {
   const read = useAutoRead();
@@ -88,7 +89,7 @@ export default function TimedReflexGame({ game, onFinish, gradeId }) {
         <div className="flex items-center justify-between mb-2">
           <p className="text-sm font-black text-slate-400 uppercase">{game.title}</p>
           <div className={`px-4 py-1.5 rounded-full font-black text-sm ${timeLeft <= 10 ? 'bg-red-500 text-white animate-pulse' : 'bg-white text-slate-600 shadow-md'}`}>
-            ⏳ {timeLeft}s
+            <WpClock className="mr-1 inline-block align-[-0.125em]" />{timeLeft}s
           </div>
         </div>
         <div className="flex items-center justify-center gap-2 mb-6">

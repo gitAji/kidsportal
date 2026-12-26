@@ -4,10 +4,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import {
-    FaUsers, FaChild, FaEnvelope, FaCalendarAlt, FaSearch,
-    FaCreditCard, FaCrown, FaUserAlt
-} from 'react-icons/fa';
+import { WpUsers, WpChild, WpEnvelope, WpCalendarAlt, WpSearch, WpCreditCard, WpCrown, WpUserAlt } from '@/app/components/ui/glyphs';
 
 export default function ParentsManagement() {
     const [parents, setParents] = useState([]);
@@ -66,7 +63,7 @@ export default function ParentsManagement() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                        <FaUsers className="text-emerald-500" />
+                        <WpUsers className="text-emerald-500" />
                         Parent Database
                     </h1>
                     <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">Customer lifecycle and subscription management</p>
@@ -75,7 +72,7 @@ export default function ParentsManagement() {
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
+                <WpSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by name, email or family ID..."
@@ -104,7 +101,7 @@ export default function ParentsManagement() {
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-emerald-500 text-base border border-adm-700">
-                                                <FaUserAlt />
+                                                <WpUserAlt />
                                             </div>
                                             <div>
                                                 <p className="text-adm-strong font-black text-sm leading-tight">{parent.displayName || parent.firstName || "Parent"}</p>
@@ -116,7 +113,7 @@ export default function ParentsManagement() {
                                         <div className="flex items-center gap-2">
                                             {parent.subscriptionStatus === 'active' ? (
                                                 <div className="flex items-center gap-2 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 text-purple-400 px-3 py-1 rounded-full text-[9px] font-black uppercase border border-purple-500/30 shadow-lg shadow-purple-900/10">
-                                                    <FaCrown className="text-[10px]" />
+                                                    <WpCrown className="text-[10px]" />
                                                     {parent.planId || 'Premium'}
                                                 </div>
                                             ) : (
@@ -130,7 +127,7 @@ export default function ParentsManagement() {
                                             className="flex items-center gap-2 text-adm-400 hover:text-emerald-400 font-bold text-xs transition-colors w-fit"
                                             title="View this parent's students"
                                         >
-                                            <FaChild className="text-adm-600" />
+                                            <WpChild className="text-adm-600" />
                                             <span className="bg-adm-900 px-2 py-0.5 rounded-md text-adm-300 group-hover:text-emerald-400">{parent.childCount ?? 0}</span>
                                         </Link>
                                     </td>

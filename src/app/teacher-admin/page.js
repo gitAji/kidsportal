@@ -4,7 +4,7 @@ import { mergeLevels } from '@/app/utils/levels';
 import { loadGrade, findSubject } from '../utils/curriculum';
 import { collection, doc, getDocs, query, where, serverTimestamp, collectionGroup } from 'firebase/firestore';
 import { db } from '@/firebase/config';
-import { FaArrowLeft, FaCopy, FaLightbulb, FaPlus, FaSave, FaTimes, FaTrash } from 'react-icons/fa';
+import { WpArrowLeft, WpCopy, WpLightbulb, WpPlus, WpSave, WpTimes, WpTrash, WpThLarge, WpTrophy, WpBookOpen } from '@/app/components/ui/glyphs';
 import InteractiveLesson from '../components/ui/InteractiveLesson';
 import { useTeacher } from '@/context/TeacherContext';
 import { useUnsavedChanges } from '@/context/UnsavedChangesContext';
@@ -13,19 +13,20 @@ import {
     field, labelText, button, plain, primary, danger,
 } from './LessonEditors';
 import { aiHeaders } from '@/app/utils/apiClient';
+import SubjectArt from '@/app/components/ui/SubjectArt';
 
 // ── Static metadata ──────────────────────────────────────────────
 const ALL_GRADES = [{ id: 'grade-0', name: 'Preschool' }, ...Array.from({ length: 10 }, (_, i) => ({ id: `grade-${i + 1}`, name: `Grade ${i + 1}` }))];
 const ALL_SUBJECTS = [
-    { id: 'all', name: 'All Subjects', icon: '🌟', color: 'slate' },
-    { id: 'English', name: 'English', icon: '📝', color: 'blue' },
-    { id: 'Math', name: 'Mathematics', icon: '🔢', color: 'orange' },
-    { id: 'Science', name: 'Science', icon: '🔬', color: 'purple' },
-    { id: 'Tamil', name: 'Tamil', icon: '📚', color: 'emerald' },
-    { id: 'Computer Science', name: 'Computer Science', icon: '💻', color: 'cyan' },
-    { id: 'Coding', name: 'Coding', icon: '⌨️', color: 'violet' },
-    { id: 'Life Skills', name: 'Life Skills', icon: '🤝', color: 'teal' },
-    { id: 'Early Learning', name: 'Early Learning', icon: '🧸', color: 'pink' },
+    { id: 'all', name: 'All Subjects', color: 'slate' },
+    { id: 'English', name: 'English', color: 'blue' },
+    { id: 'Math', name: 'Mathematics', color: 'orange' },
+    { id: 'Science', name: 'Science', color: 'purple' },
+    { id: 'Tamil', name: 'Tamil', color: 'emerald' },
+    { id: 'Computer Science', name: 'Computer Science', color: 'cyan' },
+    { id: 'Coding', name: 'Coding', color: 'violet' },
+    { id: 'Life Skills', name: 'Life Skills', color: 'teal' },
+    { id: 'Early Learning', name: 'Early Learning', color: 'pink' },
 ];
 
 
@@ -471,7 +472,7 @@ function TeacherAdminPageContent() {
                     {isCurriculumAdmin && (
                         <button type="button" className={plain} onClick={() => setShowAllContents(!showAllContents)}>{showAllContents ? 'Show only my classes' : 'Show all classes'}</button>
                     )}
-                    {step > 1 && <button type="button" className={plain} onClick={goBack}><FaArrowLeft /> Back</button>}
+                    {step > 1 && <button type="button" className={plain} onClick={goBack}><WpArrowLeft /> Back</button>}
                 </div>
             </header>
 
@@ -496,7 +497,7 @@ function TeacherAdminPageContent() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             {AVAILABLE_SUBJECTS.map(item => (
                                 <button type="button" key={item.id} onClick={() => setSelectedSubject(item.id)} className={tile}>
-                                    <span className="text-4xl" aria-hidden="true">{item.icon}</span>{item.name}
+                                    {item.id === 'all' ? <WpThLarge className="text-4xl text-wp-blue" /> : <SubjectArt subject={item.id} className="text-4xl text-wp-blue" />}{item.name}
                                 </button>
                             ))}
                         </div>
@@ -575,7 +576,7 @@ function TeacherAdminPageContent() {
                                                         {mine && (
                                                             <div className="flex flex-wrap gap-3 mt-4">
                                                                 {Object.entries(ACTIVITY_TYPES).map(([type, info]) => (
-                                                                    <button type="button" key={type} className={primary} onClick={() => setTasks([...tasks, newActivity(type)])}><FaPlus /> Add a {info.name.toLowerCase()}</button>
+                                                                    <button type="button" key={type} className={primary} onClick={() => setTasks([...tasks, newActivity(type)])}><WpPlus /> Add a {info.name.toLowerCase()}</button>
                                                                 ))}
                                                             </div>
                                                         )}
@@ -626,8 +627,8 @@ function TeacherAdminPageContent() {
                                                     {mine && (
                                                         <div className="flex flex-wrap gap-3 border-t-2 border-slate-100 pt-4">
                                                             <MoveButtons index={index} count={levels.length} onMove={dir => moveLevel(index, dir)} />
-                                                            <button type="button" className={plain} onClick={() => copyLevel(level, index)}><FaCopy /> Copy lesson</button>
-                                                            <button type="button" className={danger} onClick={() => removeLevel(index)}><FaTrash /> Delete lesson</button>
+                                                            <button type="button" className={plain} onClick={() => copyLevel(level, index)}><WpCopy /> Copy lesson</button>
+                                                            <button type="button" className={danger} onClick={() => removeLevel(index)}><WpTrash /> Delete lesson</button>
                                                         </div>
                                                     )}
                                                 </div>
@@ -640,11 +641,11 @@ function TeacherAdminPageContent() {
 
                         {canEdit && (
                             <div className="space-y-4">
-                                <button type="button" className={`${primary} w-full text-lg`} onClick={addLevel}><FaPlus /> Add a new lesson</button>
+                                <button type="button" className={`${primary} w-full text-lg`} onClick={addLevel}><WpPlus /> Add a new lesson</button>
                                 <div className="flex flex-wrap gap-3">
-                                    <button type="button" className={plain} onClick={addFinalExam}>🏆 Add a final test</button>
-                                    <button type="button" className={plain} onClick={seedFromLocal}>📚 Use ready-made lessons</button>
-                                    <button type="button" className={plain} onClick={toggleIdeas} aria-expanded={showIdeas}><FaLightbulb /> {showIdeas ? 'Hide ideas' : 'Give me ideas'}</button>
+                                    <button type="button" className={plain} onClick={addFinalExam}><WpTrophy className="mr-2 inline-block align-[-0.125em]" />Add a final test</button>
+                                    <button type="button" className={plain} onClick={seedFromLocal}><WpBookOpen className="mr-2 inline-block align-[-0.125em]" />Use ready-made lessons</button>
+                                    <button type="button" className={plain} onClick={toggleIdeas} aria-expanded={showIdeas}><WpLightbulb /> {showIdeas ? 'Hide ideas' : 'Give me ideas'}</button>
                                 </div>
                                 {showIdeas && (
                                     <ul className="space-y-3">
@@ -656,7 +657,7 @@ function TeacherAdminPageContent() {
                                                     <p className="text-lg font-black text-slate-900">{idea.levelName}</p>
                                                     <p className="text-base text-slate-600">{idea.description}</p>
                                                 </div>
-                                                <button type="button" className={plain} onClick={() => addIdea(idea)}><FaPlus /> Use this</button>
+                                                <button type="button" className={plain} onClick={() => addIdea(idea)}><WpPlus /> Use this</button>
                                             </li>
                                         ))}
                                     </ul>
@@ -673,7 +674,7 @@ function TeacherAdminPageContent() {
                         <p role="status" className={`mr-auto text-lg font-bold ${saveStatus === 'error' ? 'text-rose-700' : saveStatus === 'success' ? 'text-emerald-700' : 'text-amber-700'}`}>
                             {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'success' ? '✓ Saved' : saveStatus === 'error' ? 'Could not save. Check your internet and try again.' : 'You have changes that are not saved.'}
                         </p>
-                        <button type="button" onClick={saveAll} disabled={saveStatus === 'saving' || (!isDirty && saveStatus !== 'error')} className={`${button} bg-emerald-700 text-white text-xl px-8`}><FaSave /> Save my changes</button>
+                        <button type="button" onClick={saveAll} disabled={saveStatus === 'saving' || (!isDirty && saveStatus !== 'error')} className={`${button} bg-emerald-700 text-white text-xl px-8`}><WpSave /> Save my changes</button>
                     </div>
                 </div>
             )}
@@ -683,7 +684,7 @@ function TeacherAdminPageContent() {
                     <div className="bg-white w-full max-w-5xl h-[92vh] rounded-3xl overflow-hidden flex flex-col">
                         <div className="flex items-center justify-between gap-3 border-b-2 border-slate-200 p-3">
                             <p className="text-lg font-bold text-slate-800">This is what children see.</p>
-                            <button type="button" onClick={() => setPreviewTask(null)} className={primary}><FaTimes /> Close</button>
+                            <button type="button" onClick={() => setPreviewTask(null)} className={primary}><WpTimes /> Close</button>
                         </div>
                         <div className="flex-1 overflow-y-auto">
                             <InteractiveLesson taskData={previewTask} onComplete={() => setPreviewTask(null)} />

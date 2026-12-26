@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { FaEraser, FaPaintBrush, FaUndo } from 'react-icons/fa';
+import { WpEraser, WpPaintBrush, WpUndo } from '@/app/components/ui/glyphs';
 import { scoreTraceMatch } from '@/app/utils/traceMatch';
 
 // Two stacked canvases: a static template layer (the dashed guide letter,
@@ -214,7 +214,7 @@ export default function DrawingCanvas({
             className={`p-2.5 rounded-xl transition-all ${color === '#FFFFFF' ? 'bg-amber-100 text-amber-600 shadow-sm' : 'bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-slate-600'}`}
             title="Eraser"
           >
-            <FaEraser size={20} />
+            <WpEraser size={20} />
           </button>
         </div>
 
@@ -237,7 +237,7 @@ export default function DrawingCanvas({
             onClick={clearCanvas}
             className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-200 transition-all active:scale-95 border-b-4 border-slate-300"
           >
-            <FaUndo /> <span className="hidden sm:inline">Start Over</span>
+            <WpUndo /> <span className="hidden sm:inline">Start Over</span>
           </button>
 
           {onFinish && (

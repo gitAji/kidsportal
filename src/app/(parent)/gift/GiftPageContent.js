@@ -2,14 +2,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaCheck, FaSpinner } from "react-icons/fa";
+import { WpCheck, WpSpinner } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { BUTTONS, CARD, ClosingPanel, Highlight, PageShell, Path, Section } from "@/app/components/pages/PageKit";
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
 import { OFFER, withOffer } from "@/lib/offer";
 import { useRegion } from "@/app/utils/region";
 import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
-import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, GIFT_VALID_YEARS, giftAmount, giftExpiry, giftOption, giftSaving, monthlyMinor } from "@/lib/giftCards";
+import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, giftAmount, giftExpiry, giftOption, giftPerk, monthlyMinor } from "@/lib/giftCards";
 import GoldGiftCard from "@/app/components/gift/GoldGiftCard";
 import { FamilyIcon, GiftIcon } from '@/app/components/ui/Drawings';
 
@@ -21,20 +21,21 @@ const STEPS = [
   { title: "A parent claims it", text: "They enter the code in their free parent account, and Premium starts." },
 ];
 
-export default function GiftPageContent() {
+export default function GiftPageContent({ settings }) {
   const [months, setMonths] = useState(12);
   const region = useRegion();
   const offer = useOfferClaimed();
   // Currencies Stripe can't charge in are billed in US dollars.
   const currency = NATIVE_CURRENCIES.has(region.currency) ? region.currency : "USD";
-  const price = (length) => offer ? withOffer(giftAmount(length, currency)) : giftAmount(length, currency);
+  const price = (length) => offer ? withOffer(giftAmount(length, currency, settings)) : giftAmount(length, currency, settings);
+  const chosen = settings.options[months];
   const [form, setForm] = useState({ recipientName: "", buyerName: "", message: "" });
   const [signedIn, setSignedIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // Worked out in the browser: a page built weeks ago would show an old date.
   const [expiresAt, setExpiresAt] = useState();
-  useEffect(() => setExpiresAt(giftExpiry()), []);
+  useEffect(() => setExpiresAt(giftExpiry(new Date(), settings.validYears)), [settings.validYears]);
 
   useEffect(() => onAuthStateChanged(auth, (user) => setSignedIn(!!user)), []);
 
@@ -98,15 +99,14 @@ export default function GiftPageContent() {
           <fieldset className="mt-5 grid gap-4 sm:grid-cols-3">
             <legend className="sr-only">How long</legend>
             {GIFT_OPTIONS.map((option) => {
-              const saving = option.yearly ? `Save ${giftSaving(option.months, currency)}%`
-                : option.months > option.paidMonths ? `${option.months - option.paidMonths} month free` : null;
+              const saving = giftPerk(option.months, currency, settings);
               return (
                 <label key={option.months} className={`relative flex cursor-pointer flex-col rounded-3xl border-2 p-5 transition focus-within:outline focus-within:outline-4 focus-within:outline-wp-sun ${months === option.months ? "border-wp-blue bg-wp-blue/5" : "border-wp-ink/10 hover:border-wp-blue/50"}`}>
                   <input type="radio" name="months" className="sr-only" checked={months === option.months} onChange={() => setMonths(option.months)} />
                   <span className="flex items-center justify-between font-extrabold text-wp-ink">
                     {option.label}
                     <span aria-hidden="true" className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${months === option.months ? "bg-wp-blue text-white" : "border-2 border-wp-ink/20"}`}>
-                      {months === option.months && <FaCheck />}
+                      {months === option.months && <WpCheck />}
                     </span>
                   </span>
                   <span className="mt-2 font-learn text-4xl font-extrabold text-wp-ink">{formatMoney(price(option.months), currency)}</span>
@@ -124,8 +124,19 @@ export default function GiftPageContent() {
             })}
           </fieldset>
 
+          <div className="mt-6 rounded-3xl border-2 border-wp-ink/10 p-5" aria-live="polite">
+            <h3 className="font-extrabold text-wp-ink">Included in {giftOption(months).label}</h3>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {[`Up to ${chosen.maxChildren} ${chosen.maxChildren === 1 ? "child" : "children"}`, ...chosen.features].map((feature, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm font-bold text-slate-700">
+                  <WpCheck aria-hidden="true" className="mt-1 shrink-0 text-wp-green" /> {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="mt-8 rounded-3xl bg-[#fdf8e8] px-4 py-6 sm:px-8" role="group" aria-label="Your gift card">
-            <GoldGiftCard label={giftOption(months).label} expiresAt={expiresAt} recipientName={form.recipientName} buyerName={form.buyerName} />
+            <GoldGiftCard label={giftOption(months).label} expiresAt={expiresAt} recipientName={form.recipientName} buyerName={form.buyerName} validYears={settings.validYears} />
             <p className="mt-4 text-center text-sm font-semibold text-slate-600">Your card looks like this. The code appears when you have paid.</p>
           </div>
 
@@ -145,11 +156,11 @@ export default function GiftPageContent() {
           </div>
 
           <button type="submit" disabled={busy} className={`${BUTTONS.primary} mt-7 w-full disabled:cursor-wait disabled:opacity-70`}>
-            {busy ? <><FaSpinner className="animate-spin" /> Opening secure checkout...</> : <>Buy {giftOption(months).label} gift card · {formatMoney(price(months), currency)}</>}
+            {busy ? <><WpSpinner className="animate-spin" /> Opening secure checkout...</> : <>Buy {giftOption(months).label} gift card · {formatMoney(price(months), currency)}</>}
           </button>
           {error && <p role="alert" className="mt-3 text-center text-sm font-bold text-wp-red">{error}</p>}
           <p className="mt-4 text-center text-sm font-semibold text-slate-500">
-            Premium covers every grade and subject for up to 4 children. The AI Tutor Pack is not included. A code works once and is valid for {GIFT_VALID_YEARS} years.
+            The AI Tutor Pack is not included. A code works once and is valid for {settings.validYears} {settings.validYears === 1 ? "year" : "years"}.
           </p>
         </form>
       </Section>

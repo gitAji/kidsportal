@@ -1,6 +1,6 @@
 "use client";
 import { useState } from 'react';
-import { FaArrowDown, FaArrowUp, FaCopy, FaEye, FaPen, FaPlus, FaTrash } from 'react-icons/fa';
+import { WpArrowDown, WpArrowUp, WpCopy, WpEye, WpPen, WpPlus, WpTrash, WpBookOpen, WpPencilAlt, WpGraduationCap } from '@/app/components/ui/glyphs';
 
 export const field = 'mt-1 w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-lg font-normal text-slate-900 focus:border-blue-600 outline-none disabled:bg-slate-100 disabled:text-slate-500';
 export const labelText = 'block text-base font-bold text-slate-700';
@@ -12,9 +12,9 @@ export const danger = `${button} border-2 border-rose-200 bg-white text-rose-700
 export const newId = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
 
 export const ACTIVITY_TYPES = {
-    lesson: { name: 'Reading', emoji: '📖' },
-    quiz: { name: 'Quiz', emoji: '✏️' },
-    exam: { name: 'Test', emoji: '🎓' },
+    lesson: { name: 'Reading', icon: WpBookOpen },
+    quiz: { name: 'Quiz', icon: WpPencilAlt },
+    exam: { name: 'Test', icon: WpGraduationCap },
 };
 
 export const EMPTY_QUESTION = { questionId: '', questionText: '', type: 'multiple-choice', options: ['', '', '', ''], correctAnswer: '', imageUrl: '', points: 10 };
@@ -51,8 +51,8 @@ export function questionProblem(q) {
 function MoveButtons({ index, count, onMove }) {
     return (
         <>
-            <button type="button" className={plain} disabled={index === 0} onClick={() => onMove(-1)}><FaArrowUp /> Move up</button>
-            <button type="button" className={plain} disabled={index === count - 1} onClick={() => onMove(1)}><FaArrowDown /> Move down</button>
+            <button type="button" className={plain} disabled={index === 0} onClick={() => onMove(-1)}><WpArrowUp /> Move up</button>
+            <button type="button" className={plain} disabled={index === count - 1} onClick={() => onMove(1)}><WpArrowDown /> Move down</button>
         </>
     );
 }
@@ -80,7 +80,7 @@ function QuestionEditor({ question, onChange, onRemove, index, canEdit }) {
         <fieldset disabled={!canEdit} className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-lg font-black text-slate-800">Question {index + 1}</span>
-                {canEdit && <button type="button" className={danger} onClick={onRemove}><FaTrash /> Remove question</button>}
+                {canEdit && <button type="button" className={danger} onClick={onRemove}><WpTrash /> Remove question</button>}
             </div>
             <label className={labelText}>Question
                 <textarea rows={2} value={question.questionText || ''} onChange={(e) => set({ questionText: e.target.value })} className={field} />
@@ -105,10 +105,10 @@ function QuestionEditor({ question, onChange, onRemove, index, canEdit }) {
                                 <input key={side} value={pair[side]} aria-label={`Pair ${i + 1}, ${side}`} placeholder={side === 'left' ? 'Left' : 'Its partner'}
                                     onChange={(e) => setPairs(pairs.map((p, n) => (n === i ? { ...p, [side]: e.target.value } : p)))} className={field} />
                             ))}
-                            {canEdit && pairs.length > 2 && <button type="button" className={danger} aria-label={`Remove pair ${i + 1}`} onClick={() => setPairs(pairs.filter((_, n) => n !== i))}><FaTrash /></button>}
+                            {canEdit && pairs.length > 2 && <button type="button" className={danger} aria-label={`Remove pair ${i + 1}`} onClick={() => setPairs(pairs.filter((_, n) => n !== i))}><WpTrash /></button>}
                         </div>
                     ))}
-                    {canEdit && <button type="button" className={plain} onClick={() => setPairs([...pairs, { left: '', right: '' }])}><FaPlus /> Another pair</button>}
+                    {canEdit && <button type="button" className={plain} onClick={() => setPairs([...pairs, { left: '', right: '' }])}><WpPlus /> Another pair</button>}
                 </div>
             ) : question.type === 'order' ? (
                 <label className={labelText}>The sentence. Children see its words mixed up.
@@ -127,7 +127,7 @@ function QuestionEditor({ question, onChange, onRemove, index, canEdit }) {
                     ))}
                     {canEdit && (
                         <div className="flex flex-wrap gap-3 mt-3">
-                            <button type="button" className={plain} onClick={() => set({ options: [...options, ''] })}><FaPlus /> Another answer</button>
+                            <button type="button" className={plain} onClick={() => set({ options: [...options, ''] })}><WpPlus /> Another answer</button>
                             <button type="button" className={plain} onClick={() => set({ options: ['True', 'False'], correctAnswer: '' })}>Use True / False</button>
                         </div>
                     )}
@@ -163,7 +163,7 @@ export function ActivityEditor({ task, index, count, canEdit, completionCount, o
     return (
         <li className="rounded-2xl border-2 border-slate-200 bg-white p-4">
             <div className="flex flex-wrap items-center gap-3">
-                <span className="text-3xl" aria-hidden="true">{type.emoji}</span>
+                <type.icon className="shrink-0 text-3xl text-wp-blue" />
                 <div className="mr-auto min-w-0">
                     <p className="text-lg font-black text-slate-900 break-words">{index + 1}. {task.taskName || 'No name yet'}</p>
                     <p className="text-base text-slate-500">
@@ -172,8 +172,8 @@ export function ActivityEditor({ task, index, count, canEdit, completionCount, o
                         {completionCount > 0 && ` · finished ${completionCount} time${completionCount === 1 ? '' : 's'}`}
                     </p>
                 </div>
-                <button type="button" className={primary} aria-expanded={open} onClick={() => setOpen(!open)}><FaPen /> {open ? 'Done' : canEdit ? 'Edit' : 'Look inside'}</button>
-                <button type="button" className={plain} onClick={onPreview}><FaEye /> Try it</button>
+                <button type="button" className={primary} aria-expanded={open} onClick={() => setOpen(!open)}><WpPen /> {open ? 'Done' : canEdit ? 'Edit' : 'Look inside'}</button>
+                <button type="button" className={plain} onClick={onPreview}><WpEye /> Try it</button>
             </div>
 
             {open && (
@@ -193,7 +193,7 @@ export function ActivityEditor({ task, index, count, canEdit, completionCount, o
                                     onChange={(next) => setQuestions(questions.map((old, n) => (n === i ? next : old)))}
                                     onRemove={() => window.confirm(`Remove question ${i + 1}?`) && setQuestions(questions.filter((_, n) => n !== i))} />
                             ))}
-                            {canEdit && <button type="button" className={primary} onClick={() => setQuestions([...questions, { ...EMPTY_QUESTION, questionId: newId('q') }])}><FaPlus /> Add a question</button>}
+                            {canEdit && <button type="button" className={primary} onClick={() => setQuestions([...questions, { ...EMPTY_QUESTION, questionId: newId('q') }])}><WpPlus /> Add a question</button>}
                         </div>
                     )}
 
@@ -226,8 +226,8 @@ export function ActivityEditor({ task, index, count, canEdit, completionCount, o
                     {canEdit && (
                         <div className="flex flex-wrap gap-3 border-t-2 border-slate-100 pt-4">
                             <MoveButtons index={index} count={count} onMove={onMove} />
-                            <button type="button" className={plain} onClick={onCopy}><FaCopy /> Make a copy</button>
-                            <button type="button" className={danger} onClick={onRemove}><FaTrash /> Delete</button>
+                            <button type="button" className={plain} onClick={onCopy}><WpCopy /> Make a copy</button>
+                            <button type="button" className={danger} onClick={onRemove}><WpTrash /> Delete</button>
                         </div>
                     )}
                 </div>

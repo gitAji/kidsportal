@@ -2,10 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { postJson } from '../../utils/apiClient';
 import Link from 'next/link';
-import {
-    FaCreditCard, FaFilter, FaDownload,
-    FaCheckCircle, FaExclamationCircle
-} from 'react-icons/fa';
+import { WpCreditCard, WpFilter, WpDownload, WpCheckCircle, WpExclamationCircle } from '@/app/components/ui/glyphs';
 
 export default function SubscriptionsManagement() {
     const [subscriptions, setSubscriptions] = useState([]);
@@ -37,14 +34,14 @@ export default function SubscriptionsManagement() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                        <FaCreditCard className="text-purple-500" />
+                        <WpCreditCard className="text-purple-500" />
                         Billing & Revenue
                     </h1>
                     <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">Monitor subscription cycles and platform earnings</p>
                 </div>
                 <div className="flex gap-4">
                     <Link href="/super-admin/payments" className="flex items-center gap-3 bg-adm-800 hover:bg-adm-700 text-adm-strong px-6 py-4 rounded-2xl font-bold text-sm border border-adm-700 transition-all">
-                        <FaDownload /> Payment report & invoices
+                        <WpDownload /> Payment report & invoices
                     </Link>
                 </div>
             </div>
@@ -78,7 +75,7 @@ export default function SubscriptionsManagement() {
                     <div className="flex flex-wrap gap-4">
                         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or promo code" aria-label="Search families" className="bg-adm-900 border border-adm-800 text-adm-strong text-sm px-4 py-3 rounded-xl outline-none focus:border-purple-500" />
                         <div className="relative">
-                            <FaFilter className="absolute left-4 top-1/2 -translate-y-1/2 text-adm-600" />
+                            <WpFilter className="absolute left-4 top-1/2 -translate-y-1/2 text-adm-600" />
                             <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Status" className="bg-adm-900 border border-adm-800 text-adm-400 text-xs font-bold px-10 py-3 rounded-xl appearance-none outline-none focus:border-purple-500">
                                 <option value="all">All Statuses</option>
                                 <option value="granted">Free access from you</option>
@@ -126,7 +123,7 @@ export default function SubscriptionsManagement() {
                                     </td>
                                     <td className="px-6 py-5 text-right">
                                         <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest ${['active', 'trialing'].includes(sub.status) || ['granted', 'gift'].includes(sub.access) ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-500 border border-rose-500/20'}`}>
-                                            {['active', 'trialing'].includes(sub.status) || ['granted', 'gift'].includes(sub.access) ? <FaCheckCircle /> : <FaExclamationCircle />}
+                                            {['active', 'trialing'].includes(sub.status) || ['granted', 'gift'].includes(sub.access) ? <WpCheckCircle /> : <WpExclamationCircle />}
                                             {sub.access === 'granted' ? 'Free access' : sub.access === 'gift' ? 'Gift' : sub.status || sub.access}
                                         </div>
                                     </td>

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp, WpLightbulb } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -93,7 +93,7 @@ export default function LogicGateExplorer({ gates, onComplete }) {
             <div className="flex flex-col items-center gap-1.5">
               <span className="text-xs font-black text-slate-400">Light</span>
               <motion.div animate={{ scale: output ? [1, 1.2, 1] : 1 }} className={`w-14 h-14 rounded-full flex items-center justify-center shadow-md ${output ? 'bg-yellow-300' : 'bg-slate-200'}`}>
-                <FaLightbulb className={`text-2xl ${output ? 'text-yellow-600' : 'text-slate-400'}`} />
+                <WpLightbulb className={`text-2xl ${output ? 'text-yellow-600' : 'text-slate-400'}`} />
               </motion.div>
             </div>
           </div>
@@ -101,14 +101,14 @@ export default function LogicGateExplorer({ gates, onComplete }) {
       </AnimatePresence>
 
       <button onClick={replay} aria-label="Listen" className="mt-5 p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-        <FaVolumeUp className="text-sm" />
+        <WpVolumeUp className="text-sm" />
       </button>
 
       <div className="mt-6 h-14 flex items-center">
         <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
           onClick={isLast ? onComplete : next}
           className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-          <FaCheckCircle /> {isLast ? 'Done!' : 'Next Gate'} <FaArrowRight className="text-xs" />
+          <WpCheckCircle /> {isLast ? 'Done!' : 'Next Gate'} <WpArrowRight className="text-xs" />
         </motion.button>
       </div>
     </div>

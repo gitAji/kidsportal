@@ -7,7 +7,7 @@
 // opens the code editor (Code it) before the quick check.
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble, FaHandPointer, FaLaptopCode } from 'react-icons/fa';
+import { WpRobot, WpSmileWink, WpBrain, WpStar, WpVolumeUp, WpSpinner, WpArrowLeft, WpArrowRight, WpPlay, WpLock, WpTimes, WpHeadphones, WpGamepad, WpCheckDouble, WpHandPointer, WpCode } from '@/app/components/ui/glyphs';
 import { useSubjectWords } from '@/app/utils/subjectWords';
 import AudioPlayer from './AudioPlayer';
 import { lessonPicture } from '@/app/utils/lessonPicture';
@@ -166,24 +166,24 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         chips: (
             <>
                 <AutoReadToggle {...read} />
-                <Chip aria-label="Stars collected"><FaStar className="text-amber-400" /> {stars}</Chip>
+                <Chip aria-label="Stars collected"><WpStar className="text-amber-400" /> {stars}</Chip>
             </>
         ),
     };
 
     if (pos < 0) {
         const journey = [
-            { icon: FaHeadphones, label: say(practice ? 'Read the notes' : 'Listen & learn') },
-            ...(conceptVisual ? [{ icon: FaGamepad, label: say('Play') }] : []),
-            ...(handsOn.length ? [{ icon: FaHandPointer, label: say('Your turn') }] : []),
-            ...(practice ? [{ icon: FaLaptopCode, label: say('Code it') }] : []),
-            ...(checks.length ? [{ icon: FaCheckDouble, label: say('Quick check') }] : []),
+            { icon: WpHeadphones, label: say(practice ? 'Read the notes' : 'Listen & learn') },
+            ...(conceptVisual ? [{ icon: WpGamepad, label: say('Play') }] : []),
+            ...(handsOn.length ? [{ icon: WpHandPointer, label: say('Your turn') }] : []),
+            ...(practice ? [{ icon: WpCode, label: say('Code it') }] : []),
+            ...(checks.length ? [{ icon: WpCheckDouble, label: say('Quick check') }] : []),
         ];
         return (
             <LearnShell {...shell} footer={
                 <PlayButton data-guide="lesson-start" tone={theme.solid} className="w-full" onClick={() => { if (!plan.length) return finish(); unlockAudio(); setPos(0); }}>
                     {/* A video-only lesson has no cards, so this button completes it. */}
-                    <FaPlay /> {say(plan.length ? 'Start lesson' : 'I have finished')}
+                    <WpPlay /> {say(plan.length ? 'Start lesson' : 'I have finished')}
                 </PlayButton>
             }>
                 <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-10 shadow-xl`}>
@@ -211,9 +211,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         return (
             <LearnShell {...shell} footer={
                 <div className="flex justify-between gap-2">
-                    <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
+                    <PlayButton tone="plain" onClick={back}><WpArrowLeft /> {say('Back')}</PlayButton>
                     <PlayButton tone={writing && !coded ? 'plain' : theme.solid} onClick={next} className="flex-1">
-                        {writing ? (coded ? (last ? t('finish') : t('next')) : t('skip')) : say('Now code it')} <FaArrowRight />
+                        {writing ? (coded ? (last ? t('finish') : t('next')) : t('skip')) : say('Now code it')} <WpArrowRight />
                     </PlayButton>
                 </div>
             }>
@@ -229,7 +229,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         return (
             <LearnShell {...shell} footer={
                 <div className="flex justify-between">
-                    <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
+                    <PlayButton tone="plain" onClick={back}><WpArrowLeft /> {say('Back')}</PlayButton>
                     <PlayButton tone="plain" onClick={next}>{t('skip')}</PlayButton>
                 </div>
             }>
@@ -274,7 +274,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     </Feedback>
                 ) : (
                     <div className="flex justify-between">
-                        <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
+                        <PlayButton tone="plain" onClick={back}><WpArrowLeft /> {say('Back')}</PlayButton>
                         <PlayButton tone="plain" onClick={() => { setRun(0); next(); }}>{t('skip')}</PlayButton>
                     </div>
                 )}
@@ -299,7 +299,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                                 state={solved && option === check.answer ? 'correct' : tried.includes(option) ? 'wrong' : solved ? 'dimmed' : 'idle'}
                                 disabled={solved || tried.includes(option)}
                                 onClick={() => choose(option)}
-                                after={<AudioPlayer text={option} lang={lang} customClassName={LISTEN_BUTTON} icon={<FaVolumeUp />} />}
+                                after={<AudioPlayer text={option} lang={lang} customClassName={LISTEN_BUTTON} icon={<WpVolumeUp />} />}
                             >
                                 <ReadAlong text={option} />
                             </ChoiceTile>
@@ -327,9 +327,9 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 {...shell}
                 footer={
                     <div className="flex gap-3">
-                        <PlayButton tone="plain" onClick={back} aria-label="Back"><FaArrowLeft /> <span className="hidden sm:inline">{say('Back')}</span></PlayButton>
+                        <PlayButton tone="plain" onClick={back} aria-label="Back"><WpArrowLeft /> <span className="hidden sm:inline">{say('Back')}</span></PlayButton>
                         <PlayButton data-guide={`card-${pos}`} data-guide-delay="2500" tone={last ? 'success' : theme.solid} onClick={next} className="flex-1">
-                            {last ? t('finish') : t('next')} <FaArrowRight />
+                            {last ? t('finish') : t('next')} <WpArrowRight />
                         </PlayButton>
                     </div>
                 }
@@ -389,10 +389,10 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     <Mascot professor={professor} size="w-12 h-12" />
                     {childUser && (tutorAllowed ? (
                         <button type="button" onClick={() => setShowTutor(true)} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-violet-600 text-white font-black text-sm border-b-4 border-violet-800 active:translate-y-0.5 active:border-b-2">
-                            <FaRobot /> {say('Ask the tutor')}
+                            <WpRobot /> {say('Ask the tutor')}
                         </button>
                     ) : (
-                        <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-slate-400"><FaLock /> {say('AI Teacher: Off')}</span>
+                        <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-slate-400"><WpLock /> {say('AI Teacher: Off')}</span>
                     ))}
                 </div>
             </LearnShell>
@@ -401,22 +401,22 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 <div className="fixed inset-0 z-[700] bg-slate-900/50 flex items-end sm:items-center justify-center font-learn" onClick={() => setShowTutor(false)}>
                     <motion.div role="dialog" aria-modal="true" aria-label="AI tutor" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-xl font-black text-slate-800 flex items-center gap-2"><FaRobot className="text-violet-600" /> AI Tutor</h3>
-                            <button type="button" onClick={() => setShowTutor(false)} aria-label="Close tutor" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100"><FaTimes /></button>
+                            <h3 className="text-xl font-black text-slate-800 flex items-center gap-2"><WpRobot className="text-violet-600" /> AI Tutor</h3>
+                            <button type="button" onClick={() => setShowTutor(false)} aria-label="Close tutor" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100"><WpTimes /></button>
                         </div>
                         <div className="grid grid-cols-3 gap-2">
-                            {[['simplify', FaSmileWink, 'Explain simpler'], ['example', FaStar, 'Give example'], ['practice', FaBrain, 'Challenge me']].map(([type, Icon, label]) => (
+                            {[['simplify', WpSmileWink, 'Explain simpler'], ['example', WpStar, 'Give example'], ['practice', WpBrain, 'Challenge me']].map(([type, Icon, label]) => (
                                 <button key={type} type="button" onClick={() => askTutor(type)} disabled={aiLoading} className="rounded-2xl border-2 border-violet-200 border-b-[5px] bg-violet-50 text-violet-800 font-black text-sm p-3 flex flex-col items-center gap-2 disabled:opacity-50">
                                     <Icon className="text-2xl" /> {label}
                                 </button>
                             ))}
                         </div>
-                        {aiLoading && <p role="status" className="mt-4 text-center font-bold text-violet-700"><FaSpinner className="inline animate-spin mr-2" />Thinking…</p>}
+                        {aiLoading && <p role="status" className="mt-4 text-center font-bold text-violet-700"><WpSpinner className="inline animate-spin mr-2" />Thinking…</p>}
                         {aiResponse && (
                             <div className="mt-4 rounded-2xl bg-violet-50 border border-violet-200 p-4">
                                 <p className="font-bold text-slate-700 leading-relaxed break-words"><ReadAlong text={aiResponse} /></p>
                                 <div className="mt-3 flex justify-end">
-                                    <AudioPlayer text={aiResponse} label="Listen" customClassName="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border border-violet-200 text-violet-700 font-black text-sm" icon={<FaVolumeUp />} />
+                                    <AudioPlayer text={aiResponse} label="Listen" customClassName="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-white border border-violet-200 text-violet-700 font-black text-sm" icon={<WpVolumeUp />} />
                                 </div>
                             </div>
                         )}

@@ -2,7 +2,7 @@
 // The basics of a coding lesson as one page of notes: paragraphs, code in code
 // boxes, and the key points as a list.
 import React from 'react';
-import { FaVolumeUp } from 'react-icons/fa';
+import { WpVolumeUp } from '@/app/components/ui/glyphs';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isCode, splitSentences } from '@/app/utils/lessonText';
 
@@ -54,7 +54,7 @@ export default function LessonNotes({ content, lang, say }) {
                 return (
                     <div key={i} className="flow-root rounded-2xl bg-white border-2 border-slate-200 p-3">
                         {/* Floated, so the words use the full width on a phone. */}
-                        <AudioPlayer text={block.text} lang={lang} customClassName="float-right ml-2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50" icon={<FaVolumeUp />} />
+                        <AudioPlayer text={block.text} lang={lang} customClassName="float-right ml-2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50" icon={<WpVolumeUp />} />
                         <p className="text-base leading-relaxed text-slate-800 whitespace-pre-wrap break-words">{block.text}</p>
                     </div>
                 );

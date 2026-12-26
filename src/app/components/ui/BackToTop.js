@@ -1,8 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { WpArrowUp } from '@/app/components/ui/glyphs';
 import { useT } from '@/app/i18n';
 
 export default function BackToTop() {
@@ -48,7 +47,7 @@ export default function BackToTop() {
             onClick={scrollToTop}
             aria-label={tr("Back to top")}
           >
-            <FontAwesomeIcon icon={faArrowUp} size="sm" />
+            <WpArrowUp />
           </motion.button>
         )}
       </AnimatePresence>

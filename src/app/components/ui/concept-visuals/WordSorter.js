@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp, WpLightbulb } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 import { gameWords } from '@/app/utils/tamilGameWords';
 
@@ -105,7 +105,7 @@ export default function WordSorter({ rounds, lang, english, onComplete }) {
           disabled={hintTargetIdx === -1}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black border-2 transition-all active:scale-95 mb-4 disabled:opacity-40 ${showHint ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-white border-amber-200 text-amber-500 hover:bg-amber-50'}`}
         >
-          <FaLightbulb className="text-[10px]" /> {say('Gentle Hint')}
+          <WpLightbulb className="text-[10px]" /> {say('Gentle Hint')}
         </button>
       )}
 
@@ -148,7 +148,7 @@ export default function WordSorter({ rounds, lang, english, onComplete }) {
 
       {complete && (
         <button onClick={replay} aria-label="Listen" className="mt-4 p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-          <FaVolumeUp className="text-sm" />
+          <WpVolumeUp className="text-sm" />
         </button>
       )}
 
@@ -158,7 +158,7 @@ export default function WordSorter({ rounds, lang, english, onComplete }) {
             onClick={isLast ? onComplete : next}
             data-guide={`sorted-${index}`}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
+            <WpCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <WpArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import Modal from '../ui/Modal';
-import { FaTrophy, FaStar } from 'react-icons/fa';
+import { WpTrophy, WpStar } from '@/app/components/ui/glyphs';
 import Lottie from "lottie-react";
 import celebrationAnimation from '../../../../public/animations/celebration.json';
 
@@ -28,12 +28,12 @@ const CompletionModal = ({ isOpen, onClose, results }) => {
 
         <div className="mt-6 bg-gray-100 p-4 rounded-lg">
           <div className="flex items-center justify-center text-2xl font-bold text-yellow-500">
-            <FaTrophy className="mr-2" />
+            <WpTrophy className="mr-2" />
             <span>+{results.pointsEarned} Points Earned</span>
           </div>
           {results.stickerAwarded && (
             <div className="flex items-center justify-center text-xl font-semibold text-cyan-500 mt-2">
-              <FaStar className="mr-2" />
+              <WpStar className="mr-2" />
               <span>New Sticker Unlocked!</span>
             </div>
           )}

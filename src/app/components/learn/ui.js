@@ -3,10 +3,11 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaTimes, FaCheck, FaStar, FaFire } from 'react-icons/fa';
+import { WpTimes, WpCheck, WpStar, WpFire, WpTrophy } from '@/app/components/ui/glyphs';
 import { useChild } from '../../providers/ChildProvider';
 import { useLanguage } from '../../providers/LanguageProvider';
 import CountUpNumber from '../ui/CountUpNumber';
+import AchievementIcon from '@/app/components/ui/AchievementIcon';
 
 const BUTTON_TONES = {
   success: 'bg-emerald-600 text-white border-emerald-800',
@@ -58,7 +59,7 @@ export function ChoiceTile({ index, state = 'idle', onClick, disabled, children,
         className={`w-full h-full min-h-[4rem] flex items-center gap-3 text-left p-3 sm:p-4 ${after ? 'pr-14' : ''} rounded-2xl border-2 border-b-[5px] font-bold text-base sm:text-lg leading-snug transition-[transform,border-width,background-color] duration-100 active:translate-y-[3px] active:border-b-2 disabled:active:translate-y-0 disabled:active:border-b-[5px] focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 ${CHOICE_STATES[state]}`}
       >
         <span className="shrink-0 w-8 h-8 rounded-xl border-2 border-current/30 flex items-center justify-center text-sm font-black opacity-70">
-          {state === 'correct' ? <FaCheck /> : state === 'wrong' ? <FaTimes /> : String.fromCharCode(65 + index)}
+          {state === 'correct' ? <WpCheck /> : state === 'wrong' ? <WpTimes /> : String.fromCharCode(65 + index)}
         </span>
         <span className="break-words whitespace-pre-wrap min-w-0">{children}</span>
       </button>
@@ -84,7 +85,7 @@ export function LearnShell({ theme, onClose, step, total, chips, footer, footerT
         <div className="max-w-3xl mx-auto w-full flex items-center gap-3 px-4 py-3">
           {onClose && (
             <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400">
-              <FaTimes size={20} />
+              <WpTimes size={20} />
             </button>
           )}
           <div className="flex-1 h-4 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={total || 0} aria-valuenow={step || 0} aria-label="Progress">
@@ -175,12 +176,12 @@ export function Feedback({ type, title, message, answer, answerLabel, inARow, ru
               <Image src={professor.img} alt={professor.name} fill sizes="64px" className="object-contain" style={{ transform: `scale(${(professor.scale || 1) * 1.3})` }} />
             </motion.span>
             <span aria-hidden className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-white text-xs ring-2 ring-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`}>
-              {ok ? <FaCheck /> : <FaTimes />}
+              {ok ? <WpCheck /> : <WpTimes />}
             </span>
           </span>
         ) : (
           <span className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white text-xl ${ok ? 'bg-emerald-600' : 'bg-rose-600'}`}>
-            {ok ? <FaCheck /> : <FaTimes />}
+            {ok ? <WpCheck /> : <WpTimes />}
           </span>
         )}
         <div className="min-w-0">
@@ -188,7 +189,7 @@ export function Feedback({ type, title, message, answer, answerLabel, inARow, ru
           {message && <p className={`font-bold text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>{message}</p>}
           {ok && run >= 2 && (
             <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-0.5 text-sm font-black text-orange-800">
-              <FaFire aria-hidden className="text-orange-500" /> {(inARow || t('in_a_row')).replace('{n}', run)}
+              <WpFire aria-hidden className="text-orange-500" /> {(inARow || t('in_a_row')).replace('{n}', run)}
             </motion.p>
           )}
           {answer && <p className="font-bold text-sm text-rose-900">{answerLabel}: <span className="font-black">{answer}</span></p>}
@@ -213,7 +214,7 @@ export function ResultScreen({ theme, stars, title, subtitle, stats = [], action
           <div className="flex justify-center items-end gap-3 mb-4" aria-label={`${stars} of 3 stars`}>
             {[0, 1, 2].map(i => (
               <motion.span key={i} initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.25 + i * 0.2, stiffness: 260, damping: 14 }} className={i === 1 ? '-translate-y-3' : ''}>
-                <FaStar className={`${i === 1 ? 'text-7xl' : 'text-5xl'} drop-shadow ${i < stars ? 'text-yellow-300' : 'text-white/30'}`} />
+                <WpStar className={`${i === 1 ? 'text-7xl' : 'text-5xl'} drop-shadow ${i < stars ? 'text-yellow-300' : 'text-white/30'}`} />
               </motion.span>
             ))}
           </div>
@@ -240,11 +241,11 @@ export function ResultScreen({ theme, stars, title, subtitle, stats = [], action
 
         {achievements.length > 0 && (
           <section className="w-full">
-            <h2 className="text-xl font-black text-slate-800 mb-3">🎉 {achievementsTitle}</h2>
+            <h2 className="text-xl font-black text-slate-800 mb-3"><WpTrophy className="mr-2 inline-block align-[-0.125em] text-amber-500" />{achievementsTitle}</h2>
             <div className="grid grid-cols-2 gap-3">
               {achievements.map(a => (
                 <motion.div key={a.id} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className={`bg-gradient-to-br ${a.color} rounded-2xl p-4 text-center border-2 ${a.border} shadow-md`}>
-                  <div className="text-4xl mb-1">{a.emoji}</div>
+                  <div className="mb-1 flex justify-center text-4xl text-white drop-shadow"><AchievementIcon achievement={a} /></div>
                   <p className="font-black text-white text-sm leading-tight drop-shadow">{a.name}</p>
                 </motion.div>
               ))}

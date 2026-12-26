@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { loadGrade, findSubject } from '../../../../utils/curriculum';
 import LoadFailed from '../../../../components/child/LoadFailed';
-import { FaBookOpen, FaQuestionCircle, FaAward, FaStar, FaCheck, FaTrophy, FaLock, FaPlay, FaRedo, FaBrain } from 'react-icons/fa';
+import { WpBookOpen, WpQuestionCircle, WpAward, WpStar, WpCheck, WpTrophy, WpLock, WpPlay, WpRedo, WpBrain } from '@/app/components/ui/glyphs';
 import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
@@ -20,11 +20,11 @@ import { motion } from "framer-motion";
 
 // Every level is the same three-step path: learn it, practise it, prove it.
 const STEPS = {
-  lesson: { icon: FaBookOpen, label: 'Learn', done: 'Mastered' },
-  quiz: { icon: FaQuestionCircle, label: 'Practise', done: 'Quiz whiz' },
-  exam: { icon: FaAward, label: 'Exam', done: 'Champion' },
+  lesson: { icon: WpBookOpen, label: 'Learn', done: 'Mastered' },
+  quiz: { icon: WpQuestionCircle, label: 'Practise', done: 'Quiz whiz' },
+  exam: { icon: WpAward, label: 'Exam', done: 'Champion' },
 };
-const DEFAULT_STEP = { icon: FaStar, label: 'Activity', done: 'Done' };
+const DEFAULT_STEP = { icon: WpStar, label: 'Activity', done: 'Done' };
 
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
@@ -196,7 +196,7 @@ export default function LevelTasksPage() {
         <h1 className="text-3xl font-black leading-tight mt-1">{levelTitle}</h1>
         {levelData.xpReward > 0 && !allTasksDone && (
           <p className="inline-flex items-center gap-2 mt-3 rounded-full bg-white/20 px-4 py-1 font-black text-sm">
-            <FaStar className="text-yellow-300" /> {say('Finish to earn {n} XP', { n: levelData.xpReward })}
+            <WpStar className="text-yellow-300" /> {say('Finish to earn {n} XP', { n: levelData.xpReward })}
           </p>
         )}
         {tasks.length > 0 && (
@@ -217,12 +217,12 @@ export default function LevelTasksPage() {
 
       {allTasksDone && (
         <motion.section initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
-          <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
+          <WpTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
           <h2 className="text-2xl font-black text-emerald-900">{say('Level complete!')}</h2>
           <p className="font-bold text-emerald-700 mb-4">{say('The next level is now unlocked.')}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <PlayButton onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}>{say('Next level')}</PlayButton>
-            <PlayButton tone="plain" onClick={() => setShowAiPractice(true)}><FaBrain /> {say('AI practice round')}</PlayButton>
+            <PlayButton tone="plain" onClick={() => setShowAiPractice(true)}><WpBrain /> {say('AI practice round')}</PlayButton>
           </div>
         </motion.section>
       )}
@@ -245,7 +245,7 @@ export default function LevelTasksPage() {
           const isDone = completedIds.includes(task.taskId);
           const isLocked = task.type?.toLowerCase() !== 'lesson' && !isLessonDone && !isDone;
           const isNext = task.taskId === nextTaskId;
-          const Icon = isLocked ? FaLock : isDone ? FaCheck : step.icon;
+          const Icon = isLocked ? WpLock : isDone ? WpCheck : step.icon;
 
           return (
             <motion.li key={task.taskId} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="flex gap-3">
@@ -275,7 +275,7 @@ export default function LevelTasksPage() {
                 </span>
                 {!isLocked && (
                   <span className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${isNext ? `${theme.solid} text-white` : `${theme.soft} ${theme.text}`}`}>
-                    {isDone ? <FaRedo /> : <FaPlay />}
+                    {isDone ? <WpRedo /> : <WpPlay />}
                   </span>
                 )}
               </motion.button>

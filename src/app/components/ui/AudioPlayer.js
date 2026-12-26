@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { FaVolumeUp, FaStop, FaSpinner } from 'react-icons/fa';
+import { WpVolumeUp, WpStop, WpSpinner } from '@/app/components/ui/glyphs';
 import { narrate, stopNarration, canNarrate, resolveLang, UNAVAILABLE_EVENT } from '@/app/utils/narrator';
 
 export default function AudioPlayer({ text, lang = 'en-GB', label, loadingLabel = 'Loading…', stopLabel = 'Stop', customClassName, icon, autoPlay = false, onPlay, onWordBoundary }) {
@@ -73,8 +73,8 @@ export default function AudioPlayer({ text, lang = 'en-GB', label, loadingLabel 
       className={`${customClassName || `p-3 rounded-full ${isPlaying ? 'bg-rose-100 text-rose-600' : 'bg-blue-100 text-blue-600 hover:bg-blue-200'} transition-all shadow-md active:scale-90`}${voiceAvailable ? '' : ' opacity-30 grayscale cursor-not-allowed pointer-events-none'}`}
       aria-label={!voiceAvailable ? "Audio unavailable" : isLoading ? "Loading audio" : isPlaying ? "Stop audio" : "Play sound"}
     >
-      {isLoading ? <FaSpinner className="text-xl animate-spin" />
-        : isPlaying ? <FaStop className="text-xl" /> : (icon || <FaVolumeUp className="text-xl" />)}
+      {isLoading ? <WpSpinner className="text-xl animate-spin" />
+        : isPlaying ? <WpStop className="text-xl" /> : (icon || <WpVolumeUp className="text-xl" />)}
       {label && <span>{isLoading ? loadingLabel : isPlaying ? stopLabel : label}</span>}
     </button>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { FaChevronDown, FaLock } from "react-icons/fa";
+import { WpChevronDown, WpLock } from '@/app/components/ui/glyphs';
 import { CATEGORIES, saveConsent } from "../../utils/consent";
 import { useT, dateLocale } from '@/app/i18n';
 
@@ -28,7 +28,7 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
             </div>
             {required ? (
               <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
-                <FaLock className="text-[10px]" />{' '}{tr("Always on")}
+                <WpLock className="text-[10px]" />{' '}{tr("Always on")}
               </span>
             ) : (
               <button
@@ -47,7 +47,7 @@ export default function CookiePreferences({ consent, onSaved, stickyActions = fa
           </div>
           <details className="group mt-2">
             <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 text-xs font-bold text-wp-blue">
-              {tr("What is stored")}{' '}<FaChevronDown className="text-[10px] transition-transform group-open:rotate-180" />
+              {tr("What is stored")}{' '}<WpChevronDown className="text-[10px] transition-transform group-open:rotate-180" />
             </summary>
             <ul className="space-y-2 border-t border-slate-100 pt-3">
               {items.map(item => (

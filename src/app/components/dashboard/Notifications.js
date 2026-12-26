@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBell, FaCheck, FaExclamationCircle } from 'react-icons/fa';
+import { WpBell, WpCheck, WpExclamationCircle } from '@/app/components/ui/glyphs';
 import { useT, dateLocale } from '@/app/i18n';
 
 const Notifications = ({ notifications }) => {
@@ -22,7 +22,7 @@ const Notifications = ({ notifications }) => {
                   }`}
               >
                 <div className={`mt-1 flex-shrink-0 ${notification.read ? 'text-slate-400' : 'text-blue-500'}`}>
-                  {notification.read ? <FaCheck /> : <FaExclamationCircle />}
+                  {notification.read ? <WpCheck /> : <WpExclamationCircle />}
                 </div>
                 <div className="flex-1">
                   <p className={`text-sm ${notification.read ? 'text-slate-600' : 'text-slate-800 font-bold'}`}>
@@ -40,7 +40,7 @@ const Notifications = ({ notifications }) => {
         </ul>
       ) : (
         <div className="flex flex-col items-center justify-center text-center p-8 text-slate-400">
-          <FaBell className="text-5xl mb-4 text-slate-300 opacity-50" />
+          <WpBell className="text-5xl mb-4 text-slate-300 opacity-50" />
           <p className="font-medium text-lg">{tr("All caught up!")}</p>
           <p className="text-sm">{tr("No new notifications right now.")}</p>
         </div>

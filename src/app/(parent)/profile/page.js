@@ -12,9 +12,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaCheckCircle, FaSpinner, FaSave, FaExclamationTriangle, FaTrashAlt, FaTimes,
-} from "react-icons/fa";
+import { WpCheckCircle, WpSpinner, WpSave, WpExclamationTriangle, WpTrashAlt, WpTimes, WpCheck } from '@/app/components/ui/glyphs';
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import AccountSecurity from "@/app/components/ui/AccountSecurity";
 import ParentPin from "@/app/components/ui/ParentPin";
@@ -22,6 +20,7 @@ import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
 import { useT } from '@/app/i18n';
 import { LESSON_LANGUAGES } from '@/lib/lessonLanguages';
 import { msg } from '@/app/i18n/msg';
+import SubjectArt from '@/app/components/ui/SubjectArt';
 
 // ── Shared input style ─────────────────────────────────────────────
 const inputCls = "w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 block px-4 py-3 transition-all outline-none placeholder:text-slate-400";
@@ -195,7 +194,7 @@ export default function SettingsPage() {
                     ? "bg-red-50 text-red-600 border-red-100"
                     : "bg-green-50 text-green-600 border-green-100"
                     }`}>
-                    {saveMsg.type === "error" ? <FaExclamationTriangle /> : <FaCheckCircle />}
+                    {saveMsg.type === "error" ? <WpExclamationTriangle /> : <WpCheckCircle />}
                     {tr(saveMsg.text)}
                   </div>
                 )}
@@ -234,13 +233,13 @@ export default function SettingsPage() {
                   <p className="text-xs text-slate-500 font-medium mb-4">{tr("Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.")}</p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
-                      { id: "English", label: msg("🇬🇧 English"), color: "blue" },
-                      { id: "Tamil", label: msg("🇮🇳 Tamil"), color: "orange" },
-                      { id: "Math", label: msg("🔢 Math"), color: "purple" },
-                      { id: "Science", label: msg("🔬 Science"), color: "green" },
-                      { id: "Computer Science", label: msg("💻 Computer Science"), color: "cyan" },
-                      { id: "Coding", label: msg("⌨️ Coding"), color: "violet" },
-                      { id: "Life Skills", label: msg("🤝 Life Skills"), color: "teal" },
+                      { id: "English", label: msg("English"), color: "blue" },
+                      { id: "Tamil", label: msg("Tamil"), color: "orange" },
+                      { id: "Math", label: msg("Math"), color: "purple" },
+                      { id: "Science", label: msg("Science"), color: "green" },
+                      { id: "Computer Science", label: msg("Computer Science"), color: "cyan" },
+                      { id: "Coding", label: msg("Coding"), color: "violet" },
+                      { id: "Life Skills", label: msg("Life Skills"), color: "teal" },
                     ]
                       .filter(subj => !platformSubjects || platformSubjects.includes(subj.id))
                       .map(subj => {
@@ -261,15 +260,15 @@ export default function SettingsPage() {
                               : "bg-white border-slate-200 text-slate-400 hover:border-slate-300"
                               }`}
                           >
-                            <span className="text-base">{tr(subj.label).split(" ")[0]}</span>
-                            <span>{tr(subj.label).split(" ").slice(1).join(" ")}</span>
-                            {isSelected && <span className="ml-auto text-xs">✓</span>}
+                            <SubjectArt subject={subj.id} className="text-base" />
+                            <span>{tr(subj.label)}</span>
+                            {isSelected && <WpCheck className="ml-auto text-xs" />}
                           </button>
                         );
                       })}
                   </div>
                   {learningSubjects.length === 0 && (
-                    <p className="text-xs text-red-500 font-bold mt-2">{tr("⚠️ Please select at least one subject")}</p>
+                    <p className="text-xs text-red-500 font-bold mt-2"><WpExclamationTriangle className="mr-1 inline-block align-[-0.125em]" />{tr("Please select at least one subject")}</p>
                   )}
                 </Card>
 
@@ -280,7 +279,7 @@ export default function SettingsPage() {
                       <span className="flex items-center gap-2">
                         {tr("Email Address")}
                         {isGoogleSignIn ? null : user?.emailVerified ? (
-                          <span className="text-emerald-500 normal-case font-bold text-[10px]">{tr("✓ Verified")}</span>
+                          <span className="text-emerald-500 normal-case font-bold text-[10px]"><WpCheck className="mr-0.5 inline-block align-[-0.125em]" />{tr("Verified")}</span>
                         ) : (
                           <span className="text-amber-500 normal-case font-bold text-[10px]">{tr("Not verified")}</span>
                         )}
@@ -331,7 +330,7 @@ export default function SettingsPage() {
                       onClick={() => { setShowDeleteModal(true); setDeleteConfirmText(""); setDeleteError(""); }}
                       className="flex items-center gap-2 px-5 py-2.5 bg-red-50 text-red-600 text-sm font-black rounded-xl hover:bg-red-100 transition-all flex-shrink-0"
                     >
-                      <FaTrashAlt className="text-xs" />{' '}{tr("Delete Account")}
+                      <WpTrashAlt className="text-xs" />{' '}{tr("Delete Account")}
                     </button>
                   </div>
                 </div>
@@ -342,7 +341,7 @@ export default function SettingsPage() {
                     disabled={saving}
                     className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white text-sm font-black rounded-xl shadow-md shadow-blue-100 hover:bg-blue-700 transition-all disabled:opacity-60"
                   >
-                    {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
+                    {saving ? <WpSpinner className="animate-spin" /> : <WpSave />}
                     {saving ? tr("Saving…") : tr("Save Changes")}
                   </button>
                 </div>
@@ -368,10 +367,10 @@ export default function SettingsPage() {
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center text-xl flex-shrink-0">
-                  <FaExclamationTriangle />
+                  <WpExclamationTriangle />
                 </div>
                 <button onClick={() => setShowDeleteModal(false)} disabled={deleting} className="text-slate-300 hover:text-slate-500 disabled:opacity-40">
-                  <FaTimes />
+                  <WpTimes />
                 </button>
               </div>
               <h3 className="text-lg font-black text-slate-800 mb-2">{tr("Delete your account?")}</h3>
@@ -406,7 +405,7 @@ export default function SettingsPage() {
                   disabled={deleteConfirmText !== "DELETE" || deleting}
                   className="flex-1 py-3 rounded-xl text-sm font-black text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {deleting ? <><FaSpinner className="animate-spin" />{' '}{tr("Deleting…")}</> : tr("Delete Forever")}
+                  {deleting ? <><WpSpinner className="animate-spin" />{' '}{tr("Deleting…")}</> : tr("Delete Forever")}
                 </button>
               </div>
             </motion.div>

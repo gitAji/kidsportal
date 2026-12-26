@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FaPaperPlane } from 'react-icons/fa';
+import { WpPaperPlane } from '@/app/components/ui/glyphs';
 import { postJson } from '../../utils/apiClient';
 import { useT, translate, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -81,7 +81,7 @@ export default function MessageThread({ parentUid, childId, as, otherName }) {
           className="flex-1 min-w-0 rounded-xl border-2 border-slate-200 px-4 py-3 text-sm font-medium text-slate-800 focus:border-blue-500 outline-none"
         />
         <button type="submit" disabled={sending || !text.trim()} aria-label={tr("Send")} className="px-5 rounded-xl bg-blue-600 text-white disabled:opacity-40">
-          <FaPaperPlane />
+          <WpPaperPlane />
         </button>
       </form>
     </div>

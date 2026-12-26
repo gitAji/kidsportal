@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { FaArrowRight } from "react-icons/fa";
+import { WpArrowRight } from '@/app/components/ui/glyphs';
 import { EnglishIcon, MathIcon, TamilIcon, ScienceIcon, CodingIcon, ComputerScienceIcon } from '../ui/SubjectIcon';
 import { Card, toneAt } from "../pages/PageKit";
 import { msg } from '@/app/i18n/msg';
@@ -50,7 +50,7 @@ export default function SubjectsSection() {
         <Card key={subject.name} art={subject.icon} tone={toneAt(index)} title={subject.name}>
           <p>{tr(subject.description)}</p>
           <a href="#curriculum-browser" className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-extrabold text-wp-blue hover:underline">
-            {tr("See the Curriculum")}{' '}<FaArrowRight aria-hidden="true" />
+            {tr("See the Curriculum")}{' '}<WpArrowRight aria-hidden="true" />
           </a>
         </Card>
       ))}

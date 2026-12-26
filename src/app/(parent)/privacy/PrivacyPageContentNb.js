@@ -1,7 +1,7 @@
 "use client";
 // Norwegian (Bokmål) version of PrivacyPageContent.js: change both together.
 import Link from 'next/link';
-import { FaEdit } from 'react-icons/fa';
+import { WpEdit } from '@/app/components/ui/glyphs';
 import { setLocale } from '@/app/i18n';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight } from '../../components/pages/PageKit';
@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
               "Administrere aktive abonnementer"
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-3 p-4 rounded-2xl bg-wp-green/10 text-wp-ink text-sm font-bold">
-                <FaEdit className="text-wp-green" />
+                <WpEdit className="text-wp-green" />
                 {item}
               </div>
             ))}

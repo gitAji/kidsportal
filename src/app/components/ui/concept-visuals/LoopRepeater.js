@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -90,7 +90,7 @@ export default function LoopRepeater({ scenarios, onComplete }) {
 
       {done && (
         <button onClick={replay} aria-label="Listen" className="mt-3 p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-          <FaVolumeUp className="text-sm" />
+          <WpVolumeUp className="text-sm" />
         </button>
       )}
 
@@ -99,7 +99,7 @@ export default function LoopRepeater({ scenarios, onComplete }) {
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {isLast ? 'Done!' : 'Next Loop'} <FaArrowRight className="text-xs" />
+            <WpCheckCircle /> {isLast ? 'Done!' : 'Next Loop'} <WpArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

@@ -1,6 +1,7 @@
 import { getStripe } from '@/lib/stripe';
 import { safeErrorResponse } from '@/lib/apiError';
-import { GIFT_CURRENCIES, GIFT_VALID_YEARS, giftAmount, giftOption } from '@/lib/giftCards';
+import { GIFT_CURRENCIES, giftAmount, giftOption } from '@/lib/giftCards';
+import { readGiftSettings } from '@/lib/giftSettings';
 import { OFFER_GONE, welcomeOfferId } from '@/lib/offerServer';
 
 // Anyone can buy a gift card, so there is no sign-in here. The price is worked
@@ -17,6 +18,9 @@ export async function POST(request) {
             return Response.json({ error: 'Choose a gift and a currency.' }, { status: 400 });
         }
 
+        const settings = await readGiftSettings();
+        const { maxChildren } = settings.options[option.months];
+
         const base = process.env.NEXT_PUBLIC_BASE_URL || new URL(request.url).origin;
         const stripe = getStripe();
         const offerId = body.offer ? await welcomeOfferId(stripe) : null;
@@ -29,13 +33,16 @@ export async function POST(request) {
                 quantity: 1,
                 price_data: {
                     currency: currency.toLowerCase(),
-                    unit_amount: giftAmount(option.months, currency),
-                    product_data: { name: `WonderPupil gift card: ${option.label} of Premium`, description: `The code is valid for ${GIFT_VALID_YEARS} years from purchase.` },
+                    unit_amount: giftAmount(option.months, currency, settings),
+                    product_data: { name: `WonderPupil gift card: ${option.label} of Premium`, description: `Up to ${maxChildren} ${maxChildren === 1 ? 'child' : 'children'}. The code is valid for ${settings.validYears} ${settings.validYears === 1 ? 'year' : 'years'} from purchase.` },
                 },
             }],
             metadata: {
                 type: 'gift',
                 months: String(option.months),
+                // What the buyer was shown, so later changes don't touch this card.
+                maxChildren: String(maxChildren),
+                validYears: String(settings.validYears),
                 buyerName: text(body.buyerName, 60),
                 recipientName: text(body.recipientName, 60),
                 message: text(body.message, 300),

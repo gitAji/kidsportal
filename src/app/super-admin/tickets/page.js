@@ -1,7 +1,7 @@
 "use client";
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { FaDownload, FaReply, FaPlus, FaTimes } from 'react-icons/fa';
+import { WpDownload, WpReply, WpPlus, WpTimes } from '@/app/components/ui/glyphs';
 import { postJson } from '../../utils/apiClient';
 import { downloadCsv } from '../../utils/csv';
 
@@ -94,8 +94,8 @@ function Inbox() {
           <p className="text-adm-400">Tickets, contact form messages and direct messages, with a full history of each.</p>
         </div>
         <div className="flex gap-3">
-          <button type="button" onClick={() => { setCompose({ email: '', subject: '', message: '' }); setSelectedId(null); }} className={`${button} bg-blue-600 text-white`}><FaPlus /> Message a user</button>
-          <button type="button" onClick={exportCsv} disabled={busy || !tickets?.length} className={`${button} bg-adm-800 text-adm-strong`}><FaDownload /> Download log (CSV)</button>
+          <button type="button" onClick={() => { setCompose({ email: '', subject: '', message: '' }); setSelectedId(null); }} className={`${button} bg-blue-600 text-white`}><WpPlus /> Message a user</button>
+          <button type="button" onClick={exportCsv} disabled={busy || !tickets?.length} className={`${button} bg-adm-800 text-adm-strong`}><WpDownload /> Download log (CSV)</button>
         </div>
       </div>
 
@@ -135,12 +135,12 @@ function Inbox() {
             <form onSubmit={send} className="space-y-3">
               <div className="flex justify-between items-center">
                 <h2 className="text-xl font-black text-adm-strong">Message a user</h2>
-                <button type="button" onClick={() => setCompose(null)} aria-label="Close" className="text-adm-500"><FaTimes /></button>
+                <button type="button" onClick={() => setCompose(null)} aria-label="Close" className="text-adm-500"><WpTimes /></button>
               </div>
               <input required type="email" value={compose.email} onChange={(e) => setCompose({ ...compose, email: e.target.value })} placeholder="User's account email" aria-label="User's account email" className={input} />
               <input required maxLength={150} value={compose.subject} onChange={(e) => setCompose({ ...compose, subject: e.target.value })} placeholder="Subject" aria-label="Subject" className={input} />
               <textarea required maxLength={4000} rows={6} value={compose.message} onChange={(e) => setCompose({ ...compose, message: e.target.value })} placeholder="Message" aria-label="Message" className={input} />
-              <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><FaReply /> Send</button>
+              <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><WpReply /> Send</button>
             </form>
           ) : current ? (
             <div className="space-y-5">
@@ -170,7 +170,7 @@ function Inbox() {
               </div>
               <form onSubmit={(e) => { e.preventDefault(); change({ action: 'reply', message: reply }); }}>
                 <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={4} maxLength={4000} placeholder="Write your reply..." aria-label="Reply" className={input} />
-                <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white mt-2`}><FaReply /> Send reply</button>
+                <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white mt-2`}><WpReply /> Send reply</button>
               </form>
               <div>
                 <h3 className="text-sm font-black text-adm-400 uppercase tracking-widest mb-2">History</h3>

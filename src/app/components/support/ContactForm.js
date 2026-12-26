@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { onAuthStateChanged } from 'firebase/auth';
-import { FaPaperPlane } from 'react-icons/fa';
+import { WpPaperPlane } from '@/app/components/ui/glyphs';
 import { auth } from '@/firebase/config';
 import { postJson } from '../../utils/apiClient';
 import { BUTTONS } from '../pages/PageKit';
@@ -75,7 +75,7 @@ export default function ContactForm() {
       <input type="text" name="website" value={form.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {error && <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 font-bold text-rose-700">{tr(error)}</p>}
       <button type="submit" disabled={sending} className={`${BUTTONS.primary} w-full text-lg disabled:opacity-50`}>
-        <FaPaperPlane /> {sending ? tr("Sending...") : tr("Send message")}
+        <WpPaperPlane /> {sending ? tr("Sending...") : tr("Send message")}
       </button>
     </form>
   );

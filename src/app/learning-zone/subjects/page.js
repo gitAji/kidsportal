@@ -10,7 +10,7 @@ import { loadStats } from '../../utils/achievements';
 import { SUBJECT_STYLE_MAP as subjectStyleMap, SUBJECT_ICON_MAP as subjectIconMap } from '../../utils/subjectStyles';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
 import LoadFailed from '../../components/child/LoadFailed';
-import { FaMapMarkedAlt, FaCompass, FaTrophy } from 'react-icons/fa';
+import { WpMapMarkedAlt, WpCompass, WpTrophy, WpSearch } from '@/app/components/ui/glyphs';
 import MinimalBackButton from '../../components/child/MinimalBackButton';
 import { motion } from 'framer-motion';
 
@@ -62,8 +62,8 @@ export default function SubjectsPage() {
       {/* "Treasure map" background motif — distinguishes the Subjects hub from
           Home's sky/basecamp feel and Games' arcade glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-16 right-[10%] text-teal-200 opacity-40 text-8xl rotate-12"><FaCompass /></div>
-        <div className="absolute bottom-20 left-[8%] text-amber-200 opacity-40 text-9xl -rotate-6"><FaMapMarkedAlt /></div>
+        <div className="absolute top-16 right-[10%] text-teal-200 opacity-40 text-8xl rotate-12"><WpCompass /></div>
+        <div className="absolute bottom-20 left-[8%] text-amber-200 opacity-40 text-9xl -rotate-6"><WpMapMarkedAlt /></div>
       </div>
 
       <MinimalBackButton />
@@ -74,7 +74,7 @@ export default function SubjectsPage() {
         className="text-center mb-10 mt-6 relative z-10"
       >
         <div className="inline-flex items-center gap-2 bg-teal-100 text-teal-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
-          <FaCompass /> Pick Your Path
+          <WpCompass /> Pick Your Path
         </div>
         <h1 className="text-4xl md:text-6xl font-black text-slate-800 drop-shadow-sm tracking-tight mb-4">
           Choose a Subject!
@@ -108,7 +108,7 @@ export default function SubjectsPage() {
                   >
                     {totalLevels > 0 && (
                       <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
-                        <FaTrophy className="text-[10px] text-amber-400" />
+                        <WpTrophy className="text-[10px] text-amber-400" />
                         <span className={`text-[11px] font-black ${style.icon}`}>{completed}/{totalLevels}</span>
                       </div>
                     )}
@@ -122,7 +122,7 @@ export default function SubjectsPage() {
             })
           ) : (
             <div className="col-span-full text-center py-20 bg-white/60 backdrop-blur-sm rounded-[3rem] border-4 border-white shadow-xl">
-              <div className="text-6xl mb-4">🔍</div>
+              <WpSearch className="mx-auto mb-4 text-6xl text-wp-blue" />
               <p className="text-2xl font-black text-slate-700">No subjects found for your grade yet!</p>
               <p className="text-slate-500 font-medium mt-2">Check back later or ask your parent.</p>
             </div>

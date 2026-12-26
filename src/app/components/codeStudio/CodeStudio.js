@@ -2,7 +2,7 @@
 // The practical part of a coding lesson (lib/codePractice.js): run the example,
 // watch it line by line, then change it to pass the challenge.
 import React, { useEffect, useMemo, useState } from 'react';
-import { FaPlay, FaEye, FaCheck, FaUndo, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import { WpPlay, WpEye, WpCheck, WpUndo, WpArrowLeft, WpArrowRight } from '@/app/components/ui/glyphs';
 import CodeEditor from './CodeEditor';
 import { explain } from './explain';
 import { runPython } from '@/app/utils/pythonRunner';
@@ -38,9 +38,9 @@ function Watch({ source, run, at, onMove }) {
     return (
         <div className="space-y-3">
             <div className="flex items-center gap-2">
-                <button type="button" className={PLAIN} onClick={() => onMove(at - 1)} disabled={at === 0} aria-label="Previous step"><FaArrowLeft /></button>
+                <button type="button" className={PLAIN} onClick={() => onMove(at - 1)} disabled={at === 0} aria-label="Previous step"><WpArrowLeft /></button>
                 <input type="range" min="0" max={run.steps.length - 1} value={at} onChange={(e) => onMove(Number(e.target.value))} aria-label="Step" className="flex-1" />
-                <button type="button" className={PLAIN} onClick={() => onMove(at + 1)} disabled={at === run.steps.length - 1}>Next step <FaArrowRight /></button>
+                <button type="button" className={PLAIN} onClick={() => onMove(at + 1)} disabled={at === run.steps.length - 1}>Next step <WpArrowRight /></button>
             </div>
             <p className="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3 font-bold text-slate-800 break-words">
                 <span className="text-amber-700 font-black">Step {at + 1} of {run.steps.length}{step.scope ? ` · inside ${step.scope}` : ''} · line {step.line}: </span>
@@ -173,12 +173,12 @@ export default function CodeStudio({ practice, onSolved }) {
             )}
 
             <div className="flex flex-wrap gap-2">
-                {!isWeb && <button type="button" className={`${BUTTON} bg-sky-600 border-sky-800 text-white`} onClick={() => start(false)} disabled={!!busy}><FaPlay /> {busy === 'run' ? 'Running…' : 'Run'}</button>}
+                {!isWeb && <button type="button" className={`${BUTTON} bg-sky-600 border-sky-800 text-white`} onClick={() => start(false)} disabled={!!busy}><WpPlay /> {busy === 'run' ? 'Running…' : 'Run'}</button>}
                 {!isWeb && (watching
                     ? <button type="button" className={PLAIN} onClick={() => setAt(null)}>Back to editing</button>
-                    : <button type="button" className={`${BUTTON} bg-amber-400 border-amber-600 text-amber-950`} onClick={() => start(true)} disabled={!!busy}><FaEye /> {busy === 'watch' ? 'Getting ready…' : 'Watch it run'}</button>)}
-                <button type="button" className={`${BUTTON} bg-emerald-600 border-emerald-800 text-white`} onClick={check} disabled={!!busy}><FaCheck /> {busy === 'check' ? 'Checking…' : 'Check my code'}</button>
-                <button type="button" className={PLAIN} onClick={() => { edit(practice.starter); setRun(null); }} disabled={!!busy}><FaUndo /> Start again</button>
+                    : <button type="button" className={`${BUTTON} bg-amber-400 border-amber-600 text-amber-950`} onClick={() => start(true)} disabled={!!busy}><WpEye /> {busy === 'watch' ? 'Getting ready…' : 'Watch it run'}</button>)}
+                <button type="button" className={`${BUTTON} bg-emerald-600 border-emerald-800 text-white`} onClick={check} disabled={!!busy}><WpCheck /> {busy === 'check' ? 'Checking…' : 'Check my code'}</button>
+                <button type="button" className={PLAIN} onClick={() => { edit(practice.starter); setRun(null); }} disabled={!!busy}><WpUndo /> Start again</button>
             </div>
             {busy && !run && <p role="status" className="text-sm font-bold text-slate-500">Starting Python. The first time takes a little while.</p>}
 

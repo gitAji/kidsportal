@@ -13,7 +13,7 @@ import HeroSection from "../components/ui/HeroSection";
 import GiftCardCta from "../components/home/GiftCardCta";
 import {
   TutorIcon, TimeIcon, CertificateIcon, ProgressIcon,
-  NoAdsIcon, CurriculumIcon, KidsIcon,
+  NoAdsIcon, CurriculumIcon,
 } from "../components/home/FeatureIcons";
 import SecurityCheck from "../components/security/SecurityCheck";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
@@ -22,6 +22,8 @@ import { msg } from '@/app/i18n/msg';
 import { BackpackIcon, RocketIcon } from '@/app/components/ui/Drawings';
 
 export const metadata = { alternates: { canonical: "/" } };
+// Picks up gift card changes from the admin panel within a few minutes.
+export const revalidate = 300;
 
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -83,12 +85,6 @@ const FEATURES = [
     description: msg("10 grades and multiple subjects — from English and Math to Coding — regularly expanded by our curriculum team."),
     color: "cyan",
   },
-  {
-    icon: KidsIcon,
-    title: msg("Built for Kids"),
-    description: msg("Playful, gamified, and safe by design — stickers, XP, avatars, and a friendly professor guide."),
-    color: "rose",
-  },
 ];
 
 const FEATURE_COLORS = {
@@ -98,7 +94,6 @@ const FEATURE_COLORS = {
   violet: { bg: "bg-violet-50", groupHoverText: "group-hover:text-violet-600", border: "hover:border-violet-200" },
   emerald: { bg: "bg-emerald-50", groupHoverText: "group-hover:text-emerald-600", border: "hover:border-emerald-200" },
   cyan: { bg: "bg-cyan-50", groupHoverText: "group-hover:text-cyan-600", border: "hover:border-cyan-200" },
-  rose: { bg: "bg-rose-50", groupHoverText: "group-hover:text-rose-600", border: "hover:border-rose-200" },
 };
 
 function FeatureTile({ feature }) {
