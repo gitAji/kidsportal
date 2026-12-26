@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { WpGifts } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { formatMoney, giftOption } from "@/lib/giftCards";
+import GiftSettingsForm from "./GiftSettingsForm";
 
 const date = (ms) => (ms ? new Date(ms).toLocaleDateString("en-GB") : "—");
 const STATUS = {
@@ -42,6 +43,13 @@ export default function GiftCardsPage() {
         load();
     };
 
+    const changeExpiry = async (code, expiresAt) => {
+        if (!window.confirm(`Change the last day to claim ${code} to ${expiresAt}? The buyer is not told automatically.`)) return;
+        setError("");
+        try { await request("POST", { code, expiresAt }); } catch (err) { setError(err.message); }
+        load();
+    };
+
     const q = search.trim().toLowerCase();
     const shown = (cards || []).filter((c) => !q || [c.code, c.buyerEmail, c.claimedByEmail, c.buyerName, c.recipientName].some((v) => v?.toLowerCase().includes(q)));
 
@@ -55,6 +63,10 @@ export default function GiftCardsPage() {
                     {cards ? `${cards.length} sold, ${cards.filter((c) => statusOf(c) === "active").length} not claimed yet` : "Loading..."}
                 </p>
             </div>
+
+            <GiftSettingsForm />
+
+            <h2 className="text-2xl font-black text-adm-strong">Sold cards</h2>
 
             {error && <p role="alert" className="rounded-xl bg-rose-500/10 text-rose-400 px-4 py-3 font-bold">{error}</p>}
 
@@ -85,7 +97,14 @@ export default function GiftCardsPage() {
                                 </td>
                                 <td className="px-5 py-4 whitespace-nowrap">
                                     <span className={`inline-block rounded-full border px-3 py-1 text-xs font-black ${STATUS[statusOf(c)]?.[1]}`}>{STATUS[statusOf(c)]?.[0] || c.status}</span>
-                                    {c.status === "active" && c.expiresAt && <span className="mt-1 block text-xs text-adm-500">Valid until {date(c.expiresAt)}</span>}
+                                    {c.status === "active" && (
+                                        <label className="mt-1 block text-xs text-adm-500">
+                                            Valid until{" "}
+                                            <input type="date" key={c.expiresAt} defaultValue={c.expiresAt ? new Date(c.expiresAt).toISOString().slice(0, 10) : ""} min={new Date().toISOString().slice(0, 10)}
+                                                onBlur={(e) => { const next = e.target.value; const now = c.expiresAt ? new Date(c.expiresAt).toISOString().slice(0, 10) : ""; if (next && next !== now) changeExpiry(c.code, next); }}
+                                                className="min-h-11 rounded-lg border border-adm-800 bg-adm-900 px-2 font-bold text-adm-strong" />
+                                        </label>
+                                    )}
                                     {c.status === "active" && (
                                         <button type="button" onClick={() => cancel(c.code)} className="ml-3 min-h-11 text-xs font-bold text-rose-400 underline">Cancel code</button>
                                     )}

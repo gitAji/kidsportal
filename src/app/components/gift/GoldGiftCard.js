@@ -9,12 +9,12 @@ const FOIL = "linear-gradient(120deg, #8c6a1f 0%, #f7e7a4 22%, #c9a13b 45%, #fbf
 
 // `expiresAt` is null on cards sold before there was an end date, and left out
 // while the date is still being worked out.
-const validity = (expiresAt) => {
+const validity = (expiresAt, validYears) => {
   if (expiresAt) return formatGiftDate(expiresAt);
-  return expiresAt === null ? "no end date" : `${GIFT_VALID_YEARS} years from today`;
+  return expiresAt === null ? "no end date" : `${validYears} ${validYears === 1 ? "year" : "years"} from today`;
 };
 
-export default function GoldGiftCard({ label, code, expiresAt, recipientName, buyerName }) {
+export default function GoldGiftCard({ label, code, expiresAt, recipientName, buyerName, validYears = GIFT_VALID_YEARS }) {
   return (
     <div className="mx-auto w-full max-w-[520px]" style={{ containerType: "inline-size" }}>
       {/* The foil edge */}
@@ -54,7 +54,7 @@ export default function GoldGiftCard({ label, code, expiresAt, recipientName, bu
             </p>
             <p className="shrink-0 text-right" style={{ fontSize: "3.2cqw", lineHeight: 1.45 }}>
               <span className="block uppercase" style={{ letterSpacing: "0.14em", color: GOLD, fontSize: "2.4cqw" }}>{expiresAt === null ? "Valid with" : "Valid until"}</span>
-              <strong className="block">{validity(expiresAt)}</strong>
+              <strong className="block">{validity(expiresAt, validYears)}</strong>
             </p>
           </div>
         </div>

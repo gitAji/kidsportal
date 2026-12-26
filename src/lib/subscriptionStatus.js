@@ -24,6 +24,7 @@ export function resolveSubscription(userData) {
             plan: 'premium_gift',
             status: 'active',
             currentPeriodEnd: giftEndsAt(userData),
+            maxChildren: userData.giftAccess.maxChildren,
             stripeCustomerId: userData.subscription?.stripeCustomerId || null,
         };
     }

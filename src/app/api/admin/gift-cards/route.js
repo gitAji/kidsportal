@@ -23,17 +23,34 @@ export async function GET(request) {
     }
 }
 
-/** Cancels an unused code, for example after a refund in Stripe. */
+/** Cancels an unused code (after a refund in Stripe), or changes its end date. */
 export async function POST(request) {
     try {
         if (!adminDb) return notConfigured('admin/gift-cards');
         const admin = await verifySuperAdmin(request);
         if (!admin) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
 
-        const code = normalizeCode((await request.json()).code);
+        const body = await request.json();
+        const code = normalizeCode(body.code);
         if (!code) return Response.json({ error: 'Missing code.' }, { status: 400 });
 
         const ref = adminDb.doc(`giftCards/${code}`);
+
+        if (body.expiresAt !== undefined) {
+            // The whole of the chosen day counts, as on cards when they are sold.
+            const end = new Date(`${body.expiresAt}T23:59:59.999Z`);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(body.expiresAt) || !(end.getTime() > Date.now())) {
+                return Response.json({ error: 'Choose a date from today onwards.' }, { status: 400 });
+            }
+            const changed = await adminDb.runTransaction(async (t) => {
+                if ((await t.get(ref)).data()?.status !== 'active') return false;
+                t.update(ref, { expiresAt: Timestamp.fromDate(end), expiryChangedAt: Timestamp.now(), expiryChangedBy: admin.email });
+                return true;
+            });
+            if (!changed) return Response.json({ error: 'Only an unused code can be changed.' }, { status: 409 });
+            return Response.json({ success: true });
+        }
+
         const cancelled = await adminDb.runTransaction(async (t) => {
             if ((await t.get(ref)).data()?.status !== 'active') return false;
             t.update(ref, { status: 'cancelled', cancelledAt: Timestamp.now(), cancelledBy: admin.email });
@@ -42,6 +59,6 @@ export async function POST(request) {
         if (!cancelled) return Response.json({ error: 'Only an unused code can be cancelled.' }, { status: 409 });
         return Response.json({ success: true });
     } catch (error) {
-        return safeErrorResponse('Admin gift cards POST error:', error, 'Failed to cancel the code.');
+        return safeErrorResponse('Admin gift cards POST error:', error, 'Failed to change the code.');
     }
 }
