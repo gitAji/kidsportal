@@ -1,16 +1,17 @@
 // src/app/api/stripe/create-ai-tutor-checkout-session/route.js
-// Separate $25/month add-on subscription that unlocks the AI Tutor
-// Assistant, independent of (and billed alongside) the main Premium plan.
+// Separate monthly add-on subscription that unlocks the AI Tutor Assistant,
+// independent of (and billed alongside) the main Premium plan.
 import { NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { getVerifiedUid } from '@/lib/verifyAuth';
 import { getAccountStatus } from '@/lib/accountStatus';
 import { safeErrorResponse } from '@/lib/apiError';
+import { tutorAmount, tutorCurrency } from '@/lib/tutorPrice';
 
 export async function POST(request) {
     try {
-        const { uid, email } = await request.json();
+        const { uid, email, currency } = await request.json();
 
         if (!uid) {
             return NextResponse.json({ error: 'Missing uid.' }, { status: 400 });
@@ -64,10 +65,24 @@ export async function POST(request) {
 
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
+        // The configured price is in USD; other currencies are priced on the same product.
+        const { data: subscriptions } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 20 });
+        const chargeIn = tutorCurrency(currency, subscriptions);
+        const item = chargeIn === 'USD'
+            ? { price: priceId }
+            : {
+                price_data: {
+                    currency: chargeIn.toLowerCase(),
+                    unit_amount: tutorAmount(chargeIn),
+                    recurring: { interval: 'month' },
+                    product: (await stripe.prices.retrieve(priceId)).product,
+                },
+            };
+
         const session = await stripe.checkout.sessions.create({
             customer: customerId,
             mode: 'subscription',
-            line_items: [{ price: priceId, quantity: 1 }],
+            line_items: [{ ...item, quantity: 1 }],
             success_url: `${baseUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${baseUrl}/pricing`,
             metadata: { firebaseUid: uid, plan: 'ai_tutor_pack' },

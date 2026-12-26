@@ -32,7 +32,7 @@ export const llms = {
         'No advertisements, no third-party links and no ad tracking. Optional analytics runs only with consent, never in the children\'s learning area.',
         `Free trial: one month, no credit card, up to ${PLAN_META.trial.children} children. Without a subscription the first level of every subject stays open.`,
         `Premium: every level, up to ${PLAN_META.premium_monthly.children} children. ${prices}.`,
-        'AI Tutor Pack: an optional add-on at $25 a month on top of any plan, giving simpler explanations, examples and challenge questions on lessons. The AI tutor is not included in the free trial or Premium by itself.',
+        `AI Tutor Pack: an optional monthly add-on on top of any plan (${[...NATIVE_CURRENCIES].map((code) => `${code} ${CURRENCY_PRICES[code].tutor}`).join(', ')} a month), giving simpler explanations, examples and challenge questions on lessons. The AI tutor is not included in the free trial or Premium by itself.`,
     ],
     pages: PUBLIC_PAGES.map((p) => ({ ...p, url: `${SITE_URL}${p.path === '/' ? '' : p.path}` })),
     curriculum,
