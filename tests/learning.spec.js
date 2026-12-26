@@ -72,6 +72,11 @@ test('a wrongly built sentence can be tried again', async ({ page }) => {
     await expect(bank.locator('button:disabled')).toHaveCount(0);
     await answer(page, order);
     await expect(page.getByText(`2 / ${quiz.questions.length}`)).toBeVisible();
+
+    // The filled part of the progress bar sits level with its track.
+    const track = page.getByRole('progressbar', { name: 'Progress' });
+    const [outer, inner] = await Promise.all([track.boundingBox(), track.locator('> div').boundingBox()]);
+    expect([inner.y, inner.height]).toEqual([outer.y, outer.height]);
 });
 
 test('a sentence answer is checked by the child when the grader is unavailable', async ({ page, context }) => {
