@@ -435,12 +435,7 @@ const nl = {
     "What should we call you?": "Hoe mogen we je noemen?",
     "Learning Language": "Leertaal",
     "🇬🇧 English": "🇬🇧 Engels",
-    "🇮🇳 Tamil (தமிழ்)": "🇮🇳 Tamil (தமிழ்)",
     "🇳🇴 Norwegian (Norsk)": "🇳🇴 Noors (Norsk)",
-    "🇫🇷 French (Français)": "🇫🇷 Frans (Français)",
-    "🇪🇸 Spanish (Español)": "🇪🇸 Spaans (Español)",
-    "🇩🇪 German (Deutsch)": "🇩🇪 Duits (Deutsch)",
-    "Controls the display language of the Learning Zone UI": "Bepaalt de taal van de menu’s in de leerzone",
     "Learning Subjects": "Vakken",
     "Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.": "Kies welke vakken je kind in de leerzone ziet. De taal hierboven verandert niet welke vakken worden aangeboden.",
     "🇮🇳 Tamil": "🇮🇳 Tamil",
@@ -1158,6 +1153,8 @@ const nl = {
     "Secure. Protected by Cloudflare.": "Veilig. Beschermd door Cloudflare.",
     "The security check did not finish. Turn off any blocker for this site, then reload the page.": "De beveiligingscontrole is niet voltooid. Zet blokkeringen voor deze site uit en laad de pagina opnieuw.",
     "Checking you are human...": "We controleren of je een mens bent...",
+    "Lessons and questions are shown in this language. English and Tamil courses stay in their own language.": "Lessen en vragen worden in deze taal getoond. De cursussen Engels en Tamil blijven in hun eigen taal.",
+    "🇩🇰 Danish (Dansk)": "🇩🇰 Deens (Dansk)",
 };
 
 export default nl;

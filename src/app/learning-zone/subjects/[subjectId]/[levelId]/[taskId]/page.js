@@ -14,6 +14,7 @@ import { MatchPairs, WordOrder } from '../../../../../components/learn/ActivityA
 import { getSubjectTheme } from '../../../../../components/learn/theme';
 import { motion } from "framer-motion";
 import { useSubjectWords } from '../../../../../utils/subjectWords';
+import { useLessonTranslation } from '../../../../../utils/useLessonTranslation';
 import confetti from 'canvas-confetti';
 import { recordTaskCompletion, checkAchievements } from '../../../../../utils/achievements';
 import { shuffleQuestions, applySavedQuestionOrder } from '../../../../../utils/shuffle';
@@ -63,7 +64,9 @@ export default function TaskContentPage() {
   const { subjectId, levelId, taskId } = params;
   const isTamilSubject = subjectId?.toLowerCase().includes('tamil') || taskId?.toLowerCase().includes('tamil');
   const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
-  const words = useSubjectWords(isTamilSubject, wantsEnglish);
+  // Lessons in the parent's chosen language.
+  const chosen = useLessonTranslation({ childUser, subjectId, levelId, taskId });
+  const words = useSubjectWords(isTamilSubject, wantsEnglish, chosen.words, /^english/i.test(String(subjectId)));
   const { t, say } = words;
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -114,8 +117,21 @@ export default function TaskContentPage() {
       options: q.options?.length ? [...q.options].map(String).sort() : undefined,
     })),
   } : null);
-  // What a question says in English, or null while it is shown in Tamil.
-  const inEnglish = (question) => {
+  // What a question says in the other language on offer (English for the Tamil
+  // course, otherwise the parent's choice), or null to show it as written.
+  const inOtherLanguage = (question) => {
+    if (chosen.translated && question) {
+      const shown = (text) => chosen.look(cleanLabel(text)) || cleanLabel(text);
+      const originals = [...(question.options || [])].map(String);
+      const labels = originals.map(shown);
+      // Two choices that translate alike couldn't be told apart.
+      const usable = new Set(labels).size === labels.length;
+      return {
+        questionText: shown(question.questionText),
+        passage: chosen.look(question.passage) || question.passage,
+        options: usable ? Object.fromEntries(originals.map((o, i) => [o, labels[i]])) : {},
+      };
+    }
     if (isTamilSubject && wantsEnglish && question?.en) {
       return { ...question.en, questionText: question.en.questionText || cleanLabel(question.questionText), options: question.en.options || {} };
     }
@@ -309,7 +325,12 @@ export default function TaskContentPage() {
 
     // Exact for tapped choices, forgiving for typed answers (and used outright
     // if the AI grader below doesn't run or fails).
-    let isCorrect = isRightAnswer(currentQuestion, answerToCheck);
+    // A typed answer in the chosen language counts too.
+    const translatedAnswer = currentQuestion.type === 'identification' && !currentQuestion.strict
+      ? chosen.look(cleanLabel(currentQuestion.correctAnswer)) : undefined;
+    let isCorrect = isRightAnswer(translatedAnswer
+      ? { ...currentQuestion, accept: [...(currentQuestion.accept || []), translatedAnswer] }
+      : currentQuestion, answerToCheck);
     let message = isCorrect ? t('feedbackGood') : t('feedbackBad');
 
     if (currentQuestion.type === 'writing') {
@@ -329,7 +350,8 @@ export default function TaskContentPage() {
           body: JSON.stringify({
             questionText: currentQuestion.questionText,
             correctAnswer: [currentQuestion.correctAnswer, ...(currentQuestion.accept || [])].join(' | also accept: '),
-            studentAnswer: answerToCheck
+            studentAnswer: answerToCheck,
+            answerLanguage: chosen.translated ? chosen.language.code : undefined
           })
         });
         const aiEvaluation = await aiRes.json();
@@ -629,7 +651,7 @@ export default function TaskContentPage() {
     }
   };
 
-  if (loading) return (
+  if (loading || (chosen.loading && taskData)) return (
     <div className="fixed inset-0 z-[600] flex items-center justify-center bg-gradient-to-b from-white to-slate-100">
       <SkeletonLoader variant="page" message="Getting ready…" />
     </div>
@@ -640,7 +662,12 @@ export default function TaskContentPage() {
 
   const theme = getSubjectTheme(subjectId, taskData.taskId);
   const leave = () => router.back();
-  const title = cleanLabel(words.taskName(taskData)) || taskData.taskName;
+  const title = chosen.look(cleanLabel(taskData.taskName)) || cleanLabel(words.taskName(taskData)) || taskData.taskName;
+  const notTranslated = chosen.failed && (
+    <p role="alert" className="text-sm font-bold text-rose-600 mb-2">
+      Couldn&apos;t translate this into {chosen.language.name}, so it is in English. <button type="button" onClick={chosen.retry} className="underline">Try again</button>
+    </p>
+  );
   const isExam = taskData.type === 'exam';
 
   const backButtons = (again, againLabel) => (
@@ -671,7 +698,19 @@ export default function TaskContentPage() {
       );
     }
     // Teacher-made tasks don't store their subject, so pass it from the address.
-    return <InteractiveLesson taskData={{ subjectId, ...taskData }} childUser={childUser} onComplete={handleLessonComplete} onClose={leave} />;
+    const content = chosen.look(taskData.content);
+    return (
+      <InteractiveLesson
+        taskData={{ subjectId, ...taskData, taskName: title, content: content || taskData.content }}
+        originalContent={taskData.content}
+        speech={content ? chosen.language.speech : undefined}
+        chosen={chosen}
+        notice={notTranslated}
+        childUser={childUser}
+        onComplete={handleLessonComplete}
+        onClose={leave}
+      />
+    );
   }
 
   const totalQuestions = taskData.questions.length;
@@ -702,7 +741,7 @@ export default function TaskContentPage() {
         {taskData.yourTurn && (
           <section className="w-full rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-4">
             <h2 className="text-lg font-black text-amber-900">✏️ {say('Your turn')}</h2>
-            <p className="font-bold text-amber-900">{taskData.yourTurn}</p>
+            <p className="font-bold text-amber-900">{chosen.look(taskData.yourTurn) || taskData.yourTurn}</p>
           </section>
         )}
         {sessionHistory.length > 0 && (
@@ -710,15 +749,15 @@ export default function TaskContentPage() {
             <h2 className="text-xl font-black text-slate-800 mb-3">{t('detailedRecap')}</h2>
             <ol className="space-y-3">
               {sessionHistory.slice().reverse().map((item, i) => {
-                const english = inEnglish(taskData.questions.find(q => q.questionText === item.question));
-                const show = (answer) => english?.options[answer] || cleanLabel(answer);
+                const other = inOtherLanguage(taskData.questions.find(q => q.questionText === item.question));
+                const show = (answer) => other?.options[answer] || chosen.look(cleanLabel(answer)) || cleanLabel(answer);
                 return (
                 <li key={i} className={`p-4 rounded-2xl border-2 ${item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
                   <p className="flex items-start gap-2 font-bold text-slate-800">
                     <span className={`mt-1 shrink-0 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {item.isCorrect ? <FaCheckCircle aria-label={t('correctText')} /> : <FaTimesCircle aria-label={t('incorrectText')} />}
                     </span>
-                    <span className="whitespace-pre-wrap">{english?.questionText || cleanLabel(item.question)}</span>
+                    <span className="whitespace-pre-wrap">{other?.questionText || cleanLabel(item.question)}</span>
                   </p>
                   {!item.isCorrect && (
                     <p className="text-sm font-bold text-slate-600 mt-1 pl-6">
@@ -775,10 +814,11 @@ export default function TaskContentPage() {
   }
 
   const answered = ['correct', 'wrong', 'self'].includes(feedbackMessage?.type);
-  const english = inEnglish(currentQuestion);
-  const lang = english ? 'en-GB' : getNarrationLang(subjectId);
-  const questionText = english?.questionText || cleanLabel(currentQuestion.questionText);
-  const answerLabelFor = (answer) => english?.options[answer] || cleanLabel(answer);
+  const other = inOtherLanguage(currentQuestion);
+  const lang = other ? (chosen.translated ? chosen.language.speech : 'en-GB') : getNarrationLang(subjectId);
+  const questionText = other?.questionText || cleanLabel(currentQuestion.questionText);
+  const answerLabelFor = (answer) => other?.options[answer] || chosen.look(cleanLabel(answer)) || cleanLabel(answer);
+  const pairLabels = chosen.translated && Object.fromEntries((currentQuestion.pairs || []).flatMap((pair) => [pair.left, pair.right]).map((text) => [text, chosen.look(text) || text]));
   const canDrawOrType = !answered && !isCheckingAnswer && !isRecognizingHandwriting;
   // Typed and tracing questions have no tiles, even if empty choices were saved with them.
   const choices = !['identification', 'writing', 'match', 'order'].includes(currentQuestion.type) && currentQuestion.options?.length
@@ -868,6 +908,7 @@ export default function TaskContentPage() {
             {isTamilSubject && <TamilEnglishToggle english={wantsEnglish} onChange={setWantsEnglish} translation={translation} />}
           </div>
           {translation.failed && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
+          {notTranslated}
 
           {(taskData.videoUrl || taskData.audioUrl) && (
             <div className="mb-4 grid gap-3">
@@ -888,7 +929,7 @@ export default function TaskContentPage() {
             />
           )}
 
-          {currentQuestion.passage && <Passage text={english?.passage || currentQuestion.passage} lang={lang} />}
+          {currentQuestion.passage && <Passage text={other?.passage || currentQuestion.passage} lang={lang} />}
 
           <QuestionPrompt
             theme={theme}
@@ -903,7 +944,7 @@ export default function TaskContentPage() {
           {choices && (
             <Options
               options={choices}
-              labels={english?.options}
+              labels={other?.options}
               correctAnswer={currentQuestion.correctAnswer}
               selected={userAnswer}
               answered={answered}
@@ -924,6 +965,7 @@ export default function TaskContentPage() {
               hint={say('Tap one on the left, then its partner on the right.')}
               key={`${currentQuestion.questionId}-${tryRound}`}
               pairs={currentQuestion.pairs || []}
+              labels={pairLabels || undefined}
               onChange={setUserAnswer}
               answered={answered}
               lang={lang}
@@ -945,7 +987,6 @@ export default function TaskContentPage() {
           {currentQuestion.type === 'identification' && (
             <div className="max-w-md w-full mx-auto">
               <TypedAnswer
-                placeholder={say('Type your answer…')}
                 value={isRecognizingHandwriting ? '' : userAnswer}
                 onChange={setUserAnswer}
                 onSubmit={() => handleSubmitAnswer()}
@@ -953,12 +994,12 @@ export default function TaskContentPage() {
                 busy={isCheckingAnswer || isRecognizingHandwriting}
                 tone={feedbackMessage?.type}
                 long={isOpenAnswer(currentQuestion)}
-                placeholder={isRecognizingHandwriting ? 'Reading your handwriting…' : isOpenAnswer(currentQuestion) ? 'Answer in your own words…' : 'Type your answer…'}
+                placeholder={say(isRecognizingHandwriting ? 'Reading your handwriting…' : isOpenAnswer(currentQuestion) ? 'Answer in your own words…' : 'Type your answer…')}
                 onKeyboard={canDrawOrType ? () => setShowKeyboard(v => !v) : undefined}
                 onDraw={canDrawOrType ? () => { setShowDrawingTool(true); trackEvent(childUser?.uid || childUser?.id, 'drawing_tool_opened', { taskId: taskData?.taskId }); } : undefined}
               />
               {handwritingError && <p role="alert" className="text-center text-sm font-bold text-rose-600 mt-2">{handwritingError}</p>}
-              {showKeyboard && !answered && <div className="mt-4"><VirtualKeyboard onKeyPress={handleKeyPress} defaultLanguage={contentLanguage} /></div>}
+              {showKeyboard && !answered && <div className="mt-4"><VirtualKeyboard onKeyPress={handleKeyPress} defaultLanguage={chosen.translated && chosen.language.code === 'ta' ? 'ta' : contentLanguage} /></div>}
             </div>
           )}
 

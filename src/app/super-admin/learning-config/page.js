@@ -28,22 +28,8 @@ async function authedFetch(path, options = {}) {
 // ── Default available languages ─────────────────────────────────
 const ALL_LANGUAGES = [
     { value: "English", label: "🇬🇧 English" },
-    { value: "Tamil", label: "🇮🇳 Tamil (தமிழ்)" },
     { value: "Norwegian", label: "🇳🇴 Norwegian (Norsk)" },
-    { value: "French", label: "🇫🇷 French (Français)" },
-    { value: "Spanish", label: "🇪🇸 Spanish (Español)" },
-    { value: "German", label: "🇩🇪 German (Deutsch)" },
-    { value: "Arabic", label: "🇸🇦 Arabic (العربية)" },
-    { value: "Mandarin", label: "🇨🇳 Mandarin (中文)" },
-    { value: "Hindi", label: "🇮🇳 Hindi (हिन्दी)" },
-    { value: "Sinhala", label: "🇱🇰 Sinhala (සිංහල)" },
-    { value: "Malay", label: "🇲🇾 Malay (Bahasa Melayu)" },
-    { value: "Swedish", label: "🇸🇪 Swedish (Svenska)" },
     { value: "Danish", label: "🇩🇰 Danish (Dansk)" },
-    { value: "Finnish", label: "🇫🇮 Finnish (Suomi)" },
-    { value: "Portuguese", label: "🇵🇹 Portuguese (Português)" },
-    { value: "Japanese", label: "🇯🇵 Japanese (日本語)" },
-    { value: "Korean", label: "🇰🇷 Korean (한국어)" },
 ];
 
 // ── Default available subjects ──────────────────────────────────
@@ -124,7 +110,7 @@ export default function LearningConfigPage() {
                 const snap = await getDoc(doc(db, 'settings', CONFIG_DOC));
                 if (snap.exists()) {
                     const data = snap.data();
-                    setEnabledLanguages(data.enabledLanguages || ALL_LANGUAGES.map(l => l.value));
+                    setEnabledLanguages(ALL_LANGUAGES.map(l => l.value).filter(v => !data.enabledLanguages || data.enabledLanguages.includes(v)));
                     setEnabledSubjects(data.enabledSubjects || ALL_SUBJECTS.map(s => s.id));
                 } else {
                     // Default: enable everything

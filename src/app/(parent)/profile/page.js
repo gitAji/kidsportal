@@ -20,6 +20,7 @@ import AccountSecurity from "@/app/components/ui/AccountSecurity";
 import ParentPin from "@/app/components/ui/ParentPin";
 import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
 import { useT } from '@/app/i18n';
+import { LESSON_LANGUAGES } from '@/lib/lessonLanguages';
 import { msg } from '@/app/i18n/msg';
 
 // ── Shared input style ─────────────────────────────────────────────
@@ -87,7 +88,8 @@ export default function SettingsPage() {
           setFirstName(d.firstName || "");
           setLastName(d.lastName || "");
           setPhoneNumber(d.phoneNumber || "");
-          setLearningLanguage(d.learningLanguage || "English");
+          // A language no longer offered falls back to English.
+          setLearningLanguage(LESSON_LANGUAGES[d.learningLanguage] ? d.learningLanguage : "English");
           setLearningSubjects(d.learningSubjects || DEFAULT_LEARNING_SUBJECTS);
         }
       } catch (err) {
@@ -214,18 +216,15 @@ export default function SettingsPage() {
                       <select className={inputCls} value={learningLanguage} onChange={e => setLearningLanguage(e.target.value)}>
                         {[
                           { value: "English", label: msg("🇬🇧 English") },
-                          { value: "Tamil", label: msg("🇮🇳 Tamil (தமிழ்)") },
                           { value: "Norwegian", label: msg("🇳🇴 Norwegian (Norsk)") },
-                          { value: "French", label: msg("🇫🇷 French (Français)") },
-                          { value: "Spanish", label: msg("🇪🇸 Spanish (Español)") },
-                          { value: "German", label: msg("🇩🇪 German (Deutsch)") },
+                          { value: "Danish", label: msg("🇩🇰 Danish (Dansk)") },
                         ]
                           .filter(lang => !platformLanguages || platformLanguages.includes(lang.value))
                           .map(lang => (
                             <option key={lang.value} value={lang.value}>{tr(lang.label)}</option>
                           ))}
                       </select>
-                      <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">{tr("Controls the display language of the Learning Zone UI")}</p>
+                      <p className="text-[10px] text-slate-400 font-bold mt-1 ml-1">{tr("Lessons and questions are shown in this language. English and Tamil courses stay in their own language.")}</p>
                     </Field>
                   </div>
                 </Card>

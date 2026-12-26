@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import OpenAI from "openai";
 import { safeErrorResponse } from '@/lib/apiError';
 import { guardAi } from '@/lib/aiGuard';
+import { lessonLanguage } from '@/lib/lessonLanguages';
 
 const model = "grok-4.6";
 
@@ -15,7 +16,9 @@ export async function POST(request) {
             baseURL: "https://api.x.ai/v1",
         });
 
-        const { questionText, studentAnswer, correctAnswer } = await request.json();
+        const { questionText, studentAnswer, correctAnswer, answerLanguage } = await request.json();
+        // Set when the child is shown the question in the parent's chosen language.
+        const language = lessonLanguage(answerLanguage)?.name;
 
         if (!questionText || !studentAnswer || !correctAnswer) {
             return NextResponse.json({ error: 'Missing required parameters' }, { status: 400 });
@@ -34,7 +37,7 @@ Provide two things:
 1. isCorrect: boolean (true or false)
 2. feedback: A short, encouraging message for the kid directly. If correct, praise them (e.g. "Great job! A cat makes a meow sound!"). If wrong, gently explain why or give a very helpful hint (e.g. "Not quite! Think about the animal with whiskers that says 'meow'.").
 
-Respond ONLY with valid JSON matching this exact shape, no extra text: {"isCorrect": boolean, "feedback": string}`;
+${language ? `The child reads the lesson in ${language}. An answer in ${language} or in English is equally good. Write the feedback in ${language}.\n\n` : ''}Respond ONLY with valid JSON matching this exact shape, no extra text: {"isCorrect": boolean, "feedback": string}`;
 
         const completion = await grok.chat.completions.create({
             model,

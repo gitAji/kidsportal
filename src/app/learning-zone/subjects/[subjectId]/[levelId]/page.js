@@ -8,6 +8,7 @@ import { PlayButton, PathSkeleton } from '../../../../components/learn/ui';
 import { getSubjectTheme } from '../../../../components/learn/theme';
 import { cleanLabel } from '../../../../utils/lessonText';
 import { useSubjectWords } from '../../../../utils/subjectWords';
+import { useLessonTranslation } from '../../../../utils/useLessonTranslation';
 import { useEnglishChoice } from '../../../../utils/tamilInEnglish';
 import TamilEnglishToggle from '../../../../components/learn/TamilEnglishToggle';
 import { isBonusLevel, isOldSeedLevel } from '../../../../utils/levels';
@@ -41,7 +42,9 @@ export default function LevelTasksPage() {
   const [showAiPractice, setShowAiPractice] = useState(false);
   const isTamil = /tamil/i.test(String(subjectId || ''));
   const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
-  const words = useSubjectWords(isTamil, wantsEnglish);
+  // Titles in the parent's chosen language.
+  const chosen = useLessonTranslation({ childUser, subjectId });
+  const words = useSubjectWords(isTamil, wantsEnglish, chosen.words, /^english/i.test(String(subjectId)));
   const { say } = words;
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
