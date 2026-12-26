@@ -754,7 +754,7 @@ export default function TaskContentPage() {
         }
       >
         <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-10 shadow-xl`}>
-          <theme.icon className="mx-auto text-5xl mb-3 opacity-90" />
+          <theme.icon className="mx-auto text-7xl mb-3" />
           <p className="font-black uppercase tracking-widest text-sm text-white/80">{theme.label} · {say(isExam ? 'Exam' : 'Practice quiz')}</p>
           <h1 className="text-3xl sm:text-4xl font-black mt-1 leading-tight">{title}</h1>
         </motion.div>

@@ -120,9 +120,11 @@ export function IconNode({ icon: Icon, tone = "blue", className = "" }) {
   );
 }
 
-export function Card({ icon, tone = "blue", title, children, className = "" }) {
+// `art` is a picture with its own colours, so it goes without the tinted circle.
+export function Card({ icon, art: Art, tone = "blue", title, children, className = "" }) {
   return (
     <div className={`${CARD} flex h-full flex-col p-7 ${className}`}>
+      {Art && <Art className="mb-4 text-6xl" />}
       {icon && <IconNode icon={icon} tone={tone} className="mb-6" />}
       {title && <h3 className="font-learn text-2xl font-extrabold leading-snug text-wp-ink"><T>{title}</T></h3>}
       <div className="mt-2 font-semibold leading-relaxed text-slate-600"><T>{children}</T></div>

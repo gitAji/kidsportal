@@ -113,7 +113,7 @@ export default function SubjectsPage() {
                       </div>
                     )}
                     <div className="w-16 h-16 sm:w-24 sm:h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className={`text-3xl sm:text-5xl ${style.icon}`} />
+                      <Icon className="text-4xl sm:text-6xl" />
                     </div>
                     <h2 className="text-lg sm:text-3xl leading-tight font-black drop-shadow-md">{displayName}</h2>
                   </motion.div>
