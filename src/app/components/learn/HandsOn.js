@@ -3,7 +3,7 @@
 // child changes `value`, presses Check, and gets it right or tries again.
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowLeft, FaArrowRight, FaPlus, FaMinus, FaBackspace } from 'react-icons/fa';
+import { WpArrowLeft, WpArrowRight, WpPlus, WpMinus, WpBackspace } from '@/app/components/ui/glyphs';
 import { initialState, isCorrect, solution, pounds } from '@/lib/handsOn';
 import { playSfx } from '@/app/utils/sfx';
 import MoneyPiece, { isNoteValue } from '../ui/Money';
@@ -79,9 +79,9 @@ function Stepper({ label, onMinus, onPlus, minusOff, plusOff, children, guide })
     const round = `w-11 h-11 shrink-0 rounded-full border-2 border-b-4 flex items-center justify-center ${PLAIN} ${RING} disabled:opacity-35`;
     return (
         <div className="flex items-center justify-center gap-2">
-            <button type="button" aria-label={`Less: ${label}`} onClick={onMinus} disabled={minusOff} className={round}><FaMinus /></button>
+            <button type="button" aria-label={`Less: ${label}`} onClick={onMinus} disabled={minusOff} className={round}><WpMinus /></button>
             {children}
-            <button type="button" aria-label={`More: ${label}`} onClick={onPlus} disabled={plusOff} className={round} data-guide-start={guide}><FaPlus /></button>
+            <button type="button" aria-label={`More: ${label}`} onClick={onPlus} disabled={plusOff} className={round} data-guide-start={guide}><WpPlus /></button>
         </div>
     );
 }
@@ -161,8 +161,8 @@ function Blocks({ task, value, set, off, guide }) {
                         </button>
                         <span className="text-2xl font-black text-slate-800" data-testid={`count-${place}`}>{value[i]}</span>
                         <div className="flex flex-col sm:flex-row gap-1">
-                            <button type="button" onClick={() => add(i)} disabled={off} aria-label={`More ${PLACE[place][0].toLowerCase()}`} className={`w-11 h-10 flex items-center justify-center ${TILE} ${CHOSEN}`}><FaPlus /></button>
-                            <button type="button" onClick={() => { setSwapped(''); set(value.map((v, j) => (j === i ? v - 1 : v))); }} disabled={off || !value[i]} aria-label={`Fewer ${PLACE[place][0].toLowerCase()}`} className={`w-11 h-10 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><FaMinus /></button>
+                            <button type="button" onClick={() => add(i)} disabled={off} aria-label={`More ${PLACE[place][0].toLowerCase()}`} className={`w-11 h-10 flex items-center justify-center ${TILE} ${CHOSEN}`}><WpPlus /></button>
+                            <button type="button" onClick={() => { setSwapped(''); set(value.map((v, j) => (j === i ? v - 1 : v))); }} disabled={off || !value[i]} aria-label={`Fewer ${PLACE[place][0].toLowerCase()}`} className={`w-11 h-10 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><WpMinus /></button>
                         </div>
                     </div>
                 ))}
@@ -215,8 +215,8 @@ function Line({ task, value, set, off }) {
                 {off && value !== null && <text x={x(value)} y="24" textAnchor="middle" fontSize="18" fontWeight="900" fill="#0369a1">{show(value)}</text>}
             </svg>
             <div className="flex justify-center gap-4 mt-2">
-                <button type="button" onClick={() => move(-task.step)} disabled={off} aria-label="Move left" className={`w-16 h-12 flex items-center justify-center ${TILE} ${PLAIN}`}><FaArrowLeft /></button>
-                <button type="button" onClick={() => move(task.step)} disabled={off} aria-label="Move right" className={`w-16 h-12 flex items-center justify-center ${TILE} ${PLAIN}`}><FaArrowRight /></button>
+                <button type="button" onClick={() => move(-task.step)} disabled={off} aria-label="Move left" className={`w-16 h-12 flex items-center justify-center ${TILE} ${PLAIN}`}><WpArrowLeft /></button>
+                <button type="button" onClick={() => move(task.step)} disabled={off} aria-label="Move right" className={`w-16 h-12 flex items-center justify-center ${TILE} ${PLAIN}`}><WpArrowRight /></button>
             </div>
         </div>
     );
@@ -263,7 +263,7 @@ function Plates({ task, value, set, off, guide }) {
                             className={`w-24 h-24 p-2 rounded-full bg-white border-4 border-slate-300 flex flex-wrap items-center content-center justify-center ${RING}`}>
                             {range(n).map((k) => <Picture key={k} name={task.picture} className={n > 6 ? 'w-4 h-4' : 'w-6 h-6'} />)}
                         </button>
-                        <button type="button" onClick={() => change(i, -1)} disabled={off || !n} aria-label={`Take one off plate ${i + 1}`} className={`w-11 h-9 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><FaMinus /></button>
+                        <button type="button" onClick={() => change(i, -1)} disabled={off || !n} aria-label={`Take one off plate ${i + 1}`} className={`w-11 h-9 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><WpMinus /></button>
                     </div>
                 ))}
             </div>
@@ -549,7 +549,7 @@ function Roman({ value, set, off }) {
                 {['I', 'V', 'X', 'L', 'C'].map((letter) => (
                     <button key={letter} type="button" disabled={off || value.length >= 12} onClick={() => set(value + letter)} className={`w-12 h-14 text-2xl font-serif ${TILE} ${PLAIN}`}>{letter}</button>
                 ))}
-                <button type="button" disabled={off || !value} onClick={() => set(value.slice(0, -1))} aria-label="Delete a letter" className={`w-12 h-14 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><FaBackspace /></button>
+                <button type="button" disabled={off || !value} onClick={() => set(value.slice(0, -1))} aria-label="Delete a letter" className={`w-12 h-14 flex items-center justify-center ${TILE} ${PLAIN} disabled:opacity-35`}><WpBackspace /></button>
             </div>
         </div>
     );
@@ -616,7 +616,7 @@ export default function HandsOnStep({ shell, theme, task, index, count, run, rea
         setValue(solution(task));
         setResult('shown');
     };
-    const next = <PlayButton data-guide={`hands-next-${index}`} onClick={onNext}>{t('next')} <FaArrowRight /></PlayButton>;
+    const next = <PlayButton data-guide={`hands-next-${index}`} onClick={onNext}>{t('next')} <WpArrowRight /></PlayButton>;
 
     const footer = result === 'right' ? (
         <Feedback type="correct" run={run} title={t('correctText')} message={say(tries ? 'You got there!' : 'First try — brilliant!')} inARow={t('in_a_row')}>{next}</Feedback>
@@ -629,7 +629,7 @@ export default function HandsOnStep({ shell, theme, task, index, count, run, rea
         <div className="space-y-2">
             {result === 'wrong' && <p role="status" className="text-center font-black text-rose-600">Not yet. {task.hint}</p>}
             <div className="flex gap-2">
-                <PlayButton tone="plain" onClick={onBack} aria-label="Back" className="!px-4"><FaArrowLeft /></PlayButton>
+                <PlayButton tone="plain" onClick={onBack} aria-label="Back" className="!px-4"><WpArrowLeft /></PlayButton>
                 {tries >= 2
                     ? <PlayButton tone="plain" onClick={show} className="!px-4">Show me</PlayButton>
                     : <PlayButton tone="plain" onClick={onNext} className="!px-4">{t('skip')}</PlayButton>}

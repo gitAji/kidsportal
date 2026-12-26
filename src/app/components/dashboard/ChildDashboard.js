@@ -7,14 +7,7 @@ import SkeletonLoader from '../ui/SkeletonLoader';
 import AddChildForm from './AddChildForm';
 import ChildPassword from './ChildPassword';
 import { postJson } from '@/app/utils/apiClient';
-import {
-  FaEdit, FaChartLine, FaTasks, FaCog, FaSignInAlt,
-  FaKey, FaUserLock,
-  FaExclamationTriangle, FaArrowLeft,
-  FaCheck,
-  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown,
-  FaFileAlt, FaPrint
-} from 'react-icons/fa';
+import { WpEdit, WpChartLine, WpTasks, WpCog, WpSignInAlt, WpKey, WpUserLock, WpExclamationTriangle, WpArrowLeft, WpCheck, WpSpinner, WpTimes, WpChalkboardTeacher, WpClock, WpEnvelope, WpChevronDown, WpFileAlt, WpPrint } from '@/app/components/ui/glyphs';
 import Image from 'next/image';
 import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
@@ -31,10 +24,10 @@ import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
 const tabs = [
-  { id: 'progress', label: msg('Progress'), icon: <FaChartLine /> },
-  { id: 'report', label: msg('Report'), icon: <FaFileAlt /> },
-  { id: 'messages', label: msg('Messages'), icon: <FaEnvelope /> },
-  { id: 'settings', label: msg('Settings'), icon: <FaCog /> },
+  { id: 'progress', label: msg('Progress'), icon: <WpChartLine /> },
+  { id: 'report', label: msg('Report'), icon: <WpFileAlt /> },
+  { id: 'messages', label: msg('Messages'), icon: <WpEnvelope /> },
+  { id: 'settings', label: msg('Settings'), icon: <WpCog /> },
 ];
 
 const Switch = ({ label, hint, checked, onChange }) => (
@@ -279,7 +272,7 @@ const ChildDashboard = ({ child, onClose }) => {
               : "bg-emerald-50 border-emerald-200 text-emerald-600"
               }`}
           >
-            {saveStatus === 'error' ? <FaTimes /> : <FaCheck />} {tr(errorMessage)}
+            {saveStatus === 'error' ? <WpTimes /> : <WpCheck />} {tr(errorMessage)}
           </motion.div>
         )}
       </AnimatePresence>
@@ -293,13 +286,13 @@ const ChildDashboard = ({ child, onClose }) => {
               onClick={onClose}
               className="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm"
             >
-              <FaArrowLeft />{' '}{tr("Back to Dashboard")}
+              <WpArrowLeft />{' '}{tr("Back to Dashboard")}
             </button>
             <button
               onClick={() => setCurrentView('edit')}
               className="flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-slate-100 text-slate-500 text-xs font-black uppercase tracking-widest rounded-xl hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm"
             >
-              <FaEdit />{' '}{tr("Edit Profile")}
+              <WpEdit />{' '}{tr("Edit Profile")}
             </button>
           </div>
 
@@ -337,7 +330,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   onClick={startLearning}
                   className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg shadow-blue-200/50 hover:shadow-blue-300/60 hover:scale-[1.02] transition-all"
                 >
-                  <FaSignInAlt />{' '}{tr("Start Learning")}
+                  <WpSignInAlt />{' '}{tr("Start Learning")}
                 </button>
               </div>
             </div>
@@ -371,7 +364,7 @@ const ChildDashboard = ({ child, onClose }) => {
             >
               {(activeTab === 'progress' || activeTab === 'report') && (
                 learner.loading ? (
-                  <div role="status" aria-label={tr("Loading")} className="flex justify-center p-12"><FaSpinner className="animate-spin text-2xl text-blue-500" /></div>
+                  <div role="status" aria-label={tr("Loading")} className="flex justify-center p-12"><WpSpinner className="animate-spin text-2xl text-blue-500" /></div>
                 ) : learner.error ? (
                   <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
                     <p className="mb-3 text-sm font-bold text-slate-700">{learner.error}</p>
@@ -383,7 +376,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="space-y-4">
                     <div className="flex justify-end">
                       <Link href={`/analytics/${childData.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
-                        <FaPrint aria-hidden />{' '}{tr("Print or save as PDF")}
+                        <WpPrint aria-hidden />{' '}{tr("Print or save as PDF")}
                       </Link>
                     </div>
                     <LearnerReport parentUid={childData.parentUid} data={learner} />
@@ -411,7 +404,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-5">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaClock className="text-blue-500" />{' '}{tr("Screen Time Limits")}
+                        <WpClock className="text-blue-500" />{' '}{tr("Screen Time Limits")}
                       </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -455,7 +448,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   {/* Login Credentials */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaKey className="text-amber-500" />{' '}{tr("Login Credentials")}
+                      <WpKey className="text-amber-500" />{' '}{tr("Login Credentials")}
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
@@ -513,14 +506,14 @@ const ChildDashboard = ({ child, onClose }) => {
                         {tr("Advanced settings")}
                         <span className="block text-xs font-medium text-slate-500">{tr("Learning hours, level order, exam alerts, professor, deactivate")}</span>
                       </span>
-                      <FaChevronDown className="shrink-0 transition-transform group-open:rotate-180" />
+                      <WpChevronDown className="shrink-0 transition-transform group-open:rotate-180" />
                     </summary>
                     <div className="space-y-6 p-3 pt-0 sm:p-5 sm:pt-0">
                   {/* Learning Hours */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-5">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaClock className="text-emerald-500" />{' '}{tr("Learning Hours")}
+                        <WpClock className="text-emerald-500" />{' '}{tr("Learning Hours")}
                       </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -570,7 +563,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaTasks className="text-violet-500" />{' '}{tr("Learning Path")}
+                        <WpTasks className="text-violet-500" />{' '}{tr("Learning Path")}
                       </h3>
                     </div>
                     <p className="text-xs text-slate-400 font-medium mb-5">
@@ -609,7 +602,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   {/* Professor Customization */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaChalkboardTeacher className="text-indigo-500" />{' '}{tr("Professor Companion")}
+                      <WpChalkboardTeacher className="text-indigo-500" />{' '}{tr("Professor Companion")}
                     </h3>
                     <p className="text-sm text-slate-500 mb-6">{tr("Choose a character to guide your child through their learning journey.")}</p>
 
@@ -641,7 +634,7 @@ const ChildDashboard = ({ child, onClose }) => {
                           </span>
                           {professorCharacter === prof.id && (
                             <div className="absolute -top-2 -right-2 bg-indigo-500 text-white rounded-full p-1 text-[10px] shadow-lg">
-                              <FaCheck />
+                              <WpCheck />
                             </div>
                           )}
                         </button>
@@ -652,7 +645,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   {/* Danger Zone */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border-2 border-rose-100">
                     <h3 className="text-xs font-black text-rose-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaExclamationTriangle />{' '}{tr("Danger Zone")}
+                      <WpExclamationTriangle />{' '}{tr("Danger Zone")}
                     </h3>
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
@@ -664,7 +657,7 @@ const ChildDashboard = ({ child, onClose }) => {
                         onClick={handleDeleteClick}
                         className="flex items-center gap-2 px-5 py-2.5 bg-rose-50 text-rose-600 font-black text-xs uppercase tracking-widest rounded-xl border-2 border-rose-200 hover:bg-rose-100 transition-all flex-shrink-0"
                       >
-                        <FaExclamationTriangle />{' '}{tr("Deactivate")}
+                        <WpExclamationTriangle />{' '}{tr("Deactivate")}
                       </button>
                     </div>
                   </div>
@@ -677,7 +670,7 @@ const ChildDashboard = ({ child, onClose }) => {
                         disabled={loading || usernameStatus.status === 'checking' || usernameStatus.status === 'taken'}
                         className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-blue-700 transition-all disabled:opacity-40 shadow-lg shadow-blue-200/40"
                       >
-                        {loading ? <FaSpinner className="animate-spin" /> : <FaCheck />}
+                        {loading ? <WpSpinner className="animate-spin" /> : <WpCheck />}
                         {loading ? tr("Saving...") : tr("Save Changes")}
                       </button>
                     </div>
@@ -694,7 +687,7 @@ const ChildDashboard = ({ child, onClose }) => {
               onClick={handleCancel}
               className="flex items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors font-bold text-sm"
             >
-              <FaArrowLeft />{' '}{tr("Cancel")}
+              <WpArrowLeft />{' '}{tr("Cancel")}
             </button>
             <h2 className="text-2xl font-black text-slate-800">{tr("Edit")}{' '}{childData.name}{tr("'s Profile")}</h2>
           </div>

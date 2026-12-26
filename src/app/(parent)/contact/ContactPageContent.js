@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import ContactForm from '../../components/support/ContactForm';
-import { FaArrowRight } from 'react-icons/fa';
+import { WpArrowRight } from '@/app/components/ui/glyphs';
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from '../../components/pages/PageKit';
 import { msg } from '@/app/i18n/msg';
 import T from '@/app/i18n/T';
@@ -39,7 +39,7 @@ export default function ContactPage() {
                   <T>{"For registered users: sign in for account-specific help with your child's progress, billing, or profile."}</T>
                 </p>
                 <Link href="/support" className={`${BUTTONS.secondary} mt-4`}>
-                  <T>{"Open a Ticket"}</T>{' '}<FaArrowRight className="text-xs" />
+                  <T>{"Open a Ticket"}</T>{' '}<WpArrowRight className="text-xs" />
                 </Link>
               </div>
             </div>

@@ -4,9 +4,7 @@ import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/auth";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaRocket, FaPlayCircle, FaCompass,
-} from "react-icons/fa";
+import { WpRocket, WpPlayCircle, WpCompass } from '@/app/components/ui/glyphs';
 import { EnglishIcon, MathIcon, TamilIcon, ScienceIcon, CodingIcon } from "./SubjectIcon";
 import ActivityWindow from "./ActivityWindow";
 import { useT } from '@/app/i18n';
@@ -192,7 +190,7 @@ export default function HeroSection() {
               <Link href="/dashboard"
                 className="inline-flex items-center gap-3 bg-gradient-to-r from-sky-500 to-indigo-500 text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-lg shadow-sky-200/60 hover:-translate-y-0.5 hover:shadow-sky-300/70 transition-all"
               >
-                <FaRocket />{' '}{tr("Go to Dashboard")}
+                <WpRocket />{' '}{tr("Go to Dashboard")}
               </Link>
             </motion.div>
 
@@ -260,7 +258,7 @@ export default function HeroSection() {
                     <Link href="/register"
                       className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-xl shadow-sky-200/60 hover:shadow-sky-300/70 hover:-translate-y-1 transition-all duration-300"
                     >
-                      <FaPlayCircle className="text-xl" />
+                      <WpPlayCircle className="text-xl" />
                       {tr("Start Free Trial")}
                     </Link>
                   </div>
@@ -268,7 +266,7 @@ export default function HeroSection() {
                   <Link href="#gradesCard" scroll={true}
                     className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 whitespace-nowrap px-6 py-4 rounded-2xl font-bold text-base sm:text-lg text-slate-700 bg-white border-2 border-slate-200 shadow-sm hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 hover:-translate-y-1 transition-all duration-300"
                   >
-                    <FaCompass className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
+                    <WpCompass className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
                     {tr("Explore Curriculum")}
                   </Link>
                 </motion.div>

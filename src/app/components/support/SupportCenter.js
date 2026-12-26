@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from 'react';
-import { FaArrowLeft, FaPaperPlane, FaPlus } from 'react-icons/fa';
+import { WpArrowLeft, WpPaperPlane, WpPlus } from '@/app/components/ui/glyphs';
 import { postJson } from '../../utils/apiClient';
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -86,7 +86,7 @@ export default function SupportCenter({ defaultName = '' }) {
 
       {current ? (
         <div>
-          <button type="button" onClick={() => setOpenId(null)} className={`${button} bg-slate-100 text-slate-700 mb-4`}><FaArrowLeft />{' '}{tr("All my messages")}</button>
+          <button type="button" onClick={() => setOpenId(null)} className={`${button} bg-slate-100 text-slate-700 mb-4`}><WpArrowLeft />{' '}{tr("All my messages")}</button>
           <h2 className="text-xl font-black text-slate-800">{current.subject}</h2>
           <p className="text-sm text-slate-500 mb-4">{current.reference} · {tr(STATUS[current.status]?.[0])}</p>
           <div className="flex flex-col gap-3 mb-5">
@@ -96,7 +96,7 @@ export default function SupportCenter({ defaultName = '' }) {
           <form onSubmit={(e) => { e.preventDefault(); run({ action: 'reply', id: current.id, message: reply }, () => setReply('')); }}>
             <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={4000} aria-label={tr("Your reply")} placeholder={tr("Write your reply...")} className={field} />
             <div className="flex flex-wrap gap-3 mt-3">
-              <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white`}><FaPaperPlane />{' '}{tr("Send reply")}</button>
+              <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white`}><WpPaperPlane />{' '}{tr("Send reply")}</button>
               {current.status !== 'closed' && (
                 <button type="button" disabled={busy} onClick={() => run({ action: 'close', id: current.id })} className={`${button} bg-slate-100 text-slate-700`}>{tr("This is solved, close it")}</button>
               )}
@@ -113,7 +113,7 @@ export default function SupportCenter({ defaultName = '' }) {
             <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={5} maxLength={4000} className={`${field} mt-1 font-normal`} />
           </label>
           <div className="flex flex-wrap gap-3">
-            <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><FaPaperPlane /> {busy ? tr("Sending...") : tr("Send")}</button>
+            <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><WpPaperPlane /> {busy ? tr("Sending...") : tr("Send")}</button>
             <button type="button" onClick={() => setWriting(false)} className={`${button} bg-slate-100 text-slate-700`}>{tr("Cancel")}</button>
           </div>
         </form>
@@ -121,7 +121,7 @@ export default function SupportCenter({ defaultName = '' }) {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <h2 className="text-xl font-black text-slate-800">{tr("My messages")}</h2>
-            <button type="button" onClick={() => { setWriting(true); setNotice(''); }} className={`${button} bg-blue-600 text-white`}><FaPlus />{' '}{tr("Write to us")}</button>
+            <button type="button" onClick={() => { setWriting(true); setNotice(''); }} className={`${button} bg-blue-600 text-white`}><WpPlus />{' '}{tr("Write to us")}</button>
           </div>
           {tickets === null && <p className="text-base text-slate-500">{tr("Loading...")}</p>}
           {tickets?.length === 0 && <p className="text-base text-slate-500">{tr("You have no messages yet. Press “Write to us” if you need help.")}</p>}

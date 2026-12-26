@@ -3,7 +3,7 @@
 // Each reports its answer as text once every piece is placed, and '' until then,
 // so quizzes mark it like any other answer.
 import React, { useState } from 'react';
-import { FaCheck, FaTimes } from 'react-icons/fa';
+import { WpCheck, WpTimes } from '@/app/components/ui/glyphs';
 import { shuffled } from '../../utils/lessonText';
 import { narrate } from '../../utils/narrator';
 
@@ -84,7 +84,7 @@ export function MatchPairs({ pairs, labels, onChange, answered, lang, hint = 'Ta
           </span>
         )}
         <span className="flex-1 min-w-0">{label}</span>
-        {answered && pair !== null && (right ? <FaCheck className="shrink-0" aria-label="correct" /> : <FaTimes className="shrink-0" aria-label="not correct" />)}
+        {answered && pair !== null && (right ? <WpCheck className="shrink-0" aria-label="correct" /> : <WpTimes className="shrink-0" aria-label="not correct" />)}
       </button>
     );
   };

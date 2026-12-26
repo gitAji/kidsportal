@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getDocs, collectionGroup } from 'firebase/firestore';
 import { db } from '@/firebase/config';
-import { FaSync } from 'react-icons/fa';
+import { WpSync } from '@/app/components/ui/glyphs';
 import { useTeacher } from '@/context/TeacherContext';
 
 export default function ReportsPage() {
@@ -119,7 +119,7 @@ export default function ReportsPage() {
                     <p className="text-lg text-slate-600">What children have finished in your subjects.</p>
                 </div>
                 <button type="button" onClick={fetchData} disabled={loading} className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-slate-300 bg-white px-5 text-base font-bold text-slate-700">
-                    <FaSync className={loading ? 'animate-spin' : ''} /> {loading ? 'Loading...' : 'Refresh'}
+                    <WpSync className={loading ? 'animate-spin' : ''} /> {loading ? 'Loading...' : 'Refresh'}
                 </button>
             </div>
 

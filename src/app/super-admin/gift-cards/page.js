@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { FaGifts } from "react-icons/fa";
+import { WpGifts } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { formatMoney, giftOption } from "@/lib/giftCards";
 
@@ -49,7 +49,7 @@ export default function GiftCardsPage() {
         <div className="space-y-8">
             <div>
                 <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                    <FaGifts className="text-purple-500" /> Gift Cards
+                    <WpGifts className="text-purple-500" /> Gift Cards
                 </h1>
                 <p className="text-adm-500 font-medium">
                     {cards ? `${cards.length} sold, ${cards.filter((c) => statusOf(c) === "active").length} not claimed yet` : "Loading..."}

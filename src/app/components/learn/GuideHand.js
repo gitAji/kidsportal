@@ -6,7 +6,7 @@
 // late. data-guide-delay holds the hand back while the child looks first.
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { FaHandPointDown, FaHandPointUp } from 'react-icons/fa';
+import { WpHandPointDown, WpHandPointUp } from '@/app/components/ui/glyphs';
 import { loadStats } from '../../utils/achievements';
 
 const LESSONS_WITH_HELP = 2;
@@ -49,7 +49,7 @@ export default function GuideHand({ childUser }) {
   }, [young, childId]);
 
   if (!spot) return null;
-  const Hand = spot.down ? FaHandPointDown : FaHandPointUp;
+  const Hand = spot.down ? WpHandPointDown : WpHandPointUp;
   return (
     <motion.div
       aria-hidden="true"

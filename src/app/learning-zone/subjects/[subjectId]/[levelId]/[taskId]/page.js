@@ -3,7 +3,7 @@ import { aiHeaders, childHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import SkeletonLoader from '../../../../../components/ui/SkeletonLoader';
-import { FaTimesCircle, FaCheckCircle, FaRedo, FaHome, FaStar, FaGift, FaPaintBrush, FaClock, FaQuestionCircle, FaPlay } from 'react-icons/fa';
+import { WpTimesCircle, WpCheckCircle, WpRedo, WpHome, WpStar, WpGift, WpPaintBrush, WpClock, WpQuestionCircle, WpPlay } from '@/app/components/ui/glyphs';
 import { useChild } from '../../../../../providers/ChildProvider';
 import DrawingCanvas from '../../../../../components/ui/DrawingCanvas';
 import VirtualKeyboard from '../../../../../components/ui/VirtualKeyboard';
@@ -672,10 +672,10 @@ export default function TaskContentPage() {
 
   const backButtons = (again, againLabel) => (
     <>
-      <PlayButton data-guide={`finished-${taskData.taskId}`} tone={theme.solid} onClick={leave} className="w-full"><FaHome /> {t('backToMap')}</PlayButton>
+      <PlayButton data-guide={`finished-${taskData.taskId}`} tone={theme.solid} onClick={leave} className="w-full"><WpHome /> {t('backToMap')}</PlayButton>
       <div className={`grid gap-3 ${again ? 'grid-cols-2' : ''}`}>
-        {again && <PlayButton tone="plain" onClick={again}><FaRedo /> {againLabel}</PlayButton>}
-        <PlayButton tone="plain" onClick={() => router.push('/learning-zone/rewards')}><FaGift /> {t('myRewards')}</PlayButton>
+        {again && <PlayButton tone="plain" onClick={again}><WpRedo /> {againLabel}</PlayButton>}
+        <PlayButton tone="plain" onClick={() => router.push('/learning-zone/rewards')}><WpGift /> {t('myRewards')}</PlayButton>
       </div>
     </>
   );
@@ -755,7 +755,7 @@ export default function TaskContentPage() {
                 <li key={i} className={`p-4 rounded-2xl border-2 ${item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
                   <p className="flex items-start gap-2 font-bold text-slate-800">
                     <span className={`mt-1 shrink-0 ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
-                      {item.isCorrect ? <FaCheckCircle aria-label={t('correctText')} /> : <FaTimesCircle aria-label={t('incorrectText')} />}
+                      {item.isCorrect ? <WpCheckCircle aria-label={t('correctText')} /> : <WpTimesCircle aria-label={t('incorrectText')} />}
                     </span>
                     <span className="whitespace-pre-wrap">{other?.questionText || cleanLabel(item.question)}</span>
                   </p>
@@ -776,9 +776,9 @@ export default function TaskContentPage() {
 
   if (!started) {
     const facts = [
-      { icon: FaQuestionCircle, value: totalQuestions, label: say('questions') },
-      taskData.timeLimit ? { icon: FaClock, value: formatTime(timeLeft || taskData.timeLimit), label: t('time_left') } : null,
-      { icon: FaRedo, value: 2, label: say('tries each') },
+      { icon: WpQuestionCircle, value: totalQuestions, label: say('questions') },
+      taskData.timeLimit ? { icon: WpClock, value: formatTime(timeLeft || taskData.timeLimit), label: t('time_left') } : null,
+      { icon: WpRedo, value: 2, label: say('tries each') },
     ].filter(Boolean);
     return (
       <LearnShell
@@ -788,7 +788,7 @@ export default function TaskContentPage() {
         total={totalQuestions}
         footer={
           <PlayButton data-guide="quiz-start" tone={theme.solid} className="w-full" onClick={() => { unlockAudio(); setStarted(true); setTimerActive(!!taskData.timeLimit); }}>
-            <FaPlay /> {say(currentQuestionIndex > 0 ? 'Continue' : 'Start')}
+            <WpPlay /> {say(currentQuestionIndex > 0 ? 'Continue' : 'Start')}
           </PlayButton>
         }
       >
@@ -852,7 +852,7 @@ export default function TaskContentPage() {
         inARow={t('in_a_row')}
         answer={!correct && !showReviewOption ? answerLabelFor(currentQuestion.correctAnswer) : null}
       >
-        {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><FaRedo /> {t('tryAgain')}</PlayButton>}
+        {showReviewOption && <PlayButton tone="warning" onClick={handleReview}><WpRedo /> {t('tryAgain')}</PlayButton>}
         <PlayButton id="next-btn" data-guide={`next-${currentQuestionIndex}`} tone={correct ? 'success' : 'danger'} onClick={handleNextQuestion}>
           {currentQuestionIndex < totalQuestions - 1 ? t('next') : t('finish')}
         </PlayButton>
@@ -888,7 +888,7 @@ export default function TaskContentPage() {
             {taskData.timeLimit ? (
               <div className="relative">
                 <Chip className={timeLeft <= 10 ? 'bg-rose-600 text-white border-rose-700 animate-pulse' : 'bg-white text-slate-600 border-slate-200'} aria-label={t('time_left')}>
-                  <FaClock /> {formatTime(timeLeft)}
+                  <WpClock /> {formatTime(timeLeft)}
                 </Chip>
                 {timeAlert && (
                   <p role="alert" className="absolute right-0 top-full mt-2 whitespace-nowrap rounded-full bg-amber-100 border-2 border-amber-300 px-3 py-1 text-xs font-black text-amber-800 shadow-lg z-20">{timeAlert}</p>
@@ -896,7 +896,7 @@ export default function TaskContentPage() {
               </div>
             ) : null}
             <AutoReadToggle {...read} />
-            <Chip aria-label={t('scoreLabel')}><FaStar className="text-amber-400" /> {score}</Chip>
+            <Chip aria-label={t('scoreLabel')}><WpStar className="text-amber-400" /> {score}</Chip>
           </>
         }
       >
@@ -1032,8 +1032,8 @@ export default function TaskContentPage() {
       {showDrawingTool && (
         <div className="fixed inset-0 z-[700] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-learn">
           <div className="bg-white rounded-3xl shadow-2xl p-3 sm:p-5 relative w-full max-w-4xl max-h-[92vh] flex flex-col items-center">
-            <button type="button" onClick={() => setShowDrawingTool(false)} aria-label="Close" className="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg z-10"><FaTimesCircle size={22} /></button>
-            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><FaPaintBrush className={theme.text} /> {say('Write your answer')}</h3>
+            <button type="button" onClick={() => setShowDrawingTool(false)} aria-label="Close" className="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg z-10"><WpTimesCircle size={22} /></button>
+            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><WpPaintBrush className={theme.text} /> {say('Write your answer')}</h3>
             <div className="w-full overflow-y-auto rounded-2xl">
               <DrawingCanvas onFinish={handleDrawingFinish} />
             </div>

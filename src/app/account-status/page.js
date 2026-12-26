@@ -2,7 +2,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { FaSpinner } from 'react-icons/fa';
+import { WpSpinner } from '@/app/components/ui/glyphs';
 import { auth } from '@/firebase/config';
 import { resendVerificationEmail } from '@/firebase/auth';
 import { fetchAccountState } from '@/app/utils/accountStatus';
@@ -98,7 +98,7 @@ function AccountStatus() {
     const view = VIEWS[state];
     return (
         <AuthShell
-            icon={view ? view.icon : <FaSpinner className="animate-spin" />}
+            icon={view ? view.icon : <WpSpinner className="animate-spin" />}
             title={view ? tr(view.title) : tr("Checking your account…")}
             footer={<button onClick={() => signOut(auth).then(() => router.replace('/login'))} className="py-2 font-bold text-slate-500 underline hover:text-slate-700">{tr("Sign out")}</button>}
         >

@@ -1,21 +1,7 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-    FaHome,
-    FaBook,
-    FaUsers,
-    FaChartLine,
-    FaCog,
-    FaSignOutAlt,
-    FaChevronLeft,
-    FaChevronRight,
-    FaGraduationCap,
-    FaExternalLinkAlt,
-    FaBars,
-    FaTimes,
-    FaQuestionCircle
-} from "react-icons/fa";
+import { WpHome, WpBook, WpUsers, WpChartLine, WpCog, WpSignOutAlt, WpChevronLeft, WpChevronRight, WpGraduationCap, WpExternalLinkAlt, WpBars, WpTimes, WpQuestionCircle } from '@/app/components/ui/glyphs';
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
@@ -23,10 +9,10 @@ import { useTeacher } from "@/context/TeacherContext";
 import { useUnsavedChanges } from "@/context/UnsavedChangesContext";
 
 const menuItems = [
-    { name: "My Lessons", icon: <FaBook />, path: "/teacher-admin" },
-    { name: "Student Results", icon: <FaChartLine />, path: "/teacher-admin/reports" },
-    { name: "My Account", icon: <FaCog />, path: "/teacher-admin/settings" },
-    { name: "Help & Messages", icon: <FaQuestionCircle />, path: "/teacher-admin/help" },
+    { name: "My Lessons", icon: <WpBook />, path: "/teacher-admin" },
+    { name: "Student Results", icon: <WpChartLine />, path: "/teacher-admin/reports" },
+    { name: "My Account", icon: <WpCog />, path: "/teacher-admin/settings" },
+    { name: "Help & Messages", icon: <WpQuestionCircle />, path: "/teacher-admin/help" },
 ];
 
 export default function TeacherSidebar() {
@@ -85,13 +71,13 @@ export default function TeacherSidebar() {
                             className="flex items-center gap-3"
                         >
                             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
-                                <FaGraduationCap className="text-xl" />
+                                <WpGraduationCap className="text-xl" />
                             </div>
                             <span className="font-black text-xl text-slate-800 tracking-tight">Teachers</span>
                         </motion.div>
                     ) : (
                         <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200 mx-auto">
-                            <FaGraduationCap className="text-xl" />
+                            <WpGraduationCap className="text-xl" />
                         </div>
                     )}
                 </a>
@@ -150,7 +136,7 @@ export default function TeacherSidebar() {
                     className="w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-red-50 hover:text-red-500 transition-all group"
                 >
                     <div className="text-xl flex-shrink-0">
-                        <FaSignOutAlt />
+                        <WpSignOutAlt />
                     </div>
                     {(!isCollapsed || isMobileOpen) && <span className="text-sm font-bold">Sign Out</span>}
                 </button>
@@ -166,7 +152,7 @@ export default function TeacherSidebar() {
                 className="md:hidden fixed top-4 left-4 z-[60] w-10 h-10 bg-white rounded-xl shadow-lg border border-slate-100 flex items-center justify-center text-slate-500 hover:text-blue-600 transition-colors"
                 aria-label="Open menu"
             >
-                <FaBars />
+                <WpBars />
             </button>
 
             {/* Desktop sidebar */}
@@ -180,7 +166,7 @@ export default function TeacherSidebar() {
                     onClick={() => setIsCollapsed(!isCollapsed)}
                     className="absolute -right-3 top-12 w-6 h-6 bg-white border border-slate-100 rounded-full flex items-center justify-center text-[10px] text-slate-400 hover:text-blue-600 hover:shadow-md transition-all z-10"
                 >
-                    {isCollapsed ? <FaChevronRight /> : <FaChevronLeft />}
+                    {isCollapsed ? <WpChevronRight /> : <WpChevronLeft />}
                 </button>
 
                 {sidebarContent}
@@ -211,7 +197,7 @@ export default function TeacherSidebar() {
                                 onClick={() => setIsMobileOpen(false)}
                                 className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 z-10"
                             >
-                                <FaTimes />
+                                <WpTimes />
                             </button>
                             {sidebarContent}
                         </motion.div>

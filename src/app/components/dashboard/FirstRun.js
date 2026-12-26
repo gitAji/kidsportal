@@ -2,7 +2,7 @@
 // and what will appear here afterwards.
 import React from 'react';
 import Image from 'next/image';
-import { FaPlus } from 'react-icons/fa';
+import { WpPlus } from '@/app/components/ui/glyphs';
 import LearnerCard, { SHELL } from './LearnerCard';
 import DashboardHero from './DashboardHero';
 import { useT, translate } from '@/app/i18n';
@@ -38,7 +38,7 @@ const FirstRun = ({ greeting, onAdd }) => {
     >
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button type="button" onClick={onAdd} className="flex min-h-12 items-center gap-2 rounded-lg bg-wp-blue px-5 text-sm font-bold text-white transition-colors hover:bg-wp-ink">
-          <FaPlus aria-hidden />{' '}{tr("Add your child")}
+          <WpPlus aria-hidden />{' '}{tr("Add your child")}
         </button>
         <p className="text-sm text-slate-500">{tr("Preschool to Grade 10 · No ads")}</p>
       </div>

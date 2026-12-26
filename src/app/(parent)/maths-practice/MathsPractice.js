@@ -2,7 +2,7 @@
 // Maths practice anyone can use: no account, nothing saved, nothing sent.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FaArrowLeft, FaBackspace, FaStar, FaVolumeUp } from "react-icons/fa";
+import { WpArrowLeft, WpBackspace, WpStar, WpVolumeUp } from '@/app/components/ui/glyphs';
 import { PageShell, Section, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from "@/app/components/pages/PageKit";
 import { narrate, stopNarration } from "@/app/utils/narrator";
 import { LEVELS, MIXED, OPERATIONS, ROUND, isRight, makeRound } from "@/lib/mathPractice";
@@ -109,7 +109,7 @@ function Round({ level, topic, onLeave }) {
     return (
       <div className={`${CARD} p-7 text-center sm:p-10`}>
         <p aria-label={`${stars} of 3 stars`} className="flex justify-center gap-3 text-5xl">
-          {[1, 2, 3].map((n) => <FaStar key={n} aria-hidden="true" className={n <= stars ? "text-wp-sun" : "text-wp-ink/10"} />)}
+          {[1, 2, 3].map((n) => <WpStar key={n} aria-hidden="true" className={n <= stars ? "text-wp-sun" : "text-wp-ink/10"} />)}
         </p>
         <h2 className="mt-5 font-learn text-3xl font-extrabold text-wp-ink">You got {score} out of {questions.length}</h2>
         <p className="mt-2 font-semibold text-slate-600">{stars === 3 ? "Brilliant work!" : stars > 0 ? "Well done. Try again for more stars." : "Good try. Practice makes it easier."}</p>
@@ -125,7 +125,7 @@ function Round({ level, topic, onLeave }) {
     <div className={`${CARD} p-5 sm:p-9`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" onClick={onLeave} className="inline-flex min-h-[44px] items-center gap-2 font-extrabold text-slate-600 hover:text-wp-blue">
-          <FaArrowLeft aria-hidden="true" /> Back
+          <WpArrowLeft aria-hidden="true" /> Back
         </button>
         <p className="font-extrabold text-wp-ink">{level.name} · {topic.name}</p>
         <p className="font-extrabold text-wp-green">Score {score}</p>
@@ -138,7 +138,7 @@ function Round({ level, topic, onLeave }) {
       <div className="mt-2 flex items-center justify-center gap-3">
         <h2 data-testid="maths-question" className="text-center font-learn text-3xl font-extrabold leading-snug text-wp-ink sm:text-4xl">{question.text}</h2>
         <button type="button" onClick={() => narrate({ text: question.say, lang: "en-GB" })} aria-label="Read the question aloud" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wp-blue/10 text-wp-blue hover:bg-wp-blue hover:text-white">
-          <FaVolumeUp aria-hidden="true" />
+          <WpVolumeUp aria-hidden="true" />
         </button>
       </div>
       {question.shape && <Shape name={question.shape} />}
@@ -170,7 +170,7 @@ function Round({ level, topic, onLeave }) {
                 {key}
               </button>
             ))}
-            <button type="button" disabled={answered} onClick={() => press("back")} aria-label="Delete" className="flex min-h-[52px] items-center justify-center rounded-2xl border-2 border-wp-ink/10 bg-wp-ink/5 text-xl text-wp-ink disabled:opacity-40"><FaBackspace aria-hidden="true" /></button>
+            <button type="button" disabled={answered} onClick={() => press("back")} aria-label="Delete" className="flex min-h-[52px] items-center justify-center rounded-2xl border-2 border-wp-ink/10 bg-wp-ink/5 text-xl text-wp-ink disabled:opacity-40"><WpBackspace aria-hidden="true" /></button>
             <button type="submit" disabled={answered || given === ""} className={`${BUTTONS.primary} col-span-2 disabled:opacity-40`}>Check</button>
           </div>
         </form>

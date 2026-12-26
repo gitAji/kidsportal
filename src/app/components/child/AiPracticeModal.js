@@ -2,7 +2,7 @@
 import { aiHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FaRedo, FaSpinner, FaStar } from 'react-icons/fa';
+import { WpRedo, WpSpinner, WpStar } from '@/app/components/ui/glyphs';
 import { LearnShell, PlayButton, Chip, Feedback, ResultScreen, starsFor } from '../learn/ui';
 import { QuestionPrompt, Options, TypedAnswer } from '../learn/AnswerArea';
 import { getSubjectTheme } from '../learn/theme';
@@ -86,9 +86,9 @@ export default function AiPracticeModal({ gradeId, subjectId, levelId, childId, 
 
   if (status !== 'ready' || !current) {
     return (
-      <LearnShell theme={theme} onClose={onClose} footer={status === 'error' ? <PlayButton tone={theme.solid} className="w-full" onClick={loadRound}><FaRedo /> Try again</PlayButton> : null}>
+      <LearnShell theme={theme} onClose={onClose} footer={status === 'error' ? <PlayButton tone={theme.solid} className="w-full" onClick={loadRound}><WpRedo /> Try again</PlayButton> : null}>
         <p role="status" className="text-center font-black text-slate-600 text-lg">
-          {status === 'error' ? "Couldn't make a practice round right now." : <><FaSpinner className={`mx-auto mb-3 text-4xl animate-spin ${theme.text}`} />Cooking up your practice round…</>}
+          {status === 'error' ? "Couldn't make a practice round right now." : <><WpSpinner className={`mx-auto mb-3 text-4xl animate-spin ${theme.text}`} />Cooking up your practice round…</>}
         </p>
       </LearnShell>
     );
@@ -105,7 +105,7 @@ export default function AiPracticeModal({ gradeId, subjectId, levelId, childId, 
         actions={
           <>
             <PlayButton tone={theme.solid} onClick={onClose} className="w-full">Done</PlayButton>
-            <PlayButton tone="plain" onClick={loadRound}><FaRedo /> Another round</PlayButton>
+            <PlayButton tone="plain" onClick={loadRound}><WpRedo /> Another round</PlayButton>
           </>
         }
       />
@@ -131,7 +131,7 @@ export default function AiPracticeModal({ gradeId, subjectId, levelId, childId, 
       total={questions.length}
       footer={footer}
       footerTone={revealed ? (correct ? 'bg-emerald-50' : 'bg-rose-50') : 'bg-white'}
-      chips={<><AutoReadToggle {...read} /><Chip aria-label="Correct answers"><FaStar className="text-amber-400" /> {correctCount}</Chip></>}
+      chips={<><AutoReadToggle {...read} /><Chip aria-label="Correct answers"><WpStar className="text-amber-400" /> {correctCount}</Chip></>}
     >
       <motion.div key={index} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
         <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>AI practice · {index + 1} / {questions.length}</p>

@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import Image from 'next/image';
-import { FaStar, FaLock, FaBookOpen } from 'react-icons/fa';
+import { WpStar, WpLock, WpBookOpen } from '@/app/components/ui/glyphs';
 
 const ALL_STICKERS = [
   { id: 1, name: 'Super Star', image: '/images/sticker-star.png', color: 'bg-yellow-100 border-yellow-300' },
@@ -25,7 +25,7 @@ const StickerBook = ({ collectedStickerIds }) => {
   return (
     <div>
       <h3 className="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
-        <FaBookOpen className="text-violet-500" /> Virtual Sticker Album
+        <WpBookOpen className="text-violet-500" /> Virtual Sticker Album
       </h3>
 
       <div className="bg-gradient-to-br from-violet-50 to-fuchsia-50 p-8 rounded-3xl shadow-sm border border-violet-100">
@@ -53,7 +53,7 @@ const StickerBook = ({ collectedStickerIds }) => {
                 {!actualCollected && (
                   <div className="absolute inset-0 bg-slate-200/20 backdrop-blur-[2px] rounded-3xl z-10 flex items-center justify-center">
                     <div className="bg-white p-3 rounded-full shadow-md text-slate-400">
-                      <FaLock size={20} />
+                      <WpLock size={20} />
                     </div>
                   </div>
                 )}

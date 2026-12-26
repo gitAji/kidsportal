@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { getFunctions, httpsCallable } from 'firebase/functions'; // Import Firebase Functions
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { WpCheckCircle, WpTimesCircle } from '@/app/components/ui/glyphs';
 import useSound from 'use-sound';
 
 const InteractiveQuiz = ({ task, childUser, onQuizComplete }) => {

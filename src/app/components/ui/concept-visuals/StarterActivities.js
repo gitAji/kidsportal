@@ -7,7 +7,7 @@
 // A picture is an emoji or the path of an image.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheck, FaHandPointUp, FaVolumeUp } from 'react-icons/fa';
+import { WpCheck, WpHandPointUp, WpVolumeUp } from '@/app/components/ui/glyphs';
 import { narrate } from '@/app/utils/narrator';
 import { autoReadNow } from '@/app/utils/autoRead';
 import { playSfx } from '@/app/utils/sfx';
@@ -37,7 +37,7 @@ function Heading({ text, how, lang, count }) {
   return (
     <div className="flex items-center gap-3 mb-2">
       <button type="button" onClick={() => narrate({ text: how ? `${text}. ${how}` : text, lang })} aria-label="Listen" className="shrink-0 w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center border-b-4 border-sky-800">
-        <FaVolumeUp />
+        <WpVolumeUp />
       </button>
       <h2 className="flex-1 min-w-0 text-lg sm:text-2xl font-black text-slate-800 leading-snug">{text}</h2>
       {count && <span className="shrink-0 text-xs font-black text-slate-400 tabular-nums">{count}</span>}
@@ -60,7 +60,7 @@ function useSpoken(text, lang) {
 function Done({ say, onNext }) {
   return (
     <>
-      <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><FaCheck /> {say.good}</span>
+      <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><WpCheck /> {say.good}</span>
       <button type="button" data-guide="matched" onClick={onNext} className={BIG}>{say.next}</button>
     </>
   );
@@ -289,7 +289,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
         ))}
         {waiting && !written && (
           <motion.g aria-hidden="true" animate={{ y: [6, 0, 6] }} transition={{ repeat: Infinity, duration: 1.2 }}>
-            <FaHandPointUp x="43" y="82" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
+            <WpHandPointUp x="43" y="82" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="1.6" style={{ '--soft': 1 }} />
           </motion.g>
         )}
         {demo && (
@@ -299,7 +299,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
             animate={{ x: demo.map(p => p[0]), y: demo.map(p => p[1]) }}
             transition={{ repeat: Infinity, repeatDelay: 0.6, duration: Math.max(1.5, demo.length * 0.18), ease: 'linear' }}
           >
-            <FaHandPointUp x="-5" y="0" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
+            <WpHandPointUp x="-5" y="0" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="1.6" style={{ '--soft': 1 }} />
           </motion.g>
         )}
       </svg>
@@ -307,7 +307,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
       <div className="mt-2 flex items-center justify-center gap-3 min-h-[3.25rem]" role="status">
         {done ? (
           <>
-            <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><FaCheck /> {say.good}</span>
+            <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><WpCheck /> {say.good}</span>
             <button type="button" data-guide={`traced-${letter}`} onClick={onNext} className={BIG}>{say.next}</button>
           </>
         ) : (
@@ -376,7 +376,7 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
         className={`relative h-[4.75rem] rounded-2xl border-2 border-b-[5px] px-2 font-black break-words leading-tight ${side === 'word' ? 'text-xl sm:text-2xl' : [...pair.picture].length > 2 ? 'text-2xl sm:text-4xl' : 'text-4xl sm:text-5xl'} ${isDone ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : isPicked ? 'bg-sky-100 border-sky-600 text-sky-900' : isWrong ? 'bg-rose-50 border-rose-500 text-rose-800' : 'bg-white border-slate-200 text-slate-800'}`}
       >
         {side === 'picture' ? <Picture src={pair.picture} className="w-12 h-12" /> : pair.word}
-        {isDone && <FaCheck aria-hidden="true" className="absolute top-1.5 right-1.5 text-sm text-emerald-600" />}
+        {isDone && <WpCheck aria-hidden="true" className="absolute top-1.5 right-1.5 text-sm text-emerald-600" />}
       </motion.button>
     );
   };
@@ -391,7 +391,7 @@ function Match({ pairs, say, lang, count, onNext, onSkip }) {
       <div className="mt-4 flex items-center justify-center gap-3 min-h-[3.25rem]" role="status">
         {done ? (
           <>
-            <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><FaCheck /> {say.good}</span>
+            <span className="font-black text-lg text-emerald-700 flex items-center gap-2"><WpCheck /> {say.good}</span>
             <button type="button" data-guide="matched" onClick={onNext} className={BIG}>{say.next}</button>
           </>
         ) : (

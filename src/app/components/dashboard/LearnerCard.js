@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { FaChartBar, FaCog, FaPlay, FaUserCircle } from 'react-icons/fa';
+import { WpChartBar, WpCog, WpPlay, WpUserCircle } from '@/app/components/ui/glyphs';
 import CustomAvatar from '../ui/CustomAvatar';
 import ChildPassword from './ChildPassword';
 import { activities, weekActivity } from '@/app/utils/weekActivity';
@@ -74,13 +74,13 @@ const LearnerCard = ({ child, index = 0, onStart, onManage, notice }) => {
             shouldn't have to guess what an icon does. */}
         <div className="grid grid-cols-2 gap-2.5">
           <button type="button" onClick={onStart} className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-lg bg-wp-blue text-sm font-bold text-white transition-colors hover:bg-wp-ink">
-            <FaPlay aria-hidden className="text-xs" />{' '}{tr("Start Learning")}
+            <WpPlay aria-hidden className="text-xs" />{' '}{tr("Start Learning")}
           </button>
           <button type="button" onClick={onManage} className={SECOND_BUTTON}>
-            <FaCog aria-hidden />{' '}{tr("Manage")}
+            <WpCog aria-hidden />{' '}{tr("Manage")}
           </button>
           <Link href={`/analytics/${child.id}`} className={SECOND_BUTTON}>
-            <FaChartBar aria-hidden />{' '}{tr("Report")}
+            <WpChartBar aria-hidden />{' '}{tr("Report")}
           </Link>
         </div>
 
@@ -88,7 +88,7 @@ const LearnerCard = ({ child, index = 0, onStart, onManage, notice }) => {
           <summary className="cursor-pointer py-1.5 text-sm font-bold text-slate-500 hover:text-slate-800">{tr("Login details")}</summary>
           <div className="mt-1 space-y-2">
             <p className="flex w-fit max-w-full items-center gap-2 rounded-md bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">
-              <FaUserCircle aria-hidden className="flex-shrink-0 text-slate-400" />
+              <WpUserCircle aria-hidden className="flex-shrink-0 text-slate-400" />
               <span className="sr-only">{tr("Username:")}{' '}</span>
               <span className="truncate">{child.username}</span>
             </p>

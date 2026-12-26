@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaSpinner } from "react-icons/fa";
+import { WpSpinner } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { postJson } from "@/app/utils/apiClient";
 import { BUTTONS, CARD, IconNode } from "@/app/components/pages/PageKit";
@@ -72,7 +72,7 @@ export default function RedeemForm() {
               </label>
               {user && (
                 <button type="submit" disabled={busy} className={`${BUTTONS.primary} mt-5 w-full disabled:cursor-wait disabled:opacity-70`}>
-                  {busy ? <><FaSpinner className="animate-spin" /> Claiming...</> : "Claim gift"}
+                  {busy ? <><WpSpinner className="animate-spin" /> Claiming...</> : "Claim gift"}
                 </button>
               )}
             </form>

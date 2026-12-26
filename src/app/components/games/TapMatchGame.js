@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { WpCheckCircle, WpTimesCircle } from '@/app/components/ui/glyphs';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
@@ -106,7 +106,7 @@ export default function TapMatchGame({ game, onFinish, gradeId }) {
               >
                 <span>{opt}</span>
                 {feedback && i === selected && (
-                  feedback === 'correct' ? <FaCheckCircle className="text-green-500" /> : <FaTimesCircle className="text-red-500" />
+                  feedback === 'correct' ? <WpCheckCircle className="text-green-500" /> : <WpTimesCircle className="text-red-500" />
                 )}
               </motion.button>
             );

@@ -3,11 +3,10 @@ import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaGlobeAmericas, FaBookOpen, FaSave, FaSpinner,
-    FaCheck, FaPlus, FaTimes, FaArrowLeft, FaWrench, FaMagic
-} from 'react-icons/fa';
+import { WpGlobeAmericas, WpBookOpen, WpSave, WpSpinner, WpCheck, WpPlus, WpTimes, WpArrowLeft, WpWrench, WpMagic, WpLightbulb, WpLanguage, WpPalette, WpMusic, WpScroll, WpGlobe, WpBall } from '@/app/components/ui/glyphs';
 import Link from 'next/link';
+import { SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
+import SubjectArt from '@/app/components/ui/SubjectArt';
 
 async function authedFetch(path, options = {}) {
     const idToken = await auth.currentUser?.getIdToken();
@@ -53,6 +52,14 @@ const ALL_SUBJECTS = [
 ];
 
 const CONFIG_DOC = "platformConfig";
+
+const SUBJECT_GLYPHS = { Norwegian: WpLanguage, French: WpLanguage, Spanish: WpLanguage, German: WpLanguage, Art: WpPalette, Music: WpMusic, History: WpScroll, Geography: WpGlobe, 'Physical Education': WpBall };
+
+function ConfigSubjectIcon({ subject }) {
+  const Glyph = SUBJECT_GLYPHS[subject.id];
+  if (Glyph) return <Glyph />;
+  return SUBJECT_ICON_MAP[subject.id] ? <SubjectArt subject={subject.id} /> : subject.emoji;
+}
 
 export default function LearningConfigPage() {
     const [enabledLanguages, setEnabledLanguages] = useState([]);
@@ -176,7 +183,7 @@ export default function LearningConfigPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-[60vh]">
-                <FaSpinner className="text-4xl text-blue-500 animate-spin" />
+                <WpSpinner className="text-4xl text-blue-500 animate-spin" />
             </div>
         );
     }
@@ -187,7 +194,7 @@ export default function LearningConfigPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
                     <Link href="/super-admin" className="text-blue-400 hover:text-blue-300 text-xs font-black uppercase tracking-widest flex items-center gap-2 mb-4 transition-colors">
-                        <FaArrowLeft /> Back to Dashboard
+                        <WpArrowLeft /> Back to Dashboard
                     </Link>
                     <h1 className="text-4xl font-black tracking-tight text-adm-strong mb-2">Learning Configuration</h1>
                     <p className="text-adm-400 font-medium">Control which languages and subjects are available platform-wide for parents and students.</p>
@@ -199,7 +206,7 @@ export default function LearningConfigPage() {
                     disabled={saving}
                     className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-violet-600 text-white font-black rounded-2xl shadow-lg shadow-blue-900/30 hover:shadow-blue-700/40 transition-all text-sm uppercase tracking-widest disabled:opacity-60"
                 >
-                    {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
+                    {saving ? <WpSpinner className="animate-spin" /> : <WpSave />}
                     {saving ? "Saving…" : "Save Config"}
                 </motion.button>
             </div>
@@ -216,7 +223,7 @@ export default function LearningConfigPage() {
                                 : "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
                             }`}
                     >
-                        <FaCheck /> {saveMsg}
+                        <WpCheck /> {saveMsg}
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -225,7 +232,7 @@ export default function LearningConfigPage() {
             <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-600 flex items-center justify-center text-xl text-white shadow-lg">
-                        <FaWrench />
+                        <WpWrench />
                     </div>
                     <div>
                         <h2 className="text-2xl font-black text-adm-strong tracking-tight">Curriculum Maintenance</h2>
@@ -241,7 +248,7 @@ export default function LearningConfigPage() {
                         disabled={backfillLoading || backfillApplying}
                         className="flex items-center gap-2 px-6 py-3 bg-adm-800 text-adm-strong font-black rounded-2xl text-sm uppercase tracking-widest disabled:opacity-60"
                     >
-                        {backfillLoading ? <FaSpinner className="animate-spin" /> : <FaMagic />}
+                        {backfillLoading ? <WpSpinner className="animate-spin" /> : <WpMagic />}
                         {backfillLoading ? "Checking…" : "Preview Fix"}
                     </motion.button>
 
@@ -255,7 +262,7 @@ export default function LearningConfigPage() {
                             disabled={backfillApplying}
                             className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white font-black rounded-2xl text-sm uppercase tracking-widest disabled:opacity-60"
                         >
-                            {backfillApplying ? <FaSpinner className="animate-spin" /> : <FaCheck />}
+                            {backfillApplying ? <WpSpinner className="animate-spin" /> : <WpCheck />}
                             {backfillApplying ? "Applying…" : `Apply to ${backfillPlan.updateCount} Level${backfillPlan.updateCount === 1 ? '' : 's'}`}
                         </motion.button>
                     )}
@@ -287,7 +294,7 @@ export default function LearningConfigPage() {
 
                 {backfillResult && (
                     <div className="mt-6 flex items-center gap-3 p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/20 text-emerald-400 text-sm font-bold">
-                        <FaCheck /> Updated {backfillResult.written} level{backfillResult.written === 1 ? '' : 's'}.
+                        <WpCheck /> Updated {backfillResult.written} level{backfillResult.written === 1 ? '' : 's'}.
                     </div>
                 )}
             </div>
@@ -296,7 +303,7 @@ export default function LearningConfigPage() {
             <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                 <div className="flex items-center gap-3 mb-2">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-xl text-white shadow-lg">
-                        <FaGlobeAmericas />
+                        <WpGlobeAmericas />
                     </div>
                     <div>
                         <h2 className="text-2xl font-black text-adm-strong tracking-tight">Available Languages</h2>
@@ -320,7 +327,7 @@ export default function LearningConfigPage() {
                             >
                                 <span className="text-lg">{lang.label.split(" ")[0]}</span>
                                 <span className="flex-grow text-left">{lang.value}</span>
-                                {isEnabled && <FaCheck className="text-xs text-blue-400" />}
+                                {isEnabled && <WpCheck className="text-xs text-blue-400" />}
                             </motion.button>
                         );
                     })}
@@ -336,7 +343,7 @@ export default function LearningConfigPage() {
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-600 flex items-center justify-center text-xl text-white shadow-lg">
-                            <FaBookOpen />
+                            <WpBookOpen />
                         </div>
                         <div>
                             <h2 className="text-2xl font-black text-adm-strong tracking-tight">Available Subjects</h2>
@@ -347,7 +354,7 @@ export default function LearningConfigPage() {
                         onClick={() => setShowAddSubject(!showAddSubject)}
                         className="flex items-center gap-2 px-4 py-2.5 bg-violet-500/10 border border-violet-500/20 text-violet-400 hover:bg-violet-500/20 rounded-xl text-xs font-black uppercase tracking-widest transition-all"
                     >
-                        <FaPlus /> Add Subject
+                        <WpPlus /> Add Subject
                     </button>
                 </div>
 
@@ -401,7 +408,7 @@ export default function LearningConfigPage() {
                                     onClick={() => setShowAddSubject(false)}
                                     className="px-4 py-2.5 text-adm-500 hover:text-adm-300 transition-colors"
                                 >
-                                    <FaTimes />
+                                    <WpTimes />
                                 </button>
                             </div>
                         </motion.div>
@@ -429,9 +436,9 @@ export default function LearningConfigPage() {
                                                         : "bg-adm-900/50 border-adm-800 text-adm-600 hover:border-adm-700"
                                                     }`}
                                             >
-                                                <span className="text-lg">{subj.emoji}</span>
+                                                <span className="text-lg text-wp-blue"><ConfigSubjectIcon subject={subj} /></span>
                                                 <span className="flex-grow text-left">{subj.id}</span>
-                                                {isEnabled && <FaCheck className="text-xs text-violet-400" />}
+                                                {isEnabled && <WpCheck className="text-xs text-violet-400" />}
                                             </motion.button>
                                         );
                                     })}
@@ -448,8 +455,8 @@ export default function LearningConfigPage() {
 
             {/* ── Info Banner ── */}
             <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 flex-shrink-0 mt-0.5">
-                    💡
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-xl text-amber-500 flex-shrink-0 mt-0.5">
+                    <WpLightbulb />
                 </div>
                 <div>
                     <p className="text-sm font-bold text-adm-strong mb-1">How this works</p>

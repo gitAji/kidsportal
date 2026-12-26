@@ -2,9 +2,10 @@
 import { childHeaders } from '@/app/utils/apiClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useChild } from '../../providers/ChildProvider';
-import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
+import { WpPaperPlane, WpCheckCircle } from '@/app/components/ui/glyphs';
 import { motion } from 'framer-motion';
 import GrownUpUnlock from './GrownUpUnlock';
+import { ClockIcon } from '@/app/components/ui/Drawings';
 
 const POLL_MS = 10000;
 const MORE_TIME = [15, 30, 60].map((minutes) => ({ label: minutes === 60 ? '+1 hour' : `+${minutes} min`, extra: { minutes } }));
@@ -69,7 +70,7 @@ export default function TimeLimitBlockedScreen({ status, onUnlocked }) {
         animate={{ opacity: 1, scale: 1 }}
         className="bg-white px-6 py-8 sm:p-10 rounded-[2.5rem] shadow-xl border border-slate-200 max-w-md w-full"
       >
-        <div className="text-6xl mb-4">⏰</div>
+        <ClockIcon className="mx-auto mb-4 text-7xl text-wp-blue" />
         {status.limitType === 'schedule' ? (
           <>
             <h2 className="text-2xl font-black text-slate-800 mb-2">It&apos;s Not Learning Time Yet!</h2>
@@ -86,7 +87,7 @@ export default function TimeLimitBlockedScreen({ status, onUnlocked }) {
 
         {requestStatus === 'pending' ? (
           <div className="flex items-center justify-center gap-2 text-amber-600 font-bold bg-amber-50 border border-amber-200 rounded-2xl py-4 px-6">
-            <FaCheckCircle /> Request sent — waiting for a grown-up!
+            <WpCheckCircle /> Request sent — waiting for a grown-up!
           </div>
         ) : (
           <button
@@ -94,7 +95,7 @@ export default function TimeLimitBlockedScreen({ status, onUnlocked }) {
             disabled={sending}
             className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black uppercase tracking-widest text-sm rounded-2xl shadow-lg hover:shadow-blue-400/40 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <FaPaperPlane /> {sending ? 'Sending...' : 'Ask For More Time'}
+            <WpPaperPlane /> {sending ? 'Sending...' : 'Ask For More Time'}
           </button>
         )}
         {failed && (

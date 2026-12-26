@@ -6,12 +6,7 @@ import {
 } from 'firebase/firestore';
 import { db, auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaChalkboardTeacher, FaUsers, FaChild, FaCreditCard,
-    FaArrowUp, FaCalendarPlus, FaUserShield,
-    FaCheck, FaTimes, FaBell, FaChartLine, FaDatabase,
-    FaGlobe, FaClock, FaUserPlus, FaTicketAlt
-} from 'react-icons/fa';
+import { WpChalkboardTeacher, WpUsers, WpChild, WpCreditCard, WpArrowUp, WpCalendarPlus, WpUserShield, WpCheck, WpTimes, WpBell, WpChartLine, WpDatabase, WpGlobe, WpClock, WpUserPlus, WpTicketAlt, WpCog } from '@/app/components/ui/glyphs';
 import Link from 'next/link';
 import LiveNotifications from '../components/dashboard/LiveNotifications';
 import { postJson } from '../utils/apiClient';
@@ -170,7 +165,7 @@ export default function SuperAdminDashboard() {
             name: 'Total Teachers',
             value: stats.totalTeachers,
             detail: `${stats.activeTeachers} active, ${stats.pendingTeachers} pending`,
-            icon: <FaChalkboardTeacher />,
+            icon: <WpChalkboardTeacher />,
             gradient: 'from-blue-600 to-blue-700',
             path: '/super-admin/teachers'
         },
@@ -178,7 +173,7 @@ export default function SuperAdminDashboard() {
             name: 'Total Parents',
             value: stats.totalParents,
             detail: 'Registered accounts',
-            icon: <FaUsers />,
+            icon: <WpUsers />,
             gradient: 'from-emerald-600 to-emerald-700',
             path: '/super-admin/parents'
         },
@@ -186,7 +181,7 @@ export default function SuperAdminDashboard() {
             name: 'Total Students',
             value: stats.totalStudents,
             detail: 'Active child profiles',
-            icon: <FaChild />,
+            icon: <WpChild />,
             gradient: 'from-violet-600 to-violet-700',
             path: '/super-admin/parents'
         },
@@ -194,7 +189,7 @@ export default function SuperAdminDashboard() {
             name: 'Open Tickets',
             value: tickets.filter(t => t.status === 'open' || t.status === 'in_progress').length,
             detail: 'Support requests',
-            icon: <FaTicketAlt />,
+            icon: <WpTicketAlt />,
             gradient: 'from-rose-600 to-rose-700',
             path: '/super-admin/tickets'
         },
@@ -287,7 +282,7 @@ export default function SuperAdminDashboard() {
                     <div className="flex items-center justify-between mb-8">
                         <div>
                             <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
-                                <FaBell className="text-amber-500 text-xl" />
+                                <WpBell className="text-amber-500 text-xl" />
                                 Pending Teacher Approvals
                             </h2>
                             <p className="text-sm text-adm-500 font-medium mt-1">Teachers waiting for your authorization</p>
@@ -323,7 +318,7 @@ export default function SuperAdminDashboard() {
                                             className="px-4 py-2 rounded-xl bg-emerald-600/10 text-emerald-500 hover:bg-emerald-600 hover:text-white flex items-center gap-2 transition-all border border-emerald-500/20 text-xs font-black uppercase tracking-wider"
                                             title="Approve"
                                         >
-                                            <FaCheck /> Approve
+                                            <WpCheck /> Approve
                                         </button>
                                         <button
                                             onClick={() => handleDeny(teacher.id)}
@@ -331,7 +326,7 @@ export default function SuperAdminDashboard() {
                                             className="px-4 py-2 rounded-xl bg-rose-600/10 text-rose-500 hover:bg-rose-600 hover:text-white flex items-center gap-2 transition-all border border-rose-500/20 text-xs font-black uppercase tracking-wider"
                                             title="Deny"
                                         >
-                                            <FaTimes /> Deny
+                                            <WpTimes /> Deny
                                         </button>
                                     </div>
                                 </motion.div>
@@ -341,7 +336,7 @@ export default function SuperAdminDashboard() {
                         {pendingTeachers.length === 0 && !loading && (
                             <div className="text-center py-12 bg-adm-900/20 rounded-3xl border border-dashed border-adm-800">
                                 <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
-                                    <FaCheck className="text-2xl text-emerald-500" />
+                                    <WpCheck className="text-2xl text-emerald-500" />
                                 </div>
                                 <p className="text-adm-600 font-bold uppercase tracking-widest text-xs">All caught up! No pending applications.</p>
                             </div>
@@ -354,7 +349,7 @@ export default function SuperAdminDashboard() {
                     {/* Admin Quick Control */}
                     <div className="bg-gradient-to-br from-blue-600 to-violet-700 rounded-[3rem] p-10 shadow-2xl shadow-blue-900/40 relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
-                            <FaUserShield size={120} />
+                            <WpUserShield size={120} />
                         </div>
                         <h2 className="text-2xl font-black text-white tracking-tight mb-4 leading-tight relative z-10">Admin Control</h2>
                         <p className="text-blue-100/70 text-sm font-medium mb-6 relative z-10">Manage educators and platform access.</p>
@@ -369,7 +364,7 @@ export default function SuperAdminDashboard() {
                                 href="/super-admin/learning-config"
                                 className="block w-full text-center bg-white/10 backdrop-blur text-white border border-white/20 py-4 rounded-2xl font-black text-sm hover:bg-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                             >
-                                ⚙️ Learning Configuration
+                                <WpCog className="mr-2 inline-block align-[-0.125em]" />Learning Configuration
                             </Link>
                         </div>
                     </div>
@@ -377,7 +372,7 @@ export default function SuperAdminDashboard() {
                     {/* System Health */}
                     <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-10">
                         <h2 className="text-xl font-black text-adm-strong tracking-tight mb-6 flex items-center gap-3">
-                            <FaDatabase className="text-blue-500" />
+                            <WpDatabase className="text-blue-500" />
                             System Health
                         </h2>
                         <div className="space-y-6">
@@ -422,7 +417,7 @@ export default function SuperAdminDashboard() {
                 <div className="flex items-center justify-between mb-8">
                     <div>
                         <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
-                            <FaUserPlus className="text-emerald-500 text-xl" />
+                            <WpUserPlus className="text-emerald-500 text-xl" />
                             Recent Parent Registrations
                         </h2>
                         <p className="text-sm text-adm-500 font-medium mt-1">Newest parent accounts on the platform</p>
@@ -473,7 +468,7 @@ export default function SuperAdminDashboard() {
                 <div className="flex items-center justify-between mb-8">
                     <div>
                         <h2 className="text-2xl font-black text-adm-strong tracking-tight flex items-center gap-3">
-                            <FaTicketAlt className="text-rose-500 text-xl" />
+                            <WpTicketAlt className="text-rose-500 text-xl" />
                             Support Tickets & Messages
                         </h2>
                         <p className="text-sm text-adm-500 font-medium mt-1">Latest five. <Link href="/super-admin/tickets" className="text-blue-400 underline">Open the support inbox</Link></p>
@@ -526,7 +521,7 @@ export default function SuperAdminDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
-                        <FaGlobe className="text-xl" />
+                        <WpGlobe className="text-xl" />
                     </div>
                     <div>
                         <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Platform</p>
@@ -535,7 +530,7 @@ export default function SuperAdminDashboard() {
                 </div>
                 <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                        <FaChartLine className="text-xl" />
+                        <WpChartLine className="text-xl" />
                     </div>
                     <div>
                         <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Uptime</p>
@@ -544,7 +539,7 @@ export default function SuperAdminDashboard() {
                 </div>
                 <div className="bg-adm-900/50 border border-adm-800 rounded-2xl p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-400">
-                        <FaCalendarPlus className="text-xl" />
+                        <WpCalendarPlus className="text-xl" />
                     </div>
                     <div>
                         <p className="text-[10px] font-black text-adm-500 uppercase tracking-widest">Last Updated</p>

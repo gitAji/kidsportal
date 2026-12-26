@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FaArrowLeft, FaEye, FaEyeSlash } from "react-icons/fa";
+import { WpArrowLeft, WpEye, WpEyeSlash } from '@/app/components/ui/glyphs';
 import { FcGoogle } from "react-icons/fc";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -64,7 +64,7 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
             {tr("Cookies")}
           </Link>
           <Link href="/" className="flex items-center gap-2 py-2 text-sm font-bold text-slate-500 hover:text-slate-800">
-            <FaArrowLeft className="text-xs" />{' '}{tr("Home")}
+            <WpArrowLeft className="text-xs" />{' '}{tr("Home")}
           </Link>
         </nav>
       </header>
@@ -114,7 +114,7 @@ export function AuthField({ label, id, type = "text", accent = "blue", hint, rig
             aria-label={shown ? tr("Hide password") : tr("Show password")}
             className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-slate-400 hover:text-slate-700"
           >
-            {shown ? <FaEyeSlash /> : <FaEye />}
+            {shown ? <WpEyeSlash /> : <WpEye />}
           </button>
         )}
       </div>

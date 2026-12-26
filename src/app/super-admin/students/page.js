@@ -4,10 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaChild, FaSearch, FaUserAlt, FaLock, FaLockOpen, FaKey,
-    FaChartBar, FaTimes, FaCopy, FaCheckCircle, FaSpinner, FaDownload,
-} from 'react-icons/fa';
+import { WpChild, WpSearch, WpUserAlt, WpLock, WpLockOpen, WpKey, WpChartBar, WpTimes, WpCopy, WpCheckCircle, WpSpinner, WpDownload } from '@/app/components/ui/glyphs';
 import { downloadCsv } from '../../utils/csv';
 
 async function authedFetch(path, options = {}) {
@@ -128,7 +125,7 @@ export default function StudentsManagement() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                        <FaChild className="text-blue-500" />
+                        <WpChild className="text-blue-500" />
                         Students
                     </h1>
                     <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">
@@ -136,20 +133,20 @@ export default function StudentsManagement() {
                     </p>
                 </div>
                 <button type="button" onClick={exportAll} disabled={exporting || !students.length} className="flex items-center gap-3 bg-blue-600 text-white px-6 py-4 rounded-2xl font-bold text-sm disabled:opacity-40">
-                    <FaDownload /> {exporting ? 'Preparing...' : 'Download all reports (CSV)'}
+                    <WpDownload /> {exporting ? 'Preparing...' : 'Download all reports (CSV)'}
                 </button>
             </div>
 
             {error && (
                 <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-6 py-4 rounded-2xl font-bold text-sm flex items-center justify-between gap-4">
                     {error}
-                    <button onClick={() => setError(null)} className="text-rose-400/70 hover:text-rose-300"><FaTimes /></button>
+                    <button onClick={() => setError(null)} className="text-rose-400/70 hover:text-rose-300"><WpTimes /></button>
                 </div>
             )}
 
             {/* ── Search ── */}
             <div className="relative">
-                <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
+                <WpSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                 <input
                     type="text"
                     placeholder="Search by student name, ID, username, or parent email..."
@@ -175,7 +172,7 @@ export default function StudentsManagement() {
                         <tbody className="divide-y divide-adm-800/30">
                             {loading ? (
                                 <tr><td colSpan={5} className="px-8 py-16 text-center text-adm-500 font-bold">
-                                    <FaSpinner className="animate-spin inline-block mr-2" /> Loading students...
+                                    <WpSpinner className="animate-spin inline-block mr-2" /> Loading students...
                                 </td></tr>
                             ) : filteredStudents.length === 0 ? (
                                 <tr><td colSpan={5} className="px-8 py-16 text-center text-adm-500 font-bold">No students found.</td></tr>
@@ -184,7 +181,7 @@ export default function StudentsManagement() {
                                     <td className="px-8 py-5">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-blue-500 text-base border border-adm-700">
-                                                <FaUserAlt />
+                                                <WpUserAlt />
                                             </div>
                                             <div>
                                                 <p className="text-adm-strong font-black text-sm leading-tight">{student.name}</p>
@@ -218,7 +215,7 @@ export default function StudentsManagement() {
                                                 aria-label={`Full report for ${student.name}`}
                                                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-adm-900 border border-adm-800 text-adm-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"
                                             >
-                                                <FaChartBar className="text-xs" />
+                                                <WpChartBar className="text-xs" />
                                             </Link>
                                             <button
                                                 onClick={() => handleResetPassword(student)}
@@ -226,7 +223,7 @@ export default function StudentsManagement() {
                                                 title="Reset password"
                                                 className="w-9 h-9 flex items-center justify-center rounded-xl bg-adm-900 border border-adm-800 text-adm-400 hover:text-amber-400 hover:border-amber-500/30 transition-all disabled:opacity-40"
                                             >
-                                                {busyId === student.id ? <FaSpinner className="animate-spin text-xs" /> : <FaKey className="text-xs" />}
+                                                {busyId === student.id ? <WpSpinner className="animate-spin text-xs" /> : <WpKey className="text-xs" />}
                                             </button>
                                             <button
                                                 onClick={() => handleToggleLogin(student)}
@@ -237,7 +234,7 @@ export default function StudentsManagement() {
                                                     : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20'
                                                     }`}
                                             >
-                                                {busyId === student.id ? <FaSpinner className="animate-spin text-xs" /> : student.loginEnabled ? <FaLock className="text-xs" /> : <FaLockOpen className="text-xs" />}
+                                                {busyId === student.id ? <WpSpinner className="animate-spin text-xs" /> : student.loginEnabled ? <WpLock className="text-xs" /> : <WpLockOpen className="text-xs" />}
                                             </button>
                                         </div>
                                     </td>
@@ -261,10 +258,10 @@ export default function StudentsManagement() {
                             className="bg-adm-900 border border-adm-800 w-full max-w-md rounded-[2.5rem] p-10 relative z-10 shadow-3xl shadow-black/50 text-center"
                         >
                             <button onClick={() => setResetResult(null)} className="absolute top-8 right-8 text-adm-500 hover:text-adm-strong transition-colors">
-                                <FaTimes className="text-xl" />
+                                <WpTimes className="text-xl" />
                             </button>
                             <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl border border-amber-500/20">
-                                <FaKey />
+                                <WpKey />
                             </div>
                             <h2 className="text-xl font-black text-adm-strong mb-1">Password Reset</h2>
                             <p className="text-adm-500 font-medium text-sm mb-6">
@@ -280,7 +277,7 @@ export default function StudentsManagement() {
                                 onClick={copyPassword}
                                 className="w-full py-3.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-2xl font-bold text-sm hover:bg-amber-500/20 transition-all flex items-center justify-center gap-2"
                             >
-                                {copied ? <><FaCheckCircle /> Copied!</> : <><FaCopy /> Copy Password</>}
+                                {copied ? <><WpCheckCircle /> Copied!</> : <><WpCopy /> Copy Password</>}
                             </button>
                         </motion.div>
                     </motion.div>

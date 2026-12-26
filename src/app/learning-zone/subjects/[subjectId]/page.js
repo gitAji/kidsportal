@@ -6,7 +6,7 @@ import LoadFailed from '../../../components/child/LoadFailed';
 import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { mergeLevels } from '../../../utils/levels';
-import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaRandom, FaArrowRight } from 'react-icons/fa';
+import { WpLock, WpStar, WpCheck, WpPlay, WpRedo, WpTrophy, WpRandom, WpArrowRight } from '@/app/components/ui/glyphs';
 import { useChild } from '../../../providers/ChildProvider';
 import { useSubjectWords } from '../../../utils/subjectWords';
 import { useLessonTranslation } from '../../../utils/useLessonTranslation';
@@ -289,7 +289,7 @@ export default function SubjectLevelsPage() {
       className={`mt-4 flex w-full items-center gap-4 rounded-3xl border-2 border-b-[6px] p-4 text-left transition-[border-width] ${test.isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-50' : 'border-amber-300 bg-amber-50 active:border-b-2'}`}
     >
       <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${test.isLocked ? 'bg-slate-200 text-slate-400' : 'bg-amber-400 text-amber-950'}`}>
-        {test.isLocked ? <FaLock aria-label="Locked" /> : test.isDone ? <FaCheck aria-label="Completed" /> : <FaTrophy aria-hidden="true" />}
+        {test.isLocked ? <WpLock aria-label="Locked" /> : test.isDone ? <WpCheck aria-label="Completed" /> : <WpTrophy aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-black leading-snug text-slate-800">{say(test.name)}</span>
@@ -417,7 +417,7 @@ export default function SubjectLevelsPage() {
             exit={{ opacity: 0, y: 24 }}
             className="fixed bottom-28 inset-x-3 z-[350] max-w-md mx-auto flex items-center gap-3 rounded-2xl bg-slate-900 text-white p-4 shadow-2xl"
           >
-            <FaLock className="shrink-0 text-xl text-amber-300" />
+            <WpLock className="shrink-0 text-xl text-amber-300" />
             <p className="font-black leading-snug">{say(alertMessage)}</p>
             {lockedLevel && (
               <button type="button" onClick={() => { setUnlocking(lockedLevel); setAlertMessage(null); }} className="ml-auto min-h-11 shrink-0 rounded-xl bg-white/15 px-3 text-xs font-black hover:bg-white/25">
@@ -462,7 +462,7 @@ export default function SubjectLevelsPage() {
 
       {isSubjectFullyCompleted && (
         <section className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
-          <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
+          <WpTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
           <h2 className="text-2xl font-black text-emerald-900">{say('You finished every level!')}</h2>
           <p className="font-bold text-emerald-700 mb-4">
             {say(replayMode ? 'Replay round: levels are shuffled for fun practice.' : 'Get a brand new level, or practise these again.')}
@@ -472,10 +472,10 @@ export default function SubjectLevelsPage() {
               {say(generatingMore ? 'Creating your next level…' : 'Get a new level')}
             </PlayButton>
             <PlayButton tone="plain" onClick={() => setReplayMode(prev => !prev)}>
-              <FaRandom /> {say(replayMode ? 'Normal order' : 'Replay round')}
+              <WpRandom /> {say(replayMode ? 'Normal order' : 'Replay round')}
             </PlayButton>
             {replayMode && (
-              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><FaRandom /> {say('Shuffle')}</PlayButton>
+              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><WpRandom /> {say('Shuffle')}</PlayButton>
             )}
           </div>
           {generateError && <p role="alert" className="mt-3 text-sm font-bold text-rose-700">{generateError}</p>}
@@ -489,7 +489,7 @@ export default function SubjectLevelsPage() {
             <span className={`block font-black uppercase tracking-widest text-[11px] ${theme.text}`}>{say('Build Lab')}</span>
             <span className="block font-bold text-sm text-slate-600 leading-snug">{say(lab.desc)}</span>
           </span>
-          <FaArrowRight className={`shrink-0 ${theme.text}`} />
+          <WpArrowRight className={`shrink-0 ${theme.text}`} />
         </button>
       )}
 
@@ -505,7 +505,7 @@ export default function SubjectLevelsPage() {
                 <h2 className="text-xl font-black text-slate-800 leading-tight">{moduleName || moduleNumber}</h2>
               </div>
               <span className="shrink-0 font-black text-sm text-slate-600 tabular-nums">
-                {done === moduleLevels.length ? <FaCheck className="inline mr-1 text-emerald-600" /> : null}{done}/{moduleLevels.length}
+                {done === moduleLevels.length ? <WpCheck className="inline mr-1 text-emerald-600" /> : null}{done}/{moduleLevels.length}
               </span>
             </div>
             {/* One segment per level, so progress is countable at a glance. */}
@@ -559,7 +559,7 @@ function LevelCard({ level, index, theme, words, shake, onClick }) {
         className={`w-full h-full text-left rounded-2xl border-2 border-b-[6px] p-3 flex items-center gap-3 transition-[border-width,background-color] ${isLocked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : `bg-white hover:bg-slate-50 active:border-b-2 ${isNextUp ? `${theme.border} ring-4 ring-amber-300` : 'border-slate-200'}`}`}
       >
         <span className={`shrink-0 w-14 h-14 rounded-full flex items-center justify-center text-2xl border-b-[5px] ${badge}`}>
-          {isLocked ? <FaLock aria-label="Locked" /> : isCompleted ? <FaCheck aria-label="Completed" /> : (level.badgeEmoji || <theme.icon aria-hidden="true" />)}
+          {isLocked ? <WpLock aria-label="Locked" /> : isCompleted ? <WpCheck aria-label="Completed" /> : (level.badgeEmoji || <theme.icon aria-hidden="true" />)}
         </span>
 
         <span className="flex-1 min-w-0">
@@ -584,7 +584,7 @@ function LevelCard({ level, index, theme, words, shake, onClick }) {
               </span>
               {!isCompleted && (
                 <span className="inline-flex items-center gap-1 text-xs font-black text-amber-700">
-                  <FaStar className="text-amber-400" /> {level.xpReward || 50} XP
+                  <WpStar className="text-amber-400" /> {level.xpReward || 50} XP
                 </span>
               )}
             </>
@@ -593,7 +593,7 @@ function LevelCard({ level, index, theme, words, shake, onClick }) {
 
         {!isLocked && (
           <span className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${isNextUp ? `${theme.solid} text-white` : `${theme.soft} ${theme.text}`}`}>
-            {isCompleted ? <FaRedo /> : <FaPlay />}
+            {isCompleted ? <WpRedo /> : <WpPlay />}
           </span>
         )}
       </button>

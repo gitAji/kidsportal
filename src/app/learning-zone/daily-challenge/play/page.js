@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { FaRedo, FaHome, FaStar } from 'react-icons/fa';
+import { WpRedo, WpHome, WpStar } from '@/app/components/ui/glyphs';
 import { useChild } from '../../../providers/ChildProvider';
 import { useLanguage } from '../../../providers/LanguageProvider';
 import { getDailyChallengeQuestions, recordDailyChallengeCompletion } from '../../../utils/dailyChallenge';
@@ -68,9 +68,9 @@ export default function DailyChallengePlayPage() {
         stats={[{ label: t('correctText'), value: `${correctCount}/${questions.length}`, className: 'text-emerald-600' }]}
         actions={
           <>
-            <PlayButton tone={theme.solid} onClick={leave} className="w-full"><FaHome /> Back</PlayButton>
+            <PlayButton tone={theme.solid} onClick={leave} className="w-full"><WpHome /> Back</PlayButton>
             <PlayButton tone="plain" onClick={() => { setIndex(0); setAnswer(''); setShowResult(false); setCorrectCount(0); setRun(0); setFinished(false); }}>
-              <FaRedo /> Play again
+              <WpRedo /> Play again
             </PlayButton>
           </>
         }
@@ -130,7 +130,7 @@ export default function DailyChallengePlayPage() {
       total={questions.length}
       footer={footer}
       footerTone={showResult ? (correct ? 'bg-emerald-50' : 'bg-rose-50') : 'bg-white'}
-      chips={<><AutoReadToggle {...read} /><Chip aria-label={t('correctText')}><FaStar className="text-amber-400" /> {correctCount}</Chip></>}
+      chips={<><AutoReadToggle {...read} /><Chip aria-label={t('correctText')}><WpStar className="text-amber-400" /> {correctCount}</Chip></>}
     >
       <motion.div key={question.questionId} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
         <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>

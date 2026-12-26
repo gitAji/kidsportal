@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FaCcVisa, FaCcMastercard, FaPaypal, FaLock, FaCheckCircle, FaTimesCircle, FaMobileAlt } from "react-icons/fa";
+import { FaCcVisa, FaCcMastercard, FaPaypal } from "react-icons/fa";
+import { WpLock, WpCheckCircle, WpTimesCircle, WpMobileAlt } from '@/app/components/ui/glyphs';
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,7 +92,7 @@ export default function PaymentContent() {
 
       <div className="text-center mb-8">
         <h1 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight flex items-center justify-center gap-3">
-          <FaLock className="text-blue-500" /> Secure Checkout
+          <WpLock className="text-blue-500" /> Secure Checkout
         </h1>
         {selectedPlan && (
           <p className="text-slate-500 font-medium mt-3 text-lg">
@@ -104,7 +105,7 @@ export default function PaymentContent() {
         {errorMessage && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-6">
             <div className="bg-red-50 text-red-600 px-4 py-3 rounded-2xl border border-red-100 flex items-center gap-3">
-              <FaTimesCircle className="flex-shrink-0 text-xl" />
+              <WpTimesCircle className="flex-shrink-0 text-xl" />
               <p className="text-sm font-semibold">{errorMessage}</p>
             </div>
           </motion.div>
@@ -112,7 +113,7 @@ export default function PaymentContent() {
         {successMessage && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-6">
             <div className="bg-green-50 text-green-600 px-4 py-3 rounded-2xl border border-green-100 flex items-center gap-3">
-              <FaCheckCircle className="flex-shrink-0 text-xl" />
+              <WpCheckCircle className="flex-shrink-0 text-xl" />
               <p className="text-sm font-semibold">{successMessage}</p>
             </div>
           </motion.div>
@@ -147,7 +148,7 @@ export default function PaymentContent() {
                 }`}
               onClick={() => setPaymentMethod("vipps")}
             >
-              <FaMobileAlt className="text-2xl" /> Vipps
+              <WpMobileAlt className="text-2xl" /> Vipps
             </button>
           </div>
         </div>
@@ -258,7 +259,7 @@ export default function PaymentContent() {
           {paymentMethod === "vipps" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center py-10 bg-slate-50/50 rounded-3xl border border-slate-100">
               <div className="bg-orange-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <FaMobileAlt className="text-white text-3xl" />
+                <WpMobileAlt className="text-white text-3xl" />
               </div>
               <p className="text-slate-600 font-medium px-8 mb-6">Open the Vipps app on your phone to approve the payment safely.</p>
               <button

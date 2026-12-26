@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { FaCheckCircle } from 'react-icons/fa';
+import { WpCheckCircle } from '@/app/components/ui/glyphs';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
@@ -191,7 +191,7 @@ export default function LabelDropGame({ game, onFinish, gradeId }) {
               >
                 {isPlaced ? (
                   <span className="flex flex-col items-center gap-0.5">
-                    <FaCheckCircle className="text-sm" />
+                    <WpCheckCircle className="text-sm" />
                     {placed[zone.id]}
                   </span>
                 ) : '?'}

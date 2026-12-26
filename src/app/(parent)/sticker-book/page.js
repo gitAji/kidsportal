@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import StickerBook from '@/app/components/dashboard/StickerBook'; // Re-using the same component
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
-import { FaArrowLeft } from 'react-icons/fa';
+import { WpArrowLeft } from '@/app/components/ui/glyphs';
 
 export default function StickerBookPage() {
   const [childUser, setChildUser] = useState(null);
@@ -27,7 +27,7 @@ export default function StickerBookPage() {
     <div className="min-h-screen bg-gradient-to-b from-yellow-100 to-orange-200 p-4 sm:p-8">
       <div className="max-w-4xl mx-auto">
         <button onClick={() => router.push('/learning-zone/dashboard')} className="flex items-center text-lg font-semibold text-gray-700 hover:text-orange-600 mb-6">
-          <FaArrowLeft className="mr-2" /> Back to Dashboard
+          <WpArrowLeft className="mr-2" /> Back to Dashboard
         </button>
         <StickerBook collectedStickerIds={childUser.stickers} />
       </div>
