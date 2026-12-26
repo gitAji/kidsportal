@@ -3,7 +3,6 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { doc, getDoc } from "firebase/firestore";
-import { FaUsers } from "react-icons/fa";
 import { signInWithEmail, signInWithGoogle } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
@@ -13,6 +12,7 @@ import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton
 import SecurityCheck from "@/app/components/security/SecurityCheck";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { FamilyIcon } from '@/app/components/ui/Drawings';
 
 const PAGE_ERRORS = {
   unauthorized_parent: msg("That account is not set up as a parent account. Log in with your parent email."),
@@ -92,7 +92,7 @@ function ParentLogin() {
   return (
     <AuthShell
       accent="blue"
-      icon={<FaUsers />}
+      icon={<FamilyIcon />}
       title={tr("Parent log in")}
       subtitle={tr("See your family dashboard.")}
       footer={

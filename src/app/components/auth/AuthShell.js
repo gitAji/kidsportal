@@ -74,7 +74,7 @@ export default function AuthShell({ accent = "blue", icon, title, subtitle, chil
           <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
             <div className="mb-6 text-center">
               {icon && (
-                <div className={`mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${tone.badge}`}>
+                <div className={`mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-[2.25rem] ${tone.badge}`}>
                   {icon}
                 </div>
               )}

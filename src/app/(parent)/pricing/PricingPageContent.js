@@ -5,11 +5,7 @@ import { auth, db } from "@/firebase/config";
 import { doc, onSnapshot } from "firebase/firestore";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import {
-  FaCheck, FaStar, FaRocket, FaShieldAlt,
-  FaSpinner, FaGlobe, FaChevronDown, FaLock,
-  FaUserShield, FaCcStripe, FaRobot
-} from "react-icons/fa";
+import { FaCheck, FaSpinner, FaGlobe, FaChevronDown, FaLock, FaUserShield } from "react-icons/fa";
 import { SiStripe } from "react-icons/si";
 
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
@@ -21,6 +17,7 @@ import SignUpSteps from "@/app/components/auth/SignUpSteps";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "@/app/components/pages/PageKit";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
+import { RobotIcon, RocketIcon, ShieldIcon, TagIcon } from '@/app/components/ui/Drawings';
 
 // ─── Currency Selector ────────────────────────────────────────────────────────
 function CurrencySelector({ selected, onChange }) {
@@ -164,7 +161,7 @@ export default function PricingPage() {
   const plans = [
     {
       name: msg("Free Trial"),
-      icon: FaShieldAlt,
+      icon: ShieldIcon,
       price: msg("Free"),
       period: msg("for 1 month"),
       tagline: msg("Try out our platform"),
@@ -179,7 +176,7 @@ export default function PricingPage() {
     },
     {
       name: msg("Premium"),
-      icon: FaRocket,
+      icon: RocketIcon,
       price: offer ? priceWithOffer(fullPrice) : fullPrice,
       period: offer ? (billingCycle === "monthly" ? " first month" : " first year") : (billingCycle === "monthly" ? msg("/month") : msg("/year")),
       tagline: msg("Everything your family needs"),
@@ -240,7 +237,7 @@ export default function PricingPage() {
     <PageShell
       current="/pricing"
       label={msg("Pricing")}
-      icon={FaStar}
+      icon={TagIcon}
       title={<>{tr("Choose Your Learning")}{' '}<Highlight>{tr("Adventure")}</Highlight></>}
       intro={
         <>
@@ -362,7 +359,7 @@ export default function PricingPage() {
 
         {/* AI Tutor Pack add-on */}
         <div className={`${CARD} mt-8 flex flex-col items-center gap-7 p-7 sm:flex-row sm:p-9`}>
-          <IconNode icon={FaRobot} tone="red" />
+          <IconNode icon={RobotIcon} tone="red" />
           <div className="flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <h2 className="font-learn text-2xl font-extrabold text-wp-ink">{tr("AI Tutor Pack")}</h2>
@@ -391,7 +388,7 @@ export default function PricingPage() {
         {/* Membership disclosure + guarantee */}
         <div className="mt-10 space-y-6">
           <div className={`${CARD} flex items-center gap-7 p-7`}>
-            <IconNode icon={FaShieldAlt} tone="green" />
+            <IconNode icon={ShieldIcon} tone="green" />
             <div>
               <h2 className="font-learn text-xl font-extrabold text-wp-ink">{tr("Our guarantee")}</h2>
               <p className="font-semibold leading-relaxed text-slate-600">

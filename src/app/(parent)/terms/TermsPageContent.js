@@ -1,10 +1,10 @@
 "use client";
 import Link from 'next/link';
-import { FaFileContract, FaUserCheck, FaCreditCard, FaCopyright, FaBan, FaEnvelope, FaGavel, FaShieldAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import { useLocale, useT } from '@/app/i18n';
 import TermsPageContentNb from './TermsPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight, BUTTONS } from '../../components/pages/PageKit';
+import { BanIcon, CardIcon, CopyrightIcon, DocumentIcon, EnvelopeIcon, GavelIcon, LinkOutIcon, PersonCheckIcon, ShieldIcon } from '@/app/components/ui/Drawings';
 
 const CONTENTS = [
   { id: "your-agreement", title: "Your Agreement" },
@@ -25,25 +25,25 @@ export default function TermsOfServicePage() {
     <PageShell
       current="/terms"
       label="Terms of Service"
-      icon={FaGavel}
+      icon={GavelIcon}
       title={<>Terms of <Highlight>Service</Highlight></>}
       intro={<>Clear rules for a safe and inspiring community. By joining WonderPupil, you agree to follow these guidelines.</>}
       heroExtra={<><p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Valid from: March 1, 2026 &middot; Last updated: October 31, 2026</p>{locale !== 'en' && <p className="mt-3 font-bold text-slate-600">{tr('This page is only available in English.')}</p>}</>}
     >
       <LegalLayout contents={CONTENTS}>
-        <LegalSection id="your-agreement" index={0} title="1. Your Agreement" icon={FaFileContract}>
+        <LegalSection id="your-agreement" index={0} title="1. Your Agreement" icon={DocumentIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             By using our services, you agree to these Terms of Service and our <Link href="/privacy" className="text-wp-blue font-bold underline underline-offset-4">Privacy Policy</Link>. You must be at least 18 years old or have the express permission of a parent or guardian to manage an account on WonderPupil.
           </p>
         </LegalSection>
 
-        <LegalSection id="account-security" index={1} title="2. Account Security" icon={FaUserCheck}>
+        <LegalSection id="account-security" index={1} title="2. Account Security" icon={PersonCheckIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             You are the gatekeeper of your family&apos;s adventure. You are responsible for maintaining the confidentiality of your account credentials and PINs. All activities occurring under your account are your responsibility. If you suspect unauthorized access, contact us immediately.
           </p>
         </LegalSection>
 
-        <LegalSection id="one-family-one-account" index={2} title="3. One Family, One Account" icon={FaShieldAlt}>
+        <LegalSection id="one-family-one-account" index={2} title="3. One Family, One Account" icon={ShieldIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Your account — and every child login within it, including the Learning Zone — is licensed for the exclusive use of your own household. You may not share your parent credentials, PIN, or any child&apos;s Learning Zone login with anyone outside your family, and no one other than your own children may use a child profile to access the Learning Zone.
           </p>
@@ -69,7 +69,7 @@ export default function TermsOfServicePage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="subscriptions-payments" index={3} title="4. Subscriptions & Payments" icon={FaCreditCard}>
+        <LegalSection id="subscriptions-payments" index={3} title="4. Subscriptions & Payments" icon={CardIcon}>
           <div className="rounded-3xl bg-[#f1f5ff] p-6 sm:p-7 mb-6">
             <p className="text-slate-600 leading-relaxed font-medium">
               We offer flexible monthly and yearly plans to fuel your child&apos;s curiosity. By selecting a premium plan, you agree to the associated fees.
@@ -90,7 +90,7 @@ export default function TermsOfServicePage() {
           </ul>
         </LegalSection>
 
-        <LegalSection id="digital-ownership" index={4} title="5. Digital Ownership" icon={FaCopyright}>
+        <LegalSection id="digital-ownership" index={4} title="5. Digital Ownership" icon={CopyrightIcon}>
           <p className="text-slate-600 leading-relaxed text-lg italic">
             &quot;Every lesson is a treasure, every game is a masterpiece.&quot;
           </p>
@@ -99,13 +99,13 @@ export default function TermsOfServicePage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="respectful-conduct" index={5} title="6. Respectful Conduct" icon={FaBan}>
+        <LegalSection id="respectful-conduct" index={5} title="6. Respectful Conduct" icon={BanIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             We maintain a safe harbor for children. We reserve the right to suspend any account that engages in harmful, fraudulent, or inappropriate behavior that compromises the safety of our community.
           </p>
         </LegalSection>
 
-        <LegalSection id="third-party-links" index={6} title="7. Third-Party Links" icon={FaExternalLinkAlt}>
+        <LegalSection id="third-party-links" index={6} title="7. Third-Party Links" icon={LinkOutIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Our site may link out to third-party websites or services that are not owned or controlled by WonderPupil. Each of those sites has its own terms and conditions and its own privacy policy, which are separate from ours and are not something we write or control.
           </p>
@@ -114,7 +114,7 @@ export default function TermsOfServicePage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="get-in-touch" index={7} title="8. Get in Touch" icon={FaEnvelope}>
+        <LegalSection id="get-in-touch" index={7} title="8. Get in Touch" icon={EnvelopeIcon}>
           <p className="mb-6 text-lg leading-relaxed text-slate-600">
             Have questions about our rules or your rights? Our support team is here to help clarify anything.
           </p>

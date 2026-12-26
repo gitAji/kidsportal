@@ -11,6 +11,7 @@ import { EnglishIcon, MathIcon, TamilIcon, ScienceIcon, CodingIcon } from "./Sub
 import ActivityWindow from "./ActivityWindow";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { SproutIcon } from '@/app/components/ui/Drawings';
 
 // A bright, friendly solar system behind the activity card — a smiling sun,
 // bold saturated planets (one with a Saturn-style ring, instantly recognizable
@@ -280,7 +281,7 @@ export default function HeroSection() {
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.44 }}
                   className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
                 >
-                  <span aria-hidden="true">🌱</span> {tr("Be one of our first 100 families")}
+                  <SproutIcon className="h-5 w-5 text-emerald-600" strokeWidth="4.5" /> {tr("Be one of our first 100 families")}
                 </motion.p>
               </div>
 

@@ -1,16 +1,17 @@
 import Link from 'next/link';
 import ContactForm from '../../components/support/ContactForm';
-import { FaEnvelope, FaTicketAlt, FaClock, FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from '../../components/pages/PageKit';
 import { msg } from '@/app/i18n/msg';
 import T from '@/app/i18n/T';
+import { ClockIcon, EnvelopeIcon, TicketIcon } from '@/app/components/ui/Drawings';
 
 export default function ContactPage() {
   return (
     <PageShell
       current="/contact"
       label={msg("Contact Us")}
-      icon={FaEnvelope}
+      icon={EnvelopeIcon}
       title={<><T>{"Get in"}</T>{' '}<Highlight><T>{"Touch"}</T></Highlight></>}
       intro={msg("Have a question about a lesson or your subscription? We're here to help you and your little learner every step of the way.")}
     >
@@ -22,7 +23,7 @@ export default function ContactPage() {
 
           <div className="space-y-6 lg:col-span-2">
             <a href="mailto:support@wonderpupil.com" className={`${CARD} flex gap-6 p-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
-              <IconNode icon={FaEnvelope} tone="blue" />
+              <IconNode icon={EnvelopeIcon} tone="blue" />
               <span className="min-w-0">
                 <span className="block font-learn text-xl font-extrabold text-wp-ink"><T>{"Email Us"}</T></span>
                 <span className="block break-words font-extrabold text-wp-blue">support@wonderpupil.com</span>
@@ -31,7 +32,7 @@ export default function ContactPage() {
             </a>
 
             <div className={`${CARD} flex gap-6 p-7`}>
-              <IconNode icon={FaTicketAlt} tone="red" />
+              <IconNode icon={TicketIcon} tone="red" />
               <div className="min-w-0">
                 <h2 className="font-learn text-xl font-extrabold text-wp-ink"><T>{"Open a Support Ticket"}</T></h2>
                 <p className="mt-1 font-semibold text-slate-600">
@@ -44,7 +45,7 @@ export default function ContactPage() {
             </div>
 
             <div className={`${CARD} flex items-center gap-6 p-7`}>
-              <IconNode icon={FaClock} tone="yellow" />
+              <IconNode icon={ClockIcon} tone="yellow" />
               <div>
                 <h2 className="font-learn text-xl font-extrabold text-wp-ink"><T>{"Support Hours"}</T></h2>
                 <p className="font-bold text-slate-600"><T>{"Mon–Fri, 9am–6pm EST"}</T></p>

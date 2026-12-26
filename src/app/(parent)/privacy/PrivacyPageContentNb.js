@@ -1,10 +1,11 @@
 "use client";
 // Norwegian (Bokmål) version of PrivacyPageContent.js: change both together.
 import Link from 'next/link';
-import { FaShieldAlt, FaUserLock, FaDatabase, FaEye, FaHandshake, FaEdit, FaLock, FaGlobeEurope, FaCookieBite, FaBalanceScale } from 'react-icons/fa';
+import { FaEdit } from 'react-icons/fa';
 import { setLocale } from '@/app/i18n';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight } from '../../components/pages/PageKit';
+import { ChildSafeIcon, CookieIcon, DatabaseIcon, EyeIcon, GlobeIcon, LockIcon, PencilIcon, PersonLockIcon, ScaleIcon, ShieldIcon } from '@/app/components/ui/Drawings';
 
 const CONTENTS = [
   { id: "introduction", title: "Innledning" },
@@ -26,7 +27,7 @@ export default function PrivacyPolicyPage() {
     <PageShell
       current="/privacy"
       label="Personvernerklæring"
-      icon={FaLock}
+      icon={LockIcon}
       title={<>Personvern <Highlight>erklæring</Highlight></>}
       intro={<>Tilliten din er grunnlaget vårt. Les hvordan vi beskytter familiens digitale eventyr med sterk sikkerhet.</>}
       heroExtra={<p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Sist oppdatert: 2. november 2026</p>}
@@ -36,7 +37,7 @@ export default function PrivacyPolicyPage() {
           Dette er en oversettelse. Hvis den skiller seg fra den engelske teksten, er det den engelske som gjelder.{' '}
           <button type="button" onClick={() => setLocale('en')} className="text-wp-blue underline">Read it in English</button>
         </p>
-        <LegalSection id="introduction" index={0} title="1. Innledning" icon={FaShieldAlt}>
+        <LegalSection id="introduction" index={0} title="1. Innledning" icon={ShieldIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             Velkommen til WonderPupil («vi», «oss» eller «vår»). Vi er opptatt av å beskytte personvernet til alle brukerne våre, særlig barn. Denne personvernerklæringen forklarer hvordan vi samler inn, bruker og beskytter personopplysningene dine, og hvilke rettigheter du har. Erklæringen er utformet for å oppfylle <strong className="text-slate-900">Children&apos;s Online Privacy Protection Act (COPPA)</strong>, <strong className="text-slate-900">personvernforordningen (GDPR)</strong> for brukere i EU/EØS og Storbritannia, og tilsvarende personvernlover i de andre regionene vi betjener.
           </p>
@@ -46,7 +47,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="information-we-collect" index={1} title="2. Opplysninger vi samler inn" icon={FaDatabase}>
+        <LegalSection id="information-we-collect" index={1} title="2. Opplysninger vi samler inn" icon={DatabaseIcon}>
           <div className="grid md:grid-cols-2 gap-8 ">
             <div className="rounded-3xl bg-[#f1f5ff] p-6 sm:p-7">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2">
@@ -86,7 +87,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="our-legal-basis-for-processing" index={2} title="3. Behandlingsgrunnlag" icon={FaBalanceScale}>
+        <LegalSection id="our-legal-basis-for-processing" index={2} title="3. Behandlingsgrunnlag" icon={ScaleIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             Der GDPR gjelder, behandler vi bare personopplysninger når vi har et gyldig rettslig grunnlag:
           </p>
@@ -110,7 +111,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="how-we-use-data" index={3} title="4. Slik bruker vi opplysninger" icon={FaEye}>
+        <LegalSection id="how-we-use-data" index={3} title="4. Slik bruker vi opplysninger" icon={EyeIcon}>
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               "Tilpasse læringen til hvert barn",
@@ -127,13 +128,13 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="cookies-analytics" index={4} title="5. Informasjonskapsler og analyse" icon={FaCookieBite}>
+        <LegalSection id="cookies-analytics" index={4} title="5. Informasjonskapsler og analyse" icon={CookieIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             Noe lagring i nettleseren er nødvendig: den logger deg inn og lagrer læringsfremgangen, og nettstedet virker ikke uten. Én ting er valgfri og er avslått <strong className="text-slate-900">til du tillater den</strong>: Google/Firebase Analytics. Analyse kjører aldri i barnas læringsområde. Se hele listen og endre valget ditt når som helst under <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Informasjonskapsler</Link>.
           </p>
         </LegalSection>
 
-        <LegalSection id="who-we-share-data-with" index={5} title="6. Hvem vi deler opplysninger med" icon={FaGlobeEurope}>
+        <LegalSection id="who-we-share-data-with" index={5} title="6. Hvem vi deler opplysninger med" icon={GlobeIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             Vi selger aldri personopplysninger. Vi deler bare det som er nødvendig med tjenesteleverandørene som hjelper oss å drive WonderPupil, og de opptrer hver under sine egne databehandlervilkår:
           </p>
@@ -160,13 +161,13 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="how-long-we-keep-data" index={6} title="7. Hvor lenge vi lagrer opplysninger" icon={FaDatabase}>
+        <LegalSection id="how-long-we-keep-data" index={6} title="7. Hvor lenge vi lagrer opplysninger" icon={DatabaseIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Vi lagrer konto- og fremgangsdata så lenge kontoen din er aktiv, slik at barnets læringshistorikk ikke går tapt mellom øktene. Sletter du kontoen (se rettighetene dine nedenfor), sletter vi personopplysningene dine innen 30 dager, unntatt der loven pålegger oss å oppbevare visse opplysninger lenger (for eksempel regnskapsopplysninger av skattehensyn).
           </p>
         </LegalSection>
 
-        <LegalSection id="childrens-privacy" index={7} title="8. Barns personvern" icon={FaHandshake}>
+        <LegalSection id="childrens-privacy" index={7} title="8. Barns personvern" icon={ChildSafeIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             WonderPupil bygger på én regel: et barn oppretter aldri sin egen konto. En forelder eller foresatt registrerer seg først, og hver barneprofil opprettes, administreres og samtykkes til av den forelderen — slik oppfyller vi både COPPAs krav om etterprøvbart foreldresamtykke og GDPR artikkel 8, som krever samtykke fra en forelder eller foresatt for et barns opplysninger (aldersgrensen varierer mellom EU-land, fra 13 til 16 år; modellen vår med forelderen først dekker alle disse grensene på samme måte).
           </p>
@@ -175,7 +176,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="your-rights" index={8} title="9. Dine rettigheter" icon={FaUserLock}>
+        <LegalSection id="your-rights" index={8} title="9. Dine rettigheter" icon={PersonLockIcon}>
           <p className="text-slate-600 leading-relaxed mb-6">
             Som forelder eller foresatt har du full råderett over familiens opplysninger. Med forbehold for lokal lovgivning har du rett til:
           </p>
@@ -200,19 +201,19 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="data-security" index={9} title="10. Datasikkerhet" icon={FaLock}>
+        <LegalSection id="data-security" index={9} title="10. Datasikkerhet" icon={LockIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Vi bruker sterk kryptering (AES-256) for å beskytte opplysningene dine når de er lagret, og SSL/TLS under overføring. Systemene våre overvåkes for å holde opplysningene til de unge elevene trygge, men ingen systemer kan garanteres 100 % sikre.
           </p>
         </LegalSection>
 
-        <LegalSection id="policy-changes" index={10} title="11. Endringer i erklæringen" icon={FaEdit}>
+        <LegalSection id="policy-changes" index={10} title="11. Endringer i erklæringen" icon={PencilIcon}>
           <p className="text-slate-600 leading-relaxed">
             Vi kan oppdatere denne personvernerklæringen når vi innfører nye funksjoner. Vesentlige endringer varsler vi til foreldrenes registrerte e-postadresse. Fortsatt bruk av plattformen innebærer at de nye vilkårene godtas.
           </p>
         </LegalSection>
 
-        <LegalSection id="contact-us-complaints" index={11} title="12. Kontakt oss og klage" icon={FaShieldAlt}>
+        <LegalSection id="contact-us-complaints" index={11} title="12. Kontakt oss og klage" icon={ShieldIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Spørsmål om erklæringen eller opplysningene dine? Send e-post til{" "}
             <a href="mailto:privacy@wonderpupil.com" className="text-wp-blue font-bold underline underline-offset-4">privacy@wonderpupil.com</a>. Er du i EU/EØS eller Storbritannia og mener at vi ikke har behandlet opplysningene dine riktig, har du også rett til å klage til tilsynsmyndigheten for personvern (i Norge: Datatilsynet).

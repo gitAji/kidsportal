@@ -2,12 +2,12 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { FaChalkboardTeacher } from "react-icons/fa";
 import { signInWithGoogle, announceRegistration } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
+import { TeacherIcon } from '@/app/components/ui/Drawings';
 
 // Messages that describe where an application stands, rather than a mistake.
 const STATUS = {
@@ -152,7 +152,7 @@ function TeacherLoginPage() {
     return (
         <AuthShell
             accent="indigo"
-            icon={<FaChalkboardTeacher />}
+            icon={<TeacherIcon />}
             title="Teacher log in"
             subtitle={registering ? "Apply to teach on WonderPupil." : "Open your teacher dashboard."}
             footer={<p>Need help? <Link href="/contact" className={accentLink("indigo")}>Contact support</Link></p>}

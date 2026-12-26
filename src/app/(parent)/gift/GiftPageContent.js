@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaCheck, FaGift, FaSpinner, FaUsers } from "react-icons/fa";
+import { FaCheck, FaSpinner } from "react-icons/fa";
 import { auth } from "@/firebase/config";
 import { BUTTONS, CARD, ClosingPanel, Highlight, PageShell, Path, Section } from "@/app/components/pages/PageKit";
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
@@ -10,6 +10,7 @@ import { OFFER, withOffer } from "@/lib/offer";
 import { useRegion } from "@/app/utils/region";
 import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
 import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, giftAmount, giftOption, giftSaving, monthlyMinor } from "@/lib/giftCards";
+import { FamilyIcon, GiftIcon } from '@/app/components/ui/Drawings';
 
 const FIELD = "mt-1.5 w-full rounded-2xl border-2 border-wp-ink/15 bg-white px-4 py-3 font-semibold text-wp-ink focus:border-wp-blue focus:outline-none";
 
@@ -59,14 +60,14 @@ export default function GiftPageContent() {
     <PageShell
       current="/gift"
       label="Gift cards"
-      icon={FaGift}
+      icon={GiftIcon}
       title={<>Give the gift of <Highlight>learning</Highlight></>}
       intro="Buy 1 month, 6 months or a year of WonderPupil Premium for a child you know. You get a code, and their parent claims it."
     >
       <Section narrow>
         {/* Parents have a cheaper, simpler way for their own children. */}
         <p className={`${CARD} mb-8 flex flex-col gap-3 p-5 font-semibold text-slate-700 sm:flex-row sm:items-center ${signedIn ? "!border-wp-blue" : ""}`}>
-          <FaUsers aria-hidden="true" className="shrink-0 text-xl text-wp-blue" />
+          <FamilyIcon className="h-10 w-10 shrink-0 text-wp-blue" />
           <span className="min-w-0 flex-1">
             <strong className="text-wp-ink">Is it for your own children?</strong> You don&apos;t need a gift card. Subscribe instead.
           </span>

@@ -1,11 +1,6 @@
 import { lazy, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  FaRobot, FaClock, FaCertificate, FaChartLine,
-  FaShieldAlt, FaBookOpen, FaSmile,
-} from "react-icons/fa";
-
 import BackToTop from "../components/ui/BackToTop";
 import SkeletonLoader from "../components/ui/SkeletonLoader";
 import HomePageClient from "../components/HomePageClient";
@@ -16,10 +11,15 @@ import { gradeRangeLabel } from '../utils/gradeHelpers';
 
 import HeroSection from "../components/ui/HeroSection";
 import GiftCardCta from "../components/home/GiftCardCta";
+import {
+  TutorIcon, TimeIcon, CertificateIcon, ProgressIcon,
+  NoAdsIcon, CurriculumIcon, KidsIcon,
+} from "../components/home/FeatureIcons";
 import SecurityCheck from "../components/security/SecurityCheck";
 import { SITE_URL, SITE_NAME, GRADE_RANGE } from "@/lib/seo";
 import T from '@/app/i18n/T';
 import { msg } from '@/app/i18n/msg';
+import { BackpackIcon, RocketIcon } from '@/app/components/ui/Drawings';
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -48,43 +48,43 @@ const WEBSITE_JSON_LD = {
 // shipped in the product.
 const FEATURES = [
   {
-    icon: FaRobot,
+    icon: TutorIcon,
     title: msg("Optional AI Tutor"),
     description: msg("A paid add-on: on any lesson, your child can ask for a simpler explanation, an example or a challenge question."),
     color: "indigo",
   },
   {
-    icon: FaClock,
+    icon: TimeIcon,
     title: msg("Parental Time Controls"),
     description: msg("Set daily and weekly time limits per child. Once time's up, they can ask for more — and you decide."),
     color: "blue",
   },
   {
-    icon: FaCertificate,
+    icon: CertificateIcon,
     title: msg("Certificates of Achievement"),
     description: msg("Downloadable Gold, Silver & Bronze certificates once real progress is made."),
     color: "amber",
   },
   {
-    icon: FaChartLine,
+    icon: ProgressIcon,
     title: msg("Real Progress Analytics"),
     description: msg("See exactly what's been completed, when, and how well — tasks, levels, XP, and weekly trends, all from real activity."),
     color: "violet",
   },
   {
-    icon: FaShieldAlt,
+    icon: NoAdsIcon,
     title: msg("Zero Ads, Zero Distractions"),
     description: msg("No ads. No third-party links. Nothing on screen except learning."),
     color: "emerald",
   },
   {
-    icon: FaBookOpen,
+    icon: CurriculumIcon,
     title: msg("Ever-Growing Curriculum"),
     description: msg("10 grades and multiple subjects — from English and Math to Coding — regularly expanded by our curriculum team."),
     color: "cyan",
   },
   {
-    icon: FaSmile,
+    icon: KidsIcon,
     title: msg("Built for Kids"),
     description: msg("Playful, gamified, and safe by design — stickers, XP, avatars, and a friendly professor guide."),
     color: "rose",
@@ -92,13 +92,13 @@ const FEATURES = [
 ];
 
 const FEATURE_COLORS = {
-  indigo: { bg: "bg-indigo-50", iconBg: "bg-indigo-100", text: "text-indigo-600", groupHoverText: "group-hover:text-indigo-600", border: "hover:border-indigo-200" },
-  blue: { bg: "bg-blue-50", iconBg: "bg-blue-100", text: "text-blue-600", groupHoverText: "group-hover:text-blue-600", border: "hover:border-blue-200" },
-  amber: { bg: "bg-amber-50", iconBg: "bg-amber-100", text: "text-amber-600", groupHoverText: "group-hover:text-amber-600", border: "hover:border-amber-200" },
-  violet: { bg: "bg-violet-50", iconBg: "bg-violet-100", text: "text-violet-600", groupHoverText: "group-hover:text-violet-600", border: "hover:border-violet-200" },
-  emerald: { bg: "bg-emerald-50", iconBg: "bg-emerald-100", text: "text-emerald-600", groupHoverText: "group-hover:text-emerald-600", border: "hover:border-emerald-200" },
-  cyan: { bg: "bg-cyan-50", iconBg: "bg-cyan-100", text: "text-cyan-600", groupHoverText: "group-hover:text-cyan-600", border: "hover:border-cyan-200" },
-  rose: { bg: "bg-rose-50", iconBg: "bg-rose-100", text: "text-rose-600", groupHoverText: "group-hover:text-rose-600", border: "hover:border-rose-200" },
+  indigo: { bg: "bg-indigo-50", groupHoverText: "group-hover:text-indigo-600", border: "hover:border-indigo-200" },
+  blue: { bg: "bg-blue-50", groupHoverText: "group-hover:text-blue-600", border: "hover:border-blue-200" },
+  amber: { bg: "bg-amber-50", groupHoverText: "group-hover:text-amber-600", border: "hover:border-amber-200" },
+  violet: { bg: "bg-violet-50", groupHoverText: "group-hover:text-violet-600", border: "hover:border-violet-200" },
+  emerald: { bg: "bg-emerald-50", groupHoverText: "group-hover:text-emerald-600", border: "hover:border-emerald-200" },
+  cyan: { bg: "bg-cyan-50", groupHoverText: "group-hover:text-cyan-600", border: "hover:border-cyan-200" },
+  rose: { bg: "bg-rose-50", groupHoverText: "group-hover:text-rose-600", border: "hover:border-rose-200" },
 };
 
 function FeatureTile({ feature }) {
@@ -106,8 +106,8 @@ function FeatureTile({ feature }) {
   const Icon = feature.icon;
   return (
     <div className={`group flex gap-4 bg-white p-6 rounded-2xl border-2 border-slate-100 ${c.border} hover:-translate-y-0.5 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgb(0,0,0,0.06)] transition-all duration-300`}>
-      <div className={`flex-shrink-0 w-12 h-12 text-xl ${c.iconBg} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-        <Icon className={c.text} />
+      <div className={`flex-shrink-0 w-16 h-16 ${c.bg} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+        <Icon className="w-12 h-12" />
       </div>
       <div>
         <h3 className={`text-base font-black text-slate-800 mb-1.5 ${c.groupHoverText} transition-colors`}><T>{feature.title}</T></h3>
@@ -185,7 +185,7 @@ export default async function HomePage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-sky-50 text-sky-600 rounded-full text-sm font-semibold border border-sky-100">
-              <span>🚀</span>{' '}<T>{"For Parents & Kids"}</T>
+              <RocketIcon className="h-5 w-5" strokeWidth="4.5" />{' '}<T>{"For Parents & Kids"}</T>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-5 tracking-tight leading-tight">
               <T>{"Everything your child needs"}</T>
@@ -213,7 +213,7 @@ export default async function HomePage() {
 
         <div className="container mx-auto text-center px-4 relative z-10">
           <div className="inline-flex items-center gap-2 mb-5 px-5 py-2 bg-white rounded-full shadow-sm border border-sky-100">
-            <span className="text-xl">🎒</span>
+            <BackpackIcon className="h-6 w-6 text-sky-600" strokeWidth="4" />
             <span className="font-semibold text-slate-600 text-sm"><T>{"Learning Path"}</T></span>
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-slate-800 mb-5 tracking-tight">

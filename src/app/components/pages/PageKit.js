@@ -1,14 +1,14 @@
 // The "connect the dots" design shared by every page linked from the footer:
 // a dotted-paper hero with a constellation, a trail linking the pages, chunky
 // sticker cards and a navy closing panel. Colours come from the logo.
-import { FaStar } from "react-icons/fa";
+import { BookIcon } from "@/app/components/ui/Drawings";
 import TrailNav from "./TrailNav";
 import T from "@/app/i18n/T";
 
 export const TONES = {
   blue: { chip: "bg-wp-blue/10 text-wp-blue", solid: "bg-wp-blue", ring: "ring-wp-blue/20" },
   red: { chip: "bg-wp-red/10 text-wp-red", solid: "bg-wp-red", ring: "ring-wp-red/20" },
-  yellow: { chip: "bg-wp-sun/20 text-wp-amber", solid: "bg-wp-amber", ring: "ring-wp-sun/30" },
+  yellow: { chip: "bg-wp-sun/20 text-wp-amber [--accent:#4080f0]", solid: "bg-wp-amber", ring: "ring-wp-sun/30" },
   green: { chip: "bg-wp-green/10 text-wp-green", solid: "bg-wp-green", ring: "ring-wp-green/20" },
 };
 const ORDER = ["blue", "red", "yellow", "green"];
@@ -32,7 +32,7 @@ const NODES = [
 const EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]];
 const SPOKES = [0, 2, 3, 4, 6];
 
-export function Constellation({ icon: Icon = FaStar, className = "", faint = false }) {
+export function Constellation({ icon: Icon = BookIcon, className = "", faint = false }) {
   return (
     <div aria-hidden="true" className={`aspect-[16/13] ${faint ? "" : "relative"} ${className}`}>
       <svg viewBox="0 0 320 260" className={`h-full w-full ${faint ? "opacity-30" : ""}`} fill="none">
@@ -47,7 +47,7 @@ export function Constellation({ icon: Icon = FaStar, className = "", faint = fal
         ))}
         {!faint && <circle cx="160" cy="130" r="54" fill="#103070" stroke="#4080f0" strokeWidth="8" />}
       </svg>
-      {!faint && <Icon className="absolute left-1/2 top-1/2 h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 text-wp-sun" />}
+      {!faint && <Icon className="absolute left-1/2 top-1/2 h-[28%] w-[23%] -translate-x-1/2 -translate-y-1/2 text-white" />}
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function Section({ title, intro, tint = false, narrow = false, id, childr
 
 export function IconNode({ icon: Icon, tone = "blue", className = "" }) {
   return (
-    <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-2xl ring-8 ${TONES[tone].chip} ${TONES[tone].ring} ${className}`}>
+    <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-[2.25rem] ring-8 ${TONES[tone].chip} ${TONES[tone].ring} ${className}`}>
       <Icon />
     </span>
   );
@@ -144,8 +144,8 @@ export function Path({ items }) {
             {i < items.length - 1 && (
               <span aria-hidden="true" className="absolute left-6 top-12 h-[calc(100%-1rem)] w-1 rounded bg-wp-ink/10 lg:left-12 lg:top-[22px] lg:h-1 lg:w-[calc(100%-1.75rem)]" />
             )}
-            <span aria-hidden="true" className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-learn text-xl font-extrabold text-white ${TONES[tone].solid}`}>
-              {item.icon ? <item.icon /> : i + 1}
+            <span aria-hidden="true" className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-learn text-xl font-extrabold text-white [--accent:#fff] ${TONES[tone].solid}`}>
+              {item.icon ? <item.icon className="h-8 w-8" strokeWidth="4" /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
               {item.tag && <p className={`mb-2 inline-block rounded-full px-3 py-1 text-xs font-extrabold ${TONES[tone].chip}`}><T>{item.tag}</T></p>}

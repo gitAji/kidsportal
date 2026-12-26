@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { FaRocket } from "react-icons/fa";
 import { signUpWithEmail, signInWithGoogle } from "@/firebase/auth";
 import { auth } from "@/firebase/config";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
@@ -11,6 +10,7 @@ import { planSteps } from "@/app/utils/planSignUp";
 import SignUpSteps from "@/app/components/auth/SignUpSteps";
 import AuthShell, { AuthButton, AuthDivider, AuthField, AuthNotice, GoogleButton, accentLink } from "@/app/components/auth/AuthShell";
 import { useT } from '@/app/i18n';
+import { RocketIcon } from '@/app/components/ui/Drawings';
 
 // Sign-up asks for as little as possible; the child is added on the next screen.
 export default function RegisterPage() {
@@ -58,7 +58,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       accent="blue"
-      icon={<FaRocket />}
+      icon={<RocketIcon />}
       title={tr("Create your free account")}
       subtitle={steps ? tr("First your account, then your plan.") : tr("Set up your child in about a minute.")}
       footer={<p>{tr("Already have an account?")}{' '}<Link href={steps ? `/login?redirect=${encodeURIComponent(next)}` : "/login"} className={accentLink("blue")}>{tr("Parent log in")}</Link></p>}

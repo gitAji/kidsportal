@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FaCheckCircle, FaCookieBite, FaExternalLinkAlt, FaSyncAlt } from "react-icons/fa";
+import { FaCheckCircle } from "react-icons/fa";
 import CookiePreferences from "../../components/cookies/CookiePreferences";
 import { useConsent } from "../../utils/consent";
 import { PageShell, Section, Card, ClosingPanel, Highlight, BUTTONS } from "../../components/pages/PageKit";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
+import { CookieIcon, LinkOutIcon, RefreshIcon } from '@/app/components/ui/Drawings';
 
 export default function CookiePageContent() {
   const tr = useT();
@@ -17,7 +18,7 @@ export default function CookiePageContent() {
     <PageShell
       current="/cookies"
       label={msg("Cookie Settings")}
-      icon={FaCookieBite}
+      icon={CookieIcon}
       title={<>{tr("Cookie")}{' '}<Highlight>{tr("settings")}</Highlight></>}
       intro={msg("Cookies and browser storage are small pieces of information kept on your device. Here is everything we keep and what you can switch off.")}
     >
@@ -33,10 +34,10 @@ export default function CookiePageContent() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Card icon={FaExternalLinkAlt} tone="red" title={msg("Other sites you may visit")}>
+          <Card icon={LinkOutIcon} tone="red" title={msg("Other sites you may visit")}>
             <p>{tr("If you choose \"Continue with Google\", or go to Stripe to pay, those services set their own cookies on their own pages.")}</p>
           </Card>
-          <Card icon={FaSyncAlt} tone="green" title={msg("Changing your mind")}>
+          <Card icon={RefreshIcon} tone="green" title={msg("Changing your mind")}>
             <p>{tr("Use this page or the cookie tab at the side of the screen. Switching analytics off also removes its cookies from this browser. We ask again after 12 months.")}</p>
           </Card>
         </div>

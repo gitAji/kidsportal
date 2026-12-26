@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaCheckCircle, FaGift, FaSpinner } from "react-icons/fa";
+import { FaSpinner } from "react-icons/fa";
 import { auth } from "@/firebase/config";
 import { postJson } from "@/app/utils/apiClient";
 import { BUTTONS, CARD, IconNode } from "@/app/components/pages/PageKit";
 import { forgetGiftCode, rememberGiftCode, savedGiftCode } from "@/app/components/gift/giftCodeStore";
 import { giftOption, normalizeCode } from "@/lib/giftCards";
+import { DoneIcon, GiftIcon } from '@/app/components/ui/Drawings';
 
 export default function RedeemForm() {
   const linked = useSearchParams().get("code") || "";
@@ -47,7 +48,7 @@ export default function RedeemForm() {
   return (
     <div className="mx-auto max-w-xl px-5 py-12 text-wp-ink sm:py-20">
       <div className={`${CARD} p-7 text-center sm:p-10`}>
-        <IconNode icon={done ? FaCheckCircle : FaGift} tone={done ? "green" : "blue"} className="mx-auto mb-6" />
+        <IconNode icon={done ? DoneIcon : GiftIcon} tone={done ? "green" : "blue"} className="mx-auto mb-6" />
         {done ? (
           <div role="status">
             <h1 className="font-learn text-3xl font-extrabold">Your gift is active</h1>

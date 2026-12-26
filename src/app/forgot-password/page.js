@@ -5,10 +5,10 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import Link from "next/link";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
-import { FaKey } from "react-icons/fa";
 import AuthShell, { AuthButton, AuthField, AuthNotice, accentLink } from "@/app/components/auth/AuthShell";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { KeyIcon } from '@/app/components/ui/Drawings';
 
 export default function ForgotPasswordPage() {
   return (
@@ -50,7 +50,7 @@ function ForgotPassword() {
   return (
     <AuthShell
       accent={accent}
-      icon={<FaKey />}
+      icon={<KeyIcon />}
       title={tr("Forgot password?")}
       subtitle={tr("We'll email you a link to set a new one.")}
       footer={<p>{tr("Remember it?")}{' '}<Link href={teacher ? "/teacher-admin/login" : "/login"} className={accentLink(accent)}>{tr("Back to log in")}</Link></p>}

@@ -2,10 +2,11 @@
 // Maths practice anyone can use: no account, nothing saved, nothing sent.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FaArrowLeft, FaBackspace, FaCalculator, FaStar, FaVolumeUp } from "react-icons/fa";
+import { FaArrowLeft, FaBackspace, FaStar, FaVolumeUp } from "react-icons/fa";
 import { PageShell, Section, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from "@/app/components/pages/PageKit";
 import { narrate, stopNarration } from "@/app/utils/narrator";
 import { LEVELS, MIXED, OPERATIONS, ROUND, isRight, makeRound } from "@/lib/mathPractice";
+import { CalculatorIcon } from '@/app/components/ui/Drawings';
 
 const minus = (text) => String(text).replace(/^-/, "−");
 
@@ -204,7 +205,7 @@ export default function MathsPractice() {
     <PageShell
       current="/maths-practice"
       label="Free maths practice"
-      icon={FaCalculator}
+      icon={CalculatorIcon}
       title={<>Practise maths, <Highlight>free</Highlight></>}
       intro="Addition, subtraction, multiplication and division for pre-school to Grade 10. No account, no payment: pick a level and start."
     >
