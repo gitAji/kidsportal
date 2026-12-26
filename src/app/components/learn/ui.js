@@ -89,7 +89,7 @@ export function LearnShell({ theme, onClose, step, total, chips, footer, footerT
             </button>
           )}
           <div className="flex-1 h-4 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={total || 0} aria-valuenow={step || 0} aria-label="Progress">
-            <motion.div className={`h-full rounded-full ${theme.solid}`} initial={false} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 18 }}>
+            <motion.div className={`h-full flow-root rounded-full ${theme.solid}`} initial={false} animate={{ width: `${progress}%` }} transition={{ type: 'spring', stiffness: 80, damping: 18 }}>
               <div className="h-1 mx-2 mt-1 rounded-full bg-white/35" />
             </motion.div>
           </div>
