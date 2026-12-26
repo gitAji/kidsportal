@@ -1,27 +1,19 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import {
-  FaSearch,
-  FaQuestionCircle,
-  FaUserCog,
-  FaShieldAlt,
-  FaCreditCard,
-  FaEnvelope,
-  FaChevronDown,
-  FaRocket,
-} from "react-icons/fa";
+import { FaSearch, FaEnvelope, FaChevronDown } from "react-icons/fa";
 import BackToTop from "@/app/components/ui/BackToTop";
 import { PageShell, Section, Path, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from "@/app/components/pages/PageKit";
 import { faqs } from "./faqData";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
+import { CardIcon, FamilySettingsIcon, QuestionIcon, RocketIcon, ShieldIcon } from '@/app/components/ui/Drawings';
 
 const categories = [
-  { id: "getting-started", name: msg("Journey Start"), icon: FaRocket },
-  { id: "account", name: msg("Family Settings"), icon: FaUserCog },
-  { id: "billing", name: msg("Plans & Rewards"), icon: FaCreditCard },
-  { id: "safety", name: msg("Safety Harbor"), icon: FaShieldAlt },
+  { id: "getting-started", name: msg("Journey Start"), icon: RocketIcon },
+  { id: "account", name: msg("Family Settings"), icon: FamilySettingsIcon },
+  { id: "billing", name: msg("Plans & Rewards"), icon: CardIcon },
+  { id: "safety", name: msg("Safety Harbor"), icon: ShieldIcon },
 ];
 
 const steps = [
@@ -65,7 +57,7 @@ export default function HelpPage() {
     <PageShell
       current="/help"
       label={msg("Help Centre")}
-      icon={FaQuestionCircle}
+      icon={QuestionIcon}
       title={<>{tr("How can we")}{' '}<Highlight>{tr("help you today?")}</Highlight></>}
       heroExtra={
         <label className="relative block max-w-2xl">
@@ -83,7 +75,7 @@ export default function HelpPage() {
     >
       <Section title={msg("Common Questions")}>
         <div className="mb-8 flex flex-wrap gap-3" role="group" aria-label={tr("Question topics")}>
-          {[{ id: "all", name: msg("All Questions"), icon: FaQuestionCircle }, ...categories].map((cat) => (
+          {[{ id: "all", name: msg("All Questions"), icon: QuestionIcon }, ...categories].map((cat) => (
             <button
               key={cat.id}
               type="button"
@@ -94,7 +86,7 @@ export default function HelpPage() {
                 : "border-wp-ink/15 bg-white text-wp-ink hover:border-wp-blue"
                 }`}
             >
-              <cat.icon aria-hidden="true" /> {tr(cat.name)}
+              <cat.icon className="h-6 w-6 shrink-0" strokeWidth="4.5" /> {tr(cat.name)}
             </button>
           ))}
         </div>

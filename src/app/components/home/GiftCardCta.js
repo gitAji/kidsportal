@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { FaGift } from "react-icons/fa";
 import { BUTTONS } from "../pages/PageKit";
 import { GIFT_OPTIONS } from "@/lib/giftCards";
+import { GiftIcon } from '@/app/components/ui/Drawings';
 
 export default function GiftCardCta() {
   return (
@@ -9,7 +9,7 @@ export default function GiftCardCta() {
       <div className="container mx-auto flex max-w-6xl flex-col gap-10 rounded-[36px] bg-wp-ink px-6 py-10 text-white sm:px-12 sm:py-14 lg:flex-row lg:items-center">
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-wp-sun">
-            <FaGift aria-hidden="true" /> Gift cards
+            <GiftIcon className="h-5 w-5" strokeWidth="4.5" /> Gift cards
           </p>
           <h2 id="gift-cta" className="mt-3 font-learn text-3xl font-extrabold leading-tight text-white sm:text-4xl">
             Know a child who loves to learn?

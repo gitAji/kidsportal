@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FaUserGraduate } from "react-icons/fa";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthButton, AuthField, AuthNotice } from "@/app/components/auth/AuthShell";
 import SecurityCheck from "@/app/components/security/SecurityCheck";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { CapIcon } from '@/app/components/ui/Drawings';
 
 const VERIFY_MESSAGE = msg("Ask your parent to verify their email before you can start learning! Check the inbox for the account they signed up with.");
 
@@ -66,7 +66,7 @@ function StudentLogin() {
   return (
     <AuthShell
       accent="teal"
-      icon={<FaUserGraduate />}
+      icon={<CapIcon />}
       title={tr("Student login")}
       subtitle={tr("Type your username and password to start.")}
       footer={<p>{tr("Forgot your password? Ask your parent. They can see it on their dashboard.")}</p>}

@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { FaUserShield } from "react-icons/fa";
 import { signInWithGoogle } from "@/firebase/auth";
 import { auth, db } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
@@ -10,6 +9,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { SUPER_ADMIN_EMAILS } from "@/lib/superAdmin";
 import { getFriendlyAuthError } from "@/app/utils/authErrors";
 import AuthShell, { AuthNotice, GoogleButton } from "@/app/components/auth/AuthShell";
+import { AdminIcon } from '@/app/components/ui/Drawings';
 
 export default function SuperAdminLoginPage() {
     const router = useRouter();
@@ -96,7 +96,7 @@ export default function SuperAdminLoginPage() {
     if (verifying) return <div className="min-h-screen bg-slate-50" />;
 
     return (
-        <AuthShell accent="slate" icon={<FaUserShield />} title="Admin log in" subtitle="For approved admin accounts only.">
+        <AuthShell accent="slate" icon={<AdminIcon />} title="Admin log in" subtitle="For approved admin accounts only.">
             {error === "ACCESS_DENIED" && <AuthNotice title="Access denied">This Google account is not approved for the admin area.</AuthNotice>}
             {error === "TEACHER_PROHIBITED" && (
                 <AuthNotice tone="warning" title="This is a teacher account">

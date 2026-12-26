@@ -1,10 +1,11 @@
 "use client";
 import Link from 'next/link';
-import { FaShieldAlt, FaUserLock, FaDatabase, FaEye, FaHandshake, FaEdit, FaLock, FaGlobeEurope, FaCookieBite, FaBalanceScale } from 'react-icons/fa';
+import { FaEdit } from 'react-icons/fa';
 import { useLocale, useT } from '@/app/i18n';
 import PrivacyPageContentNb from './PrivacyPageContentNb';
 import LegalLayout from '../../components/pages/LegalLayout';
 import { PageShell, LegalSection, Highlight } from '../../components/pages/PageKit';
+import { ChildSafeIcon, CookieIcon, DatabaseIcon, EyeIcon, GlobeIcon, LockIcon, PencilIcon, PersonLockIcon, ScaleIcon, ShieldIcon } from '@/app/components/ui/Drawings';
 
 const CONTENTS = [
   { id: "introduction", title: "Introduction" },
@@ -29,13 +30,13 @@ export default function PrivacyPolicyPage() {
     <PageShell
       current="/privacy"
       label="Privacy Policy"
-      icon={FaLock}
+      icon={LockIcon}
       title={<>Privacy <Highlight>Policy</Highlight></>}
       intro={<>Your trust is our foundation. Learn how we safeguard your family&apos;s digital adventures with world-class security.</>}
       heroExtra={<><p className="inline-block rounded-full bg-white px-4 py-2 text-sm font-extrabold text-slate-600">Last Updated: November 2, 2026</p>{locale !== 'en' && <p className="mt-3 font-bold text-slate-600">{tr('This page is only available in English.')}</p>}</>}
     >
       <LegalLayout contents={CONTENTS}>
-        <LegalSection id="introduction" index={0} title="1. Introduction" icon={FaShieldAlt}>
+        <LegalSection id="introduction" index={0} title="1. Introduction" icon={ShieldIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             Welcome to WonderPupil (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). We are committed to protecting the privacy of all our users, especially children. This Privacy Policy outlines how we collect, use, and protect your personal information and the rights you have concerning it. This policy is designed to comply with the <strong className="text-slate-900">Children&apos;s Online Privacy Protection Act (COPPA)</strong>, the <strong className="text-slate-900">General Data Protection Regulation (GDPR)</strong> for users in the EU/EEA and UK, and equivalent data protection laws in the other regions we serve.
           </p>
@@ -45,7 +46,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="information-we-collect" index={1} title="2. Information We Collect" icon={FaDatabase}>
+        <LegalSection id="information-we-collect" index={1} title="2. Information We Collect" icon={DatabaseIcon}>
           <div className="grid md:grid-cols-2 gap-8 ">
             <div className="rounded-3xl bg-[#f1f5ff] p-6 sm:p-7">
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2">
@@ -85,7 +86,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="our-legal-basis-for-processing" index={2} title="3. Our Legal Basis for Processing" icon={FaBalanceScale}>
+        <LegalSection id="our-legal-basis-for-processing" index={2} title="3. Our Legal Basis for Processing" icon={ScaleIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             Where GDPR applies, we only process personal data when we have a valid legal basis to do so:
           </p>
@@ -109,7 +110,7 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="how-we-use-data" index={3} title="4. How We Use Data" icon={FaEye}>
+        <LegalSection id="how-we-use-data" index={3} title="4. How We Use Data" icon={EyeIcon}>
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               "Personalizing the learning adventure",
@@ -126,13 +127,13 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="cookies-analytics" index={4} title="5. Cookies & Analytics" icon={FaCookieBite}>
+        <LegalSection id="cookies-analytics" index={4} title="5. Cookies & Analytics" icon={CookieIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             Some browser storage is essential: it signs you in and saves learning progress, and the site can&apos;t work without it. Google/Firebase Analytics is optional and stays off <strong className="text-slate-900">until you allow it</strong>. We guess your country, to show prices in your currency, from your device&apos;s time zone; nothing is sent to anyone for this. Analytics never runs in the children&apos;s learning area. See the full list and change your choice any time in <Link href="/cookies" className="text-wp-blue font-bold underline underline-offset-4">Cookie settings</Link>.
           </p>
         </LegalSection>
 
-        <LegalSection id="who-we-share-data-with" index={5} title="6. Who We Share Data With" icon={FaGlobeEurope}>
+        <LegalSection id="who-we-share-data-with" index={5} title="6. Who We Share Data With" icon={GlobeIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-6">
             We never sell personal data. We share only what&apos;s necessary with the service providers who help us run WonderPupil, each acting under their own data-processing terms:
           </p>
@@ -159,13 +160,13 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="how-long-we-keep-data" index={6} title="7. How Long We Keep Data" icon={FaDatabase}>
+        <LegalSection id="how-long-we-keep-data" index={6} title="7. How Long We Keep Data" icon={DatabaseIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             We keep account and progress data for as long as your account is active, so your child&apos;s learning history isn&apos;t lost between sessions. If you delete your account (see your rights below), we delete your personal data within 30 days, except where we&apos;re legally required to keep certain records for longer (for example, billing records for tax purposes).
           </p>
         </LegalSection>
 
-        <LegalSection id="childrens-privacy" index={7} title="8. Children's Privacy" icon={FaHandshake}>
+        <LegalSection id="childrens-privacy" index={7} title="8. Children's Privacy" icon={ChildSafeIcon}>
           <p className="text-slate-600 leading-relaxed text-lg mb-4">
             WonderPupil is built around one rule: a child never creates their own account. A parent or guardian signs up first, and every child profile is created, managed, and consented to by that parent &mdash; this is how we satisfy both COPPA&apos;s verifiable-parental-consent requirement and GDPR Article 8, which requires a parent or guardian&apos;s consent for a child&apos;s data (the exact age this applies under varies by EU country, from 13 to 16; our parent-first model covers every one of those thresholds the same way).
           </p>
@@ -174,7 +175,7 @@ export default function PrivacyPolicyPage() {
           </p>
         </LegalSection>
 
-        <LegalSection id="your-rights" index={8} title="9. Your Rights" icon={FaUserLock}>
+        <LegalSection id="your-rights" index={8} title="9. Your Rights" icon={PersonLockIcon}>
           <p className="text-slate-600 leading-relaxed mb-6">
             As a parent or guardian, you maintain complete sovereignty over your family&apos;s data. Subject to local law, you have the right to:
           </p>
@@ -199,19 +200,19 @@ export default function PrivacyPolicyPage() {
           </div>
         </LegalSection>
 
-        <LegalSection id="data-security" index={9} title="10. Data Security" icon={FaLock}>
+        <LegalSection id="data-security" index={9} title="10. Data Security" icon={LockIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             We use strong encryption (AES-256) to protect your information at rest and SSL/TLS during transit. Our systems are monitored to help keep our young learners&apos; data safe, though no system can be guaranteed 100% secure.
           </p>
         </LegalSection>
 
-        <LegalSection id="policy-changes" index={10} title="11. Policy Changes" icon={FaEdit}>
+        <LegalSection id="policy-changes" index={10} title="11. Policy Changes" icon={PencilIcon}>
           <p className="text-slate-600 leading-relaxed">
             We may update this Privacy Policy as we introduce new features. We will notify you of any significant changes via your registered parent email. Your continued use of the platform constitutes acceptance of the new terms.
           </p>
         </LegalSection>
 
-        <LegalSection id="contact-us-complaints" index={11} title="12. Contact Us & Complaints" icon={FaShieldAlt}>
+        <LegalSection id="contact-us-complaints" index={11} title="12. Contact Us & Complaints" icon={ShieldIcon}>
           <p className="text-slate-600 leading-relaxed text-lg">
             Questions about this policy or your data? Email us at{" "}
             <a href="mailto:privacy@wonderpupil.com" className="text-wp-blue font-bold underline underline-offset-4">privacy@wonderpupil.com</a>. If you&apos;re in the EU/EEA or UK and believe we haven&apos;t handled your data properly, you also have the right to lodge a complaint with your local data protection supervisory authority.

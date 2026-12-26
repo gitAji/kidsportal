@@ -1,27 +1,27 @@
 import Link from 'next/link';
-import { FaHeart, FaLightbulb, FaRocket, FaUsers } from 'react-icons/fa';
 import { PageShell, Section, Card, ClosingPanel, Highlight, BUTTONS, CARD, toneAt } from '../../components/pages/PageKit';
 import { msg } from '@/app/i18n/msg';
 import T from '@/app/i18n/T';
+import { FamilyIcon, HeartIcon, IdeaIcon, RocketIcon } from '@/app/components/ui/Drawings';
 
 const Values = [
     {
-        icon: FaHeart,
+        icon: HeartIcon,
         title: msg("Child-First Philosophy"),
         text: msg("Every lesson, button, and interaction is designed with children's emotional and cognitive safety at its core. We don't just teach; we care."),
     },
     {
-        icon: FaLightbulb,
+        icon: IdeaIcon,
         title: msg("Inspiring Curiosity"),
         text: msg("We believe the goal of education is to ignite a lifelong fire of curiosity. Our curriculum encourages children to ask 'why' and explore deeper."),
     },
     {
-        icon: FaRocket,
+        icon: RocketIcon,
         title: msg("Future-Ready Skills"),
         text: msg("From global literacy to critical thinking, we equip children with the tools they need to lead in a rapidly evolving digital world."),
     },
     {
-        icon: FaUsers,
+        icon: FamilyIcon,
         title: msg("Inclusive Community"),
         text: msg("Education is a universal right. We strive to make our portal accessible and representative of all families, everywhere."),
     },
@@ -32,7 +32,7 @@ export default function AboutUsPage() {
         <PageShell
             current="/about"
             label={msg("About Us")}
-            icon={FaHeart}
+            icon={HeartIcon}
             title={<><T>{"Making Learning"}</T>{' '}<Highlight><T>{"Pure Magic."}</T></Highlight></>}
             intro={msg("WonderPupil was founded with a single, radical idea: that education should be as engaging as a child's favorite game.")}
         >

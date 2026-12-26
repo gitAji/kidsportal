@@ -6,11 +6,12 @@ import LearningBandsSection from '../../components/learning/LearningBandsSection
 import MasterySystemSection from '../../components/learning/MasterySystemSection';
 import CurriculumShowcase from '../../components/ui/CurriculumShowcase';
 import Link from "next/link";
-import { FaBook, FaFilePdf, FaDownload } from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "../../components/pages/PageKit";
 import { gradeRangeLabel } from "../../utils/gradeHelpers";
 import { msg } from '@/app/i18n/msg';
 import { useT } from '@/app/i18n';
+import { BookIcon, PdfIcon } from '@/app/components/ui/Drawings';
 
 // Same theme-color cycle used on the homepage's curriculum browser, so a
 // grade looks the same wherever a parent finds it.
@@ -39,7 +40,7 @@ export default function LearningPage({ grades, syllabusDocuments }) {
     <PageShell
       current="/learning"
       label={msg("Curriculum")}
-      icon={FaBook}
+      icon={BookIcon}
       title={<>{tr("Explore Our")}{' '}<Highlight>{tr("Subjects.")}</Highlight></>}
       intro={msg("A world of fun and interactive learning is waiting for you! Discover how we make every subject an exciting adventure.")}
       heroExtra={
@@ -81,7 +82,7 @@ export default function LearningPage({ grades, syllabusDocuments }) {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {syllabusDocuments.map((doc) => (
               <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${CARD} group flex flex-col items-start gap-6 p-7 sm:flex-row sm:gap-7 transition hover:-translate-y-0.5 hover:border-wp-blue/40`}>
-                <IconNode icon={FaFilePdf} tone="red" />
+                <IconNode icon={PdfIcon} tone="red" />
                 <span className="min-w-0 max-w-full flex-1 break-words">
                   <span className="block font-learn text-xl font-extrabold text-wp-ink">{tr(doc.title)}</span>
                   <span className="mt-1 block text-sm font-semibold leading-relaxed text-slate-600">{tr(doc.description)}</span>

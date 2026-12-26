@@ -2,7 +2,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { FaEnvelopeOpenText, FaKey, FaSpinner } from 'react-icons/fa';
+import { FaSpinner } from 'react-icons/fa';
 import { auth } from '@/firebase/config';
 import { resendVerificationEmail } from '@/firebase/auth';
 import { fetchAccountState } from '@/app/utils/accountStatus';
@@ -13,11 +13,12 @@ import SignUpSteps from '@/app/components/auth/SignUpSteps';
 import { planSteps } from '@/app/utils/planSignUp';
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import { KeyIcon, OpenEnvelopeIcon } from '@/app/components/ui/Drawings';
 
 const STEPS = [msg('Verify email'), msg('Start learning')];
 const VIEWS = {
-    verify: { icon: <FaEnvelopeOpenText />, title: msg('Check your inbox'), step: 0 },
-    code: { icon: <FaKey />, title: msg('Enter your sign-in code') },
+    verify: { icon: <OpenEnvelopeIcon />, title: msg('Check your inbox'), step: 0 },
+    code: { icon: <KeyIcon />, title: msg('Enter your sign-in code') },
 };
 const secondary = 'w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60';
 
