@@ -3,9 +3,11 @@
 //   Start → Listen & learn (one idea per card) → Play (if the lesson has an
 //   interactive visual) → Your turn (hands-on maths, Grades 1–3) → Quick check
 //   → Results (shown by the caller).
+// Coding in Grades 6–10 reads as one page of notes instead of cards, then
+// opens the code editor (Code it) before the quick check.
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble, FaHandPointer } from 'react-icons/fa';
+import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble, FaHandPointer, FaLaptopCode } from 'react-icons/fa';
 import { useSubjectWords } from '@/app/utils/subjectWords';
 import AudioPlayer from './AudioPlayer';
 import { lessonPicture } from '@/app/utils/lessonPicture';
@@ -24,6 +26,9 @@ import TamilEnglishToggle from '@/app/components/learn/TamilEnglishToggle';
 import { playSfx } from '@/app/utils/sfx';
 import HandsOnStep from '../learn/HandsOn';
 import { handsOnFor } from '@/lib/handsOn';
+import { practiceFor } from '@/lib/codePractice';
+import CodeStudio from '../codeStudio/CodeStudio';
+import LessonNotes from '../codeStudio/LessonNotes';
 
 const SWIPE_THRESHOLD = 80;
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
@@ -64,14 +69,18 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const title = cleanLabel((showEnglish && taskData?.en?.taskName) || taskData?.taskName) || 'Lesson';
     const sentences = useMemo(() => splitSentences(content), [content]);
     const handsOn = useMemo(() => handsOnFor(taskData?.taskId) || [], [taskData?.taskId]);
+    // Older coding lessons read as notes and then move to the code editor.
+    const practice = practiceFor(taskData?.taskId);
+    const [coded, setCoded] = useState(false);
     // Preschoolers can't read gap sentences yet, so they stop after the cards.
     const checks = useMemo(() => (gradeNum === 0 ? [] : quickChecksFor(taskData, sentences)), [taskData, sentences, gradeNum]);
     const plan = useMemo(() => [
-        ...sentences.map((sentence, i) => ({ kind: 'card', sentence, i })),
+        ...(practice ? [{ kind: 'notes' }] : sentences.map((sentence, i) => ({ kind: 'card', sentence, i }))),
         ...(conceptVisual ? [{ kind: 'visual' }] : []),
         ...handsOn.map((task, i) => ({ kind: 'hands', task, i })),
+        ...(practice ? [{ kind: 'code' }] : []),
         ...checks.map(check => ({ kind: 'check', check })),
-    ], [sentences, conceptVisual, handsOn, checks]);
+    ], [practice, sentences, conceptVisual, handsOn, checks]);
 
     const step = plan[Math.min(pos, plan.length - 1)];
     const lang = isTamil && !showEnglish ? 'ta-IN' : speech || 'en-GB';
@@ -81,6 +90,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         setStars(0);
         finished.current = false;
         seen.current = new Set();
+        setCoded(false);
     }, [taskData?.taskId]);
 
     useEffect(() => {
@@ -163,9 +173,10 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     if (pos < 0) {
         const journey = [
-            { icon: FaHeadphones, label: say('Listen & learn') },
+            { icon: FaHeadphones, label: say(practice ? 'Read the notes' : 'Listen & learn') },
             ...(conceptVisual ? [{ icon: FaGamepad, label: say('Play') }] : []),
             ...(handsOn.length ? [{ icon: FaHandPointer, label: say('Your turn') }] : []),
+            ...(practice ? [{ icon: FaLaptopCode, label: say('Code it') }] : []),
             ...(checks.length ? [{ icon: FaCheckDouble, label: say('Quick check') }] : []),
         ];
         return (
@@ -190,6 +201,26 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 </ol>
                 {taskData.videoUrl && <iframe src={taskData.videoUrl} title="Lesson video" className="mt-4 w-full aspect-video rounded-2xl" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
                 <div className="mt-5"><Mascot professor={professor}>{say("Hi! I'm {name}. Let's learn together!", { name: professor.name })}</Mascot></div>
+            </LearnShell>
+        );
+    }
+
+    if (step?.kind === 'notes' || step?.kind === 'code') {
+        const writing = step.kind === 'code';
+        const last = pos === plan.length - 1;
+        return (
+            <LearnShell {...shell} footer={
+                <div className="flex justify-between gap-2">
+                    <PlayButton tone="plain" onClick={back}><FaArrowLeft /> {say('Back')}</PlayButton>
+                    <PlayButton tone={writing && !coded ? 'plain' : theme.solid} onClick={next} className="flex-1">
+                        {writing ? (coded ? (last ? t('finish') : t('next')) : t('skip')) : say('Now code it')} <FaArrowRight />
+                    </PlayButton>
+                </div>
+            }>
+                <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>{title} · {say(writing ? 'Code it' : 'Notes')}</p>
+                {/* Both stay on the page, so going back to the notes keeps the code. */}
+                <div hidden={writing}>{notice}<LessonNotes content={content} lang={lang} say={say} /></div>
+                <div hidden={!writing}><CodeStudio practice={practice} onSolved={() => { if (!coded) setStars(s => s + 1); setCoded(true); }} /></div>
             </LearnShell>
         );
     }

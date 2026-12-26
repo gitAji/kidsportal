@@ -3,6 +3,11 @@
 const TAMIL = {
   'Lesson': 'பாடம்',
   'Listen & learn': 'கேட்டுக் கற்போம்',
+  'Read the notes': 'குறிப்புகளைப் படி',
+  'Notes': 'குறிப்புகள்',
+  'Key points': 'முக்கியக் குறிப்புகள்',
+  'Code it': 'நிரல் எழுது',
+  'Now code it': 'இப்போது நிரல் எழுது',
   'Play': 'விளையாடு',
   'Quick check': 'சிறு சோதனை',
   'Start lesson': 'பாடத்தைத் தொடங்கு',
