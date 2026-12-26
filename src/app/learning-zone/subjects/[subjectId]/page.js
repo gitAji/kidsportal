@@ -442,7 +442,7 @@ export default function SubjectLevelsPage() {
       )}
 
       <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[2rem] bg-gradient-to-br ${theme.hero} text-white text-center px-6 py-7 shadow-xl`}>
-        <theme.icon className="mx-auto text-4xl mb-2 opacity-90" />
+        <theme.icon className="mx-auto text-6xl mb-2" />
         <p className="font-black uppercase tracking-widest text-xs text-white/80">{[words.tamil ? childUser?.grade?.replace(/^Grade\s*/, 'வகுப்பு ').replace('Preschool', 'முன்பள்ளி') : childUser?.grade, theme.label].filter(Boolean).join(' · ')}</p>
         <h1 className="text-3xl font-black leading-tight mt-1">{words.t('select_level')}</h1>
         {processedLevels.length > 0 && (
