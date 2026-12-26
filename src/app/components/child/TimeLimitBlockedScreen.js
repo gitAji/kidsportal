@@ -2,7 +2,8 @@
 import { childHeaders } from '@/app/utils/apiClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useChild } from '../../providers/ChildProvider';
-import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
+import { FaCheckCircle } from 'react-icons/fa';
+import { PaperPlaneArt } from '@/app/components/ui/icons';
 import { motion } from 'framer-motion';
 import GrownUpUnlock from './GrownUpUnlock';
 
@@ -94,7 +95,7 @@ export default function TimeLimitBlockedScreen({ status, onUnlocked }) {
             disabled={sending}
             className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black uppercase tracking-widest text-sm rounded-2xl shadow-lg hover:shadow-blue-400/40 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <FaPaperPlane /> {sending ? 'Sending...' : 'Ask For More Time'}
+            <PaperPlaneArt className="brightness-0 invert" /> {sending ? 'Sending...' : 'Ask For More Time'}
           </button>
         )}
         {failed && (

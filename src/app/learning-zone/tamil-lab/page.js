@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { FaLanguage, FaScroll } from 'react-icons/fa';
+import { TamilIcon } from '@/app/components/ui/SubjectIcon';
+import { ScrollArt } from '@/app/components/ui/icons';
 import { useChild } from '../../providers/ChildProvider';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
 import MinimalBackButton from '../../components/child/MinimalBackButton';
@@ -25,7 +26,7 @@ export default function TamilLabPage() {
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-16 left-[8%] text-emerald-100 opacity-60 text-7xl rotate-[-10deg] font-black">அ</div>
-        <div className="absolute bottom-16 right-[9%] text-emerald-100 opacity-60 text-7xl rotate-12"><FaScroll /></div>
+        <div className="absolute bottom-16 right-[9%] opacity-20 text-7xl rotate-12"><ScrollArt /></div>
       </div>
       <MinimalBackButton />
       <div className="px-4 py-8 relative z-10">
@@ -35,7 +36,7 @@ export default function TamilLabPage() {
           className="text-center mb-10"
         >
           <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
-            <FaLanguage /> Build Lab
+            <TamilIcon /> Build Lab
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-green-700 drop-shadow-sm">
             Tap Words, Build Tamil Sentences!

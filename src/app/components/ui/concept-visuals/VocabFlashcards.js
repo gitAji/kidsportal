@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { FaCheckCircle, FaVolumeUp } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 import { speakUtterance } from '@/app/utils/narrator';
 import { gameWords } from '@/app/utils/tamilGameWords';
 
@@ -90,7 +91,7 @@ export default function VocabFlashcards({ cards, lang, english, onComplete }) {
                       aria-label="Gentle hint"
                       className="absolute top-1.5 right-1.5 p-1.5 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors cursor-pointer"
                     >
-                      <FaLightbulb className="text-[10px]" />
+                      <BulbArt className="text-[10px]" />
                     </span>
                   </motion.button>
                 ) : (

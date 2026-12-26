@@ -1,21 +1,14 @@
 // The picture for each subject, used wherever a subject is shown. The art is in
 // public/images/subjects/; each file follows the subject's colours in
-// utils/subjectStyles.js. They size like a react-icons glyph: by font size.
-const subjectIcon = (file) => {
-  function SubjectIcon({ className = '', ...props }) {
-    // A small local SVG: next/image would add nothing.
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={`/images/subjects/${file}.svg`} alt="" aria-hidden="true" draggable="false" className={`h-[1.25em] w-[1.25em] shrink-0 ${className}`} {...props} />;
-  }
-  return SubjectIcon;
-};
+// utils/subjectStyles.js.
+import art from './art';
 
-export const EnglishIcon = subjectIcon('english');
-export const MathIcon = subjectIcon('math');
-export const TamilIcon = subjectIcon('tamil');
-export const ScienceIcon = subjectIcon('science');
-export const CodingIcon = subjectIcon('coding');
-export const ComputerScienceIcon = subjectIcon('computer-science');
-export const LifeSkillsIcon = subjectIcon('life-skills');
-export const EarlyLearningIcon = subjectIcon('early-learning');
-export const DefaultSubjectIcon = subjectIcon('default');
+export const EnglishIcon = art('subjects/english');
+export const MathIcon = art('subjects/math');
+export const TamilIcon = art('subjects/tamil');
+export const ScienceIcon = art('subjects/science');
+export const CodingIcon = art('subjects/coding');
+export const ComputerScienceIcon = art('subjects/computer-science');
+export const LifeSkillsIcon = art('subjects/life-skills');
+export const EarlyLearningIcon = art('subjects/early-learning');
+export const DefaultSubjectIcon = art('subjects/default');

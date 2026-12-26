@@ -4,11 +4,8 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { motion } from "framer-motion";
-import {
-    FaCreditCard, FaCrown, FaCalendarAlt,
-    FaSyncAlt, FaCheckCircle, FaSpinner,
-    FaExclamationTriangle, FaShieldAlt, FaLock, FaFileInvoiceDollar, FaExternalLinkAlt
-} from "react-icons/fa";
+import { FaSyncAlt, FaCheckCircle, FaSpinner, FaExclamationTriangle, FaLock, FaExternalLinkAlt } from "react-icons/fa";
+import { CalendarArt, CardArt, CrownArt, InvoiceArt, ShieldArt } from '@/app/components/ui/icons';
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
@@ -208,7 +205,7 @@ export default function BillingPage() {
                         <div className="flex items-start justify-between mb-6">
                             <div className="flex items-center gap-4">
                                 <div className={`w-12 h-12 ${palette.light} border ${palette.border} rounded-2xl flex items-center justify-center ${palette.text} text-xl`}>
-                                    <FaCrown />
+                                    <CrownArt />
                                 </div>
                                 <div>
                                     <h2 className="text-base font-black text-slate-800">{granted ? tr("Premium (free access)") : tr(planInfo.label)}</h2>
@@ -229,7 +226,7 @@ export default function BillingPage() {
                             {!granted && <>
                             <BillingRow icon={<FaSyncAlt />} label={tr("Billing cycle")} value={tr(planInfo.cycle)} />
                             <BillingRow
-                                icon={<FaCalendarAlt />}
+                                icon={<CalendarArt />}
                                 label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? tr("Renews on") : tr("Next payment")) : tr("Expires on")}
                                 value={formatDate(sub?.currentPeriodEnd || (billing?.access === "paid" && billing.renewsAt))}
                                 valueClass={isExpired ? "text-red-500" : "text-slate-800"}
@@ -270,7 +267,7 @@ export default function BillingPage() {
                     className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
-                        <FaCreditCard className="text-blue-400 text-base" />
+                        <CardArt className="text-blue-400 text-base" />
                         <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("How you pay")}</h2>
                     </div>
                     <div className="p-6 space-y-4">
@@ -334,7 +331,7 @@ export default function BillingPage() {
                     className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
-                        <FaFileInvoiceDollar className="text-green-400 text-base" />
+                        <InvoiceArt className="text-green-400 text-base" />
                         <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("Invoice History")}</h2>
                     </div>
                     <div className="p-6">
@@ -367,7 +364,7 @@ export default function BillingPage() {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="space-y-3">
                     {granted && !isPaid ? null : isPaid && isActive ? (
                         <button onClick={openPortal} disabled={portalLoading} className="w-full py-4 bg-blue-600 text-white text-sm font-black rounded-2xl hover:bg-blue-700 shadow-md shadow-blue-100 flex items-center justify-center gap-2">
-                            {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />}{' '}{tr("Manage Subscription")}
+                            {portalLoading ? <FaSpinner className="animate-spin" /> : <CardArt />}{' '}{tr("Manage Subscription")}
                         </button>
                     ) : (
                         <a href="/pricing" className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-black rounded-2xl hover:scale-[1.01] shadow-lg shadow-blue-200 block text-center transition-all">
@@ -375,7 +372,7 @@ export default function BillingPage() {
                         </a>
                     )}
                     <div className="flex items-center justify-center gap-2 text-slate-300">
-                        <FaShieldAlt className="text-[10px]" />
+                        <ShieldArt className="text-[10px]" />
                         <p className="text-[10px] font-bold">{tr("Payments secured by Stripe")}</p>
                     </div>
                     {portalError && <p className="text-xs text-red-500 font-bold text-center">{tr(portalError)}</p>}

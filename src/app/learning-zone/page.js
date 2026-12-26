@@ -9,7 +9,8 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import SkeletonLoader from '../components/ui/SkeletonLoader';
 import LoadFailed from '../components/child/LoadFailed';
-import { FaPlay, FaGamepad, FaFire, FaChevronRight } from 'react-icons/fa';
+import { FaPlay, FaChevronRight } from 'react-icons/fa';
+import { FlameArt, GamepadArt } from '@/app/components/ui/icons';
 import { LearnerProgress, TILE, PRESSABLE } from '../components/child/kit';
 import { fetchChildHistory } from '@/app/utils/childData';
 import ReviewReminderCard from '../components/child/ReviewReminderCard';
@@ -248,8 +249,8 @@ export default function LearningZonePage() {
 }
 
 const EXTRAS = [
-  { href: '/learning-zone/games', title: 'Play Games', line: 'Earn stars and have fun.', icon: FaGamepad, tint: 'bg-pink-50 text-pink-700' },
-  { href: '/learning-zone/daily-challenge', title: 'Daily Challenge', line: 'Keep your streak going.', icon: FaFire, tint: 'bg-orange-50 text-orange-700' },
+  { href: '/learning-zone/games', title: 'Play Games', line: 'Earn stars and have fun.', icon: GamepadArt, tint: 'bg-pink-50 text-pink-700' },
+  { href: '/learning-zone/daily-challenge', title: 'Daily Challenge', line: 'Keep your streak going.', icon: FlameArt, tint: 'bg-orange-50 text-orange-700' },
 ];
 
 // First-time tour: one plain note pointing at what is below it.

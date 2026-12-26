@@ -1,6 +1,7 @@
 'use client';
 
-import { FaChevronDown, FaGlobe } from 'react-icons/fa';
+import { FaChevronDown } from 'react-icons/fa';
+import { GlobeArt } from '@/app/components/ui/icons';
 import { LOCALES, setLocale, useLocale, useT } from '@/app/i18n';
 import { SHOW_LANGUAGES } from '@/app/i18n/config';
 
@@ -15,7 +16,7 @@ export default function LanguageSwitch({ className = '', onDark = false, compact
     const { label, name } = LOCALES.find(({ code }) => code === locale);
     return (
         <div className={`relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-black focus-within:ring-4 focus-within:ring-sky-300 ${onDark ? 'min-h-[30px] border-white/40 text-white hover:bg-white/20' : 'min-h-[38px] border-slate-200 bg-white text-slate-600 hover:text-slate-900'} ${className}`}>
-            {!compact && <FaGlobe aria-hidden="true" />}
+            {!compact && <GlobeArt aria-hidden="true" />}
             <span aria-hidden="true" className={compact ? '' : 'sm:hidden'}>{label}</span>
             {!compact && <span aria-hidden="true" className="hidden sm:inline">{name}</span>}
             <FaChevronDown aria-hidden="true" className="text-[9px] opacity-70" />

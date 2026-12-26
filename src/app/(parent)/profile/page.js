@@ -19,6 +19,7 @@ import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import AccountSecurity from "@/app/components/ui/AccountSecurity";
 import ParentPin from "@/app/components/ui/ParentPin";
 import { DEFAULT_LEARNING_SUBJECTS } from "@/app/utils/learningData";
+import { CodingIcon, ComputerScienceIcon, EnglishIcon, LifeSkillsIcon, MathIcon, ScienceIcon, TamilIcon } from '@/app/components/ui/SubjectIcon';
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -235,13 +236,13 @@ export default function SettingsPage() {
                   <p className="text-xs text-slate-500 font-medium mb-4">{tr("Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.")}</p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
-                      { id: "English", label: msg("🇬🇧 English"), color: "blue" },
-                      { id: "Tamil", label: msg("🇮🇳 Tamil"), color: "orange" },
-                      { id: "Math", label: msg("🔢 Math"), color: "purple" },
-                      { id: "Science", label: msg("🔬 Science"), color: "green" },
-                      { id: "Computer Science", label: msg("💻 Computer Science"), color: "cyan" },
-                      { id: "Coding", label: msg("⌨️ Coding"), color: "violet" },
-                      { id: "Life Skills", label: msg("🤝 Life Skills"), color: "teal" },
+                      { id: "English", label: msg("English"), icon: EnglishIcon, color: "blue" },
+                      { id: "Tamil", label: msg("Tamil"), icon: TamilIcon, color: "orange" },
+                      { id: "Math", label: msg("Math"), icon: MathIcon, color: "purple" },
+                      { id: "Science", label: msg("Science"), icon: ScienceIcon, color: "green" },
+                      { id: "Computer Science", label: msg("Computer Science"), icon: ComputerScienceIcon, color: "cyan" },
+                      { id: "Coding", label: msg("Coding"), icon: CodingIcon, color: "violet" },
+                      { id: "Life Skills", label: msg("Life Skills"), icon: LifeSkillsIcon, color: "teal" },
                     ]
                       .filter(subj => !platformSubjects || platformSubjects.includes(subj.id))
                       .map(subj => {
@@ -262,8 +263,8 @@ export default function SettingsPage() {
                               : "bg-white border-slate-200 text-slate-400 hover:border-slate-300"
                               }`}
                           >
-                            <span className="text-base">{tr(subj.label).split(" ")[0]}</span>
-                            <span>{tr(subj.label).split(" ").slice(1).join(" ")}</span>
+                            <subj.icon className="text-2xl" />
+                            <span>{tr(subj.label)}</span>
                             {isSelected && <span className="ml-auto text-xs">✓</span>}
                           </button>
                         );

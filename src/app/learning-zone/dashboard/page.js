@@ -1,7 +1,7 @@
 "use client";
 import React, { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FaThLarge, FaTrophy, FaCog } from "react-icons/fa";
+import { GearArt, GridArt, TrophyArt } from '@/app/components/ui/icons';
 import SkeletonLoader from "../../components/ui/SkeletonLoader";
 import MinimalBackButton from "../../components/child/MinimalBackButton";
 import OverviewTabContent from "../../components/child/dashboard/OverviewTabContent";
@@ -9,9 +9,9 @@ import RewardsTabContent from "../../components/child/dashboard/RewardsTabConten
 import SettingsTabContent from "../../components/child/dashboard/SettingsTabContent";
 
 const TABS = [
-  { id: "overview", label: "Overview", icon: FaThLarge },
-  { id: "rewards", label: "Rewards", icon: FaTrophy },
-  { id: "settings", label: "Settings", icon: FaCog },
+  { id: "overview", label: "Overview", icon: GridArt },
+  { id: "rewards", label: "Rewards", icon: TrophyArt },
+  { id: "settings", label: "Settings", icon: GearArt },
 ];
 
 // One consolidated place for everything that used to be separate links in

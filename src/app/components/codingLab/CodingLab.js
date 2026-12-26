@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRoute, FaShapes, FaPaintBrush } from 'react-icons/fa';
+import { PaintbrushArt, RouteArt, ShapesArt } from '@/app/components/ui/icons';
 
 // Blockly touches the DOM at import time, so every game that embeds it must
 // be excluded from server rendering entirely, not just lazy-loaded.
@@ -11,9 +11,9 @@ const PatternMatch = dynamic(() => import('./PatternMatch'), { ssr: false });
 const FreeBuild = dynamic(() => import('./FreeBuild'), { ssr: false });
 
 const TABS = [
-  { id: 'maze', label: 'Maze Runner', icon: FaRoute, component: MazeRunner },
-  { id: 'pattern', label: 'Pattern Match', icon: FaShapes, component: PatternMatch },
-  { id: 'free', label: 'Free Build', icon: FaPaintBrush, component: FreeBuild },
+  { id: 'maze', label: 'Maze Runner', icon: RouteArt, component: MazeRunner },
+  { id: 'pattern', label: 'Pattern Match', icon: ShapesArt, component: PatternMatch },
+  { id: 'free', label: 'Free Build', icon: PaintbrushArt, component: FreeBuild },
 ];
 
 export default function CodingLab() {

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FaKey } from 'react-icons/fa';
+import { KeyArt } from '@/app/components/ui/icons';
 import { postJson } from '@/app/utils/apiClient';
 import { useT } from '@/app/i18n';
 
@@ -46,7 +46,7 @@ export default function ChildPassword({ childId, name }) {
         <div className="w-full">
             <div className="flex flex-wrap items-center gap-2">
                 <span className="flex min-w-0 items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-600">
-                    <FaKey aria-hidden className="flex-shrink-0 text-slate-400" />
+                    <KeyArt aria-hidden className="flex-shrink-0 text-slate-400" />
                     <span className="sr-only">{tr("Password:")}{' '}</span>
                     {password
                         ? <span data-testid="child-password" className="break-all">{password}</span>

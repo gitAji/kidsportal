@@ -2,7 +2,8 @@
 // The question card used by quizzes, exams and the daily challenge.
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCheck, FaVolumeUp, FaKeyboard, FaPaintBrush } from 'react-icons/fa';
+import { FaCheck, FaVolumeUp } from 'react-icons/fa';
+import { KeyboardArt, PaintbrushArt } from '@/app/components/ui/icons';
 import AudioPlayer from '../ui/AudioPlayer';
 import { ChoiceTile } from './ui';
 import { cleanLabel, isCode } from '../../utils/lessonText';
@@ -125,7 +126,7 @@ export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, p
   const tool = 'shrink-0 w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-700 disabled:opacity-40';
   return (
     <div className={`flex items-center gap-2 rounded-2xl border-2 border-b-[5px] p-2 ${border}`}>
-      {onKeyboard && <button type="button" onClick={onKeyboard} disabled={disabled} aria-label="On-screen keyboard" className={tool}><FaKeyboard /></button>}
+      {onKeyboard && <button type="button" onClick={onKeyboard} disabled={disabled} aria-label="On-screen keyboard" className={tool}><KeyboardArt /></button>}
       <Field
         {...(long ? { rows: 3 } : { type: 'text' })}
         value={value}
@@ -137,7 +138,7 @@ export function TypedAnswer({ value, onChange, onSubmit, disabled, busy, tone, p
         autoComplete="off"
         className={`flex-1 min-w-0 bg-transparent py-2 font-black text-slate-800 placeholder:text-slate-300 focus:outline-none ${long ? 'resize-none text-left text-lg' : 'text-center text-xl sm:text-2xl'}`}
       />
-      {onDraw && <button type="button" onClick={onDraw} disabled={disabled} aria-label="Write on screen" className={tool}><FaPaintBrush /></button>}
+      {onDraw && <button type="button" onClick={onDraw} disabled={disabled} aria-label="Write on screen" className={tool}><PaintbrushArt /></button>}
     </div>
   );
 }

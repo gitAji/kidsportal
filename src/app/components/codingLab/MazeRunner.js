@@ -1,7 +1,8 @@
 "use client";
 import React, { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaPlay, FaRedo, FaArrowRight, FaLightbulb } from 'react-icons/fa';
+import { FaPlay, FaRedo, FaArrowRight } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 import BlocklyWorkspace from './BlocklyWorkspace';
 import mazeLevels from './mazeLevels';
 import { TooManyStepsError } from './engine';
@@ -193,7 +194,7 @@ export default function MazeRunner() {
             onClick={() => setShowHint(s => !s)}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
           >
-            <FaLightbulb /> Hint
+            <BulbArt /> Hint
           </button>
           {status === 'success' && levelIndex < mazeLevels.length - 1 && (
             <button

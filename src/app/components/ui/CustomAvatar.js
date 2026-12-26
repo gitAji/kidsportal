@@ -1,15 +1,15 @@
 "use client";
 import React from 'react';
 import Image from 'next/image';
-import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile } from 'react-icons/fa';
+import { CarArt, PawArt, PersonArt, RocketArt, SmileArt, TreeArt } from '@/app/components/ui/icons';
 
 const avatarIcons = {
-  paw: <FaPaw />,
-  rocket: <FaRocket />,
-  car: <FaCar />,
-  tree: <FaTree />,
-  smile: <FaSmile />,
-  default: <FaUserCircle />,
+  paw: <PawArt />,
+  rocket: <RocketArt />,
+  car: <CarArt />,
+  tree: <TreeArt />,
+  smile: <SmileArt />,
+  default: <PersonArt />,
 };
 
 const CustomAvatar = ({ child, size, className = 'bg-gray-200' }) => {

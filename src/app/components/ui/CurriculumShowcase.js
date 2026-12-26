@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaLock, FaChevronRight } from "react-icons/fa";
+import { FaLock, FaChevronRight } from "react-icons/fa";
+import { StarArt } from '@/app/components/ui/icons';
 import { SUBJECT_ICON_MAP } from "@/app/utils/subjectStyles";
 import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -129,7 +130,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                           className="bg-slate-50/60 border border-slate-100 rounded-xl p-3 flex items-center gap-3"
                         >
                           <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm flex-shrink-0 ${isLocked ? "bg-slate-100 text-slate-400" : "bg-yellow-50 text-yellow-500"}`}>
-                            {isLocked ? <FaLock size={12} /> : <FaStar />}
+                            {isLocked ? <FaLock size={12} /> : <StarArt />}
                           </div>
                           <div className="min-w-0">
                             <p className="font-bold text-slate-700 text-sm truncate">{level.levelName}</p>

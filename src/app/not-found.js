@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { FaCompass, FaArrowLeft, FaHome, FaQuestionCircle } from "react-icons/fa";
+import { FaArrowLeft } from "react-icons/fa";
+import { CompassArt, HomeArt, QuestionArt } from '@/app/components/ui/icons';
 import { motion } from "framer-motion";
 import Logo from "@/app/components/ui/Logo";
 
@@ -35,7 +36,7 @@ export default function NotFound() {
             animate={{ opacity: 1, scale: 1 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest mb-6"
           >
-            <FaQuestionCircle className="w-3 h-3" />
+            <QuestionArt className="w-3 h-3" />
             <span>Path Not Found</span>
           </motion.div>
 
@@ -53,7 +54,7 @@ export default function NotFound() {
               href="/"
               className="flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black rounded-2xl shadow-[0_10px_30px_rgba(37,99,235,0.2)] hover:shadow-[0_15px_40px_rgba(37,99,235,0.3)] hover:-translate-y-1 transition-all duration-300"
             >
-              <FaHome className="text-lg" />
+              <HomeArt className="text-lg" />
               Back to Home
             </Link>
 

@@ -7,7 +7,8 @@ import { auth } from '../../../firebase/auth';
 import { useRouter } from 'next/navigation';
 import LearnerCard, { SHELL } from './LearnerCard';
 import { motion } from 'framer-motion';
-import { FaClock, FaTimes, FaPlus, FaLock } from 'react-icons/fa';
+import { FaTimes, FaPlus, FaLock } from 'react-icons/fa';
+import { ClockArt } from '@/app/components/ui/icons';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
 import { postJson } from '@/app/utils/apiClient';
@@ -40,7 +41,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-2 mb-2">
-        <FaClock className="text-amber-500 text-xs flex-shrink-0" />
+        <ClockArt className="text-amber-500 text-xs flex-shrink-0" />
         <p className="text-sm font-bold text-amber-800">{child.name}{' '}{tr("is asking for more time")}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">

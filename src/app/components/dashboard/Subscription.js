@@ -3,7 +3,8 @@ import React, { useState, useEffect } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '../../../firebase/config';
 import Link from 'next/link';
-import { FaCrown, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { CrownArt } from '@/app/components/ui/icons';
 import { resolveSubscription } from '@/lib/subscriptionStatus';
 import { SHELL } from './LearnerCard';
 import { useT, dateLocale } from '@/app/i18n';
@@ -62,7 +63,7 @@ const Subscription = () => {
   return (
     <section aria-label={tr("Subscription")} className={`flex flex-wrap items-center gap-3 p-4 sm:px-5 ${SHELL}`}>
       <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50 text-wp-amber">
-        {isExpired || endsSoon ? <FaExclamationTriangle /> : <FaCrown />}
+        {isExpired || endsSoon ? <FaExclamationTriangle /> : <CrownArt />}
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-base font-bold leading-tight text-slate-900">

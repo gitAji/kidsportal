@@ -3,7 +3,8 @@ import { aiHeaders, childHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import SkeletonLoader from '../../../../../components/ui/SkeletonLoader';
-import { FaTimesCircle, FaCheckCircle, FaRedo, FaHome, FaStar, FaGift, FaPaintBrush, FaClock, FaQuestionCircle, FaPlay } from 'react-icons/fa';
+import { FaTimesCircle, FaCheckCircle, FaRedo, FaPlay } from 'react-icons/fa';
+import { ClockArt, GiftArt, HomeArt, PaintbrushArt, QuestionArt, StarArt } from '@/app/components/ui/icons';
 import { useChild } from '../../../../../providers/ChildProvider';
 import DrawingCanvas from '../../../../../components/ui/DrawingCanvas';
 import VirtualKeyboard from '../../../../../components/ui/VirtualKeyboard';
@@ -645,10 +646,10 @@ export default function TaskContentPage() {
 
   const backButtons = (again, againLabel) => (
     <>
-      <PlayButton data-guide={`finished-${taskData.taskId}`} tone={theme.solid} onClick={leave} className="w-full"><FaHome /> {t('backToMap')}</PlayButton>
+      <PlayButton data-guide={`finished-${taskData.taskId}`} tone={theme.solid} onClick={leave} className="w-full"><HomeArt /> {t('backToMap')}</PlayButton>
       <div className={`grid gap-3 ${again ? 'grid-cols-2' : ''}`}>
         {again && <PlayButton tone="plain" onClick={again}><FaRedo /> {againLabel}</PlayButton>}
-        <PlayButton tone="plain" onClick={() => router.push('/learning-zone/rewards')}><FaGift /> {t('myRewards')}</PlayButton>
+        <PlayButton tone="plain" onClick={() => router.push('/learning-zone/rewards')}><GiftArt /> {t('myRewards')}</PlayButton>
       </div>
     </>
   );
@@ -737,8 +738,8 @@ export default function TaskContentPage() {
 
   if (!started) {
     const facts = [
-      { icon: FaQuestionCircle, value: totalQuestions, label: say('questions') },
-      taskData.timeLimit ? { icon: FaClock, value: formatTime(timeLeft || taskData.timeLimit), label: t('time_left') } : null,
+      { icon: QuestionArt, value: totalQuestions, label: say('questions') },
+      taskData.timeLimit ? { icon: ClockArt, value: formatTime(timeLeft || taskData.timeLimit), label: t('time_left') } : null,
       { icon: FaRedo, value: 2, label: say('tries each') },
     ].filter(Boolean);
     return (
@@ -848,7 +849,7 @@ export default function TaskContentPage() {
             {taskData.timeLimit ? (
               <div className="relative">
                 <Chip className={timeLeft <= 10 ? 'bg-rose-600 text-white border-rose-700 animate-pulse' : 'bg-white text-slate-600 border-slate-200'} aria-label={t('time_left')}>
-                  <FaClock /> {formatTime(timeLeft)}
+                  <ClockArt /> {formatTime(timeLeft)}
                 </Chip>
                 {timeAlert && (
                   <p role="alert" className="absolute right-0 top-full mt-2 whitespace-nowrap rounded-full bg-amber-100 border-2 border-amber-300 px-3 py-1 text-xs font-black text-amber-800 shadow-lg z-20">{timeAlert}</p>
@@ -856,7 +857,7 @@ export default function TaskContentPage() {
               </div>
             ) : null}
             <AutoReadToggle {...read} />
-            <Chip aria-label={t('scoreLabel')}><FaStar className="text-amber-400" /> {score}</Chip>
+            <Chip aria-label={t('scoreLabel')}><StarArt className="text-amber-400" /> {score}</Chip>
           </>
         }
       >
@@ -992,7 +993,7 @@ export default function TaskContentPage() {
         <div className="fixed inset-0 z-[700] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-learn">
           <div className="bg-white rounded-3xl shadow-2xl p-3 sm:p-5 relative w-full max-w-4xl max-h-[92vh] flex flex-col items-center">
             <button type="button" onClick={() => setShowDrawingTool(false)} aria-label="Close" className="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg z-10"><FaTimesCircle size={22} /></button>
-            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><FaPaintBrush className={theme.text} /> {say('Write your answer')}</h3>
+            <h3 className="font-black text-2xl text-slate-800 flex items-center gap-2 mb-3"><PaintbrushArt className={theme.text} /> {say('Write your answer')}</h3>
             <div className="w-full overflow-y-auto rounded-2xl">
               <DrawingCanvas onFinish={handleDrawingFinish} />
             </div>

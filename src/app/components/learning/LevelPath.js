@@ -1,12 +1,13 @@
 "use client";
 import React from 'react';
-import { FaBook, FaPencilAlt, FaGraduationCap, FaCheckCircle, FaPlayCircle } from 'react-icons/fa';
+import { FaCheckCircle, FaPlayCircle } from 'react-icons/fa';
+import { BookArt, GraduateArt, PencilArt } from '@/app/components/ui/icons';
 
 const getTaskIcon = (type) => {
   switch (type) {
-    case 'lesson': return <FaBook />;
-    case 'quiz': return <FaPencilAlt />;
-    case 'exam': return <FaGraduationCap />;
+    case 'lesson': return <BookArt />;
+    case 'quiz': return <PencilArt />;
+    case 'exam': return <GraduateArt />;
     default: return null;
   }
 };

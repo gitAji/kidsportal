@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FaCheckCircle, FaRocket, FaSpinner } from "react-icons/fa";
+import { FaCheckCircle, FaSpinner } from "react-icons/fa";
+import { RocketArt } from '@/app/components/ui/icons';
 import Link from "next/link";
 import { auth } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
@@ -125,7 +126,7 @@ export default function PaymentSuccessPage() {
                 <p className="text-slate-500 mb-6 font-medium">{tr("Your subscription is now active. All features are unlocked for your family.")}</p>
 
                 <div className="bg-blue-50 rounded-2xl p-4 mb-8 flex items-center gap-3">
-                    <FaRocket className="text-blue-500 text-2xl flex-shrink-0" />
+                    <RocketArt className="text-blue-500 text-2xl flex-shrink-0" />
                     <p className="text-sm text-slate-600 font-medium text-left">
                         {tr("Redirecting to your dashboard in")}{' '}<span className="font-black text-blue-600">{countdown}s</span>...
                     </p>

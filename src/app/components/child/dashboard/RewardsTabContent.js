@@ -5,7 +5,8 @@ import React, { useState, useEffect } from 'react';
 import { useChild } from '@/app/providers/ChildProvider';
 import { ACHIEVEMENTS, loadUnlockedAchievements, loadStats } from '@/app/utils/achievements';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrophy, FaLock, FaMedal, FaCrown } from 'react-icons/fa';
+import AchievementArt from '@/app/components/ui/AchievementArt';
+import { CrownArt, FlameArt, LockArt, MedalArt, MedalBronzeArt, MedalSilverArt, StarArt, TargetArt, TrophyArt } from '@/app/components/ui/icons';
 import Link from 'next/link';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
 
@@ -47,9 +48,9 @@ export default function RewardsTabContent() {
   const total = ACHIEVEMENTS.length;
 
   const filters = [
-    { key: 'all', label: '🎖 All' },
-    { key: 'unlocked', label: '✅ Earned' },
-    { key: 'locked', label: '🔒 Locked' },
+    { key: 'all', label: 'All', icon: MedalArt },
+    { key: 'unlocked', label: 'Earned', icon: StarArt },
+    { key: 'locked', label: 'Locked', icon: LockArt },
   ];
 
   const displayed = ACHIEVEMENTS.filter(a => {
@@ -61,8 +62,8 @@ export default function RewardsTabContent() {
   return (
     <div className="relative">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-4 left-[4%] text-cyan-200 opacity-40 text-6xl rotate-[-8deg]"><FaMedal /></div>
-        <div className="absolute top-0 right-[6%] text-indigo-200 opacity-40 text-7xl rotate-12"><FaCrown /></div>
+        <div className="absolute top-4 left-[4%] opacity-20 text-6xl rotate-[-8deg]"><MedalArt /></div>
+        <div className="absolute top-0 right-[6%] opacity-20 text-7xl rotate-12"><CrownArt /></div>
       </div>
 
       <div className="relative z-10">
@@ -83,19 +84,19 @@ export default function RewardsTabContent() {
             </div>
             <div className="bg-white/20 rounded-2xl p-3">
               <div className="text-2xl font-black">{stats.uniqueDays || 0}</div>
-              <div className="text-xs text-cyan-200 font-semibold">🔥 Days</div>
+              <div className="text-xs text-cyan-200 font-semibold"><FlameArt className="inline-block align-[-0.25em]" /> Days</div>
             </div>
             <div className="bg-white/20 rounded-2xl p-3 border border-yellow-300">
               <div className="text-2xl font-black text-yellow-300">{stats.goldMedals || 0}</div>
-              <div className="text-xs text-yellow-100 font-semibold">🏆 Gold</div>
+              <div className="text-xs text-yellow-100 font-semibold"><TrophyArt className="inline-block align-[-0.25em]" /> Gold</div>
             </div>
             <div className="bg-white/20 rounded-2xl p-3 border border-slate-300">
               <div className="text-2xl font-black text-slate-300">{stats.silverMedals || 0}</div>
-              <div className="text-xs text-slate-100 font-semibold">🥈 Silver</div>
+              <div className="text-xs text-slate-100 font-semibold"><MedalSilverArt className="inline-block align-[-0.25em]" /> Silver</div>
             </div>
             <div className="bg-white/20 rounded-2xl p-3 border border-orange-300">
               <div className="text-2xl font-black text-orange-300">{stats.bronzeMedals || 0}</div>
-              <div className="text-xs text-orange-100 font-semibold">🥉 Bronze</div>
+              <div className="text-xs text-orange-100 font-semibold"><MedalBronzeArt className="inline-block align-[-0.25em]" /> Bronze</div>
             </div>
           </div>
         </motion.div>
@@ -116,7 +117,7 @@ export default function RewardsTabContent() {
           {filters.map(f => (
             <button key={f.key} onClick={() => setActiveFilter(f.key)}
               className={`px-5 py-2 rounded-full font-bold text-sm transition-all ${activeFilter === f.key ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-200' : 'bg-white text-cyan-600 border border-cyan-200 hover:bg-cyan-50'}`}>
-              {f.label}
+              <f.icon className="mr-1.5 inline-block align-[-0.25em]" />{f.label}
             </button>
           ))}
         </div>
@@ -140,10 +141,12 @@ export default function RewardsTabContent() {
                       }`}>
                     {!isUnlocked && (
                       <div className="absolute inset-0 flex items-center justify-center bg-gray-100/80 backdrop-blur-[2px] rounded-3xl">
-                        <FaLock className="text-gray-400 text-3xl" />
+                        <LockArt className="text-3xl grayscale" />
                       </div>
                     )}
-                    <div className="text-5xl mb-3">{isUnlocked ? ach.emoji : '❓'}</div>
+                    {isUnlocked
+                      ? <AchievementArt id={ach.id} className="mx-auto mb-3 h-16 w-16 rounded-full bg-white p-2" />
+                      : <div className="mx-auto mb-3 h-16 w-16" />}
                     <p className={`font-extrabold text-sm leading-tight ${isUnlocked ? 'text-white drop-shadow' : 'text-gray-400'}`}>
                       {isUnlocked ? ach.name : 'Locked'}
                     </p>
@@ -160,7 +163,7 @@ export default function RewardsTabContent() {
 
         {displayed.length === 0 && !loading && (
           <div className="text-center py-16">
-            <div className="text-6xl mb-4">🎯</div>
+            <TargetArt className="mx-auto mb-4 text-6xl" />
             <p className="text-xl font-bold text-cyan-600">No achievements yet!</p>
             <p className="text-gray-500 mt-2">Complete tasks to earn rewards.</p>
             <Link href="/learning-zone" className="mt-6 inline-block bg-cyan-600 text-white font-bold px-8 py-3 rounded-full hover:bg-cyan-700 transition-colors shadow-lg shadow-cyan-200">

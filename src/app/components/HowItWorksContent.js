@@ -3,14 +3,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { auth } from "@/firebase/config";
-import {
-  FaUserPlus,
-  FaChild,
-  FaRocket,
-  FaTrophy,
-  FaArrowRight,
-  FaCheckCircle
-} from "react-icons/fa";
+import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
+import { ChildArt, RocketArt, TrophyArt, UserPlusArt } from '@/app/components/ui/icons';
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -18,28 +12,28 @@ const steps = [
   {
     title: msg("Parents Register"),
     description: msg("Create your parent account in seconds. Access your secure dashboard to manage everything from one place."),
-    icon: <FaUserPlus />,
+    icon: <UserPlusArt />,
     color: "bg-blue-500",
     shadow: "shadow-blue-200"
   },
   {
     title: msg("Add Children"),
     description: msg("Create custom profiles for each child. Each profile gets its own unique learning path and fun avatar!"),
-    icon: <FaChild />,
+    icon: <ChildArt />,
     color: "bg-purple-500",
     shadow: "shadow-purple-200"
   },
   {
     title: msg("Start Learning"),
     description: msg("Children log in to their fun Learning Zone. They explore subjects through interactive lessons and games."),
-    icon: <FaRocket />,
+    icon: <RocketArt />,
     color: "bg-cyan-500",
     shadow: "shadow-cyan-200"
   },
   {
     title: msg("Level Up!"),
     description: msg("As they complete tasks, they earn XP, collect badges, and unlock new exciting levels automatically."),
-    icon: <FaTrophy />,
+    icon: <TrophyArt />,
     color: "bg-yellow-500",
     shadow: "shadow-yellow-200"
   }

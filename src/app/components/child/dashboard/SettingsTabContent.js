@@ -4,12 +4,8 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { app } from '@/firebase/config';
 import { getFirestore } from 'firebase/firestore';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
-import {
-  FaPalette, FaUserCircle, FaSave,
-  FaPaw, FaRocket, FaCar, FaTree, FaSmile,
-  FaStar, FaDragon, FaFish, FaHorse, FaCat,
-  FaCheckCircle, FaVolumeUp, FaVolumeMute,
-} from 'react-icons/fa';
+import { FaSave, FaCheckCircle, FaVolumeUp, FaVolumeMute } from 'react-icons/fa';
+import { CarArt, CatArt, DragonArt, FishArt, HorseArt, PaletteArt, PawArt, PersonArt, RocketArt, SmileArt, StarArt, TreeArt } from '@/app/components/ui/icons';
 import { useChild } from '@/app/providers/ChildProvider';
 import { motion } from 'framer-motion';
 import { themeIdFor } from '@/app/utils/kidProfile';
@@ -24,17 +20,17 @@ const themes = [
 ];
 
 const avatars = [
-  { id: 'paw', icon: <FaPaw />, label: 'Paw' },
-  { id: 'rocket', icon: <FaRocket />, label: 'Rocket' },
-  { id: 'car', icon: <FaCar />, label: 'Car' },
-  { id: 'tree', icon: <FaTree />, label: 'Tree' },
-  { id: 'smile', icon: <FaSmile />, label: 'Happy' },
-  { id: 'star', icon: <FaStar />, label: 'Star' },
-  { id: 'dragon', icon: <FaDragon />, label: 'Dragon' },
-  { id: 'fish', icon: <FaFish />, label: 'Fish' },
-  { id: 'horse', icon: <FaHorse />, label: 'Horse' },
-  { id: 'cat', icon: <FaCat />, label: 'Cat' },
-  { id: 'default', icon: <FaUserCircle />, label: 'Default' },
+  { id: 'paw', icon: <PawArt />, label: 'Paw' },
+  { id: 'rocket', icon: <RocketArt />, label: 'Rocket' },
+  { id: 'car', icon: <CarArt />, label: 'Car' },
+  { id: 'tree', icon: <TreeArt />, label: 'Tree' },
+  { id: 'smile', icon: <SmileArt />, label: 'Happy' },
+  { id: 'star', icon: <StarArt />, label: 'Star' },
+  { id: 'dragon', icon: <DragonArt />, label: 'Dragon' },
+  { id: 'fish', icon: <FishArt />, label: 'Fish' },
+  { id: 'horse', icon: <HorseArt />, label: 'Horse' },
+  { id: 'cat', icon: <CatArt />, label: 'Cat' },
+  { id: 'default', icon: <PersonArt />, label: 'Default' },
 ];
 
 // The Settings tab of the Dashboard — formerly its own page at
@@ -92,7 +88,7 @@ export default function SettingsTabContent() {
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
         className={`bg-gradient-to-br ${currentTheme.gradient} rounded-3xl p-6 text-white text-center shadow-xl`}>
         <div className="w-24 h-24 rounded-full bg-white/30 backdrop-blur mx-auto flex items-center justify-center text-5xl mb-3 shadow-lg border-4 border-white/50">
-          {avatars.find(a => a.id === selectedAvatar)?.icon || <FaUserCircle />}
+          {avatars.find(a => a.id === selectedAvatar)?.icon || <PersonArt />}
         </div>
         <p className="font-extrabold text-2xl drop-shadow">{childUser.name}</p>
         <p className="text-white/80 text-sm mt-1">{childUser.grade}</p>
@@ -102,7 +98,7 @@ export default function SettingsTabContent() {
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
         className="bg-white rounded-3xl shadow-md p-6 border border-slate-100">
         <h2 className="text-lg font-extrabold text-gray-800 mb-4 flex items-center gap-2">
-          <FaUserCircle className="text-blue-500" /> Choose Your Avatar
+          <PersonArt className="text-blue-500" /> Choose Your Avatar
         </h2>
         <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
           {avatars.map(av => (
@@ -122,7 +118,7 @@ export default function SettingsTabContent() {
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
         className="bg-white rounded-3xl shadow-md p-6 border border-slate-100">
         <h2 className="text-lg font-extrabold text-gray-800 mb-4 flex items-center gap-2">
-          <FaPalette className="text-cyan-500" /> Learning Zone Theme
+          <PaletteArt className="text-cyan-500" /> Learning Zone Theme
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {themes.map(theme => (

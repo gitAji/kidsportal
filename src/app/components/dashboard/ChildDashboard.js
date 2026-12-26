@@ -7,14 +7,8 @@ import SkeletonLoader from '../ui/SkeletonLoader';
 import AddChildForm from './AddChildForm';
 import ChildPassword from './ChildPassword';
 import { postJson } from '@/app/utils/apiClient';
-import {
-  FaEdit, FaChartLine, FaTasks, FaCog, FaSignInAlt,
-  FaKey, FaUserLock,
-  FaExclamationTriangle, FaArrowLeft,
-  FaCheck,
-  FaSpinner, FaTimes, FaChalkboardTeacher, FaClock, FaEnvelope, FaChevronDown,
-  FaFileAlt, FaPrint
-} from 'react-icons/fa';
+import { FaSignInAlt, FaExclamationTriangle, FaArrowLeft, FaCheck, FaSpinner, FaTimes, FaChevronDown, FaPrint } from 'react-icons/fa';
+import { ChartLineArt, ClockArt, EnvelopeArt, GearArt, KeyArt, PencilArt, ReportArt, TasksArt, TeacherArt, UserLockArt } from '@/app/components/ui/icons';
 import Image from 'next/image';
 import MessageThread from '../messaging/MessageThread';
 import ProgressTracker from './ProgressTracker';
@@ -31,10 +25,10 @@ import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
 const tabs = [
-  { id: 'progress', label: msg('Progress'), icon: <FaChartLine /> },
-  { id: 'report', label: msg('Report'), icon: <FaFileAlt /> },
-  { id: 'messages', label: msg('Messages'), icon: <FaEnvelope /> },
-  { id: 'settings', label: msg('Settings'), icon: <FaCog /> },
+  { id: 'progress', label: msg('Progress'), icon: <ChartLineArt /> },
+  { id: 'report', label: msg('Report'), icon: <ReportArt /> },
+  { id: 'messages', label: msg('Messages'), icon: <EnvelopeArt /> },
+  { id: 'settings', label: msg('Settings'), icon: <GearArt /> },
 ];
 
 const Switch = ({ label, hint, checked, onChange }) => (
@@ -299,7 +293,7 @@ const ChildDashboard = ({ child, onClose }) => {
               onClick={() => setCurrentView('edit')}
               className="flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-slate-100 text-slate-500 text-xs font-black uppercase tracking-widest rounded-xl hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm"
             >
-              <FaEdit />{' '}{tr("Edit Profile")}
+              <PencilArt />{' '}{tr("Edit Profile")}
             </button>
           </div>
 
@@ -411,7 +405,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-5">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaClock className="text-blue-500" />{' '}{tr("Screen Time Limits")}
+                        <ClockArt className="text-blue-500" />{' '}{tr("Screen Time Limits")}
                       </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -455,7 +449,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   {/* Login Credentials */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaKey className="text-amber-500" />{' '}{tr("Login Credentials")}
+                      <KeyArt className="text-amber-500" />{' '}{tr("Login Credentials")}
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
@@ -520,7 +514,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-5">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaClock className="text-emerald-500" />{' '}{tr("Learning Hours")}
+                        <ClockArt className="text-emerald-500" />{' '}{tr("Learning Hours")}
                       </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -570,7 +564,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                        <FaTasks className="text-violet-500" />{' '}{tr("Learning Path")}
+                        <TasksArt className="text-violet-500" />{' '}{tr("Learning Path")}
                       </h3>
                     </div>
                     <p className="text-xs text-slate-400 font-medium mb-5">
@@ -609,7 +603,7 @@ const ChildDashboard = ({ child, onClose }) => {
                   {/* Professor Customization */}
                   <div className="bg-white rounded-2xl p-7 shadow-sm border border-slate-100">
                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-5 flex items-center gap-2">
-                      <FaChalkboardTeacher className="text-indigo-500" />{' '}{tr("Professor Companion")}
+                      <TeacherArt className="text-indigo-500" />{' '}{tr("Professor Companion")}
                     </h3>
                     <p className="text-sm text-slate-500 mb-6">{tr("Choose a character to guide your child through their learning journey.")}</p>
 

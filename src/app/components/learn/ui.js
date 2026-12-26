@@ -3,10 +3,12 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaTimes, FaCheck, FaStar, FaFire } from 'react-icons/fa';
+import { FaTimes, FaCheck } from 'react-icons/fa';
+import { FlameArt, StarArt } from '@/app/components/ui/icons';
 import { useChild } from '../../providers/ChildProvider';
 import { useLanguage } from '../../providers/LanguageProvider';
 import CountUpNumber from '../ui/CountUpNumber';
+import AchievementArt from '@/app/components/ui/AchievementArt';
 
 const BUTTON_TONES = {
   success: 'bg-emerald-600 text-white border-emerald-800',
@@ -188,7 +190,7 @@ export function Feedback({ type, title, message, answer, answerLabel, inARow, ru
           {message && <p className={`font-bold text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>{message}</p>}
           {ok && run >= 2 && (
             <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-0.5 text-sm font-black text-orange-800">
-              <FaFire aria-hidden className="text-orange-500" /> {(inARow || t('in_a_row')).replace('{n}', run)}
+              <FlameArt aria-hidden className="text-orange-500" /> {(inARow || t('in_a_row')).replace('{n}', run)}
             </motion.p>
           )}
           {answer && <p className="font-bold text-sm text-rose-900">{answerLabel}: <span className="font-black">{answer}</span></p>}
@@ -213,7 +215,7 @@ export function ResultScreen({ theme, stars, title, subtitle, stats = [], action
           <div className="flex justify-center items-end gap-3 mb-4" aria-label={`${stars} of 3 stars`}>
             {[0, 1, 2].map(i => (
               <motion.span key={i} initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.25 + i * 0.2, stiffness: 260, damping: 14 }} className={i === 1 ? '-translate-y-3' : ''}>
-                <FaStar className={`${i === 1 ? 'text-7xl' : 'text-5xl'} drop-shadow ${i < stars ? 'text-yellow-300' : 'text-white/30'}`} />
+                <StarArt className={`${i === 1 ? 'text-7xl' : 'text-5xl'} drop-shadow ${i < stars ? '' : 'grayscale opacity-40'}`} />
               </motion.span>
             ))}
           </div>
@@ -240,11 +242,11 @@ export function ResultScreen({ theme, stars, title, subtitle, stats = [], action
 
         {achievements.length > 0 && (
           <section className="w-full">
-            <h2 className="text-xl font-black text-slate-800 mb-3">🎉 {achievementsTitle}</h2>
+            <h2 className="text-xl font-black text-slate-800 mb-3">{achievementsTitle}</h2>
             <div className="grid grid-cols-2 gap-3">
               {achievements.map(a => (
                 <motion.div key={a.id} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.6 }} className={`bg-gradient-to-br ${a.color} rounded-2xl p-4 text-center border-2 ${a.border} shadow-md`}>
-                  <div className="text-4xl mb-1">{a.emoji}</div>
+                  <AchievementArt id={a.id} className="mx-auto mb-1 h-14 w-14 rounded-full bg-white p-2" />
                   <p className="font-black text-white text-sm leading-tight drop-shadow">{a.name}</p>
                 </motion.div>
               ))}

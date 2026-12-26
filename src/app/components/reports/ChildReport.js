@@ -4,16 +4,14 @@
 // /analytics/[childId] and to super admins on /super-admin/reports.
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import {
-  FaStar, FaTrophy, FaClock, FaCheckCircle, FaMedal, FaBookOpen, FaBrain,
-  FaHistory, FaRedo, FaGraduationCap, FaChartPie, FaLayerGroup, FaFire,
-  FaUndo, FaBullseye,
-} from "react-icons/fa";
+import { FaCheckCircle, FaRedo, FaUndo } from "react-icons/fa";
+import { BrainArt, ChartPieArt, ClockArt, FlameArt, GraduateArt, HistoryArt, LayersArt, MedalArt, MedalBronzeArt, MedalSilverArt, OpenBookArt, SeedlingArt, StarArt, TargetArt, TrophyArt } from '@/app/components/ui/icons';
 import { accuracyFor, percent } from "@/app/utils/childProgress";
 import { SUBJECT_ICON_MAP } from "@/app/utils/subjectStyles";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { useT, dateLocale, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
+import AchievementArt from '@/app/components/ui/AchievementArt';
 
 // Same friendly names used in the Learning Zone, kept in sync here so a
 // parent sees the same subject names their child sees.
@@ -40,10 +38,10 @@ function formatDate(ts) {
 
 function tierForPct(pct) {
   if (pct === null) return null;
-  if (pct === 100) return { label: msg("Gold"), emoji: "🥇", color: "text-amber-500 bg-amber-50 border-amber-100" };
-  if (pct >= 75) return { label: msg("Silver"), emoji: "🥈", color: "text-slate-500 bg-slate-50 border-slate-200" };
-  if (pct >= 50) return { label: msg("Bronze"), emoji: "🥉", color: "text-orange-500 bg-orange-50 border-orange-100" };
-  return { label: msg("Needs Practice"), emoji: "💪", color: "text-rose-500 bg-rose-50 border-rose-100" };
+  if (pct === 100) return { label: msg("Gold"), art: MedalArt, color: "text-amber-500 bg-amber-50 border-amber-100" };
+  if (pct >= 75) return { label: msg("Silver"), art: MedalSilverArt, color: "text-slate-500 bg-slate-50 border-slate-200" };
+  if (pct >= 50) return { label: msg("Bronze"), art: MedalBronzeArt, color: "text-orange-500 bg-orange-50 border-orange-100" };
+  return { label: msg("Needs Practice"), art: SeedlingArt, color: "text-rose-500 bg-rose-50 border-rose-100" };
 }
 
 // ── Small presentational pieces ────────────────────────────────────
@@ -228,18 +226,18 @@ export default function ChildReport({ child, stats, achievements, history, subje
 
       <div className="space-y-8">
         {/* ── Overall Results ── */}
-        <SectionCard icon={<FaChartPie className="text-blue-500" />} title={tr("Overall Results")}>
+        <SectionCard icon={<ChartPieArt className="text-blue-500" />} title={tr("Overall Results")}>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-2">
-            <StatTile icon={<FaGraduationCap />} label={tr("Levels Completed")} value={`${completedLevelsAll} / ${totalLevelsAll}`} color="blue" />
-            <StatTile icon={<FaChartPie />} label={tr("Overall Accuracy")} value={overallAccuracy !== null ? `${overallAccuracy}%` : "—"} color="emerald" />
-            <StatTile icon={<FaStar />} label={tr("Total XP")} value={(stats?.totalScore || 0).toLocaleString(dateLocale())} color="amber" />
-            <StatTile icon={<FaClock />} label={tr("Learning Minutes")} value={`${Math.round((stats?.totalTimeTaken || 0) / 60)}m`} color="violet" />
+            <StatTile icon={<GraduateArt />} label={tr("Levels Completed")} value={`${completedLevelsAll} / ${totalLevelsAll}`} color="blue" />
+            <StatTile icon={<ChartPieArt />} label={tr("Overall Accuracy")} value={overallAccuracy !== null ? `${overallAccuracy}%` : "—"} color="emerald" />
+            <StatTile icon={<StarArt />} label={tr("Total XP")} value={(stats?.totalScore || 0).toLocaleString(dateLocale())} color="amber" />
+            <StatTile icon={<ClockArt />} label={tr("Learning Minutes")} value={`${Math.round((stats?.totalTimeTaken || 0) / 60)}m`} color="violet" />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-            <StatTile icon={<FaBookOpen />} label={tr("Lessons Done")} value={stats?.lessonsCompleted || 0} color="slate" />
-            <StatTile icon={<FaBrain />} label={tr("Quizzes Done")} value={stats?.quizzesCompleted || 0} color="slate" />
-            <StatTile icon={<FaMedal />} label={tr("Exams Done")} value={stats?.examsCompleted || 0} color="slate" />
-            <StatTile icon={<FaFire />} label={tr("Days Learning")} value={stats?.uniqueDays || 0} color="rose" />
+            <StatTile icon={<OpenBookArt />} label={tr("Lessons Done")} value={stats?.lessonsCompleted || 0} color="slate" />
+            <StatTile icon={<BrainArt />} label={tr("Quizzes Done")} value={stats?.quizzesCompleted || 0} color="slate" />
+            <StatTile icon={<MedalArt />} label={tr("Exams Done")} value={stats?.examsCompleted || 0} color="slate" />
+            <StatTile icon={<FlameArt />} label={tr("Days Learning")} value={stats?.uniqueDays || 0} color="rose" />
           </div>
 
           <div className="mt-6">
@@ -259,12 +257,12 @@ export default function ChildReport({ child, stats, achievements, history, subje
 
           <div className="grid grid-cols-3 gap-3 mt-6">
             {[
-              { emoji: "🥇", label: msg("Gold Medals"), count: stats?.goldMedals || 0 },
-              { emoji: "🥈", label: msg("Silver Medals"), count: stats?.silverMedals || 0 },
-              { emoji: "🥉", label: msg("Bronze Medals"), count: stats?.bronzeMedals || 0 },
+              { art: MedalArt, label: msg("Gold Medals"), count: stats?.goldMedals || 0 },
+              { art: MedalSilverArt, label: msg("Silver Medals"), count: stats?.silverMedals || 0 },
+              { art: MedalBronzeArt, label: msg("Bronze Medals"), count: stats?.bronzeMedals || 0 },
             ].map((m) => (
               <div key={m.label} className="bg-slate-50 rounded-xl p-4 text-center border border-slate-100">
-                <div className="text-2xl mb-1">{m.emoji}</div>
+                <m.art className="mx-auto mb-1 text-2xl" />
                 <p className="text-lg font-black text-slate-800">{m.count}</p>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{tr(m.label)}</p>
               </div>
@@ -273,7 +271,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
         </SectionCard>
 
         {/* ── Progress at a Glance (radar) ── */}
-        <SectionCard icon={<FaBullseye className="text-blue-500" />} title={tr("Progress at a Glance")}>
+        <SectionCard icon={<TargetArt className="text-blue-500" />} title={tr("Progress at a Glance")}>
           {radarData.length < 3 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">
               {tr("Add a few more subjects to see this as a chart — meanwhile, see the breakdown below.")}
@@ -317,7 +315,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
         </SectionCard>
 
         {/* ── Per-Subject Progress & Modules ── */}
-        <SectionCard icon={<FaLayerGroup className="text-violet-500" />} title={tr("Subjects, Levels & Modules")}>
+        <SectionCard icon={<LayersArt className="text-violet-500" />} title={tr("Subjects, Levels & Modules")}>
           {subjectReports.length === 0 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">{tr("No subjects set up for this learner's grade yet.")}</p>
           ) : (
@@ -359,7 +357,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
 
         {/* ── Exam Results ── */}
         <SectionCard
-          icon={<FaMedal className="text-amber-500" />}
+          icon={<MedalArt className="text-amber-500" />}
           title={tr("Exam Results")}
           right={<span className="text-xs font-bold text-slate-400">{tr("{attempts} across {exams}", { attempts: tr(examEntries.length === 1 ? "{count} attempt" : "{count} attempts", { count: examEntries.length }), exams: tr(examsByLevel.length === 1 ? "{count} exam" : "{count} exams", { count: examsByLevel.length }) })}</span>}
         >
@@ -384,7 +382,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {bestTier && (
                           <span className={`flex items-center gap-1 text-[11px] font-black uppercase tracking-wider rounded-full px-2.5 py-1 border ${bestTier.color}`}>
-                            {bestTier.emoji}{' '}{tr("Best:")}{' '}{tr(bestTier.label)}
+                            <bestTier.art />{' '}{tr("Best:")}{' '}{tr(bestTier.label)}
                           </span>
                         )}
                         {onResetLevel && (
@@ -418,7 +416,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
                             <div className="flex items-center gap-2 flex-shrink-0">
                               {tier && (
                                 <span className={`flex items-center gap-1 text-[11px] font-black uppercase tracking-wider rounded-full px-2.5 py-1 border ${tier.color}`}>
-                                  {tier.emoji} {tr(tier.label)}
+                                  <tier.art /> {tr(tier.label)}
                                 </span>
                               )}
                               <span className="text-sm font-black text-slate-700">{a.pct !== null ? `${a.pct}%` : "—"}</span>
@@ -436,7 +434,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
         </SectionCard>
 
         {/* ── Full Detailed Activity Log ── */}
-        <SectionCard icon={<FaHistory className="text-blue-500" />} title={tr("Full Detailed Activity Log")} right={<span className="text-xs font-bold text-slate-400">{tr(history.length === 1 ? "{count} attempt" : "{count} attempts", { count: history.length })}</span>}>
+        <SectionCard icon={<HistoryArt className="text-blue-500" />} title={tr("Full Detailed Activity Log")} right={<span className="text-xs font-bold text-slate-400">{tr(history.length === 1 ? "{count} attempt" : "{count} attempts", { count: history.length })}</span>}>
           {history.length === 0 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">{tr("No activity recorded yet.")}</p>
           ) : (
@@ -480,14 +478,14 @@ export default function ChildReport({ child, stats, achievements, history, subje
         </SectionCard>
 
         {/* ── Stickers / Achievements ── */}
-        <SectionCard icon={<FaTrophy className="text-amber-500" />} title={tr("Stickers Earned")}>
+        <SectionCard icon={<TrophyArt className="text-amber-500" />} title={tr("Stickers Earned")}>
           {achievements.length === 0 ? (
             <p className="text-sm font-bold text-slate-400 text-center py-8">{tr("No stickers earned yet.")}</p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {achievements.map((ach, idx) => (
                 <div key={idx} className="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-center gap-2">
-                  <span className="text-2xl">{ach.emoji}</span>
+                  <AchievementArt id={ach.achievementId} className="text-2xl" />
                   <p className="text-xs font-black text-slate-700 leading-tight line-clamp-2">{ach.name}</p>
                 </div>
               ))}

@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -98,7 +99,7 @@ export default function SortingBins({ rounds, onComplete }) {
           disabled={hintTargetIdx === -1}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black border-2 transition-all active:scale-95 mb-4 disabled:opacity-40 ${showHint ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-white border-amber-200 text-amber-500 hover:bg-amber-50'}`}
         >
-          <FaLightbulb className="text-[10px]" /> Gentle Hint
+          <BulbArt className="text-[10px]" /> Gentle Hint
         </button>
       )}
 

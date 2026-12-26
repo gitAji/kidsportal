@@ -6,9 +6,8 @@ import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaTicketAlt, FaEnvelope, FaChevronDown, FaQuestionCircle, FaArrowRight
-} from "react-icons/fa";
+import { FaChevronDown, FaArrowRight } from "react-icons/fa";
+import { EnvelopeArt, QuestionArt, TicketArt } from '@/app/components/ui/icons';
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import SupportCenter from "@/app/components/support/SupportCenter";
 import { useT } from '@/app/i18n';
@@ -35,7 +34,7 @@ const QUICK_HELP = [
 
 const CONTACT_CHANNELS = [
   {
-    icon: <FaEnvelope />,
+    icon: <EnvelopeArt />,
     color: "bg-blue-50 text-blue-600",
     label: msg("Email Us"),
     value: "support@wonderpupil.com",
@@ -80,7 +79,7 @@ export default function SupportPage() {
     <div className="max-w-5xl mx-auto px-4 py-10 md:py-14">
       <div className="flex items-center gap-4 mb-10">
         <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">
-          <FaTicketAlt />
+          <TicketArt />
         </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">{tr("Support")}</h1>
@@ -107,7 +106,7 @@ export default function SupportPage() {
                   className="w-full flex items-center justify-between gap-4 text-left px-6 py-4 hover:bg-slate-50/80 transition-colors rounded-[2rem]"
                 >
                   <span className="flex items-center gap-3 font-bold text-slate-700 text-sm">
-                    <FaQuestionCircle className="text-blue-400 flex-shrink-0" /> {tr(faq.question)}
+                    <QuestionArt className="text-blue-400 flex-shrink-0" /> {tr(faq.question)}
                   </span>
                   <FaChevronDown className={`text-slate-400 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} size={12} />
                 </button>

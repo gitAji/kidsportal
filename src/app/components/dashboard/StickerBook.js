@@ -1,7 +1,8 @@
 "use client";
 import React from 'react';
 import Image from 'next/image';
-import { FaStar, FaLock, FaBookOpen } from 'react-icons/fa';
+import { FaLock } from 'react-icons/fa';
+import { OpenBookArt, StarArt } from '@/app/components/ui/icons';
 
 const ALL_STICKERS = [
   { id: 1, name: 'Super Star', image: '/images/sticker-star.png', color: 'bg-yellow-100 border-yellow-300' },
@@ -25,7 +26,7 @@ const StickerBook = ({ collectedStickerIds }) => {
   return (
     <div>
       <h3 className="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
-        <FaBookOpen className="text-violet-500" /> Virtual Sticker Album
+        <OpenBookArt className="text-violet-500" /> Virtual Sticker Album
       </h3>
 
       <div className="bg-gradient-to-br from-violet-50 to-fuchsia-50 p-8 rounded-3xl shadow-sm border border-violet-100">

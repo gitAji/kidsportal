@@ -1,7 +1,8 @@
 "use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRedo, FaArrowRight, FaLightbulb, FaCheckCircle } from 'react-icons/fa';
+import { FaRedo, FaArrowRight, FaCheckCircle } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 
 // Shared "tap an item, then tap the zone it belongs in" classifier engine —
 // used by the Science Habitat Builder. Each level supplies zones and items;
@@ -149,7 +150,7 @@ export default function SortBuilder({ levels, accent = 'emerald' }) {
           onClick={() => setShowHint((s) => !s)}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
         >
-          <FaLightbulb /> Hint
+          <BulbArt /> Hint
         </button>
         {isComplete && levelIndex < levels.length - 1 && (
           <button

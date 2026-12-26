@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from 'react';
-import { FaArrowLeft, FaPaperPlane, FaPlus } from 'react-icons/fa';
+import { FaArrowLeft, FaPlus } from 'react-icons/fa';
+import { PaperPlaneArt } from '@/app/components/ui/icons';
 import { postJson } from '../../utils/apiClient';
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -96,7 +97,7 @@ export default function SupportCenter({ defaultName = '' }) {
           <form onSubmit={(e) => { e.preventDefault(); run({ action: 'reply', id: current.id, message: reply }, () => setReply('')); }}>
             <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={4000} aria-label={tr("Your reply")} placeholder={tr("Write your reply...")} className={field} />
             <div className="flex flex-wrap gap-3 mt-3">
-              <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white`}><FaPaperPlane />{' '}{tr("Send reply")}</button>
+              <button type="submit" disabled={busy || !reply.trim()} className={`${button} bg-blue-600 text-white`}><PaperPlaneArt className="brightness-0 invert" />{' '}{tr("Send reply")}</button>
               {current.status !== 'closed' && (
                 <button type="button" disabled={busy} onClick={() => run({ action: 'close', id: current.id })} className={`${button} bg-slate-100 text-slate-700`}>{tr("This is solved, close it")}</button>
               )}
@@ -113,7 +114,7 @@ export default function SupportCenter({ defaultName = '' }) {
             <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={5} maxLength={4000} className={`${field} mt-1 font-normal`} />
           </label>
           <div className="flex flex-wrap gap-3">
-            <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><FaPaperPlane /> {busy ? tr("Sending...") : tr("Send")}</button>
+            <button type="submit" disabled={busy} className={`${button} bg-blue-600 text-white`}><PaperPlaneArt className="brightness-0 invert" /> {busy ? tr("Sending...") : tr("Send")}</button>
             <button type="button" onClick={() => setWriting(false)} className={`${button} bg-slate-100 text-slate-700`}>{tr("Cancel")}</button>
           </div>
         </form>

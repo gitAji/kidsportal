@@ -2,7 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getFunctions, httpsCallable } from 'firebase/functions';
-import { FaArrowLeft, FaShoppingCart, FaHatCowboy, FaGlasses, FaPaintBrush } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa';
+import { CartArt, GlassesArt, HatArt, PaintbrushArt } from '@/app/components/ui/icons';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
 import Breadcrumb from '@/app/components/ui/Breadcrumb';
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { jsPDF } from 'jspdf';
-import { FaAward, FaCertificate, FaLock } from 'react-icons/fa';
+import { FaLock } from 'react-icons/fa';
+import { AwardArt, CertificateArt } from '@/app/components/ui/icons';
 import { useT, translate, dateLocale, gradeLabel } from '@/app/i18n';
 import { activities } from '@/app/utils/weekActivity';
 import { msg } from '@/app/i18n/msg';
@@ -119,7 +120,7 @@ const Certificate = ({ childData, subjectReports }) => {
   return (
     <section className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5">
       <h3 className="mb-3 flex items-center gap-2 text-base font-black text-slate-800">
-        <FaAward aria-hidden className="text-amber-500" />{' '}{tr("Certificates")}
+        <AwardArt aria-hidden className="text-amber-500" />{' '}{tr("Certificates")}
       </h3>
       {option ? (
         <>
@@ -145,7 +146,7 @@ const Certificate = ({ childData, subjectReports }) => {
             onClick={() => download(childData, option)}
             className="mt-3 flex w-full min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-500 text-sm font-black text-white hover:bg-amber-600"
           >
-            <FaCertificate aria-hidden />{' '}{tr("Download certificate")}
+            <CertificateArt aria-hidden />{' '}{tr("Download certificate")}
           </button>
         </>
       ) : (

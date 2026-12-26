@@ -4,21 +4,8 @@ import Image from "next/image";
 
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-    FaHome,
-    FaBookOpen,
-    FaUserCog,
-    FaCreditCard,
-    FaSignOutAlt,
-    FaChevronLeft,
-    FaChevronRight,
-    FaChessPawn,
-    FaExternalLinkAlt,
-    FaChalkboardTeacher,
-    FaTicketAlt,
-    FaBars,
-    FaTimes
-} from "react-icons/fa";
+import { FaSignOutAlt, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaBars, FaTimes } from "react-icons/fa";
+import { CardArt, HomeArt, OpenBookArt, PawnArt, TeacherArt, TicketArt, UserCogArt } from '@/app/components/ui/icons';
 import { useState, useEffect } from "react";
 import { auth } from "@/firebase/config";
 import { signOut } from "firebase/auth";
@@ -28,10 +15,10 @@ import LanguageSwitch from '@/app/components/ui/LanguageSwitch';
 import Logo from "@/app/components/ui/Logo";
 
 const menuItems = [
-    { name: msg("Dashboard"), icon: <FaHome />, path: "/dashboard" },
-    { name: msg("Billing"), icon: <FaCreditCard />, path: "/billing" },
-    { name: msg("Support"), icon: <FaTicketAlt />, path: "/support" },
-    { name: msg("Settings"), icon: <FaUserCog />, path: "/profile" },
+    { name: msg("Dashboard"), icon: <HomeArt />, path: "/dashboard" },
+    { name: msg("Billing"), icon: <CardArt />, path: "/billing" },
+    { name: msg("Support"), icon: <TicketArt />, path: "/support" },
+    { name: msg("Settings"), icon: <UserCogArt />, path: "/profile" },
 ];
 
 export default function ParentSidebar() {

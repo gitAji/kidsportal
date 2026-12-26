@@ -3,7 +3,8 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FaLock, FaPlay, FaStar, FaGamepad, FaDice, FaPuzzlePiece } from 'react-icons/fa';
+import { FaLock, FaPlay } from 'react-icons/fa';
+import { DiceArt, GamepadArt, PuzzleArt, StarArt } from '@/app/components/ui/icons';
 import { useChild } from '../../providers/ChildProvider';
 import { useGrade } from '../../utils/useGrade';
 import LoadFailed from '../../components/child/LoadFailed';
@@ -37,9 +38,9 @@ export default function GamesHubPage() {
       {/* "Arcade" background motif — distinguishes Games from Home's sky and
           Subjects' map, with a playful scatter of dice and puzzle pieces */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-14 left-[7%] text-violet-200 opacity-50 text-7xl rotate-[-10deg]"><FaDice /></div>
-        <div className="absolute top-28 right-[9%] text-pink-200 opacity-40 text-8xl rotate-12"><FaPuzzlePiece /></div>
-        <div className="absolute bottom-16 left-[12%] text-fuchsia-200 opacity-40 text-6xl rotate-6"><FaPuzzlePiece /></div>
+        <div className="absolute top-14 left-[7%] opacity-20 text-7xl rotate-[-10deg]"><DiceArt /></div>
+        <div className="absolute top-28 right-[9%] opacity-20 text-8xl rotate-12"><PuzzleArt /></div>
+        <div className="absolute bottom-16 left-[12%] opacity-20 text-6xl rotate-6"><PuzzleArt /></div>
       </div>
 
       <MinimalBackButton />
@@ -49,7 +50,7 @@ export default function GamesHubPage() {
         className="text-center mb-10 relative z-10"
       >
         <div className="inline-flex items-center gap-2 bg-white px-6 py-1.5 rounded-full text-sm font-bold text-violet-600 mb-4 shadow-sm uppercase tracking-wider">
-          <FaGamepad /> {childUser.grade} Games
+          <GamepadArt /> {childUser.grade} Games
         </div>
         <h1 className="text-4xl md:text-6xl font-black text-slate-800 drop-shadow-sm tracking-tight">
           Learn by Playing!
@@ -114,7 +115,7 @@ export default function GamesHubPage() {
                 {bestStars > 0 && (
                   <div className="flex items-center gap-0.5">
                     {[0, 1, 2, 3, 4].map(i => (
-                      <FaStar key={i} className={i < bestStars ? 'text-yellow-300' : 'text-white/30'} size={12} />
+                      <StarArt key={i} className={i < bestStars ? '' : 'grayscale opacity-40'} size={12} />
                     ))}
                   </div>
                 )}

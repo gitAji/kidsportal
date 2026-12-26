@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { FaEraser, FaPaintBrush, FaUndo } from 'react-icons/fa';
+import { FaEraser, FaUndo } from 'react-icons/fa';
+import { PaintbrushArt } from '@/app/components/ui/icons';
 import { scoreTraceMatch } from '@/app/utils/traceMatch';
 
 // Two stacked canvases: a static template layer (the dashed guide letter,

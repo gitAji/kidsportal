@@ -6,7 +6,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
-import { FaTrophy, FaCheck, FaTimes, FaMinus, FaExpandAlt, FaCompressAlt, FaRocket } from "react-icons/fa";
+import { FaCheck, FaTimes, FaMinus, FaExpandAlt, FaCompressAlt } from "react-icons/fa";
+import { RocketArt, TrophyArt } from '@/app/components/ui/icons';
 
 const QUESTIONS = [
   { question: msg("Which shape has exactly 3 sides and 3 angles?"), answer: "Triangle", explain: msg("A triangle has 3 sides and 3 angles.") },
@@ -148,7 +149,7 @@ export default function ActivityWindow() {
       <p className="font-black text-slate-800 text-lg mb-1">{tr("Brilliant! You got all {total}.", { total: QUESTIONS.length })}</p>
       <p className="text-slate-500 text-sm font-medium mb-5">{tr("Sign up today and keep the learning going.")}</p>
       <Link href="/register" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 !text-white font-bold shadow-lg shadow-sky-200/60 hover:-translate-y-0.5 transition-all">
-        <FaRocket aria-hidden="true" /> {tr("Sign up today")}
+        <RocketArt aria-hidden="true" /> {tr("Sign up today")}
       </Link>
     </div>
   );
@@ -173,7 +174,7 @@ export default function ActivityWindow() {
           </div>
         </div>
         <div className="flex-shrink-0 flex items-center gap-2 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
-          <span aria-hidden="true" className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs"><FaTrophy /></span>
+          <span aria-hidden="true" className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs"><TrophyArt /></span>
           <div className="leading-tight">
             <p className="text-[9px] font-black text-amber-600 uppercase tracking-widest">{tr("Daily Streak")}</p>
             <p className="text-xs font-bold text-slate-800">{tr("7 Days!")}</p>

@@ -7,7 +7,8 @@
 // A picture is an emoji or the path of an image.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheck, FaHandPointUp, FaVolumeUp } from 'react-icons/fa';
+import { FaCheck, FaVolumeUp } from 'react-icons/fa';
+import { HandUpArt } from '@/app/components/ui/icons';
 import { narrate } from '@/app/utils/narrator';
 import { autoReadNow } from '@/app/utils/autoRead';
 import { playSfx } from '@/app/utils/sfx';
@@ -289,7 +290,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
         ))}
         {waiting && !written && (
           <motion.g aria-hidden="true" animate={{ y: [6, 0, 6] }} transition={{ repeat: Infinity, duration: 1.2 }}>
-            <FaHandPointUp x="43" y="82" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
+            <HandUpArt x="43" y="82" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
           </motion.g>
         )}
         {demo && (
@@ -299,7 +300,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
             animate={{ x: demo.map(p => p[0]), y: demo.map(p => p[1]) }}
             transition={{ repeat: Infinity, repeatDelay: 0.6, duration: Math.max(1.5, demo.length * 0.18), ease: 'linear' }}
           >
-            <FaHandPointUp x="-5" y="0" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
+            <HandUpArt x="-5" y="0" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="20" />
           </motion.g>
         )}
       </svg>

@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-import { FaLock, FaCheckCircle, FaStar, FaPaintBrush } from "react-icons/fa";
+import { FaLock, FaCheckCircle } from "react-icons/fa";
+import { PaintbrushArt, StarArt } from '@/app/components/ui/icons';
 import { useRouter } from "next/navigation";
 
 const SubjectCard = ({ subject, onLevelClick }) => (
@@ -72,13 +73,13 @@ const LearningZone = ({ child, subjects }) => {
             onClick={() => router.push("/sticker-book")}
             className="px-6 py-2 bg-yellow-400 text-white font-bold rounded-full shadow-lg hover:bg-yellow-500 transition-colors duration-300 flex items-center"
           >
-            <FaStar className="mr-2" /> View My Sticker Book
+            <StarArt className="mr-2" /> View My Sticker Book
           </button>
           <button
             onClick={() => router.push("/avatar-customizer")}
             className="px-6 py-2 bg-teal-500 text-white font-bold rounded-full shadow-lg hover:bg-teal-600 transition-colors duration-300 flex items-center"
           >
-            <FaPaintBrush className="mr-2" /> Customize Avatar
+            <PaintbrushArt className="mr-2" /> Customize Avatar
           </button>
         </div>
       </header>

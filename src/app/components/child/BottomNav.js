@@ -3,16 +3,16 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FaHome, FaCompass, FaGamepad, FaUserCircle, FaEnvelope } from 'react-icons/fa';
+import { CompassArt, EnvelopeArt, GamepadArt, HomeArt, PersonArt } from '@/app/components/ui/icons';
 import { useChild } from '../../providers/ChildProvider';
 import { postJson } from '../../utils/apiClient';
 
 const TABS = [
-  { href: '/learning-zone', icon: FaHome, label: 'Home', match: (path) => path === '/learning-zone' },
-  { href: '/learning-zone/subjects', icon: FaCompass, label: 'Subjects', match: (path) => path.startsWith('/learning-zone/subjects') },
-  { href: '/learning-zone/games', icon: FaGamepad, label: 'Games', match: (path) => path.startsWith('/learning-zone/games') || path.startsWith('/learning-zone/daily-challenge') },
-  { href: '/learning-zone/messages', icon: FaEnvelope, label: 'Messages', match: (path) => path.startsWith('/learning-zone/messages') },
-  { href: '/learning-zone/dashboard', icon: FaUserCircle, label: 'Profile', match: (path) => path.startsWith('/learning-zone/dashboard') },
+  { href: '/learning-zone', icon: HomeArt, label: 'Home', match: (path) => path === '/learning-zone' },
+  { href: '/learning-zone/subjects', icon: CompassArt, label: 'Subjects', match: (path) => path.startsWith('/learning-zone/subjects') },
+  { href: '/learning-zone/games', icon: GamepadArt, label: 'Games', match: (path) => path.startsWith('/learning-zone/games') || path.startsWith('/learning-zone/daily-challenge') },
+  { href: '/learning-zone/messages', icon: EnvelopeArt, label: 'Messages', match: (path) => path.startsWith('/learning-zone/messages') },
+  { href: '/learning-zone/dashboard', icon: PersonArt, label: 'Profile', match: (path) => path.startsWith('/learning-zone/dashboard') },
 ];
 
 // A persistent bottom tab bar — every reference kids'-app design we're
@@ -51,8 +51,8 @@ export default function BottomNav() {
               aria-current={isActive ? 'page' : undefined}
               className="group flex flex-1 flex-col items-center justify-center gap-0.5 py-2"
             >
-              <span className={`relative flex h-8 w-14 items-center justify-center rounded-full text-lg transition-colors ${
-                isActive ? 'child-solid text-white' : 'text-slate-500 group-hover:bg-slate-100'
+              <span className={`relative flex h-10 w-16 items-center justify-center rounded-full text-2xl transition-colors ${
+                isActive ? 'bg-slate-100 ring-2 ring-inset ring-slate-300' : 'group-hover:bg-slate-50'
               }`}>
                 <Icon />
                 {tab.label === 'Messages' && unread > 0 && !isActive && (

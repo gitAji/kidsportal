@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaBug } from 'react-icons/fa';
+import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { BugArt } from '@/app/components/ui/icons';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -59,7 +60,7 @@ export default function DebugHunt({ scenarios, onComplete }) {
       </div>
 
       <div className="flex items-center gap-2 mb-1">
-        <FaBug className="text-rose-400" />
+        <BugArt className="text-rose-400" />
         <h3 className="text-lg sm:text-xl font-black text-slate-700 text-center">{scenario.title}</h3>
       </div>
       <p className="text-sm font-bold text-slate-400 mb-4 text-center">

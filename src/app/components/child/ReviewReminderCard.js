@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBrain, FaTimes, FaArrowLeft, FaArrowRight, FaCheckCircle, FaRedo, FaVolumeUp } from 'react-icons/fa';
+import { FaTimes, FaArrowLeft, FaArrowRight, FaCheckCircle, FaRedo, FaVolumeUp } from 'react-icons/fa';
+import { BrainArt } from '@/app/components/ui/icons';
 import AudioPlayer from '../ui/AudioPlayer';
 import { PlayButton } from '../learn/ui';
 import { getSubjectTheme } from '../learn/theme';
@@ -90,7 +91,7 @@ export default function ReviewReminderCard({ childUser }) {
                     </button>
 
                     <div className={`bg-gradient-to-br ${theme.hero} px-6 pt-7 pb-6 text-white text-center`}>
-                        <FaBrain className="mx-auto text-4xl mb-2" />
+                        <BrainArt className="mx-auto text-4xl mb-2" />
                         <h2 className="text-2xl font-black">Quick review time!</h2>
                         <p className="text-white/85 font-bold text-sm">Let&apos;s practise a few tricky ones together.</p>
                     </div>

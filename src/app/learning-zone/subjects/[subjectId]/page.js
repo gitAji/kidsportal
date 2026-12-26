@@ -6,7 +6,8 @@ import LoadFailed from '../../../components/child/LoadFailed';
 import { PlayButton, PathSkeleton } from '../../../components/learn/ui';
 import { getSubjectTheme } from '../../../components/learn/theme';
 import { mergeLevels } from '../../../utils/levels';
-import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaRandom, FaArrowRight } from 'react-icons/fa';
+import { FaLock, FaCheck, FaPlay, FaRedo, FaArrowRight } from 'react-icons/fa';
+import { ShuffleArt, StarArt, TrophyArt } from '@/app/components/ui/icons';
 import { useChild } from '../../../providers/ChildProvider';
 import { useSubjectWords } from '../../../utils/subjectWords';
 import { useEnglishChoice } from '../../../utils/tamilInEnglish';
@@ -286,7 +287,7 @@ export default function SubjectLevelsPage() {
       className={`mt-4 flex w-full items-center gap-4 rounded-3xl border-2 border-b-[6px] p-4 text-left transition-[border-width] ${test.isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-50' : 'border-amber-300 bg-amber-50 active:border-b-2'}`}
     >
       <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${test.isLocked ? 'bg-slate-200 text-slate-400' : 'bg-amber-400 text-amber-950'}`}>
-        {test.isLocked ? <FaLock aria-label="Locked" /> : test.isDone ? <FaCheck aria-label="Completed" /> : <FaTrophy aria-hidden="true" />}
+        {test.isLocked ? <FaLock aria-label="Locked" /> : test.isDone ? <FaCheck aria-label="Completed" /> : <TrophyArt aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-black leading-snug text-slate-800">{say(test.name)}</span>
@@ -459,7 +460,7 @@ export default function SubjectLevelsPage() {
 
       {isSubjectFullyCompleted && (
         <section className="mt-4 rounded-[2rem] bg-emerald-50 border-2 border-emerald-500 p-5 text-center">
-          <FaTrophy className="mx-auto text-4xl text-amber-500 mb-2" />
+          <TrophyArt className="mx-auto text-4xl text-amber-500 mb-2" />
           <h2 className="text-2xl font-black text-emerald-900">{say('You finished every level!')}</h2>
           <p className="font-bold text-emerald-700 mb-4">
             {say(replayMode ? 'Replay round: levels are shuffled for fun practice.' : 'Get a brand new level, or practise these again.')}
@@ -469,10 +470,10 @@ export default function SubjectLevelsPage() {
               {say(generatingMore ? 'Creating your next level…' : 'Get a new level')}
             </PlayButton>
             <PlayButton tone="plain" onClick={() => setReplayMode(prev => !prev)}>
-              <FaRandom /> {say(replayMode ? 'Normal order' : 'Replay round')}
+              <ShuffleArt /> {say(replayMode ? 'Normal order' : 'Replay round')}
             </PlayButton>
             {replayMode && (
-              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><FaRandom /> {say('Shuffle')}</PlayButton>
+              <PlayButton tone="plain" onClick={() => setReplaySeed(n => n + 1)}><ShuffleArt /> {say('Shuffle')}</PlayButton>
             )}
           </div>
           {generateError && <p role="alert" className="mt-3 text-sm font-bold text-rose-700">{generateError}</p>}
@@ -581,7 +582,7 @@ function LevelCard({ level, index, theme, words, shake, onClick }) {
               </span>
               {!isCompleted && (
                 <span className="inline-flex items-center gap-1 text-xs font-black text-amber-700">
-                  <FaStar className="text-amber-400" /> {level.xpReward || 50} XP
+                  <StarArt className="text-amber-400" /> {level.xpReward || 50} XP
                 </span>
               )}
             </>

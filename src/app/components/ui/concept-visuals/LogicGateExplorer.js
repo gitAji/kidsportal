@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaLightbulb } from 'react-icons/fa';
+import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 import { speakUtterance } from '@/app/utils/narrator';
 
 function speak(text) {
@@ -93,7 +94,7 @@ export default function LogicGateExplorer({ gates, onComplete }) {
             <div className="flex flex-col items-center gap-1.5">
               <span className="text-xs font-black text-slate-400">Light</span>
               <motion.div animate={{ scale: output ? [1, 1.2, 1] : 1 }} className={`w-14 h-14 rounded-full flex items-center justify-center shadow-md ${output ? 'bg-yellow-300' : 'bg-slate-200'}`}>
-                <FaLightbulb className={`text-2xl ${output ? 'text-yellow-600' : 'text-slate-400'}`} />
+                <BulbArt className={`text-2xl ${output ? '' : 'grayscale opacity-50'}`} />
               </motion.div>
             </div>
           </div>

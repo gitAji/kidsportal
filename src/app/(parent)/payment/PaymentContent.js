@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FaCcVisa, FaCcMastercard, FaPaypal, FaLock, FaCheckCircle, FaTimesCircle, FaMobileAlt } from "react-icons/fa";
+import { FaCcVisa, FaCcMastercard, FaPaypal, FaLock, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { PhoneArt } from '@/app/components/ui/icons';
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -147,7 +148,7 @@ export default function PaymentContent() {
                 }`}
               onClick={() => setPaymentMethod("vipps")}
             >
-              <FaMobileAlt className="text-2xl" /> Vipps
+              <PhoneArt className="text-2xl" /> Vipps
             </button>
           </div>
         </div>
@@ -258,7 +259,7 @@ export default function PaymentContent() {
           {paymentMethod === "vipps" && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-center py-10 bg-slate-50/50 rounded-3xl border border-slate-100">
               <div className="bg-orange-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <FaMobileAlt className="text-white text-3xl" />
+                <PhoneArt className="text-white text-3xl" />
               </div>
               <p className="text-slate-600 font-medium px-8 mb-6">Open the Vipps app on your phone to approve the payment safely.</p>
               <button

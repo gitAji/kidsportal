@@ -5,7 +5,8 @@
 //   → Results (shown by the caller).
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaRobot, FaSmileWink, FaBrain, FaStar, FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaHeadphones, FaGamepad, FaCheckDouble, FaHandPointer } from 'react-icons/fa';
+import { FaVolumeUp, FaSpinner, FaArrowLeft, FaArrowRight, FaPlay, FaLock, FaTimes, FaCheckDouble } from 'react-icons/fa';
+import { BrainArt, GamepadArt, HandUpArt, HeadphonesArt, RobotArt, StarArt, WinkArt } from '@/app/components/ui/icons';
 import { useSubjectWords } from '@/app/utils/subjectWords';
 import AudioPlayer from './AudioPlayer';
 import { lessonPicture } from '@/app/utils/lessonPicture';
@@ -154,16 +155,16 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
         chips: (
             <>
                 <AutoReadToggle {...read} />
-                <Chip aria-label="Stars collected"><FaStar className="text-amber-400" /> {stars}</Chip>
+                <Chip aria-label="Stars collected"><StarArt className="text-amber-400" /> {stars}</Chip>
             </>
         ),
     };
 
     if (pos < 0) {
         const journey = [
-            { icon: FaHeadphones, label: say('Listen & learn') },
-            ...(conceptVisual ? [{ icon: FaGamepad, label: say('Play') }] : []),
-            ...(handsOn.length ? [{ icon: FaHandPointer, label: say('Your turn') }] : []),
+            { icon: HeadphonesArt, label: say('Listen & learn') },
+            ...(conceptVisual ? [{ icon: GamepadArt, label: say('Play') }] : []),
+            ...(handsOn.length ? [{ icon: HandUpArt, label: say('Your turn') }] : []),
             ...(checks.length ? [{ icon: FaCheckDouble, label: say('Quick check') }] : []),
         ];
         return (
@@ -351,7 +352,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     <Mascot professor={professor} size="w-12 h-12" />
                     {childUser && (tutorAllowed ? (
                         <button type="button" onClick={() => setShowTutor(true)} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-violet-600 text-white font-black text-sm border-b-4 border-violet-800 active:translate-y-0.5 active:border-b-2">
-                            <FaRobot /> {say('Ask the tutor')}
+                            <RobotArt /> {say('Ask the tutor')}
                         </button>
                     ) : (
                         <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wide text-slate-400"><FaLock /> {say('AI Teacher: Off')}</span>
@@ -363,11 +364,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                 <div className="fixed inset-0 z-[700] bg-slate-900/50 flex items-end sm:items-center justify-center font-learn" onClick={() => setShowTutor(false)}>
                     <motion.div role="dialog" aria-modal="true" aria-label="AI tutor" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-xl font-black text-slate-800 flex items-center gap-2"><FaRobot className="text-violet-600" /> AI Tutor</h3>
+                            <h3 className="text-xl font-black text-slate-800 flex items-center gap-2"><RobotArt className="text-violet-600" /> AI Tutor</h3>
                             <button type="button" onClick={() => setShowTutor(false)} aria-label="Close tutor" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100"><FaTimes /></button>
                         </div>
                         <div className="grid grid-cols-3 gap-2">
-                            {[['simplify', FaSmileWink, 'Explain simpler'], ['example', FaStar, 'Give example'], ['practice', FaBrain, 'Challenge me']].map(([type, Icon, label]) => (
+                            {[['simplify', WinkArt, 'Explain simpler'], ['example', StarArt, 'Give example'], ['practice', BrainArt, 'Challenge me']].map(([type, Icon, label]) => (
                                 <button key={type} type="button" onClick={() => askTutor(type)} disabled={aiLoading} className="rounded-2xl border-2 border-violet-200 border-b-[5px] bg-violet-50 text-violet-800 font-black text-sm p-3 flex flex-col items-center gap-2 disabled:opacity-50">
                                     <Icon className="text-2xl" /> {label}
                                 </button>

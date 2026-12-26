@@ -1,5 +1,6 @@
 import React from 'react';
-import { FaCheckCircle, FaChevronDown, FaChartBar } from 'react-icons/fa';
+import { FaCheckCircle, FaChevronDown } from 'react-icons/fa';
+import { ChartBarArt } from '@/app/components/ui/icons';
 import Certificate from './Certificate';
 import { computeLevelProgress, accuracyFor } from '@/app/utils/childProgress';
 import { SUBJECT_STYLE_MAP, SUBJECT_ICON_MAP } from '@/app/utils/subjectStyles';
@@ -141,7 +142,7 @@ const ProgressTracker = ({ child, data, onOpenReport }) => {
               <p className="text-sm font-medium text-slate-500">{child.name}{' '}{tr("has not finished an activity yet.")}</p>
             )}
             <button type="button" onClick={onOpenReport} className="mt-3 flex w-full min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">
-              <FaChartBar aria-hidden />{' '}{tr("Open full report")}
+              <ChartBarArt aria-hidden />{' '}{tr("Open full report")}
             </button>
           </section>
         </div>

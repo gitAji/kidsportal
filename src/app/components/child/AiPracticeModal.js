@@ -2,7 +2,8 @@
 import { aiHeaders } from '@/app/utils/apiClient';
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FaRedo, FaSpinner, FaStar } from 'react-icons/fa';
+import { FaRedo, FaSpinner } from 'react-icons/fa';
+import { StarArt } from '@/app/components/ui/icons';
 import { LearnShell, PlayButton, Chip, Feedback, ResultScreen, starsFor } from '../learn/ui';
 import { QuestionPrompt, Options, TypedAnswer } from '../learn/AnswerArea';
 import { getSubjectTheme } from '../learn/theme';
@@ -131,7 +132,7 @@ export default function AiPracticeModal({ gradeId, subjectId, levelId, childId, 
       total={questions.length}
       footer={footer}
       footerTone={revealed ? (correct ? 'bg-emerald-50' : 'bg-rose-50') : 'bg-white'}
-      chips={<><AutoReadToggle {...read} /><Chip aria-label="Correct answers"><FaStar className="text-amber-400" /> {correctCount}</Chip></>}
+      chips={<><AutoReadToggle {...read} /><Chip aria-label="Correct answers"><StarArt className="text-amber-400" /> {correctCount}</Chip></>}
     >
       <motion.div key={index} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
         <p className={`font-black uppercase tracking-widest text-xs mb-3 ${theme.text}`}>AI practice · {index + 1} / {questions.length}</p>

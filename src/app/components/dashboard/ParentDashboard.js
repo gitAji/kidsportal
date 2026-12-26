@@ -17,7 +17,8 @@ import { resolveSubscription } from "@/lib/subscriptionStatus";
 import ClaimGiftBanner from "@/app/components/gift/ClaimGiftBanner";
 import ClaimOfferBanner from "@/app/components/offer/ClaimOfferBanner";
 import { childLimitForPlan } from "@/lib/pricingConfig";
-import { FaBell, FaLock } from 'react-icons/fa';
+import { FaLock } from 'react-icons/fa';
+import { BellArt } from '@/app/components/ui/icons';
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -160,7 +161,7 @@ function NewNotifications() {
       render={(unread, markRead) => (
         <section aria-label={tr("New notifications")} className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:px-5 ${SHELL}`}>
           <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-wp-blue/10 text-wp-blue">
-            <FaBell />
+            <BellArt />
           </span>
           <ul className="min-w-0 flex-1 space-y-1">
             {unread.slice(0, 3).map((n) => (

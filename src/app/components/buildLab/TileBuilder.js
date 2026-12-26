@@ -1,7 +1,8 @@
 "use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheck, FaRedo, FaArrowRight, FaLightbulb } from 'react-icons/fa';
+import { FaCheck, FaRedo, FaArrowRight } from 'react-icons/fa';
+import { BulbArt } from '@/app/components/ui/icons';
 
 // Shared "tap tiles to build the right answer" engine — used by the Math
 // Equation Builder and the English/Tamil Sentence Builders. Each level
@@ -156,7 +157,7 @@ export default function TileBuilder({ levels, accent = 'sky', promptLabel = 'Bui
           onClick={() => setShowHint((s) => !s)}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
         >
-          <FaLightbulb /> Hint
+          <BulbArt /> Hint
         </button>
         {status === 'success' && levelIndex < levels.length - 1 && (
           <button

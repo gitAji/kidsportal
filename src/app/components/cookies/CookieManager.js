@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FaCookieBite, FaTimes } from "react-icons/fa";
+import { FaTimes } from "react-icons/fa";
+import { CookieArt } from '@/app/components/ui/icons';
 import { setAnalyticsAllowed } from "@/firebase/config";
 import { OPEN_SETTINGS, isChildArea, removeAnalyticsCookies, saveConsent, useConsent } from "../../utils/consent";
 import CookiePreferences from "./CookiePreferences";
@@ -59,7 +60,7 @@ function SettingsPanel({ consent, onClose }) {
       >
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
           <h2 id="cookie-settings-title" className="flex items-center gap-2.5 text-lg font-black text-slate-900">
-            <FaCookieBite className="text-indigo-600" />{' '}{tr("Cookie settings")}
+            <CookieArt className="text-indigo-600" />{' '}{tr("Cookie settings")}
           </h2>
           <button type="button" onClick={onClose} aria-label={tr("Close cookie settings")} className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">
             <FaTimes />
@@ -129,7 +130,7 @@ export default function CookieManager() {
         <section ref={bannerRef} aria-label={tr("Cookie consent")} className="fixed bottom-0 left-0 z-[200] w-full p-3 sm:max-w-md sm:p-5 print:hidden">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5">
             <h2 className="flex items-center gap-2.5 text-base font-black text-slate-900">
-              <FaCookieBite className="text-indigo-600" />{' '}{tr("Your privacy, your choice")}
+              <CookieArt className="text-indigo-600" />{' '}{tr("Your privacy, your choice")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {tr("We save what is needed to sign you in and keep learning progress. Analytics stays off unless you allow it.")}{" "}
@@ -154,7 +155,7 @@ export default function CookieManager() {
           title={tr("Cookie settings")}
           className="fixed bottom-24 right-0 z-[70] flex h-12 w-11 items-center justify-center rounded-l-2xl border border-r-0 border-slate-200 bg-white text-xl text-indigo-600 shadow-lg transition-all hover:w-14 hover:bg-indigo-50 print:hidden"
         >
-          <FaCookieBite />
+          <CookieArt />
         </button>
       )}
 

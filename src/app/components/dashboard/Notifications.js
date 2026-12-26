@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBell, FaCheck, FaExclamationCircle } from 'react-icons/fa';
+import { FaCheck, FaExclamationCircle } from 'react-icons/fa';
+import { BellArt } from '@/app/components/ui/icons';
 import { useT, dateLocale } from '@/app/i18n';
 
 const Notifications = ({ notifications }) => {
@@ -40,7 +41,7 @@ const Notifications = ({ notifications }) => {
         </ul>
       ) : (
         <div className="flex flex-col items-center justify-center text-center p-8 text-slate-400">
-          <FaBell className="text-5xl mb-4 text-slate-300 opacity-50" />
+          <BellArt className="text-5xl mb-4 text-slate-300 opacity-50" />
           <p className="font-medium text-lg">{tr("All caught up!")}</p>
           <p className="text-sm">{tr("No new notifications right now.")}</p>
         </div>
