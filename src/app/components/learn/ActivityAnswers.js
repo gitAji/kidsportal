@@ -27,7 +27,8 @@ const mixed = (list) => {
   return next;
 };
 
-export function MatchPairs({ pairs, onChange, answered, lang, hint = 'Tap one on the left, then its partner on the right.' }) {
+// `labels` shows a tile in another language; the answer keeps the original text.
+export function MatchPairs({ pairs, labels, onChange, answered, lang, hint = 'Tap one on the left, then its partner on the right.' }) {
   const [rights] = useState(() => mixed(pairs.map(p => p.right)));
   const [links, setLinks] = useState({}); // left position -> right text
   const [picked, setPicked] = useState(null); // { side: 'left' | 'right', key }
@@ -58,6 +59,7 @@ export function MatchPairs({ pairs, onChange, answered, lang, hint = 'Tap one on
   };
 
   const tile = (side, key, text) => {
+    const label = labels?.[text] || text;
     const at = side === 'left' ? (links[key] !== undefined ? Number(key) : undefined) : leftOf(key);
     const pair = at === undefined ? null : Number(at);
     const right = answered && pair !== null && links[pair] === pairs[pair].right;
@@ -73,7 +75,7 @@ export function MatchPairs({ pairs, onChange, answered, lang, hint = 'Tap one on
         data-text={text}
         aria-pressed={isPicked}
         disabled={answered}
-        onClick={() => tap(side, key, text)}
+        onClick={() => tap(side, key, label)}
         className={`${TILE} ${style} flex items-center gap-2 text-left`}
       >
         {pair !== null && (
@@ -81,7 +83,7 @@ export function MatchPairs({ pairs, onChange, answered, lang, hint = 'Tap one on
             {pair + 1}
           </span>
         )}
-        <span className="flex-1 min-w-0">{text}</span>
+        <span className="flex-1 min-w-0">{label}</span>
         {answered && pair !== null && (right ? <FaCheck className="shrink-0" aria-label="correct" /> : <FaTimes className="shrink-0" aria-label="not correct" />)}
       </button>
     );

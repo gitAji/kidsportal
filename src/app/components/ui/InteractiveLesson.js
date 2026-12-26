@@ -28,7 +28,9 @@ import { handsOnFor } from '@/lib/handsOn';
 const SWIPE_THRESHOLD = 80;
 const LISTEN_BUTTON = 'absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50';
 
-export default function InteractiveLesson({ taskData, childUser, onComplete, onClose }) {
+// `speech`, `chosen` and `originalContent` are set when the lesson is shown in the
+// parent's chosen language.
+export default function InteractiveLesson({ taskData, childUser, onComplete, onClose, speech, chosen, notice, originalContent }) {
     const [pos, setPos] = useState(-1); // -1 is the start screen
     const [stars, setStars] = useState(0);
     const [run, setRun] = useState(0); // right answers in a row
@@ -49,7 +51,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     const gradeNum = parseInt(String(childUser?.gradeId || taskData?.gradeId || '').replace(/\D/g, ''), 10);
     const isYoung = gradeNum <= 3;
     const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childId);
-    const { t, say } = useSubjectWords(isTamil, wantsEnglish);
+    const { t, say } = useSubjectWords(isTamil, wantsEnglish, chosen?.words, /^english/i.test(String(taskData?.subjectId)));
     const professor = getProfessor(childUser, t);
     const conceptVisual = getConceptVisual(taskData?.taskId);
 
@@ -72,7 +74,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
     ], [sentences, conceptVisual, handsOn, checks]);
 
     const step = plan[Math.min(pos, plan.length - 1)];
-    const lang = isTamil && !showEnglish ? 'ta-IN' : 'en-GB';
+    const lang = isTamil && !showEnglish ? 'ta-IN' : speech || 'en-GB';
 
     useEffect(() => {
         setPos(-1);
@@ -121,7 +123,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
             const res = await fetch('/api/tutor', {
                 method: 'POST',
                 headers: await aiHeaders(),
-                body: JSON.stringify({ content: taskData.content, actionType, gradeId: childUser?.gradeId || 'elementary school', aiContext: taskData.aiContext }),
+                body: JSON.stringify({ language: chosen?.language?.code, content: taskData.content, actionType, gradeId: childUser?.gradeId || 'elementary school', aiContext: taskData.aiContext }),
             });
             const data = await res.json();
             setAiResponse(data.response || 'Oops! The AI tutor is taking a nap. Try again later!');
@@ -282,7 +284,11 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
 
     const last = pos >= plan.length - 1;
     const tutorAllowed = !!childUser?.isAiTutorPackActive;
-    const picture = lessonPicture(step.sentence, content);
+    // Pictures are chosen by English words, so look them up in the original.
+    const originals = originalContent && originalContent !== content ? splitSentences(originalContent) : null;
+    const picture = originals
+        ? (originals.length === sentences.length ? lessonPicture(originals[step.i], originalContent) : null)
+        : lessonPicture(step.sentence, content);
 
     return (
         <>
@@ -302,6 +308,7 @@ export default function InteractiveLesson({ taskData, childUser, onComplete, onC
                     {isTamil && <TamilEnglishToggle english={wantsEnglish} onChange={chooseEnglish} translation={translation} />}
                 </div>
                 {translation.failed && <p role="alert" className="text-sm font-bold text-rose-600 mb-2">Couldn&apos;t translate right now — try again in a moment.</p>}
+                {notice}
 
                 <AnimatePresence mode="wait">
                     <motion.article

@@ -420,12 +420,7 @@ const nb = {
     "What should we call you?": "Hva skal vi kalle deg?",
     "Learning Language": "Læringsspråk",
     "🇬🇧 English": "🇬🇧 Engelsk",
-    "🇮🇳 Tamil (தமிழ்)": "🇮🇳 Tamil (தமிழ்)",
     "🇳🇴 Norwegian (Norsk)": "🇳🇴 Norsk",
-    "🇫🇷 French (Français)": "🇫🇷 Fransk (Français)",
-    "🇪🇸 Spanish (Español)": "🇪🇸 Spansk (Español)",
-    "🇩🇪 German (Deutsch)": "🇩🇪 Tysk (Deutsch)",
-    "Controls the display language of the Learning Zone UI": "Styrer språket i menyene i læringssonen",
     "Learning Subjects": "Fag",
     "Choose which subjects your child will see in the Learning Zone. The display language above does not change which subjects are offered.": "Velg hvilke fag barnet skal se i læringssonen. Språkvalget over endrer ikke hvilke fag som tilbys.",
     "🇮🇳 Tamil": "🇮🇳 Tamil",
@@ -1132,6 +1127,8 @@ const nb = {
     "Secure. Protected by Cloudflare.": "Sikker. Beskyttet av Cloudflare.",
     "The security check did not finish. Turn off any blocker for this site, then reload the page.": "Sikkerhetskontrollen ble ikke fullført. Slå av blokkering for dette nettstedet, og last siden på nytt.",
     "Checking you are human...": "Sjekker at du er et menneske...",
+    "Lessons and questions are shown in this language. English and Tamil courses stay in their own language.": "Leksjoner og spørsmål vises på dette språket. Engelsk- og tamilkursene forblir på sitt eget språk.",
+    "🇩🇰 Danish (Dansk)": "🇩🇰 Dansk",
 };
 
 export default nb;

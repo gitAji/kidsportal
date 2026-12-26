@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 import { guardAi } from '@/lib/aiGuard';
+import { lessonLanguage } from '@/lib/lessonLanguages';
 
 const model = "grok-4.6";
 
@@ -12,7 +13,8 @@ export const POST = async (req) => {
             baseURL: "https://api.x.ai/v1",
         });
 
-        const { content, actionType, gradeId, aiContext } = await req.json();
+        const { content, actionType, gradeId, aiContext, language } = await req.json();
+        const reply = lessonLanguage(language)?.name;
 
         let prompt = "";
         const personality = aiContext ? `Your personality for this task: ${aiContext}. ` : "";
@@ -35,7 +37,7 @@ Ask them ONE fun, simple interactive thinking question to test their understandi
             messages: [
                 {
                     role: "user",
-                    content: prompt + "\n\nCRITICAL RULE: DO NOT use any markdown formatting, asterisks, or special characters like ** in your response. Keep it as pure plain text so it can be read out loud clearly by a voice synthesizer.",
+                    content: prompt + (reply ? `\n\nWrite your answer in ${reply}.` : "") + "\n\nCRITICAL RULE: DO NOT use any markdown formatting, asterisks, or special characters like ** in your response. Keep it as pure plain text so it can be read out loud clearly by a voice synthesizer.",
                 },
             ],
             max_tokens: 300,

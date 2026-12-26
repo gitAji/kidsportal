@@ -1,148 +1,16 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useChild } from './ChildProvider';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/firebase/config';
+import en from '@/lib/learningZoneEn';
+import { LESSON_LANGUAGES } from '@/lib/lessonLanguages';
 
 const LanguageContext = createContext();
-
-// Map parent's learningLanguage setting to our language codes
-const LANGUAGE_CODE_MAP = {
-    English: 'en',
-    Tamil: 'ta',
-    Norwegian: 'no',
-    French: 'fr',
-    Spanish: 'es',
-    German: 'de',
-    Arabic: 'ar',
-    Mandarin: 'zh',
-    Hindi: 'hi',
-    Sinhala: 'si',
-    Malay: 'ms',
-    Swedish: 'sv',
-    Danish: 'da',
-    Finnish: 'fi',
-    Portuguese: 'pt',
-    Japanese: 'ja',
-    Korean: 'ko',
-};
 
 // ══════════════════════════════════════════════════════════════════
 // Comprehensive translations for the learning zone
 // ══════════════════════════════════════════════════════════════════
 export const translations = {
-    en: {
-        // Header
-        stars_earned: "Stars Earned",
-        current_level: "Current Level",
-        achievements: "Achievements",
-        settings: "Settings",
-        logout: "Logout Profile",
-        next_level: "Next Level",
-        explorer_rank: "Explorer Rank",
-        see_you_soon: "See you soon, Explorer!",
-        preparing_logout: "Preparing your logout...",
-
-        // Main page
-        explorer: "Explorer",
-        welcome: "Welcome back,",
-        ready_adventure: "Ready for today's adventure? Choose a subject below to explore new levels and earn stars!",
-        play_now: "Play Now",
-        adventure_on_hold: "Adventure on Hold!",
-        trial_ended: "Your learning trial has come to an end. Ask your parents to renew your plan so you can continue your quest!",
-        log_out: "LOG OUT",
-
-        // Subjects page
-        select_level: "Select a Level",
-        locked: "Locked",
-        ready_to_play: "Ready to play!",
-        no_levels: "No levels found for this subject yet. Come back later!",
-        subject_not_found: "Subject not found.",
-        back_to_dashboard: "Back to Dashboard",
-        your_subjects: "Your Subjects",
-        no_subjects: "No subjects found for your grade.",
-
-        // Subject names
-        subjects: {
-            "English": "English",
-            "Math": "Math",
-            "Tamil": "Tamil",
-            "Science": "Science",
-            "Coding": "Coding",
-            "Computer Science": "Computer Science",
-            "Life Skills": "Life Skills",
-            "Early Learning": "Early Learning"
-        },
-
-        // Footer
-        crafted: "Crafted for Excellence",
-        inspiring: "Inspiring the next generation",
-        safety: "Safety & Privacy Guaranteed",
-
-        // Language toggle
-        switch_lang: "தமிழ்",
-
-        // Task Content Page
-        listenToLesson: "Listen to Lesson",
-        lessonMastery: "Lesson Mastery",
-        quizMastery: "Quiz Mastery",
-        examMastery: "Exam Mastery",
-        proceedToNext: "Proceed to Next",
-        backToLevels: "Back to Levels",
-        yourAnswer: "Your Answer",
-        correctText: "Correct!",
-        wrongText: "Wrong!",
-        tryAgain: "Try Again",
-        checkAnswer: "Check Answer",
-        selectOption: "Select Option",
-        typeAnswer: "Type Answer",
-        feedbackGood: "Awesome! 🌟 +10 pts",
-        selfCheckTitle: "Check it yourself",
-        modelAnswer: "A good answer",
-        selfCheckAsk: "Does yours say the same thing?",
-        selfCheckKeepGoing: "That is fine. Read the good answer once more.",
-        gotIt: "Yes, I got it",
-        notYet: "Not yet",
-        feedbackBad: "Oops! Try again 💪",
-        lessonComplete: "Lesson Complete!",
-        pointsAdded: "Points Added",
-        myRewards: "My Rewards",
-        backToMap: "Back to Map 🗺️",
-        retakeExam: "Retake Exam 🔁",
-        practiceAgain: "Practice Again 🔁",
-        attemptLabel: "Attempt",
-        detailedRecap: "Full Detailed Recap",
-        question: "Question",
-        skipped: "Skipped",
-        correctAnswer: "Correct Answer",
-        timeTaken: "Time Taken",
-        scoreLabel: "Score",
-        incorrectText: "Incorrect!",
-        time_left: "Time Left",
-        one_min_left: "One minute left! You can do it! ⏰",
-        thirty_sec_left: "30 seconds left! Almost there! 🚀",
-        ten_sec_left: "Quick! Only 10 seconds remaining! 🏁",
-        thinking: "Thinking...",
-        finish: "Finish! 🎉",
-        next: "Next ➡️",
-        skip: "Skip ⏭️",
-        recentActivity: "Recent Activity",
-        thinking_msg: "Hmm, let me look at that...",
-        hi: "Hi",
-        explorer: "Explorer",
-        imCharacter: "I'm",
-        keep_practicing: "Keep Practicing! 💪",
-        perfect_medal: "Perfect! Gold Medal 🏆",
-        great_medal: "Great! Silver Medal 🥈",
-        good_medal: "Good Effort! Bronze 🥉",
-        owl_name: "Professor Owl",
-        panda_name: "Smart Panda",
-        owl_default_msg: "Read carefully and give it your best shot!",
-        in_a_row: "{n} in a row!",
-        panda_default_msg: "Let's learn together!",
-        writing_instruction: "Draw clearly and click 'Done!' when finished",
-        counting_instruction: "Try clicking on each one!",
-    },
+    en,
 
     ta: {
         // Header
@@ -309,99 +177,55 @@ export const translations = {
         switch_lang: "English"
     },
 
-    fr: {
-        stars_earned: "Étoiles gagnées",
-        current_level: "Niveau actuel",
-        achievements: "Réalisations",
-        settings: "Paramètres",
-        logout: "Déconnexion",
-        next_level: "Niveau suivant",
-        explorer_rank: "Rang Explorateur",
-        see_you_soon: "À bientôt, Explorateur !",
-        preparing_logout: "Préparation de la déconnexion...",
-        explorer: "Explorateur",
-        welcome: "Bienvenue,",
-        ready_adventure: "Prêt pour l'aventure d'aujourd'hui ? Choisis une matière ci-dessous pour explorer de nouveaux niveaux et gagner des étoiles !",
-        play_now: "Jouer",
-        adventure_on_hold: "Aventure en pause !",
-        trial_ended: "Votre période d'essai est terminée. Demandez à vos parents de renouveler votre plan !",
-        log_out: "DÉCONNEXION",
-        select_level: "Choisir un niveau",
-        locked: "Verrouillé",
-        ready_to_play: "Prêt à jouer !",
-        no_levels: "Aucun niveau trouvé pour cette matière. Revenez plus tard !",
-        subject_not_found: "Matière introuvable.",
-        back_to_dashboard: "Retour au tableau de bord",
-        your_subjects: "Vos matières",
-        no_subjects: "Aucune matière trouvée pour votre classe.",
-        subjects: { "English": "Anglais", "Math": "Mathématiques", "Tamil": "Tamoul", "Science": "Sciences", "Coding": "Programmation", "Computer Science": "Informatique", "Life Skills": "Compétences de vie", "Early Learning": "Apprentissage précoce" },
-        crafted: "Conçu pour l'excellence",
-        inspiring: "Inspirer la prochaine génération",
-        safety: "Sécurité et confidentialité garanties",
-        switch_lang: "English"
-    },
+    da: {
+        // Header
+        stars_earned: "Optjente stjerner",
+        current_level: "Nuværende niveau",
+        achievements: "Præstationer",
+        settings: "Indstillinger",
+        logout: "Log ud",
+        next_level: "Næste niveau",
+        explorer_rank: "Opdagerrang",
+        see_you_soon: "Vi ses snart, opdager!",
+        preparing_logout: "Logger ud...",
 
-    es: {
-        stars_earned: "Estrellas ganadas",
-        current_level: "Nivel actual",
-        achievements: "Logros",
-        settings: "Configuración",
-        logout: "Cerrar sesión",
-        next_level: "Siguiente nivel",
-        explorer_rank: "Rango Explorador",
-        see_you_soon: "¡Hasta pronto, Explorador!",
-        preparing_logout: "Preparando cierre de sesión...",
-        explorer: "Explorador",
-        welcome: "Bienvenido de nuevo,",
-        ready_adventure: "¿Listo para la aventura de hoy? ¡Elige una materia para explorar nuevos niveles y ganar estrellas!",
-        play_now: "Jugar",
-        adventure_on_hold: "¡Aventura en pausa!",
-        trial_ended: "Tu periodo de prueba ha terminado. ¡Pide a tus padres que renueven tu plan!",
-        log_out: "CERRAR SESIÓN",
-        select_level: "Selecciona un nivel",
-        locked: "Bloqueado",
-        ready_to_play: "¡Listo para jugar!",
-        no_levels: "No se encontraron niveles para esta materia. ¡Vuelve más tarde!",
-        subject_not_found: "Materia no encontrada.",
-        back_to_dashboard: "Volver al panel",
-        your_subjects: "Tus materias",
-        no_subjects: "No se encontraron materias para tu grado.",
-        subjects: { "English": "Inglés", "Math": "Matemáticas", "Tamil": "Tamil", "Science": "Ciencias", "Coding": "Programación", "Computer Science": "Informática", "Life Skills": "Habilidades para la vida", "Early Learning": "Aprendizaje temprano" },
-        crafted: "Hecho con excelencia",
-        inspiring: "Inspirando a la próxima generación",
-        safety: "Seguridad y privacidad garantizadas",
-        switch_lang: "English"
-    },
+        // Main page
+        explorer: "Opdager",
+        welcome: "Velkommen tilbage,",
+        ready_adventure: "Klar til dagens eventyr? Vælg et fag nedenfor for at udforske nye niveauer og samle stjerner!",
+        play_now: "Spil nu",
+        adventure_on_hold: "Eventyret er sat på pause!",
+        trial_ended: "Din prøveperiode er slut. Bed dine forældre om at forny abonnementet, så du kan fortsætte!",
+        log_out: "LOG UD",
 
-    de: {
-        stars_earned: "Verdiente Sterne",
-        current_level: "Aktuelles Level",
-        achievements: "Erfolge",
-        settings: "Einstellungen",
-        logout: "Abmelden",
-        next_level: "Nächstes Level",
-        explorer_rank: "Entdecker-Rang",
-        see_you_soon: "Bis bald, Entdecker!",
-        preparing_logout: "Abmeldung wird vorbereitet...",
-        explorer: "Entdecker",
-        welcome: "Willkommen zurück,",
-        ready_adventure: "Bereit für das heutige Abenteuer? Wähle ein Fach, um neue Level zu entdecken und Sterne zu sammeln!",
-        play_now: "Jetzt spielen",
-        adventure_on_hold: "Abenteuer pausiert!",
-        trial_ended: "Deine Testphase ist abgelaufen. Bitte deine Eltern, deinen Plan zu verlängern!",
-        log_out: "ABMELDEN",
-        select_level: "Wähle ein Level",
-        locked: "Gesperrt",
-        ready_to_play: "Bereit zum Spielen!",
-        no_levels: "Noch keine Level für dieses Fach gefunden. Komm später wieder!",
-        subject_not_found: "Fach nicht gefunden.",
-        back_to_dashboard: "Zurück zum Dashboard",
-        your_subjects: "Deine Fächer",
-        no_subjects: "Keine Fächer für deine Klasse gefunden.",
-        subjects: { "English": "Englisch", "Math": "Mathematik", "Tamil": "Tamil", "Science": "Naturwissenschaften", "Coding": "Programmieren", "Computer Science": "Informatik", "Life Skills": "Lebenskompetenzen", "Early Learning": "Frühes Lernen" },
-        crafted: "Für Spitzenleistung gemacht",
-        inspiring: "Die nächste Generation inspirieren",
-        safety: "Sicherheit und Datenschutz garantiert",
+        // Subjects page
+        select_level: "Vælg et niveau",
+        locked: "Låst",
+        ready_to_play: "Klar til at spille!",
+        no_levels: "Der er ingen niveauer i dette fag endnu. Kom tilbage senere!",
+        subject_not_found: "Faget blev ikke fundet.",
+        back_to_dashboard: "Tilbage til oversigten",
+        your_subjects: "Dine fag",
+        no_subjects: "Der er ingen fag til dit klassetrin.",
+
+        // Subject names
+        subjects: {
+            "English": "Engelsk",
+            "Math": "Matematik",
+            "Tamil": "Tamil",
+            "Science": "Natur og teknologi",
+            "Coding": "Kodning",
+            "Computer Science": "Datalogi",
+            "Life Skills": "Livsfærdigheder",
+            "Early Learning": "Tidlig læring"
+        },
+
+        // Footer
+        crafted: "Lavet med omhu",
+        inspiring: "Inspirerer den næste generation",
+        safety: "Sikkerhed og privatliv i højsædet",
+
+        // Language toggle
         switch_lang: "English"
     },
 };
@@ -414,29 +238,12 @@ export function LanguageProvider({ children }) {
     const [languageLoaded, setLanguageLoaded] = useState(false);
     const { childUser } = useChild();
 
-    // Auto-detect language from parent's learningLanguage setting
+    // The parent's choice arrives with the child's profile: a child's own device
+    // isn't allowed to read the parent's account directly.
     useEffect(() => {
-        const loadLanguage = async () => {
-            if (!childUser?.parentUid) {
-                setLanguageLoaded(true);
-                return;
-            }
-
-            try {
-                const parentSnap = await getDoc(doc(db, 'users', childUser.parentUid));
-                if (parentSnap.exists()) {
-                    const parentLang = parentSnap.data().learningLanguage || 'English';
-                    const code = LANGUAGE_CODE_MAP[parentLang] || 'en';
-                    // Only set if we have translations for it, otherwise fallback to 'en'
-                    setLanguage(translations[code] ? code : 'en');
-                }
-            } catch (err) {
-                console.error('Error loading parent language preference:', err);
-            }
-            setLanguageLoaded(true);
-        };
-
-        loadLanguage();
+        const code = LESSON_LANGUAGES[childUser?.learningLanguage]?.code || 'en';
+        setLanguage(translations[code] ? code : 'en');
+        setLanguageLoaded(true);
     }, [childUser]);
 
     const t = (key) => {

@@ -52,6 +52,9 @@ export function ChildProvider({ children }) {
             };
 
             const freshData = { id: parsedUser.id, ...childData, parentUid: parsedUser.parentUid };
+            // The parent's learning settings. A child's device can't read them itself.
+            if (parentData.learningLanguage) freshData.learningLanguage = parentData.learningLanguage;
+            if (parentData.learningSubjects?.length) freshData.learningSubjects = parentData.learningSubjects;
 
             // Subscription check - align with new planType logic
             let isSubActive = false;

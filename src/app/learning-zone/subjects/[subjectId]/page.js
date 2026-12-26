@@ -9,6 +9,7 @@ import { mergeLevels } from '../../../utils/levels';
 import { FaLock, FaStar, FaCheck, FaPlay, FaRedo, FaTrophy, FaRandom, FaArrowRight } from 'react-icons/fa';
 import { useChild } from '../../../providers/ChildProvider';
 import { useSubjectWords } from '../../../utils/subjectWords';
+import { useLessonTranslation } from '../../../utils/useLessonTranslation';
 import { useEnglishChoice } from '../../../utils/tamilInEnglish';
 import TamilEnglishToggle from '../../../components/learn/TamilEnglishToggle';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
@@ -93,7 +94,9 @@ export default function SubjectLevelsPage() {
   const { subjectId } = params;
   const isTamil = /tamil/i.test(String(subjectId || ''));
   const [wantsEnglish, setWantsEnglish] = useEnglishChoice(childUser?.uid || childUser?.id);
-  const words = useSubjectWords(isTamil, wantsEnglish);
+  // Titles in the parent's chosen language.
+  const chosen = useLessonTranslation({ childUser, subjectId });
+  const words = useSubjectWords(isTamil, wantsEnglish, chosen.words, /^english/i.test(String(subjectId)));
   const { say } = words;
 
   // ── Stats: refresh on mount, on focus, and on visibility change ───────────
@@ -430,7 +433,7 @@ export default function SubjectLevelsPage() {
           onKeyDown={(e) => { if (e.key === 'Escape') setUnlocking(null); }}>
           <div className="w-full max-w-sm rounded-[2rem] bg-white p-6 text-center shadow-2xl">
             <h2 className="mb-1 text-xl font-black text-slate-800">Unlock this level</h2>
-            <p className="mb-4 text-sm font-bold text-slate-500">{unlocking.levelName}</p>
+            <p className="mb-4 text-sm font-bold text-slate-500">{words.levelName(unlocking)}</p>
             <GrownUpUnlock startOpen childUser={childUser} action="level" onDone={handleUnlocked}
               choices={[{ label: 'Unlock', extra: { level: `${subjectId}/${unlocking.levelId}` } }]} />
             <button type="button" onClick={() => setUnlocking(null)} className="mt-2 min-h-11 px-4 text-sm font-bold text-slate-500 underline">Cancel</button>
