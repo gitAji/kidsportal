@@ -4,11 +4,14 @@ import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/firebase/auth";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaRocket, FaPlayCircle, FaCompass } from "react-icons/fa";
+import {
+  FaRocket, FaPlayCircle, FaCompass,
+} from "react-icons/fa";
+import { EnglishIcon, MathIcon, TamilIcon, ScienceIcon, CodingIcon } from "./SubjectIcon";
 import ActivityWindow from "./ActivityWindow";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
-import { BookIcon, CalculatorIcon, CodeIcon, LanguageIcon, MicroscopeIcon, SproutIcon } from '@/app/components/ui/Drawings';
+import { SproutIcon } from '@/app/components/ui/Drawings';
 
 // A bright, friendly solar system behind the activity card — a smiling sun,
 // bold saturated planets (one with a Saturn-style ring, instantly recognizable
@@ -130,15 +133,12 @@ function SolarSystemDecoration() {
   );
 }
 
-// Mirrors SUBJECT_STYLE_MAP (src/app/utils/subjectStyles.js) so the hero's
-// color-coding matches what kids actually see once they're in the Learning
-// Zone, instead of inventing a second palette just for this page.
 const SUBJECT_TABS = [
-  { label: msg("Math"), icon: CalculatorIcon, bg: "bg-[#72C6FF]", color: "text-[#1C7DC9]" },
-  { label: msg("Science"), icon: MicroscopeIcon, bg: "bg-[#FFC972]", color: "text-[#B9811F]" },
-  { label: msg("English"), icon: BookIcon, bg: "bg-[#FF9B9B]", color: "text-[#D94F4F]" },
-  { label: msg("Coding"), icon: CodeIcon, bg: "bg-[#C48CFF]", color: "text-[#8A3FE5]" },
-  { label: msg("Tamil"), icon: LanguageIcon, bg: "bg-[#72E5A8]", color: "text-[#2F9A64]" },
+  { label: msg("Math"), icon: MathIcon },
+  { label: msg("Science"), icon: ScienceIcon },
+  { label: msg("English"), icon: EnglishIcon },
+  { label: msg("Coding"), icon: CodingIcon },
+  { label: msg("Tamil"), icon: TamilIcon },
 ];
 
 export default function HeroSection() {
@@ -226,7 +226,7 @@ export default function HeroSection() {
                 >
                   <p className="text-slate-400 text-[11px] font-black uppercase tracking-widest mb-3">{tr("Explore Core Subjects:")}</p>
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                    {SUBJECT_TABS.map(({ label, icon: Icon, bg, color }) => (
+                    {SUBJECT_TABS.map(({ label, icon: Icon }) => (
                       <motion.button
                         key={label}
                         type="button"
@@ -239,9 +239,7 @@ export default function HeroSection() {
                             : "text-slate-500 hover:bg-white/60"
                         }`}
                       >
-                        <span className={`w-7 h-7 rounded-lg flex items-center justify-center [--accent:#fff] ${bg} ${color}`}>
-                          <Icon className="h-5 w-5" strokeWidth="4.5" />
-                        </span>
+                        <Icon className="text-xl" />
                         {tr(label)}
                       </motion.button>
                     ))}

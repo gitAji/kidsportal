@@ -10,6 +10,7 @@ import {
   FaUndo, FaBullseye,
 } from "react-icons/fa";
 import { accuracyFor, percent } from "@/app/utils/childProgress";
+import { SUBJECT_ICON_MAP } from "@/app/utils/subjectStyles";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { useT, dateLocale, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -102,6 +103,11 @@ function ModuleBadge({ status, pct }) {
     return <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-100 rounded-full px-2.5 py-1">{pct}{tr("% In Progress")}</span>;
   }
   return <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">{tr("Not Started")}</span>;
+}
+
+function SubjectPicture({ name }) {
+  const Icon = SUBJECT_ICON_MAP[name] || SUBJECT_ICON_MAP.default;
+  return <Icon className="text-2xl" />;
 }
 
 export default function ChildReport({ child, stats, achievements, history, subjects, onResetLevel }) {
@@ -320,7 +326,7 @@ export default function ChildReport({ child, stats, achievements, history, subje
                 <div key={s.subjectId} className="border border-slate-100 rounded-2xl overflow-hidden">
                   <div className="bg-slate-50 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-base font-black text-slate-800">{tr(s.subjectName)}</h3>
+                      <h3 className="flex items-center gap-2 text-base font-black text-slate-800"><SubjectPicture name={s.subjectName} />{tr(s.subjectName)}</h3>
                       <p className="text-xs font-bold text-slate-400 mt-0.5">
                         {s.completedLevels}{' '}{tr("of")}{' '}{s.totalLevels}{' '}{tr("levels complete")}
                         {s.accuracy !== null && <> • {s.accuracy}{tr("% accuracy on quizzes & exams")}</>}

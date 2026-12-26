@@ -272,38 +272,6 @@ export const AdminIcon = drawing(<>
   <path d="M20 44c1-8 6-11 12-11s11 3 12 11" />
 </>);
 
-export const FlaskIcon = drawing(<>
-  <path d="M27 7v17L11 50c-2 4 0 8 5 8h32c5 0 7-4 5-8L37 24V7z" style={soft} />
-  <path d="M19 42h26l5 9c1 2 0 3-3 3H17c-3 0-4-1-3-3z" style={sun} stroke="none" />
-  <path d="M23 7h18" />
-  <circle cx="30" cy="47" r="2" style={solid} />
-</>);
-
-export const LaptopIcon = drawing(<>
-  <rect x="11" y="11" width="42" height="33" rx="5" style={soft} />
-  <path d="M5 51h54l-4 6H9z" />
-  <path d="M27 20l14 9-7 2-3 6z" style={sun} />
-</>);
-
-export const CodeIcon = drawing(<>
-  <rect x="5" y="9" width="54" height="46" rx="8" style={soft} />
-  <path d="M6 21h52M23 30l-8 7 8 7M41 30l8 7-8 7" />
-  <path d="M35 29l-6 17" style={line} />
-</>);
-
-export const LanguageIcon = drawing(<>
-  <path d="M7 8h29a4 4 0 014 4v21a4 4 0 01-4 4H21l-10 8v-8H7a4 4 0 01-4-4V12a4 4 0 014-4z" style={soft} />
-  <path d="M14 30l8-15 8 15M17 25h10" />
-  <path d="M32 27h25a4 4 0 014 4v15a4 4 0 01-4 4h-4v9l-10-9H32a4 4 0 01-4-4V31a4 4 0 014-4z" style={sun} />
-  <path d="M37 35h16M37 42h10" />
-</>);
-
-export const MicroscopeIcon = drawing(<>
-  <path d="M24 10l11-4 9 24-11 4z" style={soft} />
-  <path d="M42 28c12 6 12 24-4 29M9 57h46M16 46h20" />
-  <path d="M39 35l2 5" style={line} strokeWidth="6" />
-</>);
-
 export const GamepadIcon = drawing(<>
   <path d="M20 16h24c10 0 17 13 17 25 0 10-9 12-14 5l-4-5H21l-4 5c-5 7-14 5-14-5 0-12 7-25 17-25z" style={soft} />
   <path d="M19 23v12M13 29h12" />

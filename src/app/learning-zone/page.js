@@ -153,7 +153,6 @@ export default function LearningZonePage() {
       {/* Straight back into the last task: the most useful thing to press. */}
       {continueTask && (() => {
         const subjectName = subjects.find(s => s.subjectId === continueTask.subjectId)?.subjectName;
-        const style = subjectStyleMap[subjectName] || subjectStyleMap.default;
         const ContinueIcon = subjectIconMap[subjectName] || subjectIconMap.default;
         const actionLabel = continueTask.type === 'lesson' ? 'Resume Lesson'
           : continueTask.type === 'exam' ? 'Resume Exam'
@@ -162,7 +161,7 @@ export default function LearningZonePage() {
         return (
           <Link href={`/learning-zone/subjects/${continueTask.subjectId}/${continueTask.levelId}/${continueTask.taskId}`}
             className={`flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap ${PRESSABLE}`}>
-            <span aria-hidden className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl ${style.tint}`}><ContinueIcon /></span>
+            <ContinueIcon className="text-4xl" />
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-semibold text-slate-500">Continue where you left off</span>
               <span className="block truncate font-learn text-lg font-bold text-slate-900">{continueTask.taskName || 'Your last task'}</span>
@@ -204,7 +203,7 @@ export default function LearningZonePage() {
               return (
                 <li key={subject.subjectId}>
                   <Link href={`/learning-zone/subjects/${subject.subjectId}`} className={`flex h-full flex-col gap-3 p-4 ${PRESSABLE}`}>
-                    <span aria-hidden className={`flex h-12 w-12 items-center justify-center rounded-xl text-2xl ${style.tint}`}><Icon /></span>
+                    <Icon className="text-5xl" />
                     <span className="break-words font-learn text-lg font-bold leading-tight text-slate-900">{displayName}</span>
                     {totalLevels > 0 && (
                       <span className="mt-auto block">
