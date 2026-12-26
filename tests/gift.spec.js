@@ -58,16 +58,18 @@ test('the gift email shows the gold card, with typed names made safe', () => {
 test('the buyer sees the card before paying, and can print it afterwards', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/gift');
-    const card = page.getByTestId('gold-card');
+    // While a page loads, React keeps a hidden copy of it outside <main> for a moment.
+    const screen = page.locator('main');
+    const card = screen.getByTestId('gold-card');
     const year = new Date().getUTCFullYear() + 5;
     await expect(card).toContainText(String(year));
-    await page.getByLabel('To (optional)').fill('Maya');
+    await screen.getByLabel('To (optional)').fill('Maya');
     await expect(card).toContainText('To Maya');
     await expect(card).toContainText('1 year of Premium');
 
     await page.route('**/api/gift/order', (r) => r.fulfill({ json: { code: 'GIFT-ABCD-EFGH-JKMN', months: 6, recipientName: 'Maximilian Alexander Featherstonehaugh', buyerName: 'Grandma and Grandpa', message: 'Happy birthday!', expiresAt: Date.parse('2032-09-30T23:59:59Z') } }));
     await page.goto('/gift/success?session_id=cs_test_123456');
-    await expect(page.getByTestId('gift-code')).toHaveText('GIFT-ABCD-EFGH-JKMN', { timeout: 60_000 });
+    await expect(screen.getByTestId('gift-code')).toHaveText('GIFT-ABCD-EFGH-JKMN', { timeout: 60_000 });
     await expect(card).toContainText('30 September 2032');
     // Long names and the longest month still fit on a small phone.
     const outside = await card.evaluate((el) => {
