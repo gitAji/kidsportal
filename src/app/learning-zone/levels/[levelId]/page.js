@@ -4,7 +4,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { loadGrade } from '@/app/utils/curriculum';
 import LoadFailed from '@/app/components/child/LoadFailed';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
-import { FaArrowLeft } from 'react-icons/fa';
+import { WpArrowLeft } from '@/app/components/ui/glyphs';
 import InteractiveQuiz from '@/app/components/learning/InteractiveQuiz';
 import CompletionModal from '@/app/components/learning/CompletionModal';
 import LevelPath from '@/app/components/learning/LevelPath';
@@ -18,7 +18,7 @@ const LessonViewer = ({ task, subjectId }) => {
         onClick={() => router.push(`/learning-zone/subjects/${subjectId}`)}
         className="flex items-center text-lg font-semibold text-gray-700 hover:text-blue-600 mb-4"
       >
-        <FaArrowLeft className="mr-2" /> Back to Levels
+        <WpArrowLeft className="mr-2" /> Back to Levels
       </button>
       <h2 className="text-2xl font-bold mb-4">{task.taskName}</h2>
       <div dangerouslySetInnerHTML={{ __html: task.content }} />

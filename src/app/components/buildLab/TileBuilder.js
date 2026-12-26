@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheck, FaRedo, FaArrowRight, FaLightbulb } from 'react-icons/fa';
+import { WpCheck, WpRedo, WpArrowRight, WpLightbulb } from '@/app/components/ui/glyphs';
 
 // Shared "tap tiles to build the right answer" engine — used by the Math
 // Equation Builder and the English/Tamil Sentence Builders. Each level
@@ -144,26 +144,26 @@ export default function TileBuilder({ levels, accent = 'sky', promptLabel = 'Bui
           disabled={status === 'success'}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-black shadow-lg hover:bg-emerald-600 hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
         >
-          <FaCheck /> Check
+          <WpCheck /> Check
         </button>
         <button
           onClick={handleClear}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-500 font-black hover:border-slate-300 transition-all"
         >
-          <FaRedo /> Clear
+          <WpRedo /> Clear
         </button>
         <button
           onClick={() => setShowHint((s) => !s)}
           className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
         >
-          <FaLightbulb /> Hint
+          <WpLightbulb /> Hint
         </button>
         {status === 'success' && levelIndex < levels.length - 1 && (
           <button
             onClick={() => goToLevel(levelIndex + 1)}
             className={`flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r ${accentClasses.grad} text-white font-black shadow-lg hover:scale-105 transition-all`}
           >
-            Next Level <FaArrowRight />
+            Next Level <WpArrowRight />
           </button>
         )}
       </div>

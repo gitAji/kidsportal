@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaShieldAlt, FaHeart, FaChalkboardTeacher } from "react-icons/fa";
+import { WpShieldAlt, WpHeart, WpChalkboardTeacher, WpLock, WpBan } from '@/app/components/ui/glyphs';
 import CountrySelector from "../../ui/CountrySelector";
 import NightSky from "./NightSky";
 import { useT } from '@/app/i18n';
@@ -26,8 +26,8 @@ const LINKS = {
 };
 
 const TRUST_BADGES = [
-  { icon: "🔒", label: msg("Safe & Secure") },
-  { icon: "🚫", label: msg("Zero Ads") },
+  { icon: WpLock, label: msg("Safe & Secure") },
+  { icon: WpBan, label: msg("Zero Ads") },
 ];
 
 export default function Footer() {
@@ -67,9 +67,9 @@ export default function Footer() {
       <div className="border-b border-slate-800/60 py-6 px-4">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {TRUST_BADGES.map(({ icon, label }) => (
+            {TRUST_BADGES.map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-2.5 bg-slate-800/40 rounded-2xl px-4 py-3">
-                <span className="text-xl">{icon}</span>
+                <Icon className="text-xl text-wp-sun" />
                 <span className="text-slate-300 text-sm font-semibold">{tr(label)}</span>
               </div>
             ))}
@@ -115,14 +115,14 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <span>© {year}{' '}{tr("WonderPupil. All rights reserved.")}</span>
             <span className="hidden sm:flex items-center gap-1.5">
-              {tr("Made with")}{' '}<FaHeart className="text-rose-400 text-[10px]" />{' '}{tr("for curious minds")}
+              {tr("Made with")}{' '}<WpHeart className="text-rose-400 text-[10px]" />{' '}{tr("for curious minds")}
             </span>
           </div>
           
           <div className="flex flex-wrap items-center gap-4">
             <CountrySelector />
             <Link href="/teacher-admin/login" className="group flex items-center gap-1.5 py-2 hover:text-slate-300 transition-colors" title={tr("Teacher Portal")}>
-              <FaChalkboardTeacher className="text-sm group-hover:scale-110 transition-transform" />{' '}{tr("Teacher Portal")}
+              <WpChalkboardTeacher className="text-sm group-hover:scale-110 transition-transform" />{' '}{tr("Teacher Portal")}
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 import { autoReadNow } from '@/app/utils/autoRead';
 
@@ -188,7 +188,7 @@ export default function ShapeExplorer({ onComplete }) {
         <div className="mt-4 flex items-center gap-3">
           <h3 className="text-xl font-black text-slate-700">{shape.name}</h3>
           <button onClick={replay} aria-label="Listen" className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-            <FaVolumeUp className="text-sm" />
+            <WpVolumeUp className="text-sm" />
           </button>
         </div>
 
@@ -203,14 +203,14 @@ export default function ShapeExplorer({ onComplete }) {
             <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               onClick={goToVertices}
               className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-black shadow-lg">
-              <FaCheckCircle /> Now count the corners <FaArrowRight className="text-xs" />
+              <WpCheckCircle /> Now count the corners <WpArrowRight className="text-xs" />
             </motion.button>
           )}
           {phase === 'vertices' && verticesDone && (
             <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               onClick={isLastShape ? onComplete : nextShape}
               className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-              <FaCheckCircle /> {isLastShape ? 'Done!' : 'Next Shape'} <FaArrowRight className="text-xs" />
+              <WpCheckCircle /> {isLastShape ? 'Done!' : 'Next Shape'} <WpArrowRight className="text-xs" />
             </motion.button>
           )}
         </div>

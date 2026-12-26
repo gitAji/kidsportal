@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { FaBook, FaFeatherAlt } from 'react-icons/fa';
+import { WpBook, WpFeatherAlt } from '@/app/components/ui/glyphs';
 import { useChild } from '../../providers/ChildProvider';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
 import MinimalBackButton from '../../components/child/MinimalBackButton';
@@ -25,7 +25,7 @@ export default function EnglishLabPage() {
     <div className="flex flex-col p-2 sm:p-4 relative font-sans">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-16 right-[8%] text-red-100 opacity-60 text-7xl rotate-12 font-black">Aa</div>
-        <div className="absolute bottom-16 left-[9%] text-red-100 opacity-60 text-7xl rotate-[-12deg]"><FaFeatherAlt /></div>
+        <div className="absolute bottom-16 left-[9%] text-red-100 opacity-60 text-7xl rotate-[-12deg]"><WpFeatherAlt /></div>
       </div>
       <MinimalBackButton />
       <div className="px-4 py-8 relative z-10">
@@ -35,7 +35,7 @@ export default function EnglishLabPage() {
           className="text-center mb-10"
         >
           <div className="inline-flex items-center gap-2 bg-red-100 text-red-700 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider mb-4">
-            <FaBook /> Build Lab
+            <WpBook /> Build Lab
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-700 drop-shadow-sm">
             Tap Words, Build Sentences!

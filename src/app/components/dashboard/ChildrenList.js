@@ -7,7 +7,7 @@ import { auth } from '../../../firebase/auth';
 import { useRouter } from 'next/navigation';
 import LearnerCard, { SHELL } from './LearnerCard';
 import { motion } from 'framer-motion';
-import { FaClock, FaTimes, FaPlus, FaLock } from 'react-icons/fa';
+import { WpClock, WpTimes, WpPlus, WpLock } from '@/app/components/ui/glyphs';
 import { grantBonusTime } from '@/app/utils/firestoreService';
 import { getDateKey } from '@/app/utils/timeLimits';
 import { postJson } from '@/app/utils/apiClient';
@@ -40,7 +40,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-2 mb-2">
-        <FaClock className="text-amber-500 text-xs flex-shrink-0" />
+        <WpClock className="text-amber-500 text-xs flex-shrink-0" />
         <p className="text-sm font-bold text-amber-800">{child.name}{' '}{tr("is asking for more time")}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -61,7 +61,7 @@ function TimeRequestBanner({ child, onGrant, onDismiss }) {
           onClick={() => onDismiss(child)}
           className="min-h-11 px-3 text-sm font-bold text-amber-800 transition-colors flex items-center gap-1 disabled:opacity-50"
         >
-          <FaTimes className="text-[10px]" />{' '}{tr("Not now")}
+          <WpTimes className="text-[10px]" />{' '}{tr("Not now")}
         </button>
       </div>
     </motion.div>
@@ -237,7 +237,7 @@ const ChildrenList = ({ refreshKey, onAdd, atLimit, childLimit }) => {
         className={`flex min-h-40 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 p-5 text-center transition-colors hover:border-wp-blue hover:bg-white ${children.length % 2 === 0 ? 'md:col-span-2 md:min-h-0 md:flex-row md:gap-3 md:text-left' : ''}`}
       >
         <span aria-hidden className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${atLimit ? 'bg-slate-100 text-slate-500' : 'bg-wp-blue/10 text-wp-blue'}`}>
-          {atLimit ? <FaLock /> : <FaPlus />}
+          {atLimit ? <WpLock /> : <WpPlus />}
         </span>
         <span className="text-base font-bold text-slate-900">{tr("Add another learner")}</span>
         <span className="max-w-56 text-sm text-slate-500 md:max-w-none">

@@ -5,7 +5,7 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { auth } from '../../../firebase/auth';
 import { app } from '../../../firebase/config';
 import { getFirestore } from 'firebase/firestore';
-import { FaUserCircle, FaPaw, FaRocket, FaCar, FaTree, FaSmile, FaMagic, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { WpUserCircle, WpPaw, WpRocket, WpCar, WpTree, WpSmile, WpMagic, WpCheckCircle, WpTimesCircle } from '@/app/components/ui/glyphs';
 import { debounce } from 'lodash';
 import { GENDER_OPTIONS } from '@/app/utils/kidProfile';
 import { motion } from 'framer-motion';
@@ -14,12 +14,12 @@ import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
 const avatars = [
-  { id: 'paw', label: msg('Paw'), icon: <FaPaw />, color: 'from-orange-400 to-red-400' },
-  { id: 'rocket', label: msg('Rocket'), icon: <FaRocket />, color: 'from-blue-400 to-indigo-500' },
-  { id: 'car', label: msg('Car'), icon: <FaCar />, color: 'from-red-400 to-rose-600' },
-  { id: 'tree', label: msg('Tree'), icon: <FaTree />, color: 'from-green-400 to-emerald-500' },
-  { id: 'smile', label: msg('Smile'), icon: <FaSmile />, color: 'from-yellow-400 to-amber-500' },
-  { id: 'default', label: msg('Person'), icon: <FaUserCircle />, color: 'from-indigo-400 to-cyan-500' },
+  { id: 'paw', label: msg('Paw'), icon: <WpPaw />, color: 'from-orange-400 to-red-400' },
+  { id: 'rocket', label: msg('Rocket'), icon: <WpRocket />, color: 'from-blue-400 to-indigo-500' },
+  { id: 'car', label: msg('Car'), icon: <WpCar />, color: 'from-red-400 to-rose-600' },
+  { id: 'tree', label: msg('Tree'), icon: <WpTree />, color: 'from-green-400 to-emerald-500' },
+  { id: 'smile', label: msg('Smile'), icon: <WpSmile />, color: 'from-yellow-400 to-amber-500' },
+  { id: 'default', label: msg('Person'), icon: <WpUserCircle />, color: 'from-indigo-400 to-cyan-500' },
 ];
 
 const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
@@ -232,8 +232,8 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
                   onChange={(e) => { setUsername(cleanUsername(e.target.value)); clear('childUsername'); }} {...describe('childUsername', 'childUsername-status')} />
                 <span aria-hidden className="absolute right-4 top-1/2 -translate-y-1/2 text-lg">
                   {usernameStatus.status === 'checking' && <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />}
-                  {usernameStatus.status === 'taken' && <FaTimesCircle className="text-rose-500" />}
-                  {usernameStatus.status === 'available' && <FaCheckCircle className="text-emerald-500" />}
+                  {usernameStatus.status === 'taken' && <WpTimesCircle className="text-rose-500" />}
+                  {usernameStatus.status === 'available' && <WpCheckCircle className="text-emerald-500" />}
                 </span>
               </div>
               {problem('childUsername') || (
@@ -248,7 +248,7 @@ const AddChildForm = ({ onClose, childToEdit, onSaveSuccess }) => {
                   onChange={(e) => { setPassword(e.target.value); clear('childPassword'); }} {...describe('childPassword')} />
                 <button type="button" onClick={() => { setPassword(generatePassword()); clear('childPassword'); }}
                   className="flex min-h-[48px] flex-shrink-0 items-center gap-2 rounded-xl border-2 border-slate-200 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">
-                  <FaMagic aria-hidden className="text-blue-600" />{' '}{tr("Generate")}
+                  <WpMagic aria-hidden className="text-blue-600" />{' '}{tr("Generate")}
                 </button>
               </div>
               {problem('childPassword')}

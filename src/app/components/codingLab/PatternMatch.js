@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPlay, FaRedo, FaArrowRight, FaLightbulb } from 'react-icons/fa';
+import { WpPlay, WpRedo, WpArrowRight, WpLightbulb } from '@/app/components/ui/glyphs';
 import BlocklyWorkspace from './BlocklyWorkspace';
 import patternLevels from './patternLevels';
 import Stamp from './Stamp';
@@ -127,26 +127,26 @@ export default function PatternMatch() {
             onClick={handleRun}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-white font-black shadow-lg hover:bg-emerald-600 hover:scale-105 transition-all"
           >
-            <FaPlay /> Run
+            <WpPlay /> Run
           </button>
           <button
             onClick={handleClear}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-500 font-black hover:border-slate-300 transition-all"
           >
-            <FaRedo /> Clear
+            <WpRedo /> Clear
           </button>
           <button
             onClick={() => setShowHint(s => !s)}
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-100 text-amber-700 font-black hover:bg-amber-200 transition-all"
           >
-            <FaLightbulb /> Hint
+            <WpLightbulb /> Hint
           </button>
           {status === 'success' && levelIndex < patternLevels.length - 1 && (
             <button
               onClick={() => goToLevel(levelIndex + 1)}
               className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black shadow-lg hover:scale-105 transition-all"
             >
-              Next Pattern <FaArrowRight />
+              Next Pattern <WpArrowRight />
             </button>
           )}
         </div>

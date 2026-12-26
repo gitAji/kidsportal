@@ -2,11 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaUserAstronaut, FaSearch, FaCheckCircle, FaTimesCircle, FaSpinner,
-    FaChild, FaClock, FaStar, FaFire, FaEnvelope, FaUserPlus, FaUserMinus,
-    FaCalendarCheck, FaChartLine,
-} from 'react-icons/fa';
+import { WpUserAstronaut, WpSearch, WpCheckCircle, WpTimesCircle, WpSpinner, WpChild, WpClock, WpStar, WpFire, WpEnvelope, WpUserPlus, WpUserMinus, WpCalendarCheck, WpChartLine } from '@/app/components/ui/glyphs';
 
 async function authedFetch(path, options = {}) {
     const idToken = await auth.currentUser?.getIdToken();
@@ -93,7 +89,7 @@ export default function PilotProgramPage() {
             {/* ── Header ── */}
             <div>
                 <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                    <FaUserAstronaut className="text-amber-400" />
+                    <WpUserAstronaut className="text-amber-400" />
                     Pilot Program
                 </h1>
                 <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">
@@ -111,7 +107,7 @@ export default function PilotProgramPage() {
             <div className="bg-adm-950 border border-adm-800 rounded-[2.5rem] p-6 sm:p-8 space-y-6">
                 <div className="flex items-center justify-between flex-wrap gap-4">
                     <h2 className="text-xl font-black text-adm-strong flex items-center gap-3">
-                        <FaUserPlus className="text-emerald-500" /> Grant Free Access
+                        <WpUserPlus className="text-emerald-500" /> Grant Free Access
                     </h2>
                     <span className="bg-amber-400/10 text-amber-400 border border-amber-400/20 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">
                         {pilotCount} active tester{pilotCount === 1 ? '' : 's'}
@@ -119,7 +115,7 @@ export default function PilotProgramPage() {
                 </div>
 
                 <div className="relative">
-                    <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
+                    <WpSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-adm-500" />
                     <input
                         type="text"
                         placeholder="Search by name or email..."
@@ -141,7 +137,7 @@ export default function PilotProgramPage() {
                                 </div>
                                 <div className="flex items-center gap-3 flex-shrink-0">
                                     <span className="hidden sm:flex items-center gap-1.5 text-adm-500 text-xs font-bold">
-                                        <FaChild className="text-adm-600" /> {p.childCount}
+                                        <WpChild className="text-adm-600" /> {p.childCount}
                                     </span>
                                     <button
                                         onClick={() => handleToggle(p.uid, !p.pilotAccess)}
@@ -152,11 +148,11 @@ export default function PilotProgramPage() {
                                             }`}
                                     >
                                         {togglingUid === p.uid ? (
-                                            <FaSpinner className="animate-spin" />
+                                            <WpSpinner className="animate-spin" />
                                         ) : p.pilotAccess ? (
-                                            <><FaUserMinus /> Revoke</>
+                                            <><WpUserMinus /> Revoke</>
                                         ) : (
-                                            <><FaUserPlus /> Grant</>
+                                            <><WpUserPlus /> Grant</>
                                         )}
                                     </button>
                                 </div>
@@ -172,7 +168,7 @@ export default function PilotProgramPage() {
             {/* ── Pilot Cohort Monitoring ── */}
             <div>
                 <h2 className="text-xl font-black text-adm-strong flex items-center gap-3 mb-5">
-                    <FaChartLine className="text-blue-500" /> Pilot Cohort
+                    <WpChartLine className="text-blue-500" /> Pilot Cohort
                 </h2>
 
                 {!loading && pilotDetails.length === 0 && (
@@ -199,13 +195,13 @@ export default function PilotProgramPage() {
                                     </div>
                                     <div className="flex flex-wrap items-center gap-3">
                                         <div className="flex items-center gap-2 bg-adm-800/50 border border-adm-700/50 px-3 py-1.5 rounded-full text-xs font-bold text-adm-300">
-                                            <FaCalendarCheck className="text-adm-500" /> Signed up {formatDate(family.createdAt)}
+                                            <WpCalendarCheck className="text-adm-500" /> Signed up {formatDate(family.createdAt)}
                                         </div>
                                         <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-black border ${family.emailVerified
                                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                             : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
                                             }`}>
-                                            <FaEnvelope /> {family.emailVerified ? 'Email Verified' : 'Email Not Verified'}
+                                            <WpEnvelope /> {family.emailVerified ? 'Email Verified' : 'Email Not Verified'}
                                         </div>
                                         <div className="flex items-center gap-2 bg-amber-400/10 text-amber-400 border border-amber-400/20 px-3 py-1.5 rounded-full text-xs font-black">
                                             Pilot since {formatDate(family.pilotAccessGrantedAt)}
@@ -224,7 +220,7 @@ export default function PilotProgramPage() {
                                             <div key={child.id} className="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
                                                 <div className="col-span-2 flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-xl bg-adm-800/50 flex items-center justify-center font-black text-blue-400 text-sm border border-adm-700">
-                                                        <FaChild />
+                                                        <WpChild />
                                                     </div>
                                                     <div>
                                                         <p className="text-adm-strong font-black text-sm leading-tight">{child.name}</p>
@@ -235,7 +231,7 @@ export default function PilotProgramPage() {
                                                 <div>
                                                     <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Setup Time</p>
                                                     <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
-                                                        <FaClock className="text-adm-600" />
+                                                        <WpClock className="text-adm-600" />
                                                         {child.setupMinutes !== null ? formatMinutes(child.setupMinutes) : (child.firstLoginAt ? '—' : 'Not logged in yet')}
                                                     </p>
                                                 </div>
@@ -243,14 +239,14 @@ export default function PilotProgramPage() {
                                                 <div>
                                                     <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Time Active</p>
                                                     <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
-                                                        <FaFire className="text-orange-500" /> {formatMinutes(child.totalMinutesActive)}
+                                                        <WpFire className="text-orange-500" /> {formatMinutes(child.totalMinutesActive)}
                                                     </p>
                                                 </div>
 
                                                 <div>
                                                     <p className="text-[9px] text-adm-500 font-black uppercase tracking-widest mb-1">Progress</p>
                                                     <p className="text-sm font-bold text-adm-300 flex items-center gap-1.5">
-                                                        <FaStar className="text-yellow-400" /> {child.totalTasksCompleted} tasks · {child.uniqueDaysActive}d active
+                                                        <WpStar className="text-yellow-400" /> {child.totalTasksCompleted} tasks · {child.uniqueDaysActive}d active
                                                     </p>
                                                 </div>
 

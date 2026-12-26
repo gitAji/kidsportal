@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { FaTimes } from "react-icons/fa";
+import { WpTimes } from '@/app/components/ui/glyphs';
 import { motion, AnimatePresence } from "framer-motion";
 import { useT } from '@/app/i18n';
 
@@ -45,7 +45,7 @@ export default function RightSidePanel({ children, isOpen, onClose, panelName })
               onClick={onClose}
               aria-label={tr("Close Panel")}
             >
-              <FaTimes size={20} />
+              <WpTimes size={20} />
             </button>
 
             <div className="flex-grow overflow-y-auto custom-scrollbar h-full">

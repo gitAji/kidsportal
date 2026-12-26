@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { FaEnvelope, FaSync, FaTimes } from "react-icons/fa";
+import { WpEnvelope, WpSync, WpTimes } from '@/app/components/ui/glyphs';
 import { resendVerificationEmail } from "@/firebase/auth";
 import { useT } from '@/app/i18n';
 
@@ -62,7 +62,7 @@ export default function EmailVerificationBanner({ user }) {
   return (
     <div className="bg-amber-50 border-b border-amber-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
-        <FaEnvelope className="text-amber-500 flex-shrink-0" />
+        <WpEnvelope className="text-amber-500 flex-shrink-0" />
         <p className="text-sm font-bold text-amber-800 truncate">
           {tr("Please verify your email ({email}) to secure your account.", { email: user.email })}
           {status === "sent" && <span className="text-emerald-600 font-black ml-2">{tr("Verification email sent!")}</span>}
@@ -75,7 +75,7 @@ export default function EmailVerificationBanner({ user }) {
           title={tr("I've already verified — refresh status")}
           className="text-amber-500 hover:text-amber-700 transition-colors p-2"
         >
-          <FaSync size={12} />
+          <WpSync size={12} />
         </button>
         <button
           onClick={handleResend}
@@ -89,7 +89,7 @@ export default function EmailVerificationBanner({ user }) {
           title={tr("Dismiss for now")}
           className="text-amber-400 hover:text-amber-600 transition-colors p-2"
         >
-          <FaTimes size={12} />
+          <WpTimes size={12} />
         </button>
       </div>
     </div>

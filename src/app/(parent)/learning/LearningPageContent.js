@@ -6,7 +6,7 @@ import LearningBandsSection from '../../components/learning/LearningBandsSection
 import MasterySystemSection from '../../components/learning/MasterySystemSection';
 import CurriculumShowcase from '../../components/ui/CurriculumShowcase';
 import Link from "next/link";
-import { FaDownload } from "react-icons/fa";
+import { WpDownload } from '@/app/components/ui/glyphs';
 import { PageShell, Section, IconNode, ClosingPanel, Highlight, BUTTONS, CARD } from "../../components/pages/PageKit";
 import { gradeRangeLabel } from "../../utils/gradeHelpers";
 import { msg } from '@/app/i18n/msg';
@@ -87,7 +87,7 @@ export default function LearningPage({ grades, syllabusDocuments }) {
                   <span className="block font-learn text-xl font-extrabold text-wp-ink">{tr(doc.title)}</span>
                   <span className="mt-1 block text-sm font-semibold leading-relaxed text-slate-600">{tr(doc.description)}</span>
                   <span className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-wp-blue">
-                    <FaDownload aria-hidden="true" /> {tr(doc.gradeRange)}
+                    <WpDownload aria-hidden="true" /> {tr(doc.gradeRange)}
                   </span>
                 </span>
               </a>

@@ -3,11 +3,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import {
-    FaUsers, FaChalkboardTeacher, FaUserShield, FaCreditCard,
-    FaSignOutAlt, FaHome, FaChartBar, FaBars, FaTimes,
-    FaTicketAlt, FaFileInvoiceDollar, FaCog, FaUsersCog, FaGift, FaUserAstronaut, FaChild, FaFileAlt, FaSun, FaMoon, FaGifts
-} from "react-icons/fa";
+import { WpUsers, WpChalkboardTeacher, WpUserShield, WpCreditCard, WpSignOutAlt, WpHome, WpChartBar, WpBars, WpTimes, WpTicketAlt, WpFileInvoiceDollar, WpCog, WpUsersCog, WpGift, WpUserAstronaut, WpChild, WpFileAlt, WpSun, WpMoon, WpGifts } from '@/app/components/ui/glyphs';
 import SuperAdminGuard from "./SuperAdminGuard";
 import useAdminTheme from "./useAdminTheme";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
@@ -16,19 +12,19 @@ import { signOut } from "firebase/auth";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
-    { name: 'Dashboard', path: '/super-admin', icon: <FaChartBar /> },
-    { name: 'Teachers', path: '/super-admin/teachers', icon: <FaChalkboardTeacher /> },
-    { name: 'Parents', path: '/super-admin/parents', icon: <FaUsers /> },
-    { name: 'Students', path: '/super-admin/students', icon: <FaChild /> },
-    { name: 'Reports', path: '/super-admin/reports', icon: <FaFileAlt /> },
-    { name: 'Pilot Program', path: '/super-admin/pilot-program', icon: <FaUserAstronaut /> },
-    { name: 'Subscriptions', path: '/super-admin/subscriptions', icon: <FaCreditCard /> },
-    { name: 'Promo Codes', path: '/super-admin/promo-codes', icon: <FaGift /> },
-    { name: 'Gift Cards', path: '/super-admin/gift-cards', icon: <FaGifts /> },
-    { name: 'Payments', path: '/super-admin/payments', icon: <FaFileInvoiceDollar /> },
-    { name: 'Support Inbox', path: '/super-admin/tickets', icon: <FaTicketAlt /> },
-    { name: 'Learning Config', path: '/super-admin/learning-config', icon: <FaCog /> },
-    { name: 'Team & Roles', path: '/super-admin/team', icon: <FaUsersCog /> },
+    { name: 'Dashboard', path: '/super-admin', icon: <WpChartBar /> },
+    { name: 'Teachers', path: '/super-admin/teachers', icon: <WpChalkboardTeacher /> },
+    { name: 'Parents', path: '/super-admin/parents', icon: <WpUsers /> },
+    { name: 'Students', path: '/super-admin/students', icon: <WpChild /> },
+    { name: 'Reports', path: '/super-admin/reports', icon: <WpFileAlt /> },
+    { name: 'Pilot Program', path: '/super-admin/pilot-program', icon: <WpUserAstronaut /> },
+    { name: 'Subscriptions', path: '/super-admin/subscriptions', icon: <WpCreditCard /> },
+    { name: 'Promo Codes', path: '/super-admin/promo-codes', icon: <WpGift /> },
+    { name: 'Gift Cards', path: '/super-admin/gift-cards', icon: <WpGifts /> },
+    { name: 'Payments', path: '/super-admin/payments', icon: <WpFileInvoiceDollar /> },
+    { name: 'Support Inbox', path: '/super-admin/tickets', icon: <WpTicketAlt /> },
+    { name: 'Learning Config', path: '/super-admin/learning-config', icon: <WpCog /> },
+    { name: 'Team & Roles', path: '/super-admin/team', icon: <WpUsersCog /> },
 ];
 
 export default function SuperAdminLayout({ children }) {
@@ -74,7 +70,7 @@ export default function SuperAdminLayout({ children }) {
                         <div className="p-6 border-b border-adm-800/50 flex items-center justify-between">
                             <Link href="/super-admin" className="flex items-center gap-3">
                                 <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/40 flex-shrink-0">
-                                    <FaUserShield className="text-adm-strong text-xl" />
+                                    <WpUserShield className="text-adm-strong text-xl" />
                                 </div>
                                 <span className={`font-black tracking-tighter text-xl transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0 lg:hidden'}`}>
                                     Wonder<span className="text-blue-500">Pupil</span>
@@ -84,7 +80,7 @@ export default function SuperAdminLayout({ children }) {
                                 onClick={() => setSidebarOpen(false)}
                                 className="lg:hidden text-adm-500 hover:text-adm-strong transition-colors"
                             >
-                                <FaTimes />
+                                <WpTimes />
                             </button>
                         </div>
 
@@ -124,14 +120,14 @@ export default function SuperAdminLayout({ children }) {
                         {/* Footer Info */}
                         <div className="p-4 border-t border-adm-800/50 space-y-2">
                             <Link href="/" className="flex items-center gap-4 px-4 py-3 text-adm-500 hover:text-adm-300 transition-colors font-bold group">
-                                <FaHome className="text-xl flex-shrink-0 group-hover:text-adm-strong transition-colors" />
+                                <WpHome className="text-xl flex-shrink-0 group-hover:text-adm-strong transition-colors" />
                                 <span className={`transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0 lg:hidden'}`}>Main Site</span>
                             </Link>
                             <button
                                 onClick={handleLogout}
                                 className="w-full flex items-center gap-4 px-4 py-3 text-red-400 hover:bg-red-400/10 rounded-xl transition-all font-bold group"
                             >
-                                <FaSignOutAlt className="text-xl flex-shrink-0 group-hover:scale-110 transition-transform" />
+                                <WpSignOutAlt className="text-xl flex-shrink-0 group-hover:scale-110 transition-transform" />
                                 <span className={`transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0 lg:hidden'}`}>Sign Out</span>
                             </button>
                         </div>
@@ -147,11 +143,11 @@ export default function SuperAdminLayout({ children }) {
                                 onClick={() => setSidebarOpen(!sidebarOpen)}
                                 className="bg-adm-800 p-2.5 rounded-xl hover:bg-adm-700 transition-colors text-adm-400"
                             >
-                                {sidebarOpen ? <FaTimes /> : <FaBars />}
+                                {sidebarOpen ? <WpTimes /> : <WpBars />}
                             </button>
                             <div className="lg:hidden flex items-center gap-2">
                                 <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-violet-600 rounded-lg flex items-center justify-center shadow-lg">
-                                    <FaUserShield className="text-adm-strong text-sm" />
+                                    <WpUserShield className="text-adm-strong text-sm" />
                                 </div>
                             </div>
                         </div>
@@ -164,7 +160,7 @@ export default function SuperAdminLayout({ children }) {
                                 title={`Switch to ${nextTheme} mode`}
                                 className="w-11 h-11 rounded-xl bg-adm-800 hover:bg-adm-700 text-adm-300 flex items-center justify-center transition-colors"
                             >
-                                {theme === 'dark' ? <FaSun /> : <FaMoon />}
+                                {theme === 'dark' ? <WpSun /> : <WpMoon />}
                             </button>
                             <span className="hidden sm:inline-block bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border border-blue-500/20">
                                 Super Admin Mode

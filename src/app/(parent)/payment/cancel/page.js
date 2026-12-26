@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { FaTimesCircle, FaArrowLeft } from "react-icons/fa";
+import { WpTimesCircle, WpArrowLeft } from '@/app/components/ui/glyphs';
 import Link from "next/link";
 import { useT } from '@/app/i18n';
 
@@ -17,7 +17,7 @@ export default function PaymentCancelPage() {
                 className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 p-12 max-w-md w-full text-center"
             >
                 <div className="w-24 h-24 bg-gradient-to-br from-red-400 to-rose-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-red-300/40">
-                    <FaTimesCircle className="text-white text-4xl" />
+                    <WpTimesCircle className="text-white text-4xl" />
                 </div>
 
                 <h1 className="text-3xl font-black text-slate-800 mb-3">{tr("Payment Cancelled")}</h1>
@@ -36,7 +36,7 @@ export default function PaymentCancelPage() {
                         href="/dashboard"
                         className="w-full flex items-center justify-center gap-2 text-slate-500 hover:text-slate-700 font-semibold py-3 transition-colors"
                     >
-                        <FaArrowLeft />{' '}{tr("Back to Dashboard")}
+                        <WpArrowLeft />{' '}{tr("Back to Dashboard")}
                     </Link>
                 </div>
             </motion.div>

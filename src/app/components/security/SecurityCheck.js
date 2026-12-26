@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { FaShieldAlt } from "react-icons/fa";
+import { WpShieldAlt } from '@/app/components/ui/glyphs';
 import { useT } from "@/app/i18n";
 
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -76,7 +76,7 @@ export default function SecurityCheck({ onCleared, className = "" }) {
     <div className={`mx-auto w-full max-w-sm text-center ${className}`}>
       <div ref={box} className="flex min-h-[65px] justify-center" />
       <p role="status" className={`mt-2 flex items-center justify-center gap-2 text-xs font-bold ${state === "failed" ? "text-rose-700" : state === "passed" ? "text-emerald-700" : "text-slate-500"}`}>
-        <FaShieldAlt aria-hidden="true" className="shrink-0 text-sm" />
+        <WpShieldAlt aria-hidden="true" className="shrink-0 text-sm" />
         {state === "passed" ? tr("Secure. Protected by Cloudflare.")
           : state === "failed" ? tr("The security check did not finish. Turn off any blocker for this site, then reload the page.")
             : tr("Checking you are human...")}

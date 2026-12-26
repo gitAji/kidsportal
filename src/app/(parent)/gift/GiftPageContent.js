@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged } from "firebase/auth";
-import { FaCheck, FaSpinner } from "react-icons/fa";
+import { WpCheck, WpSpinner } from '@/app/components/ui/glyphs';
 import { auth } from "@/firebase/config";
 import { BUTTONS, CARD, ClosingPanel, Highlight, PageShell, Path, Section } from "@/app/components/pages/PageKit";
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
@@ -106,7 +106,7 @@ export default function GiftPageContent() {
                   <span className="flex items-center justify-between font-extrabold text-wp-ink">
                     {option.label}
                     <span aria-hidden="true" className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${months === option.months ? "bg-wp-blue text-white" : "border-2 border-wp-ink/20"}`}>
-                      {months === option.months && <FaCheck />}
+                      {months === option.months && <WpCheck />}
                     </span>
                   </span>
                   <span className="mt-2 font-learn text-4xl font-extrabold text-wp-ink">{formatMoney(price(option.months), currency)}</span>
@@ -145,7 +145,7 @@ export default function GiftPageContent() {
           </div>
 
           <button type="submit" disabled={busy} className={`${BUTTONS.primary} mt-7 w-full disabled:cursor-wait disabled:opacity-70`}>
-            {busy ? <><FaSpinner className="animate-spin" /> Opening secure checkout...</> : <>Buy {giftOption(months).label} gift card · {formatMoney(price(months), currency)}</>}
+            {busy ? <><WpSpinner className="animate-spin" /> Opening secure checkout...</> : <>Buy {giftOption(months).label} gift card · {formatMoney(price(months), currency)}</>}
           </button>
           {error && <p role="alert" className="mt-3 text-center text-sm font-bold text-wp-red">{error}</p>}
           <p className="mt-4 text-center text-sm font-semibold text-slate-500">

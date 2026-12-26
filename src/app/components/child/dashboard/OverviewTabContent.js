@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase/config';
-import { FaUserCircle, FaPlay, FaFire, FaGamepad, FaStar } from 'react-icons/fa';
+import { WpUserCircle, WpPlay, WpFire, WpGamepad, WpStar } from '@/app/components/ui/glyphs';
 import { LearnerProgress, TILE, PRESSABLE } from '../kit';
 import { useChild } from '@/app/providers/ChildProvider';
 import { loadStats, computeStreak, getWeekActivity } from '@/app/utils/achievements';
@@ -80,16 +80,16 @@ export default function OverviewTabContent() {
   const band = ageBand(childUser);
   const words = WORDS[band];
   const size = SIZES[band];
-  const Avatar = AVATAR_ICONS[childUser.avatar] || FaUserCircle;
+  const Avatar = AVATAR_ICONS[childUser.avatar] || WpUserCircle;
   const actions = [
     {
       label: words.play,
-      icon: FaPlay,
+      icon: WpPlay,
       href: resume ? `/learning-zone/subjects/${resume.subjectId}/${resume.levelId}/${resume.taskId}` : '/learning-zone/subjects',
       tint: 'bg-sky-50 text-sky-700',
     },
-    { label: words.challenge, icon: FaFire, href: '/learning-zone/daily-challenge', tint: 'bg-orange-50 text-orange-700' },
-    { label: words.games, icon: FaGamepad, href: '/learning-zone/games', tint: 'bg-pink-50 text-pink-700' },
+    { label: words.challenge, icon: WpFire, href: '/learning-zone/daily-challenge', tint: 'bg-orange-50 text-orange-700' },
+    { label: words.games, icon: WpGamepad, href: '/learning-zone/games', tint: 'bg-pink-50 text-pink-700' },
   ];
 
   return (
@@ -150,7 +150,7 @@ export default function OverviewTabContent() {
             <p className="mt-2 font-semibold text-slate-500">Finish a lesson to get your first star!</p>
           ) : (
             <p aria-hidden className="mt-2 flex flex-wrap justify-center gap-1 text-2xl text-amber-400">
-              {Array.from({ length: Math.min(stats.stars, 10) }, (_, i) => <FaStar key={i} />)}
+              {Array.from({ length: Math.min(stats.stars, 10) }, (_, i) => <WpStar key={i} />)}
             </p>
           )}
         </section>

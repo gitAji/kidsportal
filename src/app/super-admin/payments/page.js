@@ -1,7 +1,7 @@
 "use client";
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { FaDownload, FaEnvelope, FaFilePdf, FaExternalLinkAlt } from 'react-icons/fa';
+import { WpDownload, WpEnvelope, WpFilePdf, WpExternalLinkAlt } from '@/app/components/ui/glyphs';
 import { postJson } from '../../utils/apiClient';
 import { downloadCsv } from '../../utils/csv';
 
@@ -69,7 +69,7 @@ function Payments() {
           <h1 className="text-4xl font-black text-adm-strong">Payments</h1>
           <p className="text-adm-400">All invoices, or one customer&apos;s. {report?.source && `Source: ${report.source}.`}</p>
         </div>
-        <button type="button" onClick={exportCsv} disabled={!rows.length} className={`${button} bg-blue-600 text-white text-sm px-5 py-3`}><FaDownload /> Download report (CSV)</button>
+        <button type="button" onClick={exportCsv} disabled={!rows.length} className={`${button} bg-blue-600 text-white text-sm px-5 py-3`}><WpDownload /> Download report (CSV)</button>
       </div>
 
       {error && <p role="alert" className="rounded-xl bg-rose-500/10 text-rose-300 px-4 py-3 font-bold">{error}</p>}
@@ -129,9 +129,9 @@ function Payments() {
                 <td className="px-4 py-3 capitalize">{p.status === 'open' ? 'Unpaid' : p.status}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    {p.pdf && <a href={p.pdf} className={`${button} bg-adm-800 text-adm-strong`}><FaFilePdf /> PDF</a>}
-                    {p.url && <a href={p.url} target="_blank" rel="noreferrer" className={`${button} bg-adm-800 text-adm-strong`}><FaExternalLinkAlt /> View</a>}
-                    {p.pdf && <button type="button" onClick={() => emailInvoice(p)} disabled={sending === p.id} className={`${button} bg-blue-600 text-white`}><FaEnvelope /> {sending === p.id ? 'Sending...' : 'Email'}</button>}
+                    {p.pdf && <a href={p.pdf} className={`${button} bg-adm-800 text-adm-strong`}><WpFilePdf /> PDF</a>}
+                    {p.url && <a href={p.url} target="_blank" rel="noreferrer" className={`${button} bg-adm-800 text-adm-strong`}><WpExternalLinkAlt /> View</a>}
+                    {p.pdf && <button type="button" onClick={() => emailInvoice(p)} disabled={sending === p.id} className={`${button} bg-blue-600 text-white`}><WpEnvelope /> {sending === p.id ? 'Sending...' : 'Email'}</button>}
                   </div>
                 </td>
               </tr>

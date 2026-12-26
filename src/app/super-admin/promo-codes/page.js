@@ -2,10 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { auth } from '@/firebase/config';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    FaTicketAlt, FaPlus, FaCheckCircle, FaExclamationCircle,
-    FaPowerOff, FaSpinner, FaGift
-} from 'react-icons/fa';
+import { WpTicketAlt, WpPlus, WpCheckCircle, WpExclamationCircle, WpPowerOff, WpSpinner, WpGift } from '@/app/components/ui/glyphs';
 
 const DURATIONS = [
     { value: 'forever', label: 'Forever', hint: 'Stays free for as long as the subscription is active.' },
@@ -119,7 +116,7 @@ export default function PromoCodesPage() {
         <div className="space-y-8">
             <div>
                 <h1 className="text-4xl font-black text-adm-strong tracking-tight mb-2 flex items-center gap-4">
-                    <FaTicketAlt className="text-purple-500" />
+                    <WpTicketAlt className="text-purple-500" />
                     Promo Codes
                 </h1>
                 <p className="text-adm-500 font-medium font-outfit uppercase tracking-widest text-xs">
@@ -130,7 +127,7 @@ export default function PromoCodesPage() {
             {/* ── Create Form ── */}
             <div className="bg-adm-950 border border-adm-800 rounded-[3rem] p-8">
                 <h2 className="text-xl font-black text-adm-strong mb-1 flex items-center gap-3">
-                    <FaGift className="text-emerald-400" /> New Promo Code
+                    <WpGift className="text-emerald-400" /> New Promo Code
                 </h2>
                 <p className="text-adm-500 text-sm font-medium mb-6">
                     Works immediately — the checkout page already has a &quot;promo code&quot; field.
@@ -230,14 +227,14 @@ export default function PromoCodesPage() {
                         {formError && (
                             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                                 <div className="bg-rose-500/10 border border-rose-500/30 text-rose-400 px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
-                                    <FaExclamationCircle /> {formError}
+                                    <WpExclamationCircle /> {formError}
                                 </div>
                             </motion.div>
                         )}
                         {formSuccess && (
                             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                                 <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
-                                    <FaCheckCircle /> {formSuccess}
+                                    <WpCheckCircle /> {formSuccess}
                                 </div>
                             </motion.div>
                         )}
@@ -248,7 +245,7 @@ export default function PromoCodesPage() {
                         disabled={creating}
                         className="flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-black px-8 py-4 rounded-2xl hover:shadow-lg hover:shadow-purple-900/40 transition-all disabled:opacity-50"
                     >
-                        {creating ? <><FaSpinner className="animate-spin" /> Creating...</> : <><FaPlus /> Create Promo Code</>}
+                        {creating ? <><WpSpinner className="animate-spin" /> Creating...</> : <><WpPlus /> Create Promo Code</>}
                     </button>
                 </form>
             </div>
@@ -298,7 +295,7 @@ export default function PromoCodesPage() {
                                                     }`}
                                                 title={c.active ? 'Click to deactivate' : 'Click to reactivate'}
                                             >
-                                                {togglingId === c.id ? <FaSpinner className="animate-spin" /> : (c.active ? <FaCheckCircle /> : <FaPowerOff />)}
+                                                {togglingId === c.id ? <WpSpinner className="animate-spin" /> : (c.active ? <WpCheckCircle /> : <WpPowerOff />)}
                                                 {c.active ? 'Active' : 'Inactive'}
                                             </button>
                                         </td>

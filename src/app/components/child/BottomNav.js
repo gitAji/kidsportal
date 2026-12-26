@@ -3,16 +3,16 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FaHome, FaCompass, FaGamepad, FaUserCircle, FaEnvelope } from 'react-icons/fa';
+import { WpHome, WpCompass, WpGamepad, WpUserCircle, WpEnvelope } from '@/app/components/ui/glyphs';
 import { useChild } from '../../providers/ChildProvider';
 import { postJson } from '../../utils/apiClient';
 
 const TABS = [
-  { href: '/learning-zone', icon: FaHome, label: 'Home', match: (path) => path === '/learning-zone' },
-  { href: '/learning-zone/subjects', icon: FaCompass, label: 'Subjects', match: (path) => path.startsWith('/learning-zone/subjects') },
-  { href: '/learning-zone/games', icon: FaGamepad, label: 'Games', match: (path) => path.startsWith('/learning-zone/games') || path.startsWith('/learning-zone/daily-challenge') },
-  { href: '/learning-zone/messages', icon: FaEnvelope, label: 'Messages', match: (path) => path.startsWith('/learning-zone/messages') },
-  { href: '/learning-zone/dashboard', icon: FaUserCircle, label: 'Profile', match: (path) => path.startsWith('/learning-zone/dashboard') },
+  { href: '/learning-zone', icon: WpHome, label: 'Home', match: (path) => path === '/learning-zone' },
+  { href: '/learning-zone/subjects', icon: WpCompass, label: 'Subjects', match: (path) => path.startsWith('/learning-zone/subjects') },
+  { href: '/learning-zone/games', icon: WpGamepad, label: 'Games', match: (path) => path.startsWith('/learning-zone/games') || path.startsWith('/learning-zone/daily-challenge') },
+  { href: '/learning-zone/messages', icon: WpEnvelope, label: 'Messages', match: (path) => path.startsWith('/learning-zone/messages') },
+  { href: '/learning-zone/dashboard', icon: WpUserCircle, label: 'Profile', match: (path) => path.startsWith('/learning-zone/dashboard') },
 ];
 
 // A persistent bottom tab bar — every reference kids'-app design we're

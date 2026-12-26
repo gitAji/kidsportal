@@ -1,6 +1,5 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrophy, faLock } from "@fortawesome/free-solid-svg-icons";
+import { WpTrophy, WpLock } from '@/app/components/ui/glyphs';
 
 const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
   // Destructure task safely with a default empty object in case 'task' is undefined
@@ -47,12 +46,12 @@ const TaskCard = ({ grade, subject, level, task, isUnlocked }) => {
       </p>
       {status === "completed" && (
         <div className="absolute top-2 right-2 text-yellow-400">
-          <FontAwesomeIcon icon={faTrophy} size="2x" />
+          <WpTrophy size="2em" />
         </div>
       )}
       {!isUnlocked && (
         <div className="absolute bottom-2 right-2">
-          <FontAwesomeIcon icon={faLock} size="2x" />
+          <WpLock size="2em" />
         </div>
       )}
     </>

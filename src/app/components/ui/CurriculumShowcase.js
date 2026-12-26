@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaLock, FaChevronRight } from "react-icons/fa";
+import { WpStar, WpLock, WpChevronRight } from '@/app/components/ui/glyphs';
 import { SUBJECT_ICON_MAP } from "@/app/utils/subjectStyles";
 import { useT, gradeLabel } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
@@ -100,7 +100,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                       <Icon className="text-xl" />
                       {tr(subject.subjectName)}
                     </span>
-                    <FaChevronRight className={`text-[10px] transition-opacity hidden md:block ${isActive ? "opacity-60" : "opacity-0"}`} />
+                    <WpChevronRight className={`text-[10px] transition-opacity hidden md:block ${isActive ? "opacity-60" : "opacity-0"}`} />
                   </button>
                 );
               })}
@@ -129,7 +129,7 @@ export default function CurriculumShowcase({ grades, themeColors }) {
                           className="bg-slate-50/60 border border-slate-100 rounded-xl p-3 flex items-center gap-3"
                         >
                           <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm flex-shrink-0 ${isLocked ? "bg-slate-100 text-slate-400" : "bg-yellow-50 text-yellow-500"}`}>
-                            {isLocked ? <FaLock size={12} /> : <FaStar />}
+                            {isLocked ? <WpLock size={12} /> : <WpStar />}
                           </div>
                           <div className="min-w-0">
                             <p className="font-bold text-slate-700 text-sm truncate">{level.levelName}</p>

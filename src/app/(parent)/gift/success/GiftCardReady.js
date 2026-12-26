@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FaCheck, FaCopy, FaPrint, FaSpinner } from "react-icons/fa";
+import { WpCheck, WpCopy, WpPrint, WpSpinner } from '@/app/components/ui/glyphs';
 import { BUTTONS } from "@/app/components/pages/PageKit";
 import GoldGiftCard from "@/app/components/gift/GoldGiftCard";
 import { formatGiftDate, giftOption } from "@/lib/giftCards";
@@ -61,7 +61,7 @@ export default function GiftCardReady() {
           </>
         ) : (
           <p className="flex flex-col items-center gap-4 text-lg font-bold">
-            <FaSpinner aria-hidden="true" className="animate-spin text-3xl text-wp-blue" />
+            <WpSpinner aria-hidden="true" className="animate-spin text-3xl text-wp-blue" />
             {gift?.pending ? "Waiting for your payment to clear. We'll email your code as soon as it does." : "Getting your gift card..."}
           </p>
         )}
@@ -90,9 +90,9 @@ export default function GiftCardReady() {
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={copy} className={`${BUTTONS.primary} flex-1`}>
-          {copied ? <><FaCheck /> Copied</> : <><FaCopy /> Copy code</>}
+          {copied ? <><WpCheck /> Copied</> : <><WpCopy /> Copy code</>}
         </button>
-        <button type="button" onClick={() => window.print()} className={`${BUTTONS.secondary} flex-1`}><FaPrint /> Print the card</button>
+        <button type="button" onClick={() => window.print()} className={`${BUTTONS.secondary} flex-1`}><WpPrint /> Print the card</button>
         <Link href="/gift" className={`${BUTTONS.secondary} flex-1`}>Buy another</Link>
       </div>
     </div>

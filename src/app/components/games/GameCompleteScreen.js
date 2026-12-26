@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { FaStar, FaRedo, FaArrowLeft } from 'react-icons/fa';
+import { WpStar, WpRedo, WpArrowLeft } from '@/app/components/ui/glyphs';
 
 export default function GameCompleteScreen({ title, stars, message, onPlayAgain, onBackToGames }) {
   return (
@@ -22,7 +22,7 @@ export default function GameCompleteScreen({ title, stars, message, onPlayAgain,
               animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.2 + i * 0.1, type: 'spring', bounce: 0.6 }}
             >
-              <FaStar size={34} className={i < stars ? 'text-yellow-400 drop-shadow' : 'text-slate-200'} />
+              <WpStar size={34} className={i < stars ? 'text-yellow-400 drop-shadow' : 'text-slate-200'} />
             </motion.div>
           ))}
         </div>
@@ -34,13 +34,13 @@ export default function GameCompleteScreen({ title, stars, message, onPlayAgain,
             onClick={onPlayAgain}
             className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black px-6 py-4 rounded-full text-lg hover:scale-[1.02] transition-all shadow-lg flex items-center justify-center gap-2"
           >
-            <FaRedo /> Play Again
+            <WpRedo /> Play Again
           </button>
           <button
             onClick={onBackToGames}
             className="w-full bg-white text-slate-600 font-bold px-6 py-3.5 rounded-full text-base border-2 border-slate-200 hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
           >
-            <FaArrowLeft /> Back to Games
+            <WpArrowLeft /> Back to Games
           </button>
         </div>
       </motion.div>

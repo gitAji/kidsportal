@@ -6,7 +6,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useT } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
-import { FaTrophy, FaCheck, FaTimes, FaMinus, FaExpandAlt, FaCompressAlt, FaRocket } from "react-icons/fa";
+import { WpTrophy, WpCheck, WpTimes, WpMinus, WpExpandAlt, WpCompressAlt, WpRocket } from '@/app/components/ui/glyphs';
+import { TrophyIcon, CalculatorIcon } from '@/app/components/ui/Drawings';
 
 const QUESTIONS = [
   { question: msg("Which shape has exactly 3 sides and 3 angles?"), answer: "Triangle", explain: msg("A triangle has 3 sides and 3 angles.") },
@@ -76,17 +77,17 @@ export default function ActivityWindow() {
   const titleBar = (large) => (
     <div className="flex items-center gap-2 px-3 py-2 bg-slate-100 border-b border-slate-200">
       <div className="group flex items-center">
-        <TrafficLight label={msg("Close activity")} color="bg-[#ff5f57]" onClick={() => setView("closed")}><FaTimes /></TrafficLight>
+        <TrafficLight label={msg("Close activity")} color="bg-[#ff5f57]" onClick={() => setView("closed")}><WpTimes /></TrafficLight>
         <TrafficLight
           label={view === "minimised" ? msg("Show activity") : msg("Minimise activity")}
           color="bg-[#febc2e]"
           onClick={() => setView(view === "minimised" ? "open" : "minimised")}
-        ><FaMinus /></TrafficLight>
+        ><WpMinus /></TrafficLight>
         <TrafficLight
           label={large ? msg("Restore activity size") : msg("Maximise activity")}
           color="bg-[#28c840]"
           onClick={() => setView(large ? "open" : "maximised")}
-        >{large ? <FaCompressAlt /> : <FaExpandAlt />}</TrafficLight>
+        >{large ? <WpCompressAlt /> : <WpExpandAlt />}</TrafficLight>
       </div>
       <p className="flex-1 min-w-0 truncate text-center text-xs font-bold text-slate-500">{tr("Math Wizards: Geometry Quest")}</p>
       {/* balances the buttons so the title stays centred */}
@@ -119,7 +120,7 @@ export default function ActivityWindow() {
               <span className={`text-xs font-bold ${right ? "text-emerald-700" : wrong ? "text-red-600" : "text-slate-500"}`}>{tr(label)}</span>
               {(right || wrong) && (
                 <span className={`absolute -top-2 -right-2 w-5 h-5 rounded-full text-white flex items-center justify-center text-[10px] ${right ? "bg-emerald-500" : "bg-red-500"}`}>
-                  {right ? <FaCheck /> : <FaTimes />}
+                  {right ? <WpCheck /> : <WpTimes />}
                 </span>
               )}
             </button>
@@ -144,11 +145,11 @@ export default function ActivityWindow() {
 
   const signUp = (
     <div className="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-2xl p-6 border border-indigo-100 mb-5 text-center">
-      <p className="text-4xl mb-2" aria-hidden="true">🏆</p>
+      <TrophyIcon className="mx-auto mb-2 text-5xl text-indigo-500" />
       <p className="font-black text-slate-800 text-lg mb-1">{tr("Brilliant! You got all {total}.", { total: QUESTIONS.length })}</p>
       <p className="text-slate-500 text-sm font-medium mb-5">{tr("Sign up today and keep the learning going.")}</p>
       <Link href="/register" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 !text-white font-bold shadow-lg shadow-sky-200/60 hover:-translate-y-0.5 transition-all">
-        <FaRocket aria-hidden="true" /> {tr("Sign up today")}
+        <WpRocket aria-hidden="true" /> {tr("Sign up today")}
       </Link>
     </div>
   );
@@ -157,7 +158,7 @@ export default function ActivityWindow() {
     <div className="p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
         <div className="flex items-center gap-3 min-w-0">
-          <span aria-hidden="true" className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 flex items-center justify-center text-xl flex-shrink-0">🧮</span>
+          <span aria-hidden="true" className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 flex items-center justify-center text-2xl text-indigo-500 flex-shrink-0"><CalculatorIcon /></span>
           <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">{tr("Interactive Activity")}</p>
         </div>
         <span className="flex-shrink-0 px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">{tr("Ages 6-10")}</span>
@@ -173,7 +174,7 @@ export default function ActivityWindow() {
           </div>
         </div>
         <div className="flex-shrink-0 flex items-center gap-2 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
-          <span aria-hidden="true" className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs"><FaTrophy /></span>
+          <span aria-hidden="true" className="w-7 h-7 rounded-full bg-amber-400 text-white flex items-center justify-center text-xs"><WpTrophy /></span>
           <div className="leading-tight">
             <p className="text-[9px] font-black text-amber-600 uppercase tracking-widest">{tr("Daily Streak")}</p>
             <p className="text-xs font-bold text-slate-800">{tr("7 Days!")}</p>
@@ -188,7 +189,7 @@ export default function ActivityWindow() {
   if (view === "closed") {
     return (
       <button type="button" onClick={() => setView("open")} className="relative flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-lg font-bold text-slate-700 hover:-translate-y-0.5 transition-all">
-        <span aria-hidden="true">🧮</span> {tr("Try a question")}
+        <CalculatorIcon className="text-xl text-indigo-500" /> {tr("Try a question")}
       </button>
     );
   }

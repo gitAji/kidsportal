@@ -17,7 +17,7 @@ import { resolveSubscription } from "@/lib/subscriptionStatus";
 import ClaimGiftBanner from "@/app/components/gift/ClaimGiftBanner";
 import ClaimOfferBanner from "@/app/components/offer/ClaimOfferBanner";
 import { childLimitForPlan } from "@/lib/pricingConfig";
-import { FaBell, FaLock } from 'react-icons/fa';
+import { WpBell, WpLock } from '@/app/components/ui/glyphs';
 import { useT, dateLocale } from '@/app/i18n';
 import { msg } from '@/app/i18n/msg';
 
@@ -133,7 +133,7 @@ const ParentDashboard = () => {
         <Modal onClose={() => setShowLimitModal(false)}>
           <div className="text-center pt-2">
             <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl">
-              <FaLock />
+              <WpLock />
             </div>
             <h3 className="text-lg font-black text-slate-800 mb-2">{tr("Learner limit reached")}</h3>
             <p className="text-sm text-slate-500 font-medium mb-6 leading-relaxed">
@@ -160,7 +160,7 @@ function NewNotifications() {
       render={(unread, markRead) => (
         <section aria-label={tr("New notifications")} className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:px-5 ${SHELL}`}>
           <span aria-hidden className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-wp-blue/10 text-wp-blue">
-            <FaBell />
+            <WpBell />
           </span>
           <ul className="min-w-0 flex-1 space-y-1">
             {unread.slice(0, 3).map((n) => (

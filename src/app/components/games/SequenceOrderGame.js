@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { FaCheckCircle, FaTimesCircle, FaUndo } from 'react-icons/fa';
+import { WpCheckCircle, WpTimesCircle, WpUndo } from '@/app/components/ui/glyphs';
 import GameCompleteScreen from './GameCompleteScreen';
 import AudioPlayer from '../ui/AudioPlayer';
 import { isEarlyGrade } from '../../utils/gradeHelpers';
@@ -146,9 +146,9 @@ export default function SequenceOrderGame({ game, onFinish, gradeId }) {
                     </span>
                     <span className="flex-1">{item?.text}</span>
                     {feedback ? (
-                      id === i ? <FaCheckCircle className="text-green-500" /> : <FaTimesCircle className="text-red-500" />
+                      id === i ? <WpCheckCircle className="text-green-500" /> : <WpTimesCircle className="text-red-500" />
                     ) : (
-                      <FaUndo className="text-blue-300 text-xs" />
+                      <WpUndo className="text-blue-300 text-xs" />
                     )}
                   </motion.button>
                 );

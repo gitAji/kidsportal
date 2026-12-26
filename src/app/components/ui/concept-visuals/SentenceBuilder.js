@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaRedo } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp, WpRedo } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 import { gameWords } from '@/app/utils/tamilGameWords';
 
@@ -100,7 +100,7 @@ export default function SentenceBuilder({ rounds, lang, english, onComplete }) {
             </motion.span>
           ))
         )}
-        {complete && <FaCheckCircle className="text-emerald-500 text-xl ml-1" />}
+        {complete && <WpCheckCircle className="text-emerald-500 text-xl ml-1" />}
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2.5 mb-4">
@@ -122,13 +122,13 @@ export default function SentenceBuilder({ rounds, lang, english, onComplete }) {
 
       {!complete && built.length > 0 && (
         <button onClick={resetRound} className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-slate-600 mb-2">
-          <FaRedo className="text-[10px]" /> {say('Start over')}
+          <WpRedo className="text-[10px]" /> {say('Start over')}
         </button>
       )}
 
       {complete && (
         <button onClick={replay} aria-label="Listen" className="p-2 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors mb-2">
-          <FaVolumeUp className="text-sm" />
+          <WpVolumeUp className="text-sm" />
         </button>
       )}
 
@@ -137,7 +137,7 @@ export default function SentenceBuilder({ rounds, lang, english, onComplete }) {
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
+            <WpCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <WpArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>

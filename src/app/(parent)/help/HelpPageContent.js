@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FaSearch, FaEnvelope, FaChevronDown } from "react-icons/fa";
+import { WpSearch, WpEnvelope, WpChevronDown } from '@/app/components/ui/glyphs';
 import BackToTop from "@/app/components/ui/BackToTop";
 import { PageShell, Section, Path, ClosingPanel, Highlight, BUTTONS, CARD, TONES, toneAt } from "@/app/components/pages/PageKit";
 import { faqs } from "./faqData";
@@ -32,7 +32,7 @@ function FAQItem({ faq, index, isOpen, onClick }) {
         <button type="button" onClick={onClick} aria-expanded={isOpen} className="flex min-h-[72px] w-full items-center gap-4 px-5 py-4 text-left">
           <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full ${tone.solid}`} />
           <span className="flex-1 font-learn text-lg font-extrabold leading-snug text-wp-ink sm:text-xl">{tr(faq.question)}</span>
-          <FaChevronDown aria-hidden="true" className={`shrink-0 text-wp-blue transition-transform ${isOpen ? "rotate-180" : ""}`} />
+          <WpChevronDown aria-hidden="true" className={`shrink-0 text-wp-blue transition-transform ${isOpen ? "rotate-180" : ""}`} />
         </button>
       </h3>
       {isOpen && <p className="px-5 pb-6 pl-12 text-lg font-semibold leading-relaxed text-slate-600">{tr(faq.answer)}</p>}
@@ -62,7 +62,7 @@ export default function HelpPage() {
       heroExtra={
         <label className="relative block max-w-2xl">
           <span className="sr-only">{tr("Search the questions")}</span>
-          <FaSearch aria-hidden="true" className="absolute left-5 top-1/2 -translate-y-1/2 text-xl text-wp-blue" />
+          <WpSearch aria-hidden="true" className="absolute left-5 top-1/2 -translate-y-1/2 text-xl text-wp-blue" />
           <input
             type="search"
             placeholder={tr("Search for articles, guides, or subjects...")}
@@ -104,7 +104,7 @@ export default function HelpPage() {
             ))
           ) : (
             <div className={`${CARD} border-dashed p-12 text-center`}>
-              <FaSearch aria-hidden="true" className="mx-auto mb-4 text-4xl text-wp-blue" />
+              <WpSearch aria-hidden="true" className="mx-auto mb-4 text-4xl text-wp-blue" />
               <h3 className="font-learn text-2xl font-extrabold text-wp-ink">{tr("Subject mission not found")}</h3>
               <p className="mt-1 font-semibold text-slate-600">{tr("Try different keywords or check out another category.")}</p>
             </div>
@@ -120,7 +120,7 @@ export default function HelpPage() {
         title={msg("Need a helping hand?")}
         text={msg("Connect with our education success team. Whether it's a technical hurdle or a learning path question, we're here for your family.")}
       >
-        <a href="mailto:help@wonderpupil.com" className={BUTTONS.sun}><FaEnvelope />{' '}{tr("Ask a Teacher")}</a>
+        <a href="mailto:help@wonderpupil.com" className={BUTTONS.sun}><WpEnvelope />{' '}{tr("Ask a Teacher")}</a>
         <Link href="/support" className={BUTTONS.ghost}>{tr("Open Support Portal")}</Link>
       </ClosingPanel>
 

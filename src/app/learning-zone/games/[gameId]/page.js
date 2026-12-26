@@ -16,6 +16,7 @@ import LabelDropGame from '../../../components/games/LabelDropGame';
 import SequenceOrderGame from '../../../components/games/SequenceOrderGame';
 import PatternContinueGame from '../../../components/games/PatternContinueGame';
 import MinimalBackButton from '../../../components/child/MinimalBackButton';
+import { LockIcon } from '@/app/components/ui/Drawings';
 
 const ENGINES = {
   'tap-match': TapMatchGame,
@@ -65,7 +66,7 @@ export default function GamePlayerPage() {
       <>
         <MinimalBackButton />
         <div className="min-h-screen flex flex-col items-center justify-center p-8 text-center gap-4">
-          <p className="text-6xl">🔒</p>
+          <LockIcon className="text-7xl text-wp-blue" />
           <h1 className="text-2xl font-black text-slate-700">Finish a {game.subjectLabel} lesson first!</h1>
           <p className="text-slate-500 font-medium max-w-sm">This game unlocks once you've completed a lesson in {game.subjectLabel}.</p>
           <button

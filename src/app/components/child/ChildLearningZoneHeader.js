@@ -7,7 +7,7 @@ import { useChild } from '@/app/providers/ChildProvider';
 import { useLanguage } from '@/app/providers/LanguageProvider';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaUserCircle, FaStar, FaTrophy, FaSignOutAlt, FaThLarge } from 'react-icons/fa';
+import { WpUserCircle, WpStar, WpTrophy, WpSignOutAlt, WpThLarge } from '@/app/components/ui/glyphs';
 import { AVATAR_ICONS } from '@/app/utils/avatarIcons';
 import { loadStats } from '@/app/utils/achievements';
 import Logo from "@/app/components/ui/Logo";
@@ -86,7 +86,7 @@ export default function ChildLearningZoneHeader() {
 
     const iconClass = `${large ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-2xl flex items-center justify-center child-accent text-white shadow-lg border-2 border-white/50`;
 
-    const AvatarIcon = AVATAR_ICONS[childUser?.avatar] || FaUserCircle;
+    const AvatarIcon = AVATAR_ICONS[childUser?.avatar] || WpUserCircle;
     return <div className={iconClass}><AvatarIcon /></div>;
   };
 
@@ -167,11 +167,11 @@ export default function ChildLearningZoneHeader() {
                 </div>
                 <div className="flex items-center gap-4 mt-5 pt-4 border-t border-white/20 relative z-10">
                   <div className="flex items-center gap-1.5 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full shadow-sm">
-                    <FaStar className="text-xs" />
+                    <WpStar className="text-xs" />
                     <span className="text-xs font-black">{stats.stars}</span>
                   </div>
                   <div className="flex items-center gap-1.5 bg-cyan-400 text-cyan-900 px-3 py-1 rounded-full shadow-sm">
-                    <FaTrophy className="text-xs" />
+                    <WpTrophy className="text-xs" />
                     <span className="text-xs font-black">Lvl {stats.level}</span>
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export default function ChildLearningZoneHeader() {
                   className="flex items-center gap-4 px-4 py-3 rounded-2xl text-sm font-black text-slate-600 hover:bg-[#72C6FF] hover:text-white transition-all shadow-[0_4px_0_transparent] hover:shadow-[0_4px_0_#40A5E5] hover:-translate-y-1 group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-slate-100 text-blue-500 flex items-center justify-center text-lg group-hover:bg-white/20 group-hover:text-white transition-all">
-                    <FaThLarge />
+                    <WpThLarge />
                   </div>
                   <span>Dashboard</span>
                 </Link>
@@ -200,7 +200,7 @@ export default function ChildLearningZoneHeader() {
                   className="flex items-center gap-4 w-full px-4 py-3 rounded-2xl text-sm font-black text-slate-500 hover:bg-[#FF9B9B] hover:text-white transition-all shadow-[0_4px_0_transparent] hover:shadow-[0_4px_0_#FF7272] hover:-translate-y-1 group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-slate-100 text-red-400 flex items-center justify-center text-lg group-hover:bg-white/20 group-hover:text-white transition-all">
-                    <FaSignOutAlt />
+                    <WpSignOutAlt />
                   </div>
                   <span>{t('logout')}</span>
                 </button>

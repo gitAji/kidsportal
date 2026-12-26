@@ -5,7 +5,7 @@ import { auth, db } from "@/firebase/config";
 import { doc, onSnapshot } from "firebase/firestore";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { FaCheck, FaSpinner, FaGlobe, FaChevronDown, FaLock, FaUserShield } from "react-icons/fa";
+import { WpCheck, WpSpinner, WpGlobe, WpChevronDown, WpLock, WpUserShield } from '@/app/components/ui/glyphs';
 import { SiStripe } from "react-icons/si";
 
 import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
@@ -32,9 +32,9 @@ function CurrencySelector({ selected, onChange }) {
         aria-expanded={open}
         className="flex min-h-[48px] items-center gap-2 bg-white border-2 border-wp-ink/15 rounded-full px-5 text-sm font-extrabold text-wp-ink hover:border-wp-blue transition"
       >
-        <FaGlobe className="text-wp-blue" />
+        <WpGlobe className="text-wp-blue" />
         <span>{cur.flag} {selected}</span>
-        <FaChevronDown className={`text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <WpChevronDown className={`text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
       <AnimatePresence>
@@ -282,7 +282,7 @@ export default function PricingPage() {
                   : tr("Your account is ready. One tap finishes Premium.")}
             </p>
             <button type="button" onClick={finish === "tutor" ? handleAddAiTutor : handleChoosePlan} disabled={finishing} className={`${BUTTONS.primary} disabled:cursor-wait disabled:opacity-70`}>
-              {finishing ? <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
+              {finishing ? <><WpSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
                 : finish === "tutor" ? tr("Add AI Tutor · {price}/mo", { price: currency.tutor })
                 : <>{tr("Get Premium ·")}{' '}{offer
                   ? <>{priceWithOffer(billingCycle === "monthly" ? monthlyDisplay : yearlyDisplay)}{billingCycle === "monthly" ? " first month" : " first year"}</>
@@ -325,7 +325,7 @@ export default function PricingPage() {
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 font-semibold text-slate-700">
                       <span aria-hidden="true" className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs text-white ${plan.isFree ? "bg-wp-green" : "bg-wp-blue"}`}>
-                        <FaCheck />
+                        <WpCheck />
                       </span>
                       {tr(feature)}
                     </li>
@@ -340,7 +340,7 @@ export default function PricingPage() {
               ) : (
                 <button type="button" onClick={handleChoosePlan} disabled={loadingPlan === "Premium"} className={`${BUTTONS.primary} w-full disabled:cursor-wait disabled:opacity-70`}>
                   {loadingPlan === "Premium" ? (
-                    <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting to Stripe...")}</>
+                    <><WpSpinner className="animate-spin" />{' '}{tr("Redirecting to Stripe...")}</>
                   ) : (
                     <>{tr("Get Premium ·")}{' '}{plan.price}{tr(plan.period)}</>
                   )}
@@ -373,12 +373,12 @@ export default function PricingPage() {
           </div>
           {hasAiTutorPack ? (
             <div className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-wp-green/10 px-6 font-extrabold text-wp-green">
-              <FaCheck />{' '}{tr("Added")}
+              <WpCheck />{' '}{tr("Added")}
             </div>
           ) : (
             <button type="button" onClick={handleAddAiTutor} disabled={loadingAiTutor} className={`${BUTTONS.secondary} shrink-0 disabled:cursor-wait disabled:opacity-70`}>
               {loadingAiTutor ? (
-                <><FaSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
+                <><WpSpinner className="animate-spin" />{' '}{tr("Redirecting...")}</>
               ) : (
                 <>{tr("Add AI Tutor · {price}/mo", { price: currency.tutor })}</>
               )}
@@ -400,8 +400,8 @@ export default function PricingPage() {
 
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-extrabold text-slate-600">
             <li className="flex items-center gap-2"><SiStripe aria-hidden="true" className="text-2xl" />{' '}{tr("Powered by Stripe")}</li>
-            <li className="flex items-center gap-2"><FaLock aria-hidden="true" />{' '}{tr("SSL Encrypted")}</li>
-            <li className="flex items-center gap-2"><FaUserShield aria-hidden="true" className="text-lg" />{' '}{tr("PCI-DSS Ready")}</li>
+            <li className="flex items-center gap-2"><WpLock aria-hidden="true" />{' '}{tr("SSL Encrypted")}</li>
+            <li className="flex items-center gap-2"><WpUserShield aria-hidden="true" className="text-lg" />{' '}{tr("PCI-DSS Ready")}</li>
           </ul>
 
           <p className="text-center text-sm font-semibold text-slate-600">

@@ -4,11 +4,7 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { motion } from "framer-motion";
-import {
-    FaCreditCard, FaCrown, FaCalendarAlt,
-    FaSyncAlt, FaCheckCircle, FaSpinner,
-    FaExclamationTriangle, FaShieldAlt, FaLock, FaFileInvoiceDollar, FaExternalLinkAlt
-} from "react-icons/fa";
+import { WpCreditCard, WpCrown, WpCalendarAlt, WpSyncAlt, WpCheckCircle, WpSpinner, WpExclamationTriangle, WpShieldAlt, WpLock, WpFileInvoiceDollar, WpExternalLinkAlt } from '@/app/components/ui/glyphs';
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { DashboardSkeleton } from "@/app/components/ui/SkeletonLoader";
 import { resolveSubscription } from "@/lib/subscriptionStatus";
@@ -191,7 +187,7 @@ export default function BillingPage() {
                         title={tr("Sync with Stripe")}
                         className={`p-3 rounded-xl border border-slate-100 text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-all ${syncing ? 'animate-spin' : ''}`}
                     >
-                        <FaSyncAlt className="text-sm" />
+                        <WpSyncAlt className="text-sm" />
                     </button>
                 </div>
             </div>
@@ -208,7 +204,7 @@ export default function BillingPage() {
                         <div className="flex items-start justify-between mb-6">
                             <div className="flex items-center gap-4">
                                 <div className={`w-12 h-12 ${palette.light} border ${palette.border} rounded-2xl flex items-center justify-center ${palette.text} text-xl`}>
-                                    <FaCrown />
+                                    <WpCrown />
                                 </div>
                                 <div>
                                     <h2 className="text-base font-black text-slate-800">{granted ? tr("Premium (free access)") : tr(planInfo.label)}</h2>
@@ -225,37 +221,37 @@ export default function BillingPage() {
                         </div>
 
                         <div className="divide-y divide-slate-50">
-                            {promo && <BillingRow icon={<FaCheckCircle />} label={tr("Promo code")} value={promo.code} valueClass="text-green-600" />}
+                            {promo && <BillingRow icon={<WpCheckCircle />} label={tr("Promo code")} value={promo.code} valueClass="text-green-600" />}
                             {!granted && <>
-                            <BillingRow icon={<FaSyncAlt />} label={tr("Billing cycle")} value={tr(planInfo.cycle)} />
+                            <BillingRow icon={<WpSyncAlt />} label={tr("Billing cycle")} value={tr(planInfo.cycle)} />
                             <BillingRow
-                                icon={<FaCalendarAlt />}
+                                icon={<WpCalendarAlt />}
                                 label={isPaid && isActive ? (planInfo.cycle === "Yearly" ? tr("Renews on") : tr("Next payment")) : tr("Expires on")}
                                 value={formatDate(sub?.currentPeriodEnd || (billing?.access === "paid" && billing.renewsAt))}
                                 valueClass={isExpired ? "text-red-500" : "text-slate-800"}
                             />
                             {isPaid && (
                                 <BillingRow
-                                    icon={<FaCheckCircle />}
+                                    icon={<WpCheckCircle />}
                                     label={tr("Status")}
                                     value={isActive ? tr("Subscription active") : tr("Subscription inactive")}
                                     valueClass={isActive ? "text-green-600" : "text-red-500"}
                                 />
                             )}
                             </>}
-                            {granted && <BillingRow icon={<FaCheckCircle />} label={tr("To pay")} value={tr("Nothing")} valueClass="text-green-600" />}
+                            {granted && <BillingRow icon={<WpCheckCircle />} label={tr("To pay")} value={tr("Nothing")} valueClass="text-green-600" />}
                         </div>
 
                         {!granted && isTrial && isActive && days !== null && days <= 10 && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-amber-50 border border-amber-100 rounded-xl text-xs font-bold text-amber-600">
-                                <FaExclamationTriangle className="flex-shrink-0" />
+                                <WpExclamationTriangle className="flex-shrink-0" />
                                 {tr(days === 1 ? "Your free trial expires in {days} day." : "Your free trial expires in {days} days.", { days })}
                             </div>
                         )}
 
                         {isExpired && (
                             <div className="mt-4 flex items-center gap-2.5 p-3 bg-red-50 border border-red-100 rounded-xl text-xs font-bold text-red-500">
-                                <FaExclamationTriangle className="flex-shrink-0" />
+                                <WpExclamationTriangle className="flex-shrink-0" />
                                 {tr("Your plan has expired. Upgrade to restore access.")}
                             </div>
                         )}
@@ -270,7 +266,7 @@ export default function BillingPage() {
                     className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
-                        <FaCreditCard className="text-blue-400 text-base" />
+                        <WpCreditCard className="text-blue-400 text-base" />
                         <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("How you pay")}</h2>
                     </div>
                     <div className="p-6 space-y-4">
@@ -318,7 +314,7 @@ export default function BillingPage() {
                         ) : (
                             <div className="flex items-center gap-4">
                                 <div className="w-16 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
-                                    <FaLock className="text-slate-300 text-lg" />
+                                    <WpLock className="text-slate-300 text-lg" />
                                 </div>
                                 <p className="text-sm font-black text-slate-500">{billing?.access === "trial" ? tr("Free trial. Nothing has been charged.") : tr("No card on file")}</p>
                             </div>
@@ -334,12 +330,12 @@ export default function BillingPage() {
                     className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
                 >
                     <div className="flex items-center gap-2.5 px-6 py-4 border-b border-slate-50">
-                        <FaFileInvoiceDollar className="text-green-400 text-base" />
+                        <WpFileInvoiceDollar className="text-green-400 text-base" />
                         <h2 className="text-sm font-black text-slate-700 uppercase tracking-wider">{tr("Invoice History")}</h2>
                     </div>
                     <div className="p-6">
                         {paymentsLoading && !billing ? (
-                            <div className="flex justify-center py-4"><FaSpinner className="animate-spin text-slate-200" /></div>
+                            <div className="flex justify-center py-4"><WpSpinner className="animate-spin text-slate-200" /></div>
                         ) : history.length > 0 ? (
                             <div className="space-y-4">
                                 {history.map((p) => (
@@ -351,7 +347,7 @@ export default function BillingPage() {
                                         </div>
                                         {p.url && (
                                             <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-black transition-all">
-                                                {tr("View invoice")}{' '}<FaExternalLinkAlt className="text-[10px]" />
+                                                {tr("View invoice")}{' '}<WpExternalLinkAlt className="text-[10px]" />
                                             </a>
                                         )}
                                     </div>
@@ -367,7 +363,7 @@ export default function BillingPage() {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="space-y-3">
                     {granted && !isPaid ? null : isPaid && isActive ? (
                         <button onClick={openPortal} disabled={portalLoading} className="w-full py-4 bg-blue-600 text-white text-sm font-black rounded-2xl hover:bg-blue-700 shadow-md shadow-blue-100 flex items-center justify-center gap-2">
-                            {portalLoading ? <FaSpinner className="animate-spin" /> : <FaCreditCard />}{' '}{tr("Manage Subscription")}
+                            {portalLoading ? <WpSpinner className="animate-spin" /> : <WpCreditCard />}{' '}{tr("Manage Subscription")}
                         </button>
                     ) : (
                         <a href="/pricing" className="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-sm font-black rounded-2xl hover:scale-[1.01] shadow-lg shadow-blue-200 block text-center transition-all">
@@ -375,7 +371,7 @@ export default function BillingPage() {
                         </a>
                     )}
                     <div className="flex items-center justify-center gap-2 text-slate-300">
-                        <FaShieldAlt className="text-[10px]" />
+                        <WpShieldAlt className="text-[10px]" />
                         <p className="text-[10px] font-bold">{tr("Payments secured by Stripe")}</p>
                     </div>
                     {portalError && <p className="text-xs text-red-500 font-bold text-center">{tr(portalError)}</p>}

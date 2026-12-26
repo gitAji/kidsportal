@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaArrowRight, FaVolumeUp, FaTimesCircle } from 'react-icons/fa';
+import { WpCheckCircle, WpArrowRight, WpVolumeUp, WpTimesCircle } from '@/app/components/ui/glyphs';
 import { speakUtterance } from '@/app/utils/narrator';
 import { gameWords } from '@/app/utils/tamilGameWords';
 
@@ -103,15 +103,15 @@ export default function PunctuationPicker({ rounds, lang, english, onComplete })
 
       {status === 'correct' && (
         <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm mb-2">
-          <FaCheckCircle /> {say("That's it!")}
+          <WpCheckCircle /> {say("That's it!")}
           <button onClick={replay} aria-label="Listen" className="ml-2 p-1.5 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
-            <FaVolumeUp className="text-xs" />
+            <WpVolumeUp className="text-xs" />
           </button>
         </div>
       )}
       {status === 'wrong' && (
         <div className="flex items-center gap-2 text-rose-500 font-bold text-sm mb-2">
-          <FaTimesCircle /> {say('Try again!')}
+          <WpTimesCircle /> {say('Try again!')}
         </div>
       )}
 
@@ -120,7 +120,7 @@ export default function PunctuationPicker({ rounds, lang, english, onComplete })
           <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
             onClick={isLast ? onComplete : next}
             className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black shadow-lg">
-            <FaCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <FaArrowRight className="text-xs" />
+            <WpCheckCircle /> {say(isLast ? 'Done!' : 'Next Round')} <WpArrowRight className="text-xs" />
           </motion.button>
         )}
       </div>
