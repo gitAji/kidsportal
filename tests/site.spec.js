@@ -78,3 +78,13 @@ test('lessons are served one class at a time, and public pages stay light', asyn
         expect(html, path).not.toContain('correctAnswer');
     }
 });
+
+test('the page links under the heading are split into related groups', async ({ page }) => {
+    const links = page.getByRole('navigation', { name: 'About WonderPupil' }).getByRole('link');
+    await page.goto('/privacy');
+    await expect(links).toHaveText(['Child Safety', 'Privacy', 'Cookies', 'Terms']);
+    await page.goto('/gift');
+    await expect(links).toHaveText(['Curriculum', 'Free Maths', 'Pricing', 'Gift Cards']);
+    await page.goto('/contact');
+    await expect(links).toHaveText(['About Us', 'Help Centre', 'Contact']);
+});
