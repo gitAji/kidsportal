@@ -11,14 +11,14 @@ const transport = user && pass ? nodemailer.createTransport({
 }) : null;
 
 // Every email goes out through here, so every one gets the same header and
-// footer. `heading`, `code` and `action` are explained in emailTemplate.js.
-export async function sendMail({ to, subject, text, heading, code, action, attachments = [] }) {
+// footer. `heading`, `code`, `action` and `giftCard` are explained in emailTemplate.js.
+export async function sendMail({ to, subject, text, heading, code, action, giftCard, attachments = [] }) {
     if (!transport) {
         console.warn('Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD are not set.');
         return false;
     }
     if (!to) return false;
-    const body = renderEmail({ title: heading || subject, text, code, action });
+    const body = renderEmail({ title: heading || subject, text, code, action, giftCard });
     const logo = { filename: 'wonderpupil.png', content: EMAIL_LOGO_BASE64, encoding: 'base64', cid: LOGO_CID, contentDisposition: 'inline' };
     await transport.sendMail({ from: `"WonderPupil" <${user}>`, to, subject, text: body.text, html: body.html, attachments: [logo, ...attachments] });
     return true;

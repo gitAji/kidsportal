@@ -22,7 +22,7 @@ export async function POST(request) {
         const card = await issueGiftCard(session);
         if (!card) return Response.json({ pending: true });
         const { code, months, buyerName, recipientName, message, buyerEmail } = card;
-        return Response.json({ code, months, buyerName, recipientName, message, buyerEmail });
+        return Response.json({ code, months, buyerName, recipientName, message, buyerEmail, expiresAt: card.expiresAt?.toMillis() || null });
     } catch (error) {
         return safeErrorResponse('Gift order error:', error, "We couldn't load your gift card. Refresh the page to try again.");
     }

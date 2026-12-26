@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures';
 import { firstChargeAt } from '../src/lib/trialEnd';
 import { welcomeOfferId } from '../src/lib/offerServer';
+import { formatGiftDate, giftExpiry } from '../src/lib/giftCards';
+import { renderEmail } from '../src/lib/emailTemplate';
 
 test('the first charge never comes before the free time ends, and suits Stripe', () => {
     const now = Date.parse('2027-01-10T12:00:00Z');
@@ -38,4 +40,46 @@ test('the welcome code is for first purchases only, and an open one is replaced'
     const off = [{ id: 'code1', active: false, coupon: { id: 'coupon', percent_off: 20 } }];
     expect(await welcomeOfferId(fakeStripe(off))).toBeNull();
     expect(off).toHaveLength(1);
+});
+
+test('a gift card can be claimed for five years, to the end of the last day', () => {
+    expect(giftExpiry(new Date('2027-01-10T09:00:00Z')).toISOString()).toBe('2032-01-10T23:59:59.999Z');
+    expect(giftExpiry(new Date('2028-02-29T12:00:00Z')).toISOString()).toBe('2033-02-28T23:59:59.999Z');
+    expect(formatGiftDate('2032-01-10T23:59:59.999Z')).toBe('10 January 2032');
+});
+
+test('the gift email shows the gold card, with typed names made safe', () => {
+    const { html } = renderEmail({ title: 'Your gift card', text: 'Thank you!', giftCard: { label: '1 year', code: 'GIFT-ABCD-EFGH-JKMN', validUntil: '10 January 2032', to: '<b>Maya</b>', from: 'Gran' } });
+    expect(html).toContain('GIFT-ABCD-EFGH-JKMN');
+    expect(html).toContain('10 January 2032');
+    expect(html).toContain('To &lt;b&gt;Maya&lt;/b&gt;<br>From Gran');
+});
+
+test('the buyer sees the card before paying, and can print it afterwards', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/gift');
+    const card = page.getByTestId('gold-card');
+    const year = new Date().getUTCFullYear() + 5;
+    await expect(card).toContainText(String(year));
+    await page.getByLabel('To (optional)').fill('Maya');
+    await expect(card).toContainText('To Maya');
+    await expect(card).toContainText('1 year of Premium');
+
+    await page.route('**/api/gift/order', (r) => r.fulfill({ json: { code: 'GIFT-ABCD-EFGH-JKMN', months: 6, recipientName: 'Maximilian Alexander Featherstonehaugh', buyerName: 'Grandma and Grandpa', message: 'Happy birthday!', expiresAt: Date.parse('2032-09-30T23:59:59Z') } }));
+    await page.goto('/gift/success?session_id=cs_test_123456');
+    await expect(page.getByTestId('gift-code')).toHaveText('GIFT-ABCD-EFGH-JKMN', { timeout: 60_000 });
+    await expect(card).toContainText('30 September 2032');
+    // Long names and the longest month still fit on a small phone.
+    const outside = await card.evaluate((el) => {
+        const edge = el.getBoundingClientRect();
+        // (The rings in the background are meant to run off the card.)
+        return [...el.querySelectorAll('p, img')].filter((part) => {
+            const box = part.getBoundingClientRect();
+            return box.left < edge.left || box.right > edge.right + 1 || box.top < edge.top || box.bottom > edge.bottom + 1;
+        }).map((part) => part.textContent);
+    });
+    expect(outside).toEqual([]);
+    await page.emulateMedia({ media: 'print' });
+    await expect(card).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Print the card' })).toBeHidden();
 });

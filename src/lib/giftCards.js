@@ -39,6 +39,19 @@ export function normalizeCode(value) {
     return body.length === 12 ? `GIFT-${body.slice(0, 4)}-${body.slice(4, 8)}-${body.slice(8)}` : null;
 }
 
+// How long a code can be claimed. Five years is the shortest a gift card may
+// last under US law, and longer than elsewhere we sell it asks for.
+export const GIFT_VALID_YEARS = 5;
+
+/** The last moment a card bought at `from` can be claimed. */
+export function giftExpiry(from = new Date()) {
+    const end = addMonths(from, GIFT_VALID_YEARS * 12);
+    end.setUTCHours(23, 59, 59, 999);
+    return end;
+}
+
+export const formatGiftDate = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 /** Adds calendar months; 31 January plus one month is the last day of February. */
 export function addMonths(date, months) {
     const result = new Date(date);

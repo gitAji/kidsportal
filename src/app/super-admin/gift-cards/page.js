@@ -9,7 +9,10 @@ const STATUS = {
     active: ["Not claimed", "bg-amber-500/10 text-amber-400 border-amber-500/20"],
     claimed: ["Claimed", "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"],
     cancelled: ["Cancelled", "bg-rose-500/10 text-rose-400 border-rose-500/20"],
+    expired: ["Expired", "bg-rose-500/10 text-rose-400 border-rose-500/20"],
 };
+// An unclaimed card past its date is still stored as active.
+const statusOf = (card) => (card.status === "active" && card.expiresAt && card.expiresAt < Date.now() ? "expired" : card.status);
 
 async function request(method, body) {
     const res = await fetch("/api/admin/gift-cards", {
@@ -49,7 +52,7 @@ export default function GiftCardsPage() {
                     <FaGifts className="text-purple-500" /> Gift Cards
                 </h1>
                 <p className="text-adm-500 font-medium">
-                    {cards ? `${cards.length} sold, ${cards.filter((c) => c.status === "active").length} not claimed yet` : "Loading..."}
+                    {cards ? `${cards.length} sold, ${cards.filter((c) => statusOf(c) === "active").length} not claimed yet` : "Loading..."}
                 </p>
             </div>
 
@@ -81,7 +84,8 @@ export default function GiftCardsPage() {
                                     {c.accessUntil && <span className="block text-xs text-adm-500">Premium until {date(c.accessUntil)}</span>}
                                 </td>
                                 <td className="px-5 py-4 whitespace-nowrap">
-                                    <span className={`inline-block rounded-full border px-3 py-1 text-xs font-black ${STATUS[c.status]?.[1]}`}>{STATUS[c.status]?.[0] || c.status}</span>
+                                    <span className={`inline-block rounded-full border px-3 py-1 text-xs font-black ${STATUS[statusOf(c)]?.[1]}`}>{STATUS[statusOf(c)]?.[0] || c.status}</span>
+                                    {c.status === "active" && c.expiresAt && <span className="mt-1 block text-xs text-adm-500">Valid until {date(c.expiresAt)}</span>}
                                     {c.status === "active" && (
                                         <button type="button" onClick={() => cancel(c.code)} className="ml-3 min-h-11 text-xs font-bold text-rose-400 underline">Cancel code</button>
                                     )}

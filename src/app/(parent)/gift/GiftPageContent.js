@@ -9,7 +9,8 @@ import { CURRENCY_PRICES, NATIVE_CURRENCIES } from "@/lib/pricingConfig";
 import { OFFER, withOffer } from "@/lib/offer";
 import { useRegion } from "@/app/utils/region";
 import { saveOffer, useOfferClaimed } from "@/app/components/offer/offerStore";
-import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, giftAmount, giftOption, giftSaving, monthlyMinor } from "@/lib/giftCards";
+import { formatMoney, GIFT_CURRENCIES, GIFT_OPTIONS, GIFT_VALID_YEARS, giftAmount, giftExpiry, giftOption, giftSaving, monthlyMinor } from "@/lib/giftCards";
+import GoldGiftCard from "@/app/components/gift/GoldGiftCard";
 
 const FIELD = "mt-1.5 w-full rounded-2xl border-2 border-wp-ink/15 bg-white px-4 py-3 font-semibold text-wp-ink focus:border-wp-blue focus:outline-none";
 
@@ -30,6 +31,9 @@ export default function GiftPageContent() {
   const [signedIn, setSignedIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Worked out in the browser: a page built weeks ago would show an old date.
+  const [expiresAt, setExpiresAt] = useState();
+  useEffect(() => setExpiresAt(giftExpiry()), []);
 
   useEffect(() => onAuthStateChanged(auth, (user) => setSignedIn(!!user)), []);
 
@@ -119,6 +123,11 @@ export default function GiftPageContent() {
             })}
           </fieldset>
 
+          <div className="mt-8 rounded-3xl bg-[#fdf8e8] px-4 py-6 sm:px-8" role="group" aria-label="Your gift card">
+            <GoldGiftCard label={giftOption(months).label} expiresAt={expiresAt} recipientName={form.recipientName} buyerName={form.buyerName} />
+            <p className="mt-4 text-center text-sm font-semibold text-slate-600">Your card looks like this. The code appears when you have paid.</p>
+          </div>
+
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-extrabold text-wp-ink">
               To <span className="font-semibold text-slate-500">(optional)</span>
@@ -139,7 +148,7 @@ export default function GiftPageContent() {
           </button>
           {error && <p role="alert" className="mt-3 text-center text-sm font-bold text-wp-red">{error}</p>}
           <p className="mt-4 text-center text-sm font-semibold text-slate-500">
-            Premium covers every grade and subject for up to 4 children. The AI Tutor Pack is not included. A code works once and does not expire.
+            Premium covers every grade and subject for up to 4 children. The AI Tutor Pack is not included. A code works once and is valid for {GIFT_VALID_YEARS} years.
           </p>
         </form>
       </Section>
