@@ -34,5 +34,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-    matcher: ['/api/:path*', '/((?!_next/|.*\\.(?:png|jpe?g|gif|svg|webp|ico|css|js|woff2?|mp3|wav|ogg|mp4|json)$).*)'],
+    matcher: ['/api/:path*', '/((?!_next/|.*\\.(?:png|jpe?g|gif|svg|webp|ico|css|js|woff2?|mp3|wav|ogg|mp4|json|mjs|wasm|zip)$).*)'],
 };

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-python.mjs",
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/check-environment.mjs",
+    "prebuild": "node scripts/check-environment.mjs && node scripts/copy-python.mjs",
     "build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
     "start": "next start",
     "test": "playwright test",
@@ -47,6 +48,7 @@
     "next-auth": "^4.24.8",
     "nodemailer": "^11.1.0",
     "openai": "^5.9.1",
+    "pyodide": "314.0.8",
     "react": "^19.2.4",
     "react-countup": "^6.5.3",
     "react-dom": "^19.2.4",
