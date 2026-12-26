@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useChild } from '@/app/providers/ChildProvider';
 import { ACHIEVEMENTS, loadUnlockedAchievements, loadStats } from '@/app/utils/achievements';
 import { motion, AnimatePresence } from 'framer-motion';
-import { WpTrophy, WpLock, WpMedal, WpCrown, WpCheckCircle, WpFire, WpQuestionCircle, WpCheck, WpBullseye } from '@/app/components/ui/glyphs';
+import { WpTrophy, WpLock, WpMedal, WpCrown, WpCheckCircle, WpFire, WpCheck, WpBullseye } from '@/app/components/ui/glyphs';
 import Link from 'next/link';
 import SkeletonLoader from '@/app/components/ui/SkeletonLoader';
 import AchievementIcon from '@/app/components/ui/AchievementIcon';
@@ -145,7 +145,7 @@ export default function RewardsTabContent() {
                       </div>
                     )}
                     <div className={`mb-3 flex justify-center text-5xl ${isUnlocked ? 'text-white drop-shadow' : 'text-gray-400'}`}>
-                      {isUnlocked ? <AchievementIcon achievement={ach} /> : <WpQuestionCircle />}
+                      {isUnlocked ? <AchievementIcon achievement={ach} /> : <span className="h-[1em]" />}
                     </div>
                     <p className={`font-extrabold text-sm leading-tight ${isUnlocked ? 'text-white drop-shadow' : 'text-gray-400'}`}>
                       {isUnlocked ? ach.name : 'Locked'}

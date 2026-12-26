@@ -55,12 +55,13 @@ export default function GuideHand({ childUser }) {
       aria-hidden="true"
       data-testid="guide-hand"
       className="fixed z-[800] pointer-events-none"
-      // The index finger is left of the middle of the drawing.
-      style={{ left: spot.x - SIZE * (spot.down ? 0.62 : 0.38), top: spot.down ? spot.y - SIZE : spot.y }}
+      // Puts the tip of the index finger on the spot: it is a little off the middle
+      // of the drawing, and just inside its top (or bottom, for the hand from above).
+      style={{ left: spot.x - SIZE * (spot.down ? 0.55 : 0.45), top: spot.y - SIZE * (spot.down ? 0.89 : 0.11) }}
       animate={still ? undefined : { y: spot.down ? [-12, 0, -12] : [12, 0, 12] }}
       transition={{ repeat: Infinity, duration: 1.1, ease: 'easeInOut' }}
     >
-      <Hand size={SIZE} className="text-amber-300 drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]" style={{ stroke: '#78350f', strokeWidth: 18, overflow: 'visible' }} />
+      <Hand size={SIZE} className="text-amber-300 drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]" style={{ '--soft': 1, stroke: '#78350f', strokeWidth: 1.2, overflow: 'visible' }} />
     </motion.div>
   );
 }

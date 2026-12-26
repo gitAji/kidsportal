@@ -257,7 +257,7 @@ export default function TeachersManagement() {
                             : 'bg-adm-900 border-adm-800 text-adm-500 hover:border-adm-700 hover:text-adm-400'
                             }`}
                     >
-                        {tab.id === 'all' ? <WpThLarge className="inline-block align-[-0.25em]" /> : <SubjectArt subject={tab.id} className="inline-block align-[-0.25em]" />}
+                        {tab.icon}
                         <span>{tab.label}</span>
                         <span className={`ml-1 text-xs px-2 py-0.5 rounded-full ${statusFilter === tab.id
                             ? tab.color

@@ -299,7 +299,7 @@ function Trace({ letter, say, lang, count, onNext, onSkip }) {
             animate={{ x: demo.map(p => p[0]), y: demo.map(p => p[1]) }}
             transition={{ repeat: Infinity, repeatDelay: 0.6, duration: Math.max(1.5, demo.length * 0.18), ease: 'linear' }}
           >
-            <WpHandPointUp x="-5" y="0" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="1.6" style={{ '--soft': 1 }} />
+            <WpHandPointUp x="-6.3" y="-2.6" width="14" height="16" color="#fcd34d" stroke="#78350f" strokeWidth="1.6" style={{ '--soft': 1 }} />
           </motion.g>
         )}
       </svg>
